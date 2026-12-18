@@ -1,0 +1,282 @@
+import { FormEvent, useEffect, useState } from 'react';
+import { Check, FileUp, Pencil, Plus, Trash2, X } from 'lucide-react';
+import { LANGUAGE_OPTIONS, LevelFilter, ResourceCategory } from '../types/devvault';
+import { RESOURCE_BUCKET, supabase } from '../lib/supabase';
+
+type ResourceRecord = {
+  id: string;
+  slug: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  category: ResourceCategory;
+  language: string;
+  languages: string[];
+  level: LevelFilter;
+  format: string;
+  url: string | null;
+  storage_path: string | null;
+  badge: string;
+  metric: string;
+  tags: string[];
+  highlights: string[];
+  featured: boolean;
+  status: 'draft' | 'published' | 'archived';
+};
+
+const CATEGORIES: ResourceCategory[] = [
+  'roadmap', 'course-docs', 'handbook', 'github-repo', 'dev-tool', 'dsa',
+];
+const LEVELS: LevelFilter[] = ['All Levels', 'Beginner', 'Intermediate', 'Advanced'];
+const EMPTY_FORM = {
+  id: '',
+  title: '',
+  subtitle: '',
+  description: '',
+  category: 'course-docs' as ResourceCategory,
+  language: 'Multi-Language',
+  level: 'All Levels' as LevelFilter,
+  format: 'External Resource',
+  url: '',
+  badge: 'RESOURCE',
+  metric: 'Curated resource',
+  tags: '',
+  highlights: '',
+  featured: false,
+  status: 'draft' as ResourceRecord['status'],
+};
+
+interface AdminPanelProps {
+  onClose: () => void;
+  onChanged: () => void;
+}
+
+export function AdminPanel({ onClose, onChanged }: AdminPanelProps) {
+  const [resources, setResources] = useState<ResourceRecord[]>([]);
+  const [form, setForm] = useState(EMPTY_FORM);
+  const [file, setFile] = useState<File | null>(null);
+  const [existingPath, setExistingPath] = useState<string | null>(null);
+  const [removeExistingFile, setRemoveExistingFile] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState('');
+
+  const loadResources = async () => {
+    if (!supabase) return;
+    setLoading(true);
+    const { data, error: queryError } = await supabase
+      .from('resources')
+      .select('*')
+      .order('updated_at', { ascending: false });
+    if (queryError) setError(queryError.message);
+    else setResources(data as ResourceRecord[]);
+    setLoading(false);
+  };
+
+  useEffect(() => {
+    void loadResources();
+  }, []);
+
+  const beginEdit = (resource: ResourceRecord) => {
+    setForm({
+      id: resource.id,
+      title: resource.title,
+      subtitle: resource.subtitle ?? '',
+      description: resource.description ?? '',
+      category: resource.category,
+      language: resource.language,
+      level: resource.level,
+      format: resource.format,
+      url: resource.url ?? '',
+      badge: resource.badge,
+      metric: resource.metric,
+      tags: (resource.tags ?? []).join(', '),
+      highlights: (resource.highlights ?? []).join(', '),
+      featured: resource.featured,
+      status: resource.status,
+    });
+    setExistingPath(resource.storage_path);
+    setRemoveExistingFile(false);
+    setFile(null);
+    setError('');
+    document.getElementById('admin-resource-form')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const resetForm = () => {
+    setForm(EMPTY_FORM);
+    setExistingPath(null);
+    setRemoveExistingFile(false);
+    setFile(null);
+    setError('');
+  };
+
+  const handleSave = async (event: FormEvent) => {
+    event.preventDefault();
+    if (!supabase) return;
+    setSaving(true);
+    setError('');
+    let resourceId = form.id;
+    if (!resourceId) {
+      const slug = form.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      resourceId = `admin-${slug}-${crypto.randomUUID().slice(0, 8)}`;
+    }
+    const cleanFileName = file?.name.replace(/[^a-zA-Z0-9._-]/g, '-');
+    const nextPath = file
+      ? `${resourceId}/${crypto.randomUUID()}-${cleanFileName}`
+      : removeExistingFile ? null : existingPath;
+    let uploadedPath: string | null = null;
+
+    try {
+      if (file && nextPath) {
+        const { error: uploadError } = await supabase.storage
+          .from(RESOURCE_BUCKET)
+          .upload(nextPath, file, { upsert: false, contentType: file.type });
+        if (uploadError) throw uploadError;
+        uploadedPath = nextPath;
+      }
+
+      const payload = {
+        id: resourceId,
+        slug: resourceId.toLowerCase().replace(/[^a-z0-9-]/g, '-'),
+        title: form.title.trim(),
+        subtitle: form.subtitle.trim(),
+        description: form.description.trim() || form.subtitle.trim(),
+        category: form.category,
+        language: form.language,
+        languages: form.language === 'Multi-Language' ? [...LANGUAGE_OPTIONS] : [form.language],
+        level: form.level,
+        format: file ? 'Uploaded Resource' : form.format.trim(),
+        url: file || nextPath ? null : form.url.trim(),
+        storage_path: nextPath,
+        badge: form.badge.trim() || 'RESOURCE',
+        metric: form.metric.trim() || 'Curated resource',
+        tags: form.tags.split(',').map((tag) => tag.trim()).filter(Boolean),
+        highlights: form.highlights.split(',').map((item) => item.trim()).filter(Boolean),
+        featured: form.featured,
+        status: form.status,
+        created_by: (await supabase.auth.getUser()).data.user?.id,
+        updated_at: new Date().toISOString(),
+      };
+      const { error: saveError } = await supabase.from('resources').upsert(payload);
+      if (saveError) throw saveError;
+
+      if (existingPath && existingPath !== nextPath) {
+        await supabase.storage.from(RESOURCE_BUCKET).remove([existingPath]);
+      }
+      resetForm();
+      await loadResources();
+      onChanged();
+    } catch (saveError) {
+      if (uploadedPath) await supabase.storage.from(RESOURCE_BUCKET).remove([uploadedPath]);
+      setError(saveError instanceof Error ? saveError.message : 'Unable to save the resource.');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const setStatus = async (resource: ResourceRecord, status: ResourceRecord['status']) => {
+    if (!supabase) return;
+    const { error: updateError } = await supabase
+      .from('resources')
+      .update({ status, updated_at: new Date().toISOString() })
+      .eq('id', resource.id);
+    if (updateError) setError(updateError.message);
+    else {
+      await loadResources();
+      onChanged();
+    }
+  };
+
+  const deleteResource = async (resource: ResourceRecord) => {
+    if (!supabase) return;
+    if (!window.confirm(`Delete “${resource.title}” permanently?`)) return;
+    const { error: deleteError } = await supabase.from('resources').delete().eq('id', resource.id);
+    if (deleteError) {
+      setError(deleteError.message);
+      return;
+    }
+    if (resource.storage_path) {
+      await supabase.storage.from(RESOURCE_BUCKET).remove([resource.storage_path]);
+    }
+    await loadResources();
+    onChanged();
+  };
+
+  return (
+    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-ink-950/55 p-3 backdrop-blur-sm sm:p-6">
+      <section className="flex max-h-[92svh] w-full max-w-5xl flex-col overflow-hidden rounded-[28px] border border-white/70 bg-white shadow-float dark:border-white/10 dark:bg-slate-900">
+        <header className="flex items-center justify-between border-b border-slate-900/10 px-5 py-4 dark:border-white/10 sm:px-7">
+          <div>
+            <h2 className="text-xl font-extrabold text-ink-950 dark:text-white">Resource Admin</h2>
+            <p className="mt-1 text-sm text-ink-500 dark:text-slate-400">Create, edit, publish, and remove resources.</p>
+          </div>
+          <button type="button" onClick={onClose} aria-label="Close admin panel" className="rounded-full border p-2 text-ink-600 dark:border-white/15 dark:text-slate-300"><X className="h-4 w-4" /></button>
+        </header>
+
+        <div className="grid min-h-0 flex-1 gap-5 overflow-y-auto p-5 lg:grid-cols-[1.1fr_0.9fr] lg:p-7">
+          <div>
+            <h3 className="mb-3 text-sm font-extrabold text-ink-900 dark:text-white">Resources ({resources.length})</h3>
+            {loading ? <p className="text-sm text-ink-500">Loading resources…</p> : (
+              <div className="space-y-2">
+                {resources.map((resource) => (
+                  <article key={resource.id} className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200 p-3 dark:border-white/10">
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-bold text-ink-900 dark:text-white">{resource.title}</p>
+                      <p className="mt-0.5 text-xs text-ink-500">{resource.category} · {resource.status}</p>
+                    </div>
+                    <div className="flex shrink-0 items-center gap-1">
+                      <button type="button" onClick={() => void setStatus(resource, resource.status === 'published' ? 'draft' : 'published')} title={resource.status === 'published' ? 'Unpublish' : 'Publish'} className="rounded-lg p-2 text-emerald-700 hover:bg-emerald-50 dark:text-emerald-300 dark:hover:bg-emerald-950/30">{resource.status === 'published' ? <Check className="h-4 w-4" /> : <span className="text-xs font-bold">Publish</span>}</button>
+                      <button type="button" onClick={() => beginEdit(resource)} aria-label={`Edit ${resource.title}`} className="rounded-lg p-2 text-ink-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"><Pencil className="h-4 w-4" /></button>
+                      <button type="button" onClick={() => void deleteResource(resource)} aria-label={`Delete ${resource.title}`} className="rounded-lg p-2 text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30"><Trash2 className="h-4 w-4" /></button>
+                    </div>
+                  </article>
+                ))}
+                {!resources.length && <p className="rounded-xl bg-slate-50 p-4 text-sm text-ink-500 dark:bg-slate-800">No database resources yet.</p>}
+              </div>
+            )}
+          </div>
+
+          <form id="admin-resource-form" onSubmit={(event) => void handleSave(event)} className="space-y-3 rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/70">
+            <div className="flex items-center justify-between gap-3">
+              <h3 className="text-sm font-extrabold text-ink-900 dark:text-white">{form.id ? 'Edit resource' : 'Add resource'}</h3>
+              <button type="button" onClick={resetForm} className="inline-flex items-center gap-1 text-xs font-bold text-vault-blue"><Plus className="h-3.5 w-3.5" />New</button>
+            </div>
+            {error && <p role="alert" className="rounded-xl bg-rose-50 p-3 text-xs font-semibold text-rose-700 dark:bg-rose-950/30 dark:text-rose-300">{error}</p>}
+            <input required maxLength={180} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder="Resource title" className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm dark:border-white/10 dark:bg-slate-900 dark:text-white" />
+            <input value={form.subtitle} onChange={(e) => setForm({ ...form, subtitle: e.target.value })} placeholder="Short summary" className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm dark:border-white/10 dark:bg-slate-900 dark:text-white" />
+            <textarea value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} placeholder="Description" rows={3} className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm dark:border-white/10 dark:bg-slate-900 dark:text-white" />
+            <div className="grid grid-cols-2 gap-2">
+              <select value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value as ResourceCategory })} className="rounded-xl border border-slate-200 bg-white px-2 py-2 text-sm dark:border-white/10 dark:bg-slate-900 dark:text-white">{CATEGORIES.map((category) => <option key={category} value={category}>{category}</option>)}</select>
+              <select value={form.language} onChange={(e) => setForm({ ...form, language: e.target.value })} className="rounded-xl border border-slate-200 bg-white px-2 py-2 text-sm dark:border-white/10 dark:bg-slate-900 dark:text-white">{LANGUAGE_OPTIONS.map((language) => <option key={language}>{language}</option>)}</select>
+              <select value={form.level} onChange={(e) => setForm({ ...form, level: e.target.value as LevelFilter })} className="rounded-xl border border-slate-200 bg-white px-2 py-2 text-sm dark:border-white/10 dark:bg-slate-900 dark:text-white">{LEVELS.map((level) => <option key={level}>{level}</option>)}</select>
+              <input value={form.format} onChange={(e) => setForm({ ...form, format: e.target.value })} placeholder="Format (course, book...)" className="min-w-0 rounded-xl border border-slate-200 bg-white px-2 py-2 text-sm dark:border-white/10 dark:bg-slate-900 dark:text-white" />
+            </div>
+            <input type="url" value={form.url} onChange={(e) => setForm({ ...form, url: e.target.value })} placeholder="https://resource-url (optional with upload)" className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm dark:border-white/10 dark:bg-slate-900 dark:text-white" />
+            <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-slate-300 bg-white px-3 py-2.5 text-sm text-ink-600 dark:border-white/20 dark:bg-slate-900 dark:text-slate-300">
+              <FileUp className="h-4 w-4" /><span className="min-w-0 flex-1 truncate">{file?.name ?? (existingPath ? 'Replace uploaded file (optional)' : 'Upload PDF or permitted file (max 20 MB)')}</span>
+              <input type="file" accept=".pdf,.txt,.md,.png,.jpg,.jpeg,.webp,.zip" onChange={(e) => setFile(e.target.files?.[0] ?? null)} className="sr-only" />
+            </label>
+            {existingPath && !file && (
+              <label className="flex items-center gap-2 text-xs font-medium text-ink-600 dark:text-slate-300">
+                <input type="checkbox" checked={removeExistingFile} onChange={(e) => setRemoveExistingFile(e.target.checked)} />
+                Remove the uploaded file and use the external URL
+              </label>
+            )}
+            <input value={form.tags} onChange={(e) => setForm({ ...form, tags: e.target.value })} placeholder="Tags, comma separated" className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm dark:border-white/10 dark:bg-slate-900 dark:text-white" />
+            <input value={form.highlights} onChange={(e) => setForm({ ...form, highlights: e.target.value })} placeholder="Highlights, comma separated" className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm dark:border-white/10 dark:bg-slate-900 dark:text-white" />
+            <div className="grid grid-cols-2 gap-2">
+              <input value={form.badge} onChange={(e) => setForm({ ...form, badge: e.target.value })} placeholder="Badge" className="min-w-0 rounded-xl border border-slate-200 bg-white px-2 py-2 text-sm dark:border-white/10 dark:bg-slate-900 dark:text-white" />
+              <input value={form.metric} onChange={(e) => setForm({ ...form, metric: e.target.value })} placeholder="Metric label" className="min-w-0 rounded-xl border border-slate-200 bg-white px-2 py-2 text-sm dark:border-white/10 dark:bg-slate-900 dark:text-white" />
+            </div>
+            <label className="flex items-center gap-2 text-sm font-semibold text-ink-700 dark:text-slate-300"><input type="checkbox" checked={form.featured} onChange={(e) => setForm({ ...form, featured: e.target.checked })} />Feature on homepage</label>
+            <div className="grid grid-cols-2 gap-2">
+              <select value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value as ResourceRecord['status'] })} className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm dark:border-white/10 dark:bg-slate-900 dark:text-white"><option value="draft">Draft</option><option value="published">Published</option><option value="archived">Archived</option></select>
+              <button disabled={saving} type="submit" className="rounded-xl bg-vault-blue px-4 py-2 text-sm font-bold text-white disabled:opacity-60">{saving ? 'Saving…' : form.id ? 'Save changes' : 'Save resource'}</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+  );
+}
+

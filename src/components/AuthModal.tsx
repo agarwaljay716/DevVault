@@ -1,0 +1,327 @@
+import { FormEvent, useEffect, useState } from 'react';
+import { Check, Eye, EyeOff, Lock, Mail, User, X } from 'lucide-react';
+
+interface AuthModalProps {
+  isOpen: boolean;
+  initialMode: 'signin' | 'signup';
+  onClose: () => void;
+  onSignIn: (email: string, password: string) => Promise<{ ok: true } | { ok: false; error: string }>;
+  onSignUp: (params: {
+    name: string;
+    email: string;
+    password: string;
+    focusRole: string;
+    syncGuest: boolean;
+  }) => Promise<{ ok: true; needsConfirmation?: boolean } | { ok: false; error: string }>;
+  onForgotPassword: (email: string) => void;
+}
+
+const FOCUS_ROLES = [
+  'Frontend / React',
+  'Full-Stack Developer',
+  'Python & AI Builder',
+  'Backend / Go & Rust',
+  'DevOps & Cloud',
+];
+
+export function AuthModal({
+  isOpen,
+  initialMode,
+  onClose,
+  onSignIn,
+  onSignUp,
+  onForgotPassword,
+}: AuthModalProps) {
+  const [mode, setMode] = useState<'signin' | 'signup'>(initialMode);
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [focusRole, setFocusRole] = useState('Full-Stack Developer');
+  const [syncGuest, setSyncGuest] = useState(true);
+  const [showPassword, setShowPassword] = useState(false);
+  const [touched, setTouched] = useState<{ name?: boolean; email?: boolean; password?: boolean }>({});
+  const [error, setError] = useState('');
+  const [notice, setNotice] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    if (isOpen) {
+      setMode(initialMode);
+      setError('');
+      setNotice('');
+      setTouched({});
+    }
+  }, [isOpen, initialMode]);
+
+  if (!isOpen) return null;
+
+  const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+  const passwordValid = password.length >= 6;
+  const nameValid = name.trim().length >= 2;
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    setError('');
+    setNotice('');
+    setTouched({ name: true, email: true, password: true });
+    setSubmitting(true);
+
+    try {
+      if (mode === 'signin') {
+        const res = await onSignIn(email, password);
+        if (!res.ok) {
+          setError(res.error);
+          return;
+        }
+        setPassword('');
+        onClose();
+        return;
+      }
+
+      const res = await onSignUp({ name, email, password, focusRole, syncGuest });
+      if (!res.ok) {
+        setError(res.error);
+        return;
+      }
+      setPassword('');
+      if (res.needsConfirmation) {
+        setNotice('Check your email to confirm your account, then sign in.');
+      } else {
+        onClose();
+      }
+    } catch (submitError) {
+      setError(submitError instanceof Error ? submitError.message : 'Authentication failed. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex min-h-[100svh] items-center justify-center bg-ink-950/45 p-4 backdrop-blur-md"
+      role="dialog"
+      aria-modal="true"
+      aria-label={mode === 'signup' ? 'Create DevVault account' : 'Sign in to DevVault'}
+    >
+      <div className="absolute inset-0" onClick={onClose} />
+      <div className="modal-pop relative z-10 w-full max-w-md overflow-hidden rounded-[28px] border border-white/80 bg-white shadow-float dark:border-white/15 dark:bg-slate-900">
+        {/* Header */}
+        <div className="hero-mesh border-b border-slate-900/[0.06] px-6 py-5 dark:border-white/10">
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <h3 className="text-balance text-xl font-extrabold text-ink-950 dark:text-white">
+                {mode === 'signup' ? 'Create your DevVault' : 'Welcome back'}
+              </h3>
+              <p className="mt-1 text-xs font-medium text-ink-600 dark:text-slate-300">
+                {mode === 'signup'
+                  ? 'Save resources, roadmaps & your daily streak in one place.'
+                  : 'Sign in to restore your saved vault and learning heatmap.'}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={onClose}
+              className="tactile-btn inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/90 text-ink-700 shadow-sm hover:text-ink-950 dark:bg-slate-800 dark:text-slate-200"
+              aria-label="Close authentication modal"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+
+          {/* Segmented Mode Tabs */}
+          <div className="mt-4 grid grid-cols-2 rounded-full bg-white/85 p-1 shadow-sm dark:bg-slate-900/70">
+            <button
+              type="button"
+              onClick={() => {
+                setMode('signup');
+                setError('');
+              }}
+              className={`whitespace-nowrap rounded-full py-1.5 text-xs font-bold transition-all ${
+                mode === 'signup'
+                  ? 'bg-vault-blue text-white shadow-sm'
+                  : 'text-ink-600 hover:text-ink-950 dark:text-slate-300'
+              }`}
+            >
+              Create Account
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setMode('signin');
+                setError('');
+              }}
+              className={`whitespace-nowrap rounded-full py-1.5 text-xs font-bold transition-all ${
+                mode === 'signin'
+                  ? 'bg-vault-blue text-white shadow-sm'
+                  : 'text-ink-600 hover:text-ink-950 dark:text-slate-300'
+              }`}
+            >
+              Sign In
+            </button>
+          </div>
+        </div>
+
+        {/* Form with inline validation */}
+        <form onSubmit={handleSubmit} className="space-y-4 p-6" noValidate>
+          {error && (
+            <div
+              role="alert"
+              className="rounded-2xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-semibold text-rose-700 dark:border-rose-500/30 dark:bg-rose-950/40 dark:text-rose-300"
+            >
+              {error}
+            </div>
+          )}
+          {notice && <p role="status" className="rounded-2xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs font-semibold text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-950/40 dark:text-emerald-300">{notice}</p>}
+
+          {mode === 'signup' && (
+            <div>
+              <div className="mb-1 flex items-center justify-between">
+                <label className="text-xs font-semibold text-ink-700 dark:text-slate-200">
+                  Full Name
+                </label>
+                {touched.name && (
+                  <span
+                    className={`text-xs font-semibold ${
+                      nameValid ? 'text-emerald-600' : 'text-rose-600'
+                    }`}
+                  >
+                    {nameValid ? 'Looks good' : 'Min 2 characters'}
+                  </span>
+                )}
+              </div>
+              <div className="relative">
+                <User className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" />
+                <input
+                  type="text"
+                  required
+                  value={name}
+                  onBlur={() => setTouched((t) => ({ ...t, name: true }))}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Alex Rivera"
+                  className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-9 text-sm font-medium text-ink-900 focus:border-vault-blue focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                />
+                {nameValid && (
+                  <Check className="absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-emerald-500" />
+                )}
+              </div>
+            </div>
+          )}
+
+          <div>
+            <div className="mb-1 flex items-center justify-between">
+              <label className="text-xs font-semibold text-ink-700 dark:text-slate-200">
+                Email Address
+              </label>
+              {touched.email && !emailValid && (
+                <span className="text-xs font-semibold text-rose-600">
+                  Enter a valid email
+                </span>
+              )}
+            </div>
+            <div className="relative">
+              <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" />
+              <input
+                type="email"
+                required
+                value={email}
+                onBlur={() => setTouched((t) => ({ ...t, email: true }))}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@example.com"
+                className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-9 text-sm font-medium text-ink-900 focus:border-vault-blue focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+              />
+              {emailValid && (
+                <Check className="absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-emerald-500" />
+              )}
+            </div>
+          </div>
+
+          <div>
+            <div className="mb-1 flex items-center justify-between">
+              <label className="text-xs font-semibold text-ink-700 dark:text-slate-200">
+                Password
+              </label>
+              {touched.password && !passwordValid && (
+                <span className="text-xs font-semibold text-rose-600">
+                  Min 6 characters
+                </span>
+              )}
+            </div>
+            <div className="relative">
+              <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" />
+              <input
+                type={showPassword ? 'text' : 'password'}
+                required
+                minLength={6}
+                value={password}
+                onBlur={() => setTouched((t) => ({ ...t, password: true }))}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="At least 6 characters"
+                className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-10 text-sm font-medium text-ink-900 focus:border-vault-blue focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((p) => !p)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-400 hover:text-ink-700 dark:hover:text-white"
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+              >
+                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              </button>
+            </div>
+          </div>
+
+          {mode === 'signin' && (
+            <div className="-mt-2 text-right">
+              <button
+                type="button"
+                onClick={() => onForgotPassword(email)}
+                className="text-xs font-semibold text-vault-blue hover:underline dark:text-sky-300"
+              >
+                Forgot password?
+              </button>
+            </div>
+          )}
+
+          {mode === 'signup' && (
+            <>
+              <div>
+                <label className="mb-1 block text-xs font-semibold text-ink-700 dark:text-slate-200">
+                  Developer Focus
+                </label>
+                <select
+                  value={focusRole}
+                  onChange={(e) => setFocusRole(e.target.value)}
+                  className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-medium text-ink-800 focus:border-vault-blue focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                >
+                  {FOCUS_ROLES.map((role) => (
+                    <option key={role} value={role}>
+                      {role}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <label className="flex cursor-pointer items-center gap-2.5 rounded-xl bg-slate-50 px-3 py-2.5 text-xs font-medium text-ink-700 dark:bg-slate-800/80 dark:text-slate-200">
+                <input
+                  type="checkbox"
+                  checked={syncGuest}
+                  onChange={(e) => setSyncGuest(e.target.checked)}
+                  className="h-4 w-4 rounded border-slate-300 text-vault-blue focus:ring-vault-blue"
+                />
+                <span>Carry over my current bookmarks &amp; roadmap progress</span>
+              </label>
+            </>
+          )}
+
+          {/* Single Primary CTA */}
+          <button
+            type="submit"
+            disabled={submitting}
+            className="tactile-btn w-full whitespace-nowrap rounded-full bg-vault-blue py-3 text-sm font-semibold text-white shadow-pill hover:bg-vault-indigo disabled:cursor-wait disabled:opacity-60"
+          >
+            {submitting ? 'Please wait…' : mode === 'signup' ? 'Create Account & Save Data' : 'Sign In to DevVault'}
+          </button>
+        </form>
+      </div>
+    </div>
+  );
+}

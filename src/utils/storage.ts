@@ -1,0 +1,112 @@
+import { UserVaultData } from '../types/devvault';
+
+const KEYS = {
+  GUEST_DATA: 'devvault_guest_data_v1',
+  THEME: 'devvault_theme_v1',
+  RECENTLY_VIEWED: 'devvault_recent_v1',
+  PENDING_SYNC_PREFIX: 'devvault_pending_sync_v1_',
+};
+
+function clearLegacyLocalAccounts(): void {
+  const cleanupMarker = 'devvault_legacy_auth_cleanup_v1';
+  try {
+    if (localStorage.getItem(cleanupMarker) === 'done') return;
+    for (let index = localStorage.length - 1; index >= 0; index -= 1) {
+      const key = localStorage.key(index);
+      if (
+        key === 'devvault_users_v1' ||
+        key === 'devvault_session_user_id_v1' ||
+        key?.startsWith('devvault_user_data_v1_')
+      ) {
+        localStorage.removeItem(key);
+      }
+    }
+    localStorage.setItem(cleanupMarker, 'done');
+  } catch {
+    // Leave storage untouched when browser storage is unavailable.
+  }
+}
+
+export function formatLocalDateKey(date: Date = new Date()): string {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+function readJson<T>(key: string, fallback: T): T {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? (JSON.parse(raw) as T) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function writeJson<T>(key: string, value: T): void {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+export function loadTheme(): 'light' | 'dark' {
+  const saved = readJson<'light' | 'dark'>(KEYS.THEME, 'light');
+  return saved === 'dark' ? 'dark' : 'light';
+}
+
+export function saveTheme(theme: 'light' | 'dark'): void {
+  writeJson(KEYS.THEME, theme);
+}
+
+export function loadRecentlyViewed(): string[] {
+  return readJson<string[]>(KEYS.RECENTLY_VIEWED, []);
+}
+
+export function saveRecentlyViewed(ids: string[]): void {
+  writeJson(KEYS.RECENTLY_VIEWED, ids.slice(0, 6));
+}
+
+export function createDefaultGuestData(): UserVaultData {
+  const todayKey = formatLocalDateKey();
+  return {
+    savedIds: ['res-roadmap-sh', 'res-react-docs', 'res-hoppscotch'],
+    completedStages: ['ts-1'],
+    activityLog: { [todayKey]: 1 },
+  };
+}
+
+export function loadVaultData(): UserVaultData {
+  clearLegacyLocalAccounts();
+  const existing = readJson<UserVaultData | null>(KEYS.GUEST_DATA, null);
+  if (existing) return existing;
+  const seeded = createDefaultGuestData();
+  writeJson(KEYS.GUEST_DATA, seeded);
+  return seeded;
+}
+
+export function saveVaultData(data: UserVaultData): void {
+  writeJson(KEYS.GUEST_DATA, data);
+}
+
+export function savePendingVaultSync(email: string, data: UserVaultData): void {
+  writeJson(`${KEYS.PENDING_SYNC_PREFIX}${encodeURIComponent(email.trim().toLowerCase())}`, data);
+}
+
+export function loadPendingVaultSync(email: string): UserVaultData | null {
+  return readJson<UserVaultData | null>(
+    `${KEYS.PENDING_SYNC_PREFIX}${encodeURIComponent(email.trim().toLowerCase())}`,
+    null
+  );
+}
+
+export function clearPendingVaultSync(email: string): void {
+  try {
+    localStorage.removeItem(
+      `${KEYS.PENDING_SYNC_PREFIX}${encodeURIComponent(email.trim().toLowerCase())}`
+    );
+  } catch {
+    // Ignore unavailable browser storage.
+  }
+}
