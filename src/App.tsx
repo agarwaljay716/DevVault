@@ -9,15 +9,18 @@ import { Navbar } from './components/Navbar';
 import { PasswordRecoveryModal } from './components/PasswordRecoveryModal';
 import { ResourceExplorer } from './components/ResourceExplorer';
 import { ResourceModal } from './components/ResourceModal';
+import { BooksLibrary } from './components/BooksLibrary';
 import { RoadmapSection } from './components/RoadmapSection';
 import { SavedDrawer } from './components/SavedDrawer';
 import { ToastStack } from './components/ToastStack';
 import { ToolkitShowcase } from './components/ToolkitShowcase';
 import { INITIAL_RESOURCES } from './data/resources';
+import { FREE_PDF_BOOKS } from './data/freePdfBooks';
 import {
   checkAdminAccess,
   clearRemoteSaved,
   fetchPublishedResources,
+  fetchPublishedBooks,
   getPublicUser,
   getRemoteVault,
   setRemoteSaved,
@@ -80,6 +83,8 @@ export function App() {
   const [isAdminPanelOpen, setIsAdminPanelOpen] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
   const [remoteResources, setRemoteResources] = useState<DevResource[]>([]);
+  const [remoteBooks, setRemoteBooks] = useState<DevResource[]>([]);
+  const [remoteBooksLoaded, setRemoteBooksLoaded] = useState(false);
   const [remoteCatalogLoaded, setRemoteCatalogLoaded] = useState(false);
   const [resourceReloadKey, setResourceReloadKey] = useState(0);
   const [authModalState, setAuthModalState] = useState<{
@@ -170,6 +175,21 @@ export function App() {
       window.clearTimeout(timer);
     };
   }, [resourceReloadKey, searchQuery]);
+
+  useEffect(() => {
+    if (!supabase) return;
+    let active = true;
+    void fetchPublishedBooks()
+      .then((books) => {
+        if (!active) return;
+        setRemoteBooks(books);
+        setRemoteBooksLoaded(books.length > 0);
+      })
+      .catch(() => {
+        if (active) setRemoteBooksLoaded(false);
+      });
+    return () => { active = false; };
+  }, [resourceReloadKey]);
 
   useEffect(() => {
     saveRecentlyViewed(recentlyViewedIds);
@@ -517,6 +537,11 @@ export function App() {
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
+  const openBooks = () => {
+    const el = document.getElementById('books');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   return (
     <div className="min-h-[100svh] bg-white text-ink-900 dark:bg-slate-950 dark:text-slate-100">
       <Navbar
@@ -531,6 +556,7 @@ export function App() {
         onOpenAuth={(mode) => setAuthModalState({ isOpen: true, mode })}
         onSignOut={handleSignOut}
         onQuickCategory={jumpToExplorerCategory}
+        onOpenBooks={openBooks}
       />
 
       <main>
@@ -578,6 +604,8 @@ export function App() {
           onOpenSavedDrawer={() => setIsSavedDrawerOpen(true)}
           onResetFilters={handleResetFilters}
         />
+
+        <BooksLibrary books={remoteBooksLoaded ? remoteBooks : FREE_PDF_BOOKS} onVisit={handleOpenResourceDetails} />
 
         <RoadmapSection
           selectedRoadmapId={selectedRoadmapId}

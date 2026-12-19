@@ -60,7 +60,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "GoalKicker",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-430bc3252b7e",
@@ -119,7 +122,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": false,
+    "publisher": "Free Programming Books",
+    "license": "See official source"
   },
   {
     "id": "res-pdf-fdbd545a46fd",
@@ -178,7 +184,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": false,
+    "publisher": "Free Programming Books",
+    "license": "See official source"
   },
   {
     "id": "res-pdf-86c6fe081160",
@@ -237,7 +246,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "Open Textbook Library",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-c497e42ed39b",
@@ -296,7 +308,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": false,
+    "publisher": "Free Programming Books",
+    "license": "See official source"
   },
   {
     "id": "res-pdf-17f0bc1025f9",
@@ -355,7 +370,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": false,
+    "publisher": "Free Programming Books",
+    "license": "See official source"
   },
   {
     "id": "res-pdf-00439f9c28ad",
@@ -414,7 +432,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": false,
+    "publisher": "Free Programming Books",
+    "license": "See official source"
   },
   {
     "id": "res-pdf-fbf59542cdbd",
@@ -473,7 +494,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": false,
+    "publisher": "Free Programming Books",
+    "license": "See official source"
   },
   {
     "id": "res-pdf-3527c5d999c5",
@@ -532,7 +556,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "GoalKicker",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-9f6b7b142d0d",
@@ -591,7 +618,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": false,
+    "publisher": "Free Programming Books",
+    "license": "See official source"
   },
   {
     "id": "res-pdf-16d80c70e03c",
@@ -650,7 +680,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "GoalKicker",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-8f39d9dc13f4",
@@ -709,7 +742,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "GoalKicker",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-25c59180dd09",
@@ -768,7 +804,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "GoalKicker",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-de86186890d2",
@@ -827,7 +866,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "GoalKicker",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-d034e93d807a",
@@ -886,7 +928,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "Open Textbook Library",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-a35097ae56e0",
@@ -945,7 +990,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": false,
+    "publisher": "Free Programming Books",
+    "license": "See official source"
   },
   {
     "id": "res-pdf-1b30d0fc3b0c",
@@ -1004,7 +1052,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "GoalKicker",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-f12b3533381f",
@@ -1063,7 +1114,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": false,
+    "publisher": "Free Programming Books",
+    "license": "See official source"
   },
   {
     "id": "res-pdf-1f727423cd01",
@@ -1122,7 +1176,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": false,
+    "publisher": "Free Programming Books",
+    "license": "See official source"
   },
   {
     "id": "res-pdf-463cf5d46018",
@@ -1181,7 +1238,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": false,
+    "publisher": "Free Programming Books",
+    "license": "See official source"
   },
   {
     "id": "res-pdf-6aa8d3cf67ab",
@@ -1240,7 +1300,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": false,
+    "publisher": "Free Programming Books",
+    "license": "See official source"
   },
   {
     "id": "res-pdf-90419e01f3cc",
@@ -1299,7 +1362,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": false,
+    "publisher": "Free Programming Books",
+    "license": "See official source"
   },
   {
     "id": "res-pdf-176b7a5ad392",
@@ -1358,7 +1424,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": false,
+    "publisher": "Free Programming Books",
+    "license": "See official source"
   },
   {
     "id": "res-pdf-0894bcb4288f",
@@ -1417,7 +1486,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": false,
+    "publisher": "Free Programming Books",
+    "license": "See official source"
   },
   {
     "id": "res-pdf-153c86dd3ece",
@@ -1476,7 +1548,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": false,
+    "publisher": "Free Programming Books",
+    "license": "See official source"
   },
   {
     "id": "res-pdf-ea50c56f7145",
@@ -1535,7 +1610,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "GoalKicker",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-c43f38c92597",
@@ -1594,7 +1672,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": false,
+    "publisher": "Free Programming Books",
+    "license": "See official source"
   },
   {
     "id": "res-pdf-ed7983546e1f",
@@ -1653,7 +1734,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": false,
+    "publisher": "Free Programming Books",
+    "license": "See official source"
   },
   {
     "id": "res-pdf-f5e6324a020e",
@@ -1712,7 +1796,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": false,
+    "publisher": "Free Programming Books",
+    "license": "See official source"
   },
   {
     "id": "res-pdf-e1e8d02efe53",
@@ -1771,7 +1858,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": false,
+    "publisher": "Free Programming Books",
+    "license": "See official source"
   },
   {
     "id": "res-pdf-dacd0959dfcb",
@@ -1830,7 +1920,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": false,
+    "publisher": "Free Programming Books",
+    "license": "See official source"
   },
   {
     "id": "res-pdf-cfba270aa76e",
@@ -1889,7 +1982,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": false,
+    "publisher": "Free Programming Books",
+    "license": "See official source"
   },
   {
     "id": "res-pdf-486a68027a21",
@@ -1948,7 +2044,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": false,
+    "publisher": "Free Programming Books",
+    "license": "See official source"
   },
   {
     "id": "res-pdf-f8c0d4f92253",
@@ -2007,7 +2106,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": false,
+    "publisher": "Free Programming Books",
+    "license": "See official source"
   },
   {
     "id": "res-pdf-155a3b120885",
@@ -2066,7 +2168,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "Open Textbook Library",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-948c9c14aedf",
@@ -2125,7 +2230,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": false,
+    "publisher": "Free Programming Books",
+    "license": "See official source"
   },
   {
     "id": "res-pdf-72ba7ab9f3cd",
@@ -2184,7 +2292,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "GoalKicker",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-45478a0bad8f",
@@ -2243,7 +2354,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "GoalKicker",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-9abaea452b7e",
@@ -2302,7 +2416,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": false,
+    "publisher": "Free Programming Books",
+    "license": "See official source"
   },
   {
     "id": "res-pdf-ba23441cc4ee",
@@ -2361,7 +2478,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": false,
+    "publisher": "Free Programming Books",
+    "license": "See official source"
   },
   {
     "id": "res-pdf-f4b59b7dbc0e",
@@ -2420,7 +2540,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "Open Textbook Library",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-a14373ab7ecb",
@@ -2479,7 +2602,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "Open Textbook Library",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-2681bb570033",
@@ -2538,7 +2664,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "GoalKicker",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-5b16858e4887",
@@ -2597,7 +2726,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "GoalKicker",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-9e4d104d63e3",
@@ -2656,7 +2788,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "GoalKicker",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-5d65fd0d29bd",
@@ -2715,7 +2850,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "Open Textbook Library",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-a507ddd2f8b7",
@@ -2774,7 +2912,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "GoalKicker",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-20a7c4fa9d82",
@@ -2833,7 +2974,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "GoalKicker",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-1dc1aeab28f5",
@@ -2892,7 +3036,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": false,
+    "publisher": "Free Programming Books",
+    "license": "See official source"
   },
   {
     "id": "res-pdf-8f90aaa04689",
@@ -2951,7 +3098,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": false,
+    "publisher": "Free Programming Books",
+    "license": "See official source"
   },
   {
     "id": "res-pdf-c4906eec9c93",
@@ -3010,7 +3160,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "Open Textbook Library",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-226e4060d864",
@@ -3069,7 +3222,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "Open Textbook Library",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-1c0a5ffbbf34",
@@ -3128,7 +3284,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "Open Textbook Library",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-2f8331cea2aa",
@@ -3187,7 +3346,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "GoalKicker",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-4397b5ffda10",
@@ -3246,7 +3408,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "Open Textbook Library",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-d7a5aea566ca",
@@ -3305,7 +3470,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "GoalKicker",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-faedc8111dd7",
@@ -3364,7 +3532,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "GoalKicker",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-edb1e04b0604",
@@ -3423,7 +3594,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "GoalKicker",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-709fbf945656",
@@ -3482,7 +3656,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "GoalKicker",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-fbc7b4111a6b",
@@ -3541,7 +3718,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "GoalKicker",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-ae4634308722",
@@ -3600,7 +3780,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": false,
+    "publisher": "Free Programming Books",
+    "license": "See official source"
   },
   {
     "id": "res-pdf-d38d1531ccf1",
@@ -3659,7 +3842,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": false,
+    "publisher": "Free Programming Books",
+    "license": "See official source"
   },
   {
     "id": "res-pdf-4cb3c195e24e",
@@ -3718,7 +3904,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "GoalKicker",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-d01e0b603777",
@@ -3777,7 +3966,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": false,
+    "publisher": "Free Programming Books",
+    "license": "See official source"
   },
   {
     "id": "res-pdf-5a5d25a050e6",
@@ -3836,7 +4028,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": false,
+    "publisher": "Free Programming Books",
+    "license": "See official source"
   },
   {
     "id": "res-pdf-dde96cd86906",
@@ -3895,7 +4090,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "Open Textbook Library",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-5f14f1539e4e",
@@ -3954,7 +4152,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": false,
+    "publisher": "Free Programming Books",
+    "license": "See official source"
   },
   {
     "id": "res-pdf-979a8a48c890",
@@ -4013,7 +4214,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "GoalKicker",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-7cbe515351d7",
@@ -4072,7 +4276,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": false,
+    "publisher": "Free Programming Books",
+    "license": "See official source"
   },
   {
     "id": "res-pdf-a1a026dd13bf",
@@ -4131,7 +4338,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": false,
+    "publisher": "Free Programming Books",
+    "license": "See official source"
   },
   {
     "id": "res-pdf-46b1c25662df",
@@ -4190,7 +4400,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "GoalKicker",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-dd4bae97a59e",
@@ -4249,7 +4462,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "GoalKicker",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-3caa6ca737d7",
@@ -4308,7 +4524,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "GoalKicker",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-80046320bbfc",
@@ -4367,7 +4586,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "GoalKicker",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-36f0a394ba3f",
@@ -4426,7 +4648,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "Open Textbook Library",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-c52c78589e0a",
@@ -4485,7 +4710,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "GoalKicker",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-2957d5ece561",
@@ -4544,7 +4772,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "GoalKicker",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-14b74d85e424",
@@ -4603,7 +4834,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": false,
+    "publisher": "Free Programming Books",
+    "license": "See official source"
   },
   {
     "id": "res-pdf-425f647486d9",
@@ -4662,7 +4896,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": false,
+    "publisher": "Free Programming Books",
+    "license": "See official source"
   },
   {
     "id": "res-pdf-f25e40e4bc16",
@@ -4721,7 +4958,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "GoalKicker",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-77fcda91ffd1",
@@ -4780,7 +5020,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "GoalKicker",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-4b78d4f88a13",
@@ -4839,7 +5082,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "GoalKicker",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-ebe28626ef3c",
@@ -4898,7 +5144,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "GoalKicker",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-49ba71fbe090",
@@ -4957,7 +5206,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": false,
+    "publisher": "Free Programming Books",
+    "license": "See official source"
   },
   {
     "id": "res-pdf-9272f140facf",
@@ -5016,7 +5268,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "Open Textbook Library",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-0a8f9a7dd8b6",
@@ -5075,7 +5330,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "Open Textbook Library",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-8a5c97950fbe",
@@ -5134,7 +5392,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": false,
+    "publisher": "Free Programming Books",
+    "license": "See official source"
   },
   {
     "id": "res-pdf-159d6c7de708",
@@ -5193,7 +5454,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "GoalKicker",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-b64c4bd5173d",
@@ -5252,7 +5516,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "GoalKicker",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-7d6d9770279d",
@@ -5311,7 +5578,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "GoalKicker",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-dc7aaeb9673d",
@@ -5370,7 +5640,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "GoalKicker",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-fd73b7dbbd2c",
@@ -5429,7 +5702,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "GoalKicker",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-3d6f70d5efc4",
@@ -5488,7 +5764,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "GoalKicker",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-6ee37b464764",
@@ -5547,7 +5826,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "GoalKicker",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-ffd231cc8f1b",
@@ -5606,7 +5888,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "GoalKicker",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-0f852c4ecfe7",
@@ -5665,7 +5950,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "Open Textbook Library",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-3a9a5df1da5d",
@@ -5724,7 +6012,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "GoalKicker",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-fc4b7fbb847d",
@@ -5783,7 +6074,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "Open Textbook Library",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-9cf863b32985",
@@ -5842,7 +6136,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": false,
+    "publisher": "Free Programming Books",
+    "license": "See official source"
   },
   {
     "id": "res-pdf-a6ce6a87f56c",
@@ -5901,7 +6198,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": false,
+    "publisher": "Free Programming Books",
+    "license": "See official source"
   },
   {
     "id": "res-pdf-977ffa5b01df",
@@ -5960,7 +6260,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "GoalKicker",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-557eb1892cc7",
@@ -6019,7 +6322,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": false,
+    "publisher": "Free Programming Books",
+    "license": "See official source"
   },
   {
     "id": "res-pdf-9e9d5a03b7a9",
@@ -6078,7 +6384,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "GoalKicker",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-5837aa64a887",
@@ -6137,7 +6446,10 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "GoalKicker",
+    "license": "See source licence"
   },
   {
     "id": "res-pdf-2a96cb21e94a",
@@ -6196,6 +6508,9 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "The file stays hosted by its original source"
     ],
     "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue"
+    "accentText": "text-vault-blue",
+    "downloadable": true,
+    "publisher": "Open Textbook Library",
+    "license": "See source licence"
   }
 ];

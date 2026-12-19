@@ -14,6 +14,7 @@ interface NavbarProps {
   onOpenAuth: (mode: 'signin' | 'signup') => void;
   onSignOut: () => void;
   onQuickCategory: (category: ResourceCategory) => void;
+  onOpenBooks: () => void;
 }
 
 export function Navbar({
@@ -28,6 +29,7 @@ export function Navbar({
   onOpenAuth,
   onSignOut,
   onQuickCategory,
+  onOpenBooks,
 }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -69,6 +71,13 @@ export function Navbar({
 
         {/* Desktop Nav */}
         <nav className="hidden items-center gap-5 text-sm font-semibold text-ink-700 dark:text-slate-300 xl:flex">
+          <button
+            type="button"
+            onClick={onOpenBooks}
+            className="whitespace-nowrap transition-colors hover:text-vault-blue dark:hover:text-sky-300"
+          >
+            Books &amp; PDFs
+          </button>
           <button
             type="button"
             onClick={() => scrollToSection('roadmaps')}
@@ -263,6 +272,16 @@ export function Navbar({
               className="rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-ink-900 hover:bg-slate-50 dark:text-slate-100 dark:hover:bg-slate-900"
             >
               Programming Roadmaps
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                onOpenBooks();
+              }}
+              className="rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-ink-900 hover:bg-slate-50 dark:text-slate-100 dark:hover:bg-slate-900"
+            >
+              Books &amp; PDFs
             </button>
             <button
               type="button"

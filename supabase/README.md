@@ -3,7 +3,9 @@
 ## What is prepared
 
 - `migrations/202612180001_devvault_backend.sql`: profile, resource, saved-resource, and roadmap-progress tables; search function and indexes; RLS; allowlisted administrator; and a private Storage bucket with admin-only uploads.
+- `migrations/202612190001_books_library.sql`: Books & PDFs categories, metadata, search, RLS, admin policies, and a private book-files bucket.
 - `seed.sql`: the 317 currently curated frontend resources, including more than 100 direct PDF links.
+- `books_seed.sql`: 105 direct PDF book records with publisher/source links and download permissions.
 - `setup.sql`: generated combination of the migration and seed for a one-time dashboard run.
 - The initial administrator allowlist contains the verified-email identity `agarwaljay716@gmail.com`.
 

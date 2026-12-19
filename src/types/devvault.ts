@@ -83,6 +83,13 @@ export interface DevResource {
   isCustom?: boolean;
   accentBg: string;
   accentText: string;
+  author?: string;
+  publisher?: string;
+  license?: string;
+  fileSize?: string;
+  coverImageUrl?: string;
+  downloadable?: boolean;
+  tableOfContents?: string[];
 }
 
 export interface RoadmapStage {

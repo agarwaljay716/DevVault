@@ -34,6 +34,7 @@ function createDsaResource(
     ],
     accentBg: 'bg-vault-soft',
     accentText: 'text-vault-blue',
+    downloadable: url.toLowerCase().includes('.pdf'),
   };
 }
 

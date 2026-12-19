@@ -22,6 +22,27 @@ interface ResourceRow {
   status: 'draft' | 'published' | 'archived';
 };
 
+interface BookRow {
+  id: string;
+  title: string;
+  author: string;
+  description: string;
+  category_id: string;
+  cover_image_url: string | null;
+  source_url: string;
+  file_url: string | null;
+  file_format: string;
+  language: string;
+  difficulty: DevResource['level'];
+  publisher: string;
+  licence: string;
+  file_size: number | null;
+  download_allowed: boolean;
+  table_of_contents: string[];
+  is_featured: boolean;
+  is_published: boolean;
+}
+
 export function toPublicUser(user: User, profile?: {
   display_name?: string;
   focus_role?: string;
@@ -166,6 +187,40 @@ export async function fetchPublishedResources(searchText = ''): Promise<DevResou
       accentText: 'text-vault-blue',
     } satisfies DevResource;
   }));
+}
+
+export async function fetchPublishedBooks(searchText = ''): Promise<DevResource[]> {
+  if (!supabase) return [];
+  const { data, error } = await supabase.rpc('search_published_books', {
+    search_text: searchText.trim() || null,
+  });
+  if (error) throw error;
+  return (data as BookRow[]).map((book) => ({
+    id: book.id,
+    title: book.title,
+    subtitle: `${book.author} · ${book.publisher}`,
+    description: book.description,
+    category: 'handbook',
+    language: book.language as DevResource['language'],
+    languages: [book.language as DevResource['language']],
+    level: book.difficulty,
+    format: book.file_format,
+    url: book.file_url ?? book.source_url,
+    badge: 'BOOK',
+    metric: book.file_size ? `${(book.file_size / 1048576).toFixed(1)} MB` : 'Free access',
+    tags: ['Books & PDFs', book.category_id, book.publisher],
+    highlights: ['Free access from the official source', book.licence, book.download_allowed ? 'Download permitted' : 'Read online'],
+    featured: book.is_featured,
+    author: book.author,
+    publisher: book.publisher,
+    license: book.licence,
+    fileSize: book.file_size ? `${(book.file_size / 1048576).toFixed(1)} MB` : undefined,
+    coverImageUrl: book.cover_image_url ?? undefined,
+    downloadable: book.download_allowed && Boolean(book.file_url),
+    tableOfContents: book.table_of_contents,
+    accentBg: 'bg-vault-soft',
+    accentText: 'text-vault-blue',
+  } satisfies DevResource));
 }
 
 export async function checkAdminAccess(): Promise<boolean> {

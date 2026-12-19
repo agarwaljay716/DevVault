@@ -10,6 +10,7 @@ DevVault brings learning links from across the developer ecosystem into one sear
 - **Find resources quickly** with search, language and level filters, sorting, and paginated results.
 - **Read PDF books and study guides in place** with an embedded viewer and a download action when a resource links directly to a PDF.
 - **Browse more than 100 programming PDFs** in Books & Notes; direct links stay hosted by their original sources.
+- **Use the dedicated Books & PDFs library** with category, difficulty, format, search, sorting, featured books, details, and admin bulk import.
 - **Learn across languages** including Java, C++, Python, JavaScript/TypeScript, C#, Go, Rust, and many more.
 - **Save resources** to a personal list and revisit recently viewed items.
 - **Track roadmap progress** and keep your learning progress with your account.

@@ -1,0 +1,153 @@
+import { useEffect, useMemo, useState } from 'react';
+import { BookOpen, Download, ExternalLink, Filter, Search, X } from 'lucide-react';
+import { DevResource } from '../types/devvault';
+
+const BOOK_CATEGORIES = [
+  'All Categories', 'C Programming', 'C++', 'Java', 'Python', 'JavaScript',
+  'Web Development', 'Data Structures & Algorithms', 'Database Management Systems',
+  'Operating Systems', 'Computer Networks', 'Artificial Intelligence', 'Machine Learning',
+  'Data Science', 'Mathematics', 'Engineering Physics', 'Digital Electronics',
+  'Discrete Mathematics', 'IoT & Embedded Systems', 'Cybersecurity', 'Software Engineering',
+  'Cloud Computing', 'DevOps', 'Android Development', 'Computer Science Fundamentals',
+  'Interview Preparation',
+] as const;
+type BookCategory = typeof BOOK_CATEGORIES[number];
+
+const categoryFor = (book: DevResource): BookCategory => {
+  const haystack = `${book.title} ${book.subtitle} ${book.description} ${book.tags.join(' ')}`.toLowerCase();
+  if (/interview|competitive|coding challenge/.test(haystack)) return 'Interview Preparation';
+  if (/machine learning|deep learning|neural|tensorflow|pytorch/.test(haystack)) return 'Machine Learning';
+  if (/artificial intelligence|ai |llm|language model/.test(haystack)) return 'Artificial Intelligence';
+  if (/data science|statistics|pandas|numpy/.test(haystack)) return 'Data Science';
+  if (/engineering physics|physics|electromagnet/.test(haystack)) return 'Engineering Physics';
+  if (/digital electronics|logic gate|circuit|microprocessor/.test(haystack)) return 'Digital Electronics';
+  if (/discrete mathematics|discrete math|combinatorics|graph theory/.test(haystack)) return 'Discrete Mathematics';
+  if (/iot|embedded|arduino|microcontroller/.test(haystack)) return 'IoT & Embedded Systems';
+  if (/database|sql|postgres|mongodb|information system/.test(haystack)) return 'Database Management Systems';
+  if (/network|tcp|http|protocol/.test(haystack)) return 'Computer Networks';
+  if (/operating system|linux|kernel|middleware/.test(haystack)) return 'Operating Systems';
+  if (/algorithm|data structure|complexity/.test(haystack)) return 'Data Structures & Algorithms';
+  if (/javascript|typescript|react|node|web|html|css/.test(haystack)) return 'Web Development';
+  if (/android/.test(haystack)) return 'Android Development';
+  if (/devops|docker|kubernetes|ci\/cd|terraform/.test(haystack)) return 'DevOps';
+  if (/cloud|aws|azure|gcp/.test(haystack)) return 'Cloud Computing';
+  if (/security|cyber|cryptography/.test(haystack)) return 'Cybersecurity';
+  if (/software engineering|testing|code review/.test(haystack)) return 'Software Engineering';
+  if (/python/.test(haystack)) return 'Python';
+  if (/java/.test(haystack)) return 'Java';
+  if (/c\+\+/.test(haystack)) return 'C++';
+  if (/\bc\b/.test(haystack)) return 'C Programming';
+  if (/math|algebra|calculus|discrete/.test(haystack)) return 'Mathematics';
+  return 'Computer Science Fundamentals';
+};
+
+interface BooksLibraryProps {
+  books: DevResource[];
+  onVisit: (book: DevResource) => void;
+}
+
+export function BooksLibrary({ books, onVisit }: BooksLibraryProps) {
+  const [query, setQuery] = useState('');
+  const [category, setCategory] = useState<BookCategory>('All Categories');
+  const [level, setLevel] = useState<'All Levels' | DevResource['level']>('All Levels');
+  const [format, setFormat] = useState('All Formats');
+  const [sort, setSort] = useState<'recent' | 'az' | 'featured'>('featured');
+  const [selected, setSelected] = useState<DevResource | null>(null);
+  const [visibleCount, setVisibleCount] = useState(12);
+
+  const formats = useMemo(() => ['All Formats', ...Array.from(new Set(books.map((book) => book.format.split(' · ')[0])))], [books]);
+  const filtered = useMemo(() => {
+    const normalized = query.trim().toLowerCase();
+    const matching = books.filter((book) => {
+      const matchesQuery = !normalized || `${book.title} ${book.author ?? ''} ${book.subtitle} ${book.description} ${book.tags.join(' ')}`.toLowerCase().includes(normalized);
+      const matchesCategory = category === 'All Categories' || categoryFor(book) === category;
+      const matchesLevel = level === 'All Levels' || book.level === level;
+      const matchesFormat = format === 'All Formats' || book.format.startsWith(format);
+      return matchesQuery && matchesCategory && matchesLevel && matchesFormat;
+    });
+    return matching.sort((a, b) => sort === 'az'
+      ? a.title.localeCompare(b.title)
+      : sort === 'featured'
+        ? Number(Boolean(b.featured)) - Number(Boolean(a.featured)) || a.title.localeCompare(b.title)
+        : b.id.localeCompare(a.id));
+  }, [books, category, format, level, query, sort]);
+
+  useEffect(() => setVisibleCount(12), [category, format, level, query, sort]);
+  const visible = filtered.slice(0, visibleCount);
+
+  return (
+    <section id="books" className="border-y border-slate-900/[0.06] bg-slate-50/70 px-4 py-14 dark:border-white/10 dark:bg-slate-900/40 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl">
+        <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-vault-blue dark:text-sky-300">Free learning library</p>
+            <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-ink-950 dark:text-white sm:text-4xl">Books &amp; PDFs</h2>
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-600 dark:text-slate-300">Open textbooks, programming references, and study material from their original authors and publishers. Read in DevVault or download when the source provides a PDF.</p>
+          </div>
+          <div className="rounded-2xl border border-vault-blue/15 bg-white px-4 py-3 text-sm font-semibold text-ink-700 shadow-sm dark:border-sky-300/15 dark:bg-slate-900 dark:text-slate-200">
+            <BookOpen className="mr-2 inline h-4 w-4 text-vault-blue" />{books.length} books and PDFs
+          </div>
+        </div>
+
+        <div className="mt-7 grid gap-3 rounded-2xl border border-slate-200 bg-white p-3 dark:border-white/10 dark:bg-slate-900 sm:grid-cols-2 lg:grid-cols-[minmax(220px,1.5fr)_repeat(3,minmax(0,1fr))]">
+          <label className="flex items-center gap-2 rounded-xl border border-slate-200 px-3 dark:border-white/10">
+            <Search className="h-4 w-4 shrink-0 text-ink-400" />
+            <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search title, author, or topic" aria-label="Search books" className="min-w-0 flex-1 bg-transparent py-2.5 text-sm outline-none dark:text-white" />
+          </label>
+          <select value={category} onChange={(event) => setCategory(event.target.value as BookCategory)} className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm dark:border-white/10 dark:bg-slate-900 dark:text-white" aria-label="Filter books by category">
+            {BOOK_CATEGORIES.map((item) => <option key={item}>{item}</option>)}
+          </select>
+          <select value={level} onChange={(event) => setLevel(event.target.value as typeof level)} className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm dark:border-white/10 dark:bg-slate-900 dark:text-white" aria-label="Filter books by difficulty">
+            {['All Levels', 'Beginner', 'Intermediate', 'Advanced'].map((item) => <option key={item}>{item}</option>)}
+          </select>
+          <select value={format} onChange={(event) => setFormat(event.target.value)} className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm dark:border-white/10 dark:bg-slate-900 dark:text-white" aria-label="Filter books by file format">
+            {formats.map((item) => <option key={item}>{item}</option>)}
+          </select>
+          <label className="flex items-center gap-2 text-sm font-semibold text-ink-600 dark:text-slate-300 sm:col-span-2 lg:col-span-1">
+            <Filter className="h-4 w-4" />
+            <select value={sort} onChange={(event) => setSort(event.target.value as typeof sort)} className="min-w-0 flex-1 bg-transparent py-2.5 outline-none dark:text-white" aria-label="Sort books">
+              <option value="featured">Featured first</option><option value="recent">Recently added</option><option value="az">Alphabetical</option>
+            </select>
+          </label>
+        </div>
+
+        {visible.length ? (
+          <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {visible.map((book) => {
+              const downloadable = book.downloadable === true;
+              return (
+                <article key={book.id} className="group flex min-h-[330px] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-float dark:border-white/10 dark:bg-slate-900">
+                  <button type="button" onClick={() => setSelected(book)} className="text-left">
+                    <div className="relative flex h-36 items-end overflow-hidden bg-gradient-to-br from-vault-blue via-vault-indigo to-slate-950 p-4 text-white">
+                      {book.coverImageUrl ? <img src={book.coverImageUrl} alt="" className="absolute inset-0 h-full w-full object-cover opacity-75" /> : <span className="relative max-w-[90%] text-xl font-extrabold leading-tight">{book.title.slice(0, 54)}</span>}
+                      <span className="absolute right-3 top-3 rounded-full bg-white/15 px-2 py-1 text-[10px] font-bold uppercase backdrop-blur">Free access</span>
+                    </div>
+                    <div className="p-4">
+                      <p className="text-[11px] font-bold uppercase tracking-wide text-vault-blue dark:text-sky-300">{categoryFor(book)}</p>
+                      <h3 className="mt-1 line-clamp-2 text-base font-extrabold text-ink-950 dark:text-white">{book.title}</h3>
+                      <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-ink-600 dark:text-slate-300">Author: {book.author ?? 'See official source'} · {book.subtitle}</p>
+                      <div className="mt-3 flex flex-wrap gap-1.5 text-[11px] font-semibold text-ink-500 dark:text-slate-400"><span>{book.level}</span><span>·</span><span>{book.language}</span><span>·</span><span>{book.format}</span></div>
+                    </div>
+                  </button>
+                  <div className="mt-auto flex gap-2 px-4 pb-4">
+                    <button type="button" onClick={() => onVisit(book)} className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-vault-blue px-3 py-2 text-xs font-bold text-white hover:bg-vault-indigo"><ExternalLink className="h-3.5 w-3.5" />Read online</button>
+                    {downloadable && <a href={book.url} download className="inline-flex items-center justify-center rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-ink-700 hover:bg-slate-50 dark:border-white/15 dark:text-slate-200 dark:hover:bg-slate-800" aria-label={`Download ${book.title}`}><Download className="h-3.5 w-3.5" /></a>}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        ) : <div className="mt-7 rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-ink-500 dark:border-white/15 dark:bg-slate-900 dark:text-slate-400">No books match these filters.</div>}
+
+        {visible.length < filtered.length && <div className="mt-7 text-center"><p className="mb-2 text-xs text-ink-500 dark:text-slate-400">Showing {visible.length} of {filtered.length}</p><button type="button" onClick={() => setVisibleCount((count) => count + 12)} className="rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-vault-blue dark:border-white/10 dark:bg-slate-900">Show more books</button></div>}
+      </div>
+
+      {selected && <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink-950/50 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label={selected.title}>
+        <div className="relative max-h-[92svh] w-full max-w-4xl overflow-y-auto rounded-3xl bg-white shadow-float dark:bg-slate-900">
+          <button type="button" onClick={() => setSelected(null)} className="absolute right-4 top-4 z-10 rounded-full bg-white/90 p-2 text-ink-700 shadow dark:bg-slate-800 dark:text-white" aria-label="Close book details"><X className="h-4 w-4" /></button>
+          <div className="p-6 sm:p-8"><p className="text-xs font-bold uppercase tracking-[0.18em] text-vault-blue">Book details</p><h3 className="mt-2 max-w-3xl text-2xl font-extrabold text-ink-950 dark:text-white">{selected.title}</h3><p className="mt-3 text-sm leading-relaxed text-ink-700 dark:text-slate-300">{selected.description}</p><div className="mt-4 grid gap-3 text-sm sm:grid-cols-2"><p><strong>Author:</strong> {selected.author ?? 'See official source'}</p><p><strong>Category:</strong> {categoryFor(selected)}</p><p><strong>Difficulty:</strong> {selected.level}</p><p><strong>Language:</strong> {selected.language}</p><p><strong>Format:</strong> {selected.format}</p><p><strong>Publisher/source:</strong> {selected.publisher ?? selected.tags.find((tag) => ['GoalKicker', 'Free Programming Books', 'Open Textbook Library', 'OpenStax'].includes(tag)) ?? 'Official source'}</p><p><strong>Licence:</strong> {selected.license ?? 'See official source'}</p><p><strong>File size:</strong> {selected.fileSize ?? 'See official source'}</p></div>{selected.tableOfContents?.length ? <div className="mt-5"><h4 className="font-bold dark:text-white">Table of contents</h4><ul className="mt-2 grid gap-1 text-sm text-ink-600 dark:text-slate-300 sm:grid-cols-2">{selected.tableOfContents.map((item) => <li key={item}>• {item}</li>)}</ul></div> : null}<div className="mt-6 flex flex-wrap gap-2"><button type="button" onClick={() => onVisit(selected)} className="inline-flex items-center gap-2 rounded-full bg-vault-blue px-5 py-2.5 text-sm font-bold text-white"><ExternalLink className="h-4 w-4" />Read online</button>{selected.downloadable === true && <a href={selected.url} download className="inline-flex items-center gap-2 rounded-full border border-slate-200 px-5 py-2.5 text-sm font-bold text-ink-700 dark:border-white/15 dark:text-slate-200"><Download className="h-4 w-4" />Download PDF</a>}</div></div>
+        </div>
+      </div>}
+    </section>
+  );
+}
