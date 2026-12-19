@@ -1,5 +1,5 @@
 import { FormEvent, useEffect, useState } from 'react';
-import { Check, FileUp, Pencil, Plus, Trash2, X } from 'lucide-react';
+import { Check, FileUp, Pencil, Plus, Search, Trash2, X } from 'lucide-react';
 import { LANGUAGE_OPTIONS, LevelFilter, ResourceCategory } from '../types/devvault';
 import { RESOURCE_BUCKET, supabase } from '../lib/supabase';
 
@@ -28,6 +28,7 @@ const CATEGORIES: ResourceCategory[] = [
   'roadmap', 'course-docs', 'handbook', 'github-repo', 'dev-tool', 'dsa',
 ];
 const LEVELS: LevelFilter[] = ['All Levels', 'Beginner', 'Intermediate', 'Advanced'];
+const RESOURCE_PAGE_SIZE = 12;
 const EMPTY_FORM = {
   id: '',
   title: '',
@@ -53,6 +54,8 @@ interface AdminPanelProps {
 
 export function AdminPanel({ onClose, onChanged }: AdminPanelProps) {
   const [resources, setResources] = useState<ResourceRecord[]>([]);
+  const [resourceQuery, setResourceQuery] = useState('');
+  const [visibleCount, setVisibleCount] = useState(RESOURCE_PAGE_SIZE);
   const [form, setForm] = useState(EMPTY_FORM);
   const [file, setFile] = useState<File | null>(null);
   const [existingPath, setExistingPath] = useState<string | null>(null);
@@ -76,6 +79,21 @@ export function AdminPanel({ onClose, onChanged }: AdminPanelProps) {
   useEffect(() => {
     void loadResources();
   }, []);
+
+  const normalizedQuery = resourceQuery.trim().toLowerCase();
+  const filteredResources = normalizedQuery
+    ? resources.filter((resource) => [
+        resource.title,
+        resource.subtitle,
+        resource.description,
+        resource.category,
+        resource.language,
+        resource.format,
+        resource.status,
+        ...(resource.tags ?? []),
+      ].some((value) => value?.toLowerCase().includes(normalizedQuery)))
+    : resources;
+  const visibleResources = filteredResources.slice(0, visibleCount);
 
   const beginEdit = (resource: ResourceRecord) => {
     setForm({
@@ -216,9 +234,23 @@ export function AdminPanel({ onClose, onChanged }: AdminPanelProps) {
         <div className="grid min-h-0 flex-1 gap-5 overflow-y-auto p-5 lg:grid-cols-[1.1fr_0.9fr] lg:p-7">
           <div>
             <h3 className="mb-3 text-sm font-extrabold text-ink-900 dark:text-white">Resources ({resources.length})</h3>
+            <label className="mb-3 flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 dark:border-white/10 dark:bg-slate-900">
+              <Search aria-hidden="true" className="h-4 w-4 shrink-0 text-ink-400" />
+              <input
+                type="search"
+                value={resourceQuery}
+                onChange={(event) => {
+                  setResourceQuery(event.target.value);
+                  setVisibleCount(RESOURCE_PAGE_SIZE);
+                }}
+                placeholder="Search resources by name, category, tag…"
+                aria-label="Search admin resources"
+                className="min-w-0 flex-1 bg-transparent py-2.5 text-sm text-ink-900 outline-none placeholder:text-ink-400 dark:text-white"
+              />
+            </label>
             {loading ? <p className="text-sm text-ink-500">Loading resources…</p> : (
               <div className="space-y-2">
-                {resources.map((resource) => (
+                {visibleResources.map((resource) => (
                   <article key={resource.id} className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200 p-3 dark:border-white/10">
                     <div className="min-w-0">
                       <p className="truncate text-sm font-bold text-ink-900 dark:text-white">{resource.title}</p>
@@ -232,6 +264,21 @@ export function AdminPanel({ onClose, onChanged }: AdminPanelProps) {
                   </article>
                 ))}
                 {!resources.length && <p className="rounded-xl bg-slate-50 p-4 text-sm text-ink-500 dark:bg-slate-800">No database resources yet.</p>}
+                {resources.length > 0 && filteredResources.length === 0 && <p className="rounded-xl bg-slate-50 p-4 text-sm text-ink-500 dark:bg-slate-800">No resources match “{resourceQuery}”.</p>}
+                {filteredResources.length > visibleResources.length && (
+                  <div className="pt-2 text-center">
+                    <p className="mb-2 text-xs text-ink-500 dark:text-slate-400">
+                      Showing {visibleResources.length} of {filteredResources.length} resources
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setVisibleCount((count) => count + RESOURCE_PAGE_SIZE)}
+                      className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-bold text-vault-blue hover:bg-slate-50 dark:border-white/10 dark:hover:bg-slate-800"
+                    >
+                      Show more resources
+                    </button>
+                  </div>
+                )}
               </div>
             )}
           </div>
