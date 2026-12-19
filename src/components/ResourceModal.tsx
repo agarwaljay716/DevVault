@@ -1,4 +1,5 @@
-import { ArrowUpRight, Bookmark, CheckCircle2, X } from 'lucide-react';
+import { ArrowUpRight, Bookmark, CheckCircle2, Download, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { DevResource } from '../types/devvault';
 
 interface ResourceModalProps {
@@ -16,7 +17,10 @@ export function ResourceModal({
   onToggleSave,
   onVisitResource,
 }: ResourceModalProps) {
+  const [pdfLoadError, setPdfLoadError] = useState(false);
+  useEffect(() => setPdfLoadError(false), [resource?.url]);
   if (!resource) return null;
+  const isPdf = /\.pdf(?:$|[?#])/i.test(resource.url);
 
   return (
     <div
@@ -26,7 +30,7 @@ export function ResourceModal({
       aria-label={resource.title}
     >
       <div className="absolute inset-0" onClick={onClose} />
-      <div className="modal-pop relative z-10 w-full max-w-xl overflow-hidden rounded-[28px] border border-white/80 bg-white shadow-float dark:border-white/15 dark:bg-slate-900">
+      <div className="modal-pop relative z-10 max-h-[92svh] w-full max-w-4xl overflow-y-auto rounded-[28px] border border-white/80 bg-white shadow-float dark:border-white/15 dark:bg-slate-900">
         {/* Pastel Header Strip */}
         <div className="hero-mesh border-b border-slate-900/[0.06] px-6 py-5 dark:border-white/10">
           <div className="flex items-start justify-between gap-4">
@@ -64,6 +68,40 @@ export function ResourceModal({
           <p className="text-sm font-medium leading-relaxed text-ink-700 dark:text-slate-300">
             {resource.description}
           </p>
+
+          {isPdf && (
+            <section aria-label={`PDF viewer for ${resource.title}`} className="mt-5 overflow-hidden rounded-2xl border border-slate-200 dark:border-white/10">
+              <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-50 px-4 py-3 dark:bg-slate-800">
+                <p className="text-sm font-bold text-ink-800 dark:text-slate-100">Read this PDF</p>
+                <a
+                  href={resource.url}
+                  download
+                  className="inline-flex items-center gap-2 rounded-full bg-vault-blue px-4 py-2 text-sm font-semibold text-white hover:bg-vault-indigo"
+                >
+                  <Download className="h-4 w-4" />
+                  Download PDF
+                </a>
+              </div>
+              {pdfLoadError ? (
+                <div className="grid min-h-64 place-items-center bg-slate-100 p-6 text-center dark:bg-slate-950">
+                  <div>
+                    <p className="text-sm font-semibold text-ink-800 dark:text-slate-100">This publisher does not allow embedded viewing.</p>
+                    <a href={resource.url} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1 text-sm font-bold text-vault-blue">
+                      Open PDF in a new tab <ArrowUpRight className="h-4 w-4" />
+                    </a>
+                  </div>
+                </div>
+              ) : (
+                <iframe
+                  key={resource.url}
+                  src={resource.url}
+                  title={`${resource.title} PDF`}
+                  onError={() => setPdfLoadError(true)}
+                  className="h-[65svh] min-h-80 w-full bg-slate-100 dark:bg-slate-950"
+                />
+              )}
+            </section>
+          )}
 
           <div className="mt-5 rounded-2xl border border-slate-900/[0.06] bg-slate-50/75 p-4 dark:border-white/10 dark:bg-slate-800/60">
             <h4 className="text-xs font-bold uppercase tracking-wider text-ink-500 dark:text-slate-400">
