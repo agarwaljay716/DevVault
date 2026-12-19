@@ -20,7 +20,7 @@ export function ResourceModal({
   const [pdfLoadError, setPdfLoadError] = useState(false);
   useEffect(() => setPdfLoadError(false), [resource?.url]);
   if (!resource) return null;
-  const isPdf = /\.pdf(?:$|[?#])/i.test(resource.url);
+  const isPdf = /\.pdf(?:$|[?#])/i.test(resource.url) || /\bpdf\b/i.test(resource.format);
 
   return (
     <div
@@ -73,14 +73,19 @@ export function ResourceModal({
             <section aria-label={`PDF viewer for ${resource.title}`} className="mt-5 overflow-hidden rounded-2xl border border-slate-200 dark:border-white/10">
               <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-50 px-4 py-3 dark:bg-slate-800">
                 <p className="text-sm font-bold text-ink-800 dark:text-slate-100">Read this PDF</p>
-                <a
-                  href={resource.url}
-                  download
-                  className="inline-flex items-center gap-2 rounded-full bg-vault-blue px-4 py-2 text-sm font-semibold text-white hover:bg-vault-indigo"
-                >
-                  <Download className="h-4 w-4" />
-                  Download PDF
-                </a>
+                <div className="flex flex-wrap items-center gap-2">
+                  <a
+                    href={resource.url}
+                    download
+                    className="inline-flex items-center gap-2 rounded-full bg-vault-blue px-4 py-2 text-sm font-semibold text-white hover:bg-vault-indigo"
+                  >
+                    <Download className="h-4 w-4" />
+                    Download PDF
+                  </a>
+                  <a href={resource.url} target="_blank" rel="noopener noreferrer" className="rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-ink-700 hover:bg-white dark:border-white/15 dark:text-slate-200 dark:hover:bg-slate-700">
+                    Open separately
+                  </a>
+                </div>
               </div>
               {pdfLoadError ? (
                 <div className="grid min-h-64 place-items-center bg-slate-100 p-6 text-center dark:bg-slate-950">

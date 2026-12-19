@@ -3,7 +3,7 @@
 ## What is prepared
 
 - `migrations/202612180001_devvault_backend.sql`: profile, resource, saved-resource, and roadmap-progress tables; search function and indexes; RLS; allowlisted administrator; and a private Storage bucket with admin-only uploads.
-- `seed.sql`: the 212 currently curated frontend resources.
+- `seed.sql`: the 317 currently curated frontend resources, including more than 100 direct PDF links.
 - `setup.sql`: generated combination of the migration and seed for a one-time dashboard run.
 - The initial administrator allowlist contains the verified-email identity `agarwaljay716@gmail.com`.
 

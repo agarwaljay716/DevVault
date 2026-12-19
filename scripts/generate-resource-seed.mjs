@@ -14,8 +14,22 @@ const languageOptions = [
   'Fortran', 'Solidity', 'Groovy', 'SQL', 'Bash / Shell', 'DevOps', 'AI / ML',
   'UI / CSS', 'Multi-Language',
 ];
-const localRequire = (id) =>
-  id.includes('devvault') ? { LANGUAGE_OPTIONS: languageOptions } : require(id);
+const pdfBooksSource = fs.readFileSync(new URL('../src/data/freePdfBooks.ts', import.meta.url), 'utf8');
+const pdfBooksJavascript = ts.transpile(pdfBooksSource, {
+  module: ts.ModuleKind.CommonJS,
+  target: ts.ScriptTarget.ES2022,
+});
+const pdfBooksModule = { exports: {} };
+new Function('exports', 'require', 'module', pdfBooksJavascript)(
+  pdfBooksModule.exports,
+  (id) => id.includes('devvault') ? { LANGUAGE_OPTIONS: languageOptions } : {},
+  pdfBooksModule
+);
+const localRequire = (id) => {
+  if (id.includes('devvault')) return { LANGUAGE_OPTIONS: languageOptions };
+  if (id.includes('freePdfBooks')) return pdfBooksModule.exports;
+  throw new Error(`Unexpected local resource import: ${id}`);
+};
 new Function('exports', 'require', 'module', javascript)(
   outputModule.exports,
   localRequire,

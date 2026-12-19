@@ -1,4 +1,5 @@
 import { DevResource, LANGUAGE_OPTIONS, LanguageFilter, LevelFilter, ResourceCategory } from '../types/devvault';
+import { FREE_PDF_BOOKS } from './freePdfBooks';
 
 const DSA_LANGUAGES = LANGUAGE_OPTIONS.filter(
   (language) => !['DevOps', 'AI / ML', 'UI / CSS', 'Multi-Language'].includes(language)
@@ -1794,4 +1795,5 @@ export const INITIAL_RESOURCES: DevResource[] = [
   ...EXPANDED_LANGUAGE_RESOURCES,
   ...DSA_RESOURCES,
   ...ADDITIONAL_RESOURCES,
+  ...FREE_PDF_BOOKS,
 ];
