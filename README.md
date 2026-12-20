@@ -1,151 +1,309 @@
-<div align="center">
+# DEVVAULT
 
-  <img src="./public/favicon.svg" alt="DevVault logo" width="96" />
+DEVVAULT is a developer resource hub for programming tools, GitHub repositories, courses, books, PDFs, tutorials, roadmaps, and practical learning material.
 
-  <h1>DevVault</h1>
+**Live site:** [dev-vault-black-five.vercel.app](https://dev-vault-black-five.vercel.app/)
 
-  <h3>🧠 Your personal vault for learning, building, and growing as a developer.</h3>
+**Tagline:** Everything Developers Need. One Vault.
 
-  Discover high-quality programming resources, follow roadmaps, read technical PDFs, and keep your entire learning journey in one focused place.
+## Product overview
 
-  <p>
-    <a href="https://dev-vault-solve-x7.vercel.app"><strong>🚀 Visit the live website</strong></a>
-    &nbsp;•&nbsp;
-    <a href="#-getting-started">⚡ Get started locally</a>
-  </p>
+DEVVAULT is a Vite-powered React single-page application backed by Supabase. Visitors can browse the public catalog without signing in. Authenticated users can save resources and track roadmap progress. Administrators can manage the catalog through the protected admin panel, subject to Supabase Row Level Security (RLS) and Storage policies.
 
-  <p>
-    <a href="https://dev-vault-solve-x7.vercel.app">
-      <img src="https://img.shields.io/badge/🌐_Live_Demo-Visit_DevVault-7c3aed?style=for-the-badge" alt="Visit the live DevVault website" />
-    </a>
-    <a href="https://github.com/agarwaljay716/DevVault">
-      <img src="https://img.shields.io/badge/GitHub-Source_Code-181717?style=for-the-badge&logo=github" alt="View DevVault source code on GitHub" />
-    </a>
-  </p>
+The application deliberately keeps the browser credential limited to the Supabase publishable key. No service-role key belongs in the frontend, `.env.local`, Vercel client variables, or Git history.
 
-  <p>
-    <img src="https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=20232A" alt="React 18" />
-    <img src="https://img.shields.io/badge/TypeScript-Ready-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
-    <img src="https://img.shields.io/badge/Vite-Fast-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite" />
-    <img src="https://img.shields.io/badge/Tailwind%20CSS-Styled-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
-    <img src="https://img.shields.io/badge/Supabase-Powered-3ECF8E?style=flat-square&logo=supabase&logoColor=111827" alt="Supabase" />
-  </p>
+## Features
 
-</div>
+| Feature | Description |
+| --- | --- |
+| Resource explorer | Search, filter, sort, and browse curated developer resources. |
+| Books and PDFs | Browse book metadata and open permitted PDF resources. |
+| Roadmaps | Follow structured learning paths and record completed stages. |
+| Personal vault | Save resources and view recently visited items. |
+| Authentication | Supabase email/password sign-in, signup, sign-out, and password recovery. |
+| Admin panel | Create, edit, publish, unpublish, delete, and search resources and books. |
+| Secure uploads | Admin-only private Storage buckets with size, MIME, signature, and filename validation. |
+| Branding | DEVVAULT favicon assets, SEO metadata, Open Graph/Twitter previews, JSON-LD, and Vercel security headers. |
+| Themes | Light and dark presentation modes with responsive layouts. |
 
-## ✨ Why DevVault?
+## Architecture
 
-Learning to code is easier when your resources are organized, searchable, and easy to return to. DevVault turns scattered bookmarks into a personal command center for your developer journey.
+DEVVAULT is a client-rendered SPA. React owns the interface and local UI state; Supabase owns authentication, persistence, authorization, database search, and private file storage.
 
-> **One vault. Less tab chaos. More learning momentum.** 🚀
-
-## 🎯 What you can do
-
-| | Feature | What it gives you |
-| --- | --- | --- |
-| 🔎 | **Find faster** | Search, filter, sort, and paginate through developer resources. |
-| 🗺️ | **Follow roadmaps** | Track your progress as you move through structured learning paths. |
-| 📚 | **Read in one place** | Browse 100+ programming books and PDFs with an embedded viewer. |
-| 💾 | **Save your favorites** | Build a personal list of resources worth revisiting. |
-| 🧭 | **Explore by technology** | Discover material for Java, C++, Python, JavaScript/TypeScript, C#, Go, Rust, and more. |
-| 🌓 | **Choose your vibe** | Switch between light and dark themes for comfortable learning. |
-| 🔐 | **Learn securely** | Sign in with Supabase Auth, including password recovery. |
-| 🛠️ | **Manage the catalog** | Publish resources, add external links, and manage permitted uploads from the admin area. |
-
-## 🧰 Tech stack
-
-<p>
-  <code>⚛️ React</code>&nbsp;
-  <code>🔷 TypeScript</code>&nbsp;
-  <code>⚡ Vite</code>&nbsp;
-  <code>🎨 Tailwind CSS</code>&nbsp;
-  <code>🟢 Supabase</code>
-</p>
-
-- **Frontend:** React + TypeScript
-- **Build tool:** Vite
-- **Styling:** Tailwind CSS
-- **Backend:** Supabase Auth, PostgreSQL, Row Level Security, and Storage
-
-## 🚀 Getting started
-
-### ✅ Prerequisites
-
-- [Node.js](https://nodejs.org/) and npm
-- A [Supabase](https://supabase.com/) project for authentication and persistent data
-
-### 1️⃣ Clone and install
-
-```bash
-git clone https://github.com/agarwaljay716/DevVault.git
-cd DevVault
-npm install
+```mermaid
+flowchart LR
+    Visitor[Visitor browser] --> Vite[Vite static assets]
+    Vite --> React[React application]
+    React --> UI[Feature components]
+    UI --> App[App.tsx orchestration]
+    App --> Backend[src/lib/backend.ts]
+    Backend --> Client[src/lib/supabase.ts]
+    Client --> Auth[Supabase Auth]
+    Client --> Postgres[(Supabase PostgreSQL)]
+    Client --> Storage[(Private Supabase Storage)]
+    React --> Local[Browser storage<br/>theme, guest vault, recent views]
+    Vite --> Headers[Vercel response headers]
 ```
 
-### 2️⃣ Configure your environment
+### Runtime request flow
 
-Copy the example environment file and add your Supabase project URL and **publishable** (or legacy anon) key:
+```mermaid
+sequenceDiagram
+    actor User
+    participant Browser
+    participant App as React App
+    participant Supabase as Supabase client
+    participant Auth as Supabase Auth
+    participant DB as PostgreSQL + RLS
+    participant Files as Storage policies
+
+    User->>Browser: Open DEVVAULT
+    Browser->>App: Load index.html and Vite bundle
+    App->>Supabase: Read current session
+    Supabase->>Auth: Validate/refresh session when needed
+    Auth-->>Supabase: Session or anonymous state
+    App->>Supabase: Search published resources/books
+    Supabase->>DB: Execute security-invoker public RPC
+    DB-->>Supabase: Curated public fields only
+    Supabase-->>App: Catalog data
+    App-->>User: Render explorer, books, and roadmaps
+
+    User->>App: Save resource or complete roadmap stage
+    App->>Supabase: Write with authenticated session
+    Supabase->>DB: Apply RLS using auth.uid()
+    DB-->>Supabase: Allow only the user's own row
+    Supabase-->>App: Success or authorization error
+
+    User->>App: Open uploaded published resource
+    App->>Supabase: Request a short-lived signed URL
+    Supabase->>Files: Check published resource policy
+    Files-->>Supabase: Permit only published matching path
+    Supabase-->>App: Temporary URL
+```
+
+## Authentication and authorization flow
+
+Admin access is not granted by signup fields, local state, URL parameters, or a hidden frontend button. The database checks the authenticated, confirmed email against the private administrator allowlist. RLS remains the authorization boundary even if a user modifies the browser or calls Supabase directly.
+
+```mermaid
+flowchart TD
+    Start[Sign in or sign up] --> Auth[Supabase Auth]
+    Auth --> Session{Valid session?}
+    Session -- No --> Public[Anonymous public catalog]
+    Session -- Yes --> Profile[Load own profile and vault rows]
+    Profile --> AdminRPC[Call is_current_user_admin RPC]
+    AdminRPC --> Confirmed{Confirmed email in private allowlist?}
+    Confirmed -- No --> User[Standard authenticated user]
+    Confirmed -- Yes --> Admin[Admin UI is available]
+
+    User --> UserRLS[User RLS policies]
+    UserRLS --> OwnRows[Own saved_resources and roadmap_progress only]
+
+    Admin --> AdminRLS[Admin RLS policies]
+    AdminRLS --> Catalog[Create/update/delete resources and books]
+    AdminRLS --> Upload[Private Storage upload/update/delete]
+
+    Browser[Frontend role state] -. never trusted .-> AdminRLS
+```
+
+## Data model and access model
+
+### Main tables
+
+| Table | Purpose | Public access | Authenticated access | Admin access |
+| --- | --- | --- | --- | --- |
+| `profiles` | User display profile | None | Read/update own row | Subject to policy |
+| `resources` | Main developer resource catalog | Published rows | Published rows | Full catalog management |
+| `saved_resources` | User bookmarks | None | Own rows only | No broad user-data access |
+| `roadmap_progress` | Completed roadmap stages | None | Own rows only | No broad user-data access |
+| `book_categories` | Book categories | Read | Read | Manage through SQL/admin policy as configured |
+| `books` | Books and PDF metadata | Published rows | Published rows | Full book management |
+| `private.admin_email_allowlist` | Trusted administrator identities | None | None | Database-controlled only |
+
+### Storage buckets
+
+- `devvault-resource-files`: private resource uploads; public reads are policy-gated by a matching published resource.
+- `devvault-book-files`: private book files; reads are policy-gated by a matching published book.
+- Upload, replacement, and deletion require an authenticated administrator.
+- Uploads are limited to 20 MB and allowed MIME types defined in the SQL setup/migrations.
+- The client validates magic bytes and uses generated safe storage paths before upload.
+
+## Project structure
+
+```text
+DEVVAULT/
+|-- index.html                         SPA shell, SEO, OG/Twitter metadata, JSON-LD
+|-- package.json                       Scripts and dependency manifest
+|-- package-lock.json                  Reproducible npm dependency lockfile
+|-- vite.config.ts                     Vite + React build configuration
+|-- vercel.json                        Production security headers
+|-- tailwind.config.js                 Tailwind theme and content scanning
+|-- postcss.config.js                  PostCSS/Tailwind processing
+|-- tsconfig*.json                     TypeScript project configuration
+|-- .env.example                       Placeholder public environment variables
+|-- .gitignore                         Ignores env files, build output, and TS caches
+|
+|-- public/
+|   |-- favicon.ico                    Browser favicon
+|   |-- favicon.svg                    Vector favicon and accessible brand mark
+|   |-- apple-touch-icon.png           Apple/mobile icon
+|   |-- apple-touch-icon.svg           Vector fallback icon
+|   |-- og-preview.png                 1200x630 social preview image
+|   |-- og-preview.svg                 Vector social preview fallback
+|   |-- books/                         Bundled attribution and PDF assets
+|   `-- *.jpg                          Spatial learning imagery
+|
+|-- src/
+|   |-- main.tsx                       React entry point
+|   |-- App.tsx                        Application state and feature orchestration
+|   |-- index.css                      Tailwind layers, themes, motion, and surfaces
+|   |-- types/devvault.ts               Shared domain types
+|   |-- data/                          Curated fallback resources, books, and roadmaps
+|   |-- lib/supabase.ts                 Publishable Supabase client with PKCE
+|   |-- lib/backend.ts                  Authenticated reads/writes and public RPC mapping
+|   |-- utils/storage.ts                Safe browser persistence helpers
+|   |-- utils/fuzzySearch.ts            Client-side resource matching
+|   |-- utils/security.ts               URL, text, upload, path, and login safeguards
+|   `-- components/                    Auth, catalog, book, roadmap, admin, and UI components
+|
+|-- supabase/
+|   |-- setup.sql                       Complete fresh-project SQL setup and seed
+|   |-- migrations/                     Versioned schema, RLS, Storage, and hardening SQL
+|   |-- seed.sql                        Catalog seed data
+|   |-- books_seed.sql                  Book seed data
+|   `-- README.md                       Supabase setup notes and administrator guidance
+|
+|-- scripts/
+|   |-- create-supabase-setup.mjs       Combines/generates setup SQL
+|   |-- generate-resource-seed.mjs      Generates resource seed data
+|   |-- generate-books-seed.mjs         Generates book seed data
+|   `-- generate-brand-assets.ps1       Rebuilds deterministic ICO/PNG brand assets
+|
+`-- SECURITY_AUDIT.md                   Security findings, fixes, tests, and manual actions
+```
+
+## Environment variables
+
+Create a local file from the example:
 
 ```bash
 cp .env.example .env.local
 ```
 
-Keep `.env.local` private. Never add a Supabase service-role key to frontend environment variables or commit secrets to Git.
+Required variables:
 
-### 3️⃣ Set up Supabase
+| Variable | Exposure | Purpose |
+| --- | --- | --- |
+| `VITE_SUPABASE_URL` | Browser-visible | Supabase project URL; must use HTTPS in the client configuration. |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | Browser-visible | Supabase publishable/anon key, protected by RLS. |
 
-Run [`supabase/setup.sql`](supabase/setup.sql) in the Supabase SQL Editor. It creates the application schema, policies, and initial catalog data.
+Never add a Supabase service-role key, database password, private API key, or secret token to any `VITE_*` variable. `.env.local` is ignored by Git. If a secret is ever committed, revoke/rotate it and remove it from Git history; deleting the latest file alone is not enough.
 
-Then configure the site URL and allowed redirect URLs in Supabase Authentication settings. For local development, use the URL Vite prints in your terminal, usually `http://localhost:5173`.
+## Local development
 
-### 4️⃣ Start learning
+### Prerequisites
+
+- Node.js and npm
+- A Supabase project
+- PowerShell only if regenerating the PNG/ICO branding assets on Windows
+
+### Install and run
 
 ```bash
+git clone https://github.com/agarwaljay716/DevVault.git
+cd DevVault
+npm install
+cp .env.example .env.local
 npm run dev
 ```
 
-Open the local URL shown by Vite and start exploring. 🎉
+Open the URL printed by Vite, normally `http://localhost:5173`.
 
-## 📦 Useful commands
+### Supabase setup
 
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Start the local development server |
-| `npm run build` | Create a production build |
-| `npm run preview` | Preview the production build locally |
+For a fresh project:
 
-## 🗂️ Project structure
+1. Review `supabase/setup.sql`.
+2. Run it in the Supabase SQL Editor.
+3. Configure the Supabase Auth Site URL and redirect URLs.
+4. Confirm email authentication is enabled.
+5. Add only intended, confirmed administrator email addresses to the private allowlist.
+
+For an existing project, apply migrations in filename order. The latest security migration is:
 
 ```text
-src/                 React application, components, data, and utilities
-  components/        App interface and feature components
-  lib/               Supabase client and backend operations
-  utils/              Client-side helpers and storage utilities
-supabase/            SQL setup, migrations, and seed data
-scripts/             Project maintenance and SQL generation scripts
-public/              Static assets and app branding
+supabase/migrations/202612200001_security_hardening.sql
 ```
 
-## 🔒 Security notes
+It protects ownership/audit fields and narrows public search RPC result fields. Review and apply it manually; this repository does not automatically modify production data or database settings.
 
-- The browser uses the public Supabase URL and publishable/anon key.
-- Database access is governed by Row Level Security policies.
-- Admin privileges must be managed through trusted Supabase configuration, never client-side UI state alone.
-- Resource file access follows the configured Supabase Storage policies.
-- User passwords are handled by Supabase Auth and are not stored in DevVault application tables.
+### Available commands
 
-## 🤝 Contributing
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the Vite development server. |
+| `npm run build` | Run TypeScript project builds and create the production bundle. |
+| `npm run preview` | Serve the production bundle locally. |
+| `npm audit --omit=dev --audit-level=high` | Check production dependency advisories. |
+| `powershell -ExecutionPolicy Bypass -File .\\scripts\\generate-brand-assets.ps1` | Regenerate deterministic brand PNG/ICO files. |
 
-Ideas, issues, and pull requests are welcome! If you change database behavior, update the SQL migration/setup files alongside the application code so a fresh Supabase project remains easy to configure.
+## Admin and upload flow
 
-## 📄 License
+```mermaid
+flowchart TD
+    Open[Administrator opens Admin panel] --> Session{Authenticated session?}
+    Session -- No --> Deny[No admin UI / operation rejected]
+    Session -- Yes --> RPC[Database admin check]
+    RPC --> Allowlist{Confirmed email allowlisted?}
+    Allowlist -- No --> Deny
+    Allowlist -- Yes --> Form[Admin resource/book form]
+    Form --> Validate[Normalize fields, validate HTTPS URLs, size, MIME, signature]
+    Validate -- Invalid --> Error[Show safe validation error]
+    Validate -- Valid --> Upload{File selected?}
+    Upload -- Yes --> Storage[Upload to private bucket with safe path]
+    Upload -- No --> Record[Use validated external source or existing path]
+    Storage --> Upsert[Upsert explicit allowlisted columns]
+    Record --> Upsert
+    Upsert --> RLS[Supabase RLS + ownership trigger]
+    RLS -- Rejected --> Rollback[Remove newly uploaded temporary file]
+    RLS -- Accepted --> Refresh[Reload catalog and invalidate UI]
+```
+
+## Security model
+
+- Public Supabase keys are safe to expose only because database and Storage RLS policies are restrictive.
+- Admin authorization is evaluated in PostgreSQL using the private email allowlist and confirmed Auth identity.
+- Public search functions return curated fields rather than creator/audit columns.
+- User bookmarks and roadmap progress are restricted to `auth.uid()`.
+- Uploads use private buckets, admin-only write policies, safe generated paths, 20 MB limits, and client-side signature checks.
+- Input is normalized before writes; external resource links must use HTTPS.
+- `vercel.json` configures HSTS, CSP, frame protection, MIME sniffing protection, referrer policy, and a permissions policy.
+- Supabase Auth owns password hashing and recovery; DEVVAULT does not store passwords in application tables.
+- The frontend is a browser SPA, so its Supabase session is client-managed rather than an HttpOnly server cookie. True HttpOnly cookies and server-side login throttling would require a server/edge layer.
+
+See [SECURITY_AUDIT.md](SECURITY_AUDIT.md) for findings, verification results, and required Supabase/Vercel/GitHub manual actions.
+
+## Deployment
+
+DEVVAULT is deployable as a Vercel static SPA:
+
+1. Connect the GitHub repository to Vercel.
+2. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in the correct development/preview/production scopes.
+3. Deploy the branch containing the updated `index.html`, public assets, and `vercel.json`.
+4. Verify the deployed title, favicon, `/og-preview.png`, canonical URL, JSON-LD, and response headers.
+5. Refresh cached previews using LinkedIn Post Inspector and the relevant social-platform debugger after deployment.
+
+Do not paste secrets into GitHub issues, pull requests, chat, or documentation.
+
+## Contribution guidelines
+
+1. Keep feature changes aligned with the existing React/Vite architecture.
+2. Add SQL migrations for database behavior changes; do not silently edit production data.
+3. Keep public RPC responses minimal.
+4. Never trust frontend role state for authorization.
+5. Run `npm run build`, `git diff --check`, and `npm audit --omit=dev --audit-level=high` before opening a pull request.
+6. Do not commit `.env.local`, service-role credentials, database passwords, or generated build output.
+
+## License
 
 No license has been specified yet. Until a license is added, all rights remain with the project owner.
-
-<div align="center">
-
-  <h3>⭐ Found this useful? Star the repo and keep building!</h3>
-
-  <a href="https://dev-vault-solve-x7.vercel.app"><strong>Open DevVault →</strong></a>
-
-</div>

@@ -1,26 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="title desc">
+  <title id="title">DEVVAULT — Everything Developers Need. One Vault.</title>
+  <desc id="desc">A dark developer resource hub brand preview.</desc>
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#E7F0FF"/>
-      <stop offset="50%" stop-color="#EEF4FF"/>
-      <stop offset="100%" stop-color="#EAE8FF"/>
+      <stop offset="0%" stop-color="#060913"/>
+      <stop offset="50%" stop-color="#0E1733"/>
+      <stop offset="100%" stop-color="#16134A"/>
     </linearGradient>
     <linearGradient id="cube" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#4361EE"/>
-      <stop offset="100%" stop-color="#3730A3"/>
+      <stop offset="0%" stop-color="#6D8CFF"/>
+      <stop offset="100%" stop-color="#7048E8"/>
     </linearGradient>
   </defs>
   <rect width="1200" height="630" fill="url(#bg)"/>
-  <circle cx="960" cy="180" r="190" fill="#7DB3FF" opacity="0.22"/>
-  <circle cx="240" cy="490" r="220" fill="#A5B4FC" opacity="0.22"/>
-  <rect x="80" y="72" width="1040" height="486" rx="40" fill="rgba(255,255,255,0.72)" stroke="rgba(255,255,255,0.95)" stroke-width="2"/>
+  <circle cx="960" cy="180" r="190" fill="#4361EE" opacity="0.22"/>
+  <circle cx="240" cy="490" r="220" fill="#7048E8" opacity="0.18"/>
+  <rect x="80" y="72" width="1040" height="486" rx="40" fill="#0B1124" fill-opacity=".72" stroke="#B9C8FF" stroke-opacity=".18" stroke-width="2"/>
   <rect x="140" y="140" width="64" height="64" rx="18" fill="url(#cube)"/>
   <path d="M172 152L152 163v22l20 11 20-11v-22l-20-11z" fill="none" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
   <path d="M172 196v-22m20-11l-20 11-20-11" fill="none" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
-  <text x="224" y="185" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="800" fill="#090D16">DevVault</text>
-  <text x="140" y="285" font-family="system-ui, -apple-system, sans-serif" font-size="64" font-weight="800" fill="#090D16">Resources for</text>
-  <text x="140" y="362" font-family="system-ui, -apple-system, sans-serif" font-size="64" font-weight="800" fill="#4361EE">Modern Developers</text>
-  <text x="140" y="424" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="500" fill="#475569">65+ Curated Roadmaps, Handbooks, Courses, GitHub Repos &amp; Dev Tools</text>
-  <rect x="140" y="464" width="210" height="46" rx="23" fill="#090D16"/>
-  <text x="180" y="494" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">Explore Vault →</text>
+  <text x="224" y="185" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="800" fill="#FFFFFF" letter-spacing="1">DEVVAULT</text>
+  <text x="140" y="285" font-family="system-ui, -apple-system, sans-serif" font-size="64" font-weight="800" fill="#FFFFFF">Everything Developers</text>
+  <text x="140" y="362" font-family="system-ui, -apple-system, sans-serif" font-size="64" font-weight="800" fill="#88A2FF">Need. One Vault.</text>
+  <text x="140" y="424" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="500" fill="#AEB9D6">Tools · GitHub repositories · courses · books · PDFs · tutorials</text>
+  <rect x="140" y="464" width="188" height="8" rx="4" fill="url(#cube)"/>
 </svg>

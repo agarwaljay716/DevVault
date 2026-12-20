@@ -3,6 +3,7 @@ import { Check, FileUp, Pencil, Plus, Search, Trash2, X } from 'lucide-react';
 import { LANGUAGE_OPTIONS, LevelFilter, ResourceCategory } from '../types/devvault';
 import { RESOURCE_BUCKET, supabase } from '../lib/supabase';
 import { BooksAdminPanel } from './BooksAdminPanel';
+import { createSafeStoragePath, normalizeText, safeExternalUrl, validateUpload } from '../utils/security';
 
 type ResourceRecord = {
   id: string;
@@ -71,7 +72,7 @@ export function AdminPanel({ onClose, onChanged }: AdminPanelProps) {
     setLoading(true);
     const { data, error: queryError } = await supabase
       .from('resources')
-      .select('*')
+      .select('id,slug,title,subtitle,description,category,language,languages,level,format,url,storage_path,badge,metric,tags,highlights,featured,status')
       .order('updated_at', { ascending: false });
     if (queryError) setError(queryError.message);
     else setResources(data as ResourceRecord[]);
@@ -135,14 +136,34 @@ export function AdminPanel({ onClose, onChanged }: AdminPanelProps) {
     if (!supabase) return;
     setSaving(true);
     setError('');
+    const title = normalizeText(form.title, 180);
+    const subtitle = normalizeText(form.subtitle, 500);
+    const description = normalizeText(form.description || form.subtitle, 2000);
+    const externalUrl = safeExternalUrl(form.url);
+    if (title.length < 2) {
+      setError('Enter a resource title with at least 2 characters.');
+      setSaving(false);
+      return;
+    }
+    if (!file && form.url.trim() && !externalUrl) {
+      setError('Resource links must use HTTPS.');
+      setSaving(false);
+      return;
+    }
+    try {
+      await validateUpload(file);
+    } catch (validationError) {
+      setError(validationError instanceof Error ? validationError.message : 'Invalid upload.');
+      setSaving(false);
+      return;
+    }
     let resourceId = form.id;
     if (!resourceId) {
-      const slug = form.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
       resourceId = `admin-${slug}-${crypto.randomUUID().slice(0, 8)}`;
     }
-    const cleanFileName = file?.name.replace(/[^a-zA-Z0-9._-]/g, '-');
     const nextPath = file
-      ? `${resourceId}/${crypto.randomUUID()}-${cleanFileName}`
+      ? createSafeStoragePath(resourceId, file)
       : removeExistingFile ? null : existingPath;
     let uploadedPath: string | null = null;
 
@@ -158,20 +179,20 @@ export function AdminPanel({ onClose, onChanged }: AdminPanelProps) {
       const payload = {
         id: resourceId,
         slug: resourceId.toLowerCase().replace(/[^a-z0-9-]/g, '-'),
-        title: form.title.trim(),
-        subtitle: form.subtitle.trim(),
-        description: form.description.trim() || form.subtitle.trim(),
+         title,
+         subtitle,
+         description,
         category: form.category,
         language: form.language,
         languages: form.language === 'Multi-Language' ? [...LANGUAGE_OPTIONS] : [form.language],
         level: form.level,
         format: file ? 'Uploaded Resource' : form.format.trim(),
-        url: file || nextPath ? null : form.url.trim(),
+         url: file || nextPath ? null : externalUrl || null,
         storage_path: nextPath,
-        badge: form.badge.trim() || 'RESOURCE',
-        metric: form.metric.trim() || 'Curated resource',
-        tags: form.tags.split(',').map((tag) => tag.trim()).filter(Boolean),
-        highlights: form.highlights.split(',').map((item) => item.trim()).filter(Boolean),
+         badge: normalizeText(form.badge, 40) || 'RESOURCE',
+         metric: normalizeText(form.metric, 120) || 'Curated resource',
+         tags: form.tags.split(',').map((tag) => normalizeText(tag, 60)).filter(Boolean).slice(0, 30),
+         highlights: form.highlights.split(',').map((item) => normalizeText(item, 180)).filter(Boolean).slice(0, 20),
         featured: form.featured,
         status: form.status,
         created_by: (await supabase.auth.getUser()).data.user?.id,

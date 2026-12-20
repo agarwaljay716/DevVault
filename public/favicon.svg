@@ -1,11 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#4361EE"/>
-      <stop offset="100%" stop-color="#3730A3"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="16" fill="url(#g)"/>
-  <path d="M32 14L16 23v18l16 9 16-9V23L32 14z" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/>
-  <path d="M32 50V32m16-9L32 32 16 23" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title"><title>DEVVAULT</title><defs><linearGradient id="vault" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5e81f4"/><stop offset="1" stop-color="#3730a3"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="#0b1124"/><path d="M32 10 13 20.5v23L32 54l19-10.5v-23L32 10Z" fill="url(#vault)" stroke="#b9c8ff" stroke-width="2" stroke-linejoin="round"/><path d="M32 54V31m19-10.5L32 31 13 20.5" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>

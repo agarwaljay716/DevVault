@@ -1,6 +1,7 @@
 import { ChangeEvent, FormEvent, useEffect, useState } from 'react';
 import { BookOpen, FileUp, Pencil, Plus, Trash2 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
+import { createSafeStoragePath, normalizeText, safeExternalUrl, validateUpload } from '../utils/security';
 
 type BookRow = { id: string; title: string; author: string; description: string; category_id: string; source_url: string; file_url: string | null; file_format: string; language: string; difficulty: string; publisher: string; licence: string; file_size: number | null; download_allowed: boolean; is_featured: boolean; is_published: boolean };
 const EMPTY = { id: '', title: '', author: '', description: '', category_id: 'computer-science-fundamentals', source_url: '', file_url: null as string | null, file_format: 'PDF', language: 'English', difficulty: 'All Levels', publisher: '', licence: '', file_size: '', download_allowed: false, is_featured: false, is_published: false };
@@ -16,7 +17,7 @@ export function BooksAdminPanel({ onChanged }: { onChanged: () => void }) {
   const load = async () => {
     if (!supabase) return;
     const [bookResult, categoryResult] = await Promise.all([
-      supabase.from('books').select('*').order('updated_at', { ascending: false }),
+      supabase.from('books').select('id,title,author,description,category_id,source_url,file_url,file_format,language,difficulty,publisher,licence,file_size,download_allowed,is_featured,is_published').order('updated_at', { ascending: false }),
       supabase.from('book_categories').select('id,name').order('sort_order'),
     ]);
     if (bookResult.error) setError(bookResult.error.message); else setBooks((bookResult.data ?? []) as BookRow[]);
@@ -30,15 +31,39 @@ export function BooksAdminPanel({ onChanged }: { onChanged: () => void }) {
     if (!supabase) return;
     setError('');
     try {
+      const title = normalizeText(form.title, 180);
+      const sourceUrl = safeExternalUrl(form.source_url);
+      if (title.length < 2) throw new Error('Enter a book title with at least 2 characters.');
+      if (!sourceUrl) throw new Error('The official source URL must use HTTPS.');
+      await validateUpload(file);
       let filePath = form.file_url || null;
       if (file) {
         const id = form.id || `book-${crypto.randomUUID().slice(0, 10)}`;
-        filePath = `${id}/${crypto.randomUUID()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, '-')}`;
+        filePath = createSafeStoragePath(id, file);
         const upload = await supabase.storage.from('devvault-book-files').upload(filePath, file, { upsert: false, contentType: file.type });
         if (upload.error) throw upload.error;
       }
       const id = form.id || `book-${form.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}-${crypto.randomUUID().slice(0, 6)}`;
-      const { error: saveError } = await supabase.from('books').upsert({ ...form, id, file_url: filePath, file_size: form.file_size ? Number(form.file_size) : file?.size ?? null, created_by: (await supabase.auth.getUser()).data.user?.id, updated_at: new Date().toISOString() });
+      const { error: saveError } = await supabase.from('books').upsert({
+        id,
+        title,
+        author: normalizeText(form.author, 180),
+        description: normalizeText(form.description, 2000),
+        category_id: form.category_id,
+        source_url: sourceUrl,
+        file_url: filePath,
+        file_format: normalizeText(form.file_format, 40) || 'PDF',
+        language: normalizeText(form.language, 80) || 'English',
+        difficulty: form.difficulty,
+        publisher: normalizeText(form.publisher, 180),
+        licence: normalizeText(form.licence, 240),
+        file_size: form.file_size ? Number(form.file_size) : file?.size ?? null,
+        download_allowed: form.download_allowed,
+        is_featured: form.is_featured,
+        is_published: form.is_published,
+        created_by: (await supabase.auth.getUser()).data.user?.id,
+        updated_at: new Date().toISOString(),
+      });
       if (saveError) throw saveError;
       reset(); await load(); onChanged();
     } catch (saveError) { setError(saveError instanceof Error ? saveError.message : 'Unable to save book.'); }
@@ -66,7 +91,25 @@ export function BooksAdminPanel({ onChanged }: { onChanged: () => void }) {
       if (!Array.isArray(rows)) throw new Error('Import must contain a CSV header row or a JSON array/books array.');
       const userId = (await supabase.auth.getUser()).data.user?.id;
       const asBool = (value: unknown) => value === true || String(value ?? '').toLowerCase() === 'true' || String(value ?? '') === '1';
-      const payload = rows.map((row) => ({ ...row, id: row.id || `book-${crypto.randomUUID().slice(0, 10)}`, created_by: userId, file_size: row.file_size ? Number(row.file_size) : null, is_published: asBool(row.is_published), is_featured: asBool(row.is_featured), download_allowed: asBool(row.download_allowed) }));
+      const payload = rows.map((row) => ({
+        id: typeof row.id === 'string' && row.id.trim() ? row.id.trim().slice(0, 120) : `book-${crypto.randomUUID().slice(0, 10)}`,
+        title: normalizeText(String(row.title ?? ''), 180),
+        author: normalizeText(String(row.author ?? ''), 180),
+        description: normalizeText(String(row.description ?? ''), 2000),
+        category_id: String(row.category_id ?? 'computer-science-fundamentals').slice(0, 120),
+        source_url: safeExternalUrl(String(row.source_url ?? '')),
+        file_url: typeof row.file_url === 'string' ? row.file_url.slice(0, 500) : null,
+        file_format: normalizeText(String(row.file_format ?? 'PDF'), 40),
+        language: normalizeText(String(row.language ?? 'English'), 80),
+        difficulty: String(row.difficulty ?? 'All Levels'),
+        publisher: normalizeText(String(row.publisher ?? ''), 180),
+        licence: normalizeText(String(row.licence ?? ''), 240),
+        file_size: row.file_size ? Number(row.file_size) : null,
+        is_published: asBool(row.is_published),
+        is_featured: asBool(row.is_featured),
+        download_allowed: asBool(row.download_allowed),
+        created_by: userId,
+      }));
       const result = await supabase.from('books').upsert(payload);
       if (result.error) throw result.error;
       await load(); onChanged();

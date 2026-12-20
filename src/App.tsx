@@ -51,6 +51,7 @@ import {
   saveTheme,
   saveVaultData,
 } from './utils/storage';
+import { enforceLoginCooldown } from './utils/security';
 
 const AdminPanel = lazy(() =>
   import('./components/AdminPanel').then((module) => ({ default: module.AdminPanel }))
@@ -408,8 +409,10 @@ export function App() {
     if (!supabase || !isSupabaseConfigured) {
       return { ok: false as const, error: 'Supabase is not configured. Add the project URL and publishable key.' };
     }
+    const cooldown = enforceLoginCooldown();
+    if (cooldown) return { ok: false as const, error: `Please wait ${cooldown} seconds before trying again.` };
     const { data, error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
-    if (error || !data.session) return { ok: false as const, error: error?.message ?? 'Unable to sign in.' };
+    if (error || !data.session) return { ok: false as const, error: 'Unable to sign in. Check your credentials and try again.' };
     try {
       const [user, loadedVault, admin] = await Promise.all([
         getPublicUser(data.session),
