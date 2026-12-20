@@ -179,7 +179,8 @@ DEVVAULT/
 |   |-- generate-books-seed.mjs         Generates book seed data
 |   `-- generate-brand-assets.ps1       Rebuilds deterministic ICO/PNG brand assets
 |
-`-- SECURITY_AUDIT.md                   Security findings, fixes, tests, and manual actions
+|-- SECURITY_AUDIT.md                   Initial security findings, fixes, and manual actions
+`-- SECURITY_AUDIT_REPORT.md            Current audit report with PASS/manual statuses
 ```
 
 ## Environment variables
@@ -281,7 +282,9 @@ flowchart TD
 - Supabase Auth owns password hashing and recovery; DEVVAULT does not store passwords in application tables.
 - The frontend is a browser SPA, so its Supabase session is client-managed rather than an HttpOnly server cookie. True HttpOnly cookies and server-side login throttling would require a server/edge layer.
 
-See [SECURITY_AUDIT.md](SECURITY_AUDIT.md) for findings, verification results, and required Supabase/Vercel/GitHub manual actions.
+See [SECURITY_AUDIT_REPORT.md](SECURITY_AUDIT_REPORT.md) for the current audit scope, discovered risks, test results, live-verification boundaries, and final production-readiness assessment. The earlier [SECURITY_AUDIT.md](SECURITY_AUDIT.md) contains implementation-oriented security notes.
+
+The report uses `PASS`, `FAIL`, `NEEDS MANUAL VERIFICATION`, and `NOT APPLICABLE` statuses. Automated checks never replace Supabase dashboard review, authenticated authorization tests, device testing, or deployment-owner approval.
 
 ## Deployment
 
@@ -303,6 +306,7 @@ Do not paste secrets into GitHub issues, pull requests, chat, or documentation.
 4. Never trust frontend role state for authorization.
 5. Run `npm run build`, `git diff --check`, and `npm audit --omit=dev --audit-level=high` before opening a pull request.
 6. Do not commit `.env.local`, service-role credentials, database passwords, or generated build output.
+7. Keep `SECURITY_AUDIT_REPORT.md` aligned with verified repository and deployment state when security-relevant changes are made.
 
 ## License
 
