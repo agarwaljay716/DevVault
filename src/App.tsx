@@ -699,24 +699,31 @@ export function App() {
         onOpenAdmin={() => setIsAdminPanelOpen(true)}
         onOpenAuth={(mode) => setAuthModalState({ isOpen: true, mode, error: undefined })}
         onSignOut={handleSignOut}
-        onQuickCategory={jumpToExplorerCategory}
-        onOpenBooks={openBooks}
+        onNavigate={(section) => {
+          if (section === 'home') return scrollToTop();
+          if (section === 'explorer') return jumpToExplorerCategory('course-docs');
+          if (section === 'categories') {
+            const el = document.getElementById('categories');
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            return;
+          }
+          const el = document.getElementById('collections');
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }}
       />
 
       <main className="pb-24 md:pb-0">
         <HeroSection
-          searchQuery={searchQuery}
-          onSearchChange={setSearchQuery}
-          onExploreSubmit={() => {
+          totalResources={allResources.length}
+          featuredResources={featuredResources}
+          onExplore={() => {
             const el = document.getElementById('explorer');
             if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
           }}
-          totalResources={allResources.length}
-          featuredResources={featuredResources}
-          savedIds={vaultData.savedIds}
-          onToggleSave={handleToggleSave}
-          onSelectRoadmap={jumpToRoadmap}
-          onSelectCategory={jumpToExplorerCategory}
+          onDiscoverCollections={() => {
+            const el = document.getElementById('collections');
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }}
         />
 
         <AuthBanner

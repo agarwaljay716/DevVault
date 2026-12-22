@@ -1,23 +1,7 @@
-﻿import { FormEvent, Suspense, lazy, useRef } from 'react';
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Bookmark,
-  BookMarked,
-  BookOpen,
-  CheckCircle2,
-  Code2,
-  Compass,
-  GitFork,
-  Layers,
-  Search,
-  Sparkles,
-  Terminal,
-  Wrench,
-} from 'lucide-react';
+﻿import { Suspense, lazy, useRef } from 'react';
+import { ArrowRight, Compass, Layers3, Search } from 'lucide-react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { DevResource, ResourceCategory } from '../types/devvault';
-import { OdometerNumber } from './OdometerNumber';
+import { DevResource } from '../types/devvault';
 import { HeroFallback } from './three/HeroFallback';
 import { Magnetic } from './motion/Magnetic';
 import { Reveal } from './motion/Reveal';
@@ -26,348 +10,165 @@ import { useCanRender3D } from '../hooks/useCanRender3D';
 const VaultScene = lazy(() => import('./three/VaultScene'));
 
 interface HeroSectionProps {
-  searchQuery: string;
-  onSearchChange: (val: string) => void;
-  onExploreSubmit: () => void;
   totalResources: number;
   featuredResources: DevResource[];
-  savedIds: string[];
-  onToggleSave: (id: string) => void;
-  onSelectRoadmap: (roadmapId: string) => void;
-  onSelectCategory: (category: ResourceCategory) => void;
+  onExplore: () => void;
+  onDiscoverCollections: () => void;
 }
 
-const TRUST_STACKS = [
-  'TypeScript & React',
-  'Python & AI',
-  'Java & JVM',
-  'C++ Systems',
-  'Rust Systems',
-  'Go Cloud',
-  'Docker & Kubernetes',
-  'Open-Source Handbooks',
-];
-
-const HERO_TRACKS = [
-  { id: 'ts-react', label: 'TypeScript', count: '4 stages', icon: Code2 },
-  { id: 'python-ai', label: 'Python', count: '4 stages', icon: Sparkles },
-  { id: 'go-backend', label: 'Go', count: '4 stages', icon: Layers },
-  { id: 'rust-systems', label: 'Rust', count: '4 stages', icon: Terminal },
-  { id: 'java', label: 'Java', count: '4 stages', icon: Code2 },
-  { id: 'cpp', label: 'C++', count: '4 stages', icon: Terminal },
-  { id: 'dsa', label: 'DSA', count: '5 stages', icon: Layers },
-];
-
-const QUICK_CATEGORIES: { id: ResourceCategory; label: string; icon: typeof Compass }[] = [
-  { id: 'dev-tool', label: 'Dev Tools', icon: Wrench },
-  { id: 'github-repo', label: 'GitHub Repos', icon: GitFork },
-  { id: 'handbook', label: 'Books & Notes', icon: BookMarked },
-  { id: 'course-docs', label: 'Courses & Docs', icon: BookOpen },
-];
-
 export function HeroSection({
-  searchQuery,
-  onSearchChange,
-  onExploreSubmit,
   totalResources,
   featuredResources,
-  savedIds,
-  onToggleSave,
-  onSelectRoadmap,
-  onSelectCategory,
+  onExplore,
+  onDiscoverCollections,
 }: HeroSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const prefersReducedMotion = useReducedMotion();
   const canRender3D = useCanRender3D();
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start start', 'end start'],
-  });
-  const visualY = useTransform(scrollYProgress, [0, 1], ['0%', '16%']);
-  const visualOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.35]);
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end start'] });
+  const visualY = useTransform(scrollYProgress, [0, 1], ['0%', '14%']);
+  const visualOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.45]);
   const visualStyle = prefersReducedMotion ? undefined : { y: visualY, opacity: visualOpacity };
 
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    onExploreSubmit();
-  };
-
   return (
-    <section id="top" ref={sectionRef} className="px-4 pt-4 sm:px-6 sm:pt-6 lg:px-8">
-      <div className="mx-auto max-w-7xl">
-        <div className="hero-shell overflow-hidden rounded-[28px] p-5 sm:rounded-[36px] sm:p-8 lg:p-10 xl:p-12">
-          <div className="hero-grid-overlay" aria-hidden="true" />
-          <div className="relative grid items-center gap-8 lg:grid-cols-12 lg:gap-6">
-            {/* Left Column */}
-            <motion.div
-              className="lg:col-span-6"
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#9CA3AF]/25 bg-white/[0.06] px-3.5 py-1.5 text-xs font-bold text-[#F3F4F6] backdrop-blur-md">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#D1D5DB] opacity-70" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#D1D5DB]" />
-                </span>
-                <span>
-                  <OdometerNumber value={totalResources} />+ curated resources Â· live index
-                </span>
-              </div>
-
-              <h1 className="text-balance font-display text-4xl font-bold leading-[1.04] tracking-[-0.035em] text-white sm:text-5xl xl:text-[3.7rem]">
-                Every developer resource.
-                <span className="mt-1 block text-white">One intelligent vault.</span>
-              </h1>
-
-              <p className="mt-5 max-w-xl text-sm font-medium leading-relaxed text-slate-300 sm:text-base">
-                Stop losing your best documentation tabs. Discover handbooks, free university
-                courses, GitHub repositories, and dev tools â€” organized, searchable, and ready
-                to save.
-              </p>
-
-              {/* Primary Search */}
-              <form
-                onSubmit={handleSubmit}
-                className="mt-7 flex max-w-xl flex-col gap-2 rounded-2xl border border-white/15 bg-white/[0.07] p-2 shadow-[0_20px_60px_-24px_rgba(34,211,238,0.45)] backdrop-blur-xl sm:flex-row sm:items-center sm:rounded-full"
-                role="search"
-              >
-                <div className="flex flex-1 items-center gap-2.5 px-3 py-1.5 sm:py-0">
-                  <Search className="h-4 w-4 shrink-0 text-[#D1D5DB]" />
-                  <input
-                    type="text"
-                    value={searchQuery}
-                    onChange={(e) => onSearchChange(e.target.value)}
-                    placeholder="Try 'ts', 'k8s', 'handbook', 'api'..."
-                    className="w-full bg-transparent text-sm font-medium text-white placeholder:text-slate-400 focus:outline-none"
-                    aria-label="Search developer resources"
-                  />
-                </div>
-                <Magnetic className="shrink-0" strength={4}>
-                  <button
-                    type="submit"
-                    className="tactile-btn inline-flex w-full shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-[#0F1115] px-5 py-2.5 text-sm font-bold text-white shadow-[0_12px_32px_-8px_rgba(34,211,238,0.7)] hover:bg-[#2A2F36] sm:w-auto sm:rounded-full"
-                  >
-                    <span>Explore Vault</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </button>
-                </Magnetic>
-              </form>
-
-              {/* Quick categories */}
-              <div className="mt-5 flex flex-wrap items-center gap-2">
-                <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400">
-                  Jump to
-                </span>
-                {QUICK_CATEGORIES.map((category) => {
-                  const Icon = category.icon;
-                  return (
-                    <button
-                      key={category.id}
-                      type="button"
-                      onClick={() => onSelectCategory(category.id)}
-                      className="tactile-btn inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/10 bg-white/[0.05] px-3 py-1.5 text-xs font-semibold text-slate-200 transition-colors hover:border-[#9CA3AF]/40 hover:bg-[#D1D5DB]/10 hover:text-white"
-                    >
-                      <Icon className="h-3.5 w-3.5 text-[#D1D5DB]" />
-                      <span>{category.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-slate-300">
-                <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-[#D1D5DB]" />
-                  100% Free &amp; Curated
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-[#D1D5DB]" />
-                  Roadmaps &amp; Handbooks
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-[#D1D5DB]" />
-                  Save, Sync &amp; Export
-                </span>
-              </div>
-            </motion.div>
-
-            {/* Right Column: 3D Vault Visual */}
-            <motion.div
-              className="relative lg:col-span-6"
-              initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.9, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <motion.div
-                className="hero-visual relative h-[320px] overflow-hidden rounded-[24px] border border-white/10 bg-[#060b1a]/60 sm:h-[400px] lg:h-[500px]"
-                style={visualStyle}
-              >
-                <div className="pointer-events-none absolute inset-0 z-10 bg-[radial-gradient(circle_at_50%_50%,transparent_45%,rgba(5,8,20,0.55)_100%)]" />
-                <div className="absolute inset-0">
-                  {canRender3D ? (
-                    <Suspense fallback={<HeroFallback />}>
-                      <VaultScene />
-                    </Suspense>
-                  ) : (
-                    <HeroFallback />
-                  )}
-                </div>
-
-                {/* HUD overlays */}
-                <div className="pointer-events-none absolute left-4 top-4 z-20 hidden items-center gap-2 rounded-full border border-white/10 bg-slate-950/60 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#F3F4F6] backdrop-blur-md sm:inline-flex">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                  Vault core Â· live
-                </div>
-                <div className="pointer-events-none absolute right-4 top-4 z-20 hidden rounded-full border border-white/10 bg-slate-950/60 px-3 py-1.5 font-mono text-[11px] font-semibold text-slate-300 backdrop-blur-md sm:block">
-                  6 categories
-                </div>
-                <div className="pointer-events-none absolute bottom-4 left-4 right-4 z-20 flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-slate-950/65 px-4 py-3 backdrop-blur-md">
-                  <div>
-                    <p className="text-xs font-bold text-white">Spatial Knowledge Vault</p>
-                    <p className="text-[11px] font-medium text-slate-400">
-                      Handbooks Â· Repos Â· Courses Â· Tools
-                    </p>
-                  </div>
-                  <ClusterDots />
-                </div>
-              </motion.div>
-            </motion.div>
-          </div>
-        </div>
-
-        {/* Command Center Cards */}
-        <div className="mt-5 grid gap-5 lg:grid-cols-12">
-          <Reveal className="lg:col-span-8">
-            <div className="glass-card h-full rounded-[24px] p-5 sm:p-6">
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <h2 className="font-display text-base font-bold text-ink-950 dark:text-white sm:text-lg">
-                    Interactive Language Tracks
-                  </h2>
-                  <p className="mt-0.5 text-xs font-medium text-ink-500 dark:text-slate-400">
-                    Jump straight to a step-by-step roadmap
-                  </p>
-                </div>
-                <a
-                  href="#roadmaps"
-                  className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-xs font-bold text-[#2A2F36] hover:underline dark:text-[#D1D5DB]"
-                >
-                  <span>All tracks</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </a>
-              </div>
-
-              <div className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-7">
-                {HERO_TRACKS.map((track) => {
-                  const Icon = track.icon;
-                  return (
-                    <button
-                      key={track.id}
-                      type="button"
-                      onClick={() => onSelectRoadmap(track.id)}
-                      className="tactile-btn group flex flex-col items-center rounded-2xl border border-transparent p-2.5 text-center transition-colors hover:border-[#4B5563]/20 hover:bg-[#0F1115]/[0.06] dark:hover:border-[#9CA3AF]/20 dark:hover:bg-[#D1D5DB]/[0.07]"
-                    >
-                      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#0F1115] to-[#2A2F36] text-white shadow-none transition-transform group-hover:scale-105 dark:from-[#D1D5DB] dark:to-[#9CA3AF]">
-                        <Icon className="h-4 w-4" />
-                      </span>
-                      <span className="mt-2 text-xs font-bold text-ink-900 dark:text-white">
-                        {track.label}
-                      </span>
-                      <span className="text-[11px] font-medium text-ink-500 tabular-nums dark:text-slate-400">
-                        {track.count}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </Reveal>
-
-          <Reveal className="lg:col-span-4" delay={0.08}>
-            <div className="glass-card h-full rounded-[24px] p-5 sm:p-6">
-              <div className="mb-3 flex items-center justify-between">
-                <h3 className="text-xs font-extrabold uppercase tracking-[0.16em] text-ink-500 dark:text-slate-400">
-                  Featured in Vault
-                </h3>
-                <Sparkles className="h-4 w-4 text-[#2A2F36] dark:text-[#D1D5DB]" />
-              </div>
-              <div className="space-y-2.5">
-                {featuredResources.slice(0, 2).map((item) => {
-                  const isSaved = savedIds.includes(item.id);
-                  return (
-                    <div
-                      key={item.id}
-                      className="flex items-center justify-between gap-3 rounded-xl border border-slate-900/[0.06] bg-white/70 px-3 py-2.5 dark:border-white/10 dark:bg-white/[0.04]"
-                    >
-                      <div className="min-w-0">
-                        <p className="truncate text-xs font-bold text-ink-950 dark:text-white">
-                          {item.title}
-                        </p>
-                        <p className="truncate text-[11px] font-medium text-ink-500 tabular-nums dark:text-slate-400">
-                          {item.language} Â· {item.metric}
-                        </p>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => onToggleSave(item.id)}
-                        className={`tactile-btn inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold ${
-                          isSaved
-                            ? 'bg-[#0F1115] text-white dark:bg-[#F3F4F6] dark:text-[#0F1115]'
-                            : 'bg-slate-100 text-ink-700 hover:bg-[#F3F4F6] hover:text-[#2A2F36] dark:bg-white/10 dark:text-slate-200 dark:hover:bg-[#D1D5DB]/15 dark:hover:text-[#F3F4F6]'
-                        }`}
-                      >
-                        <Bookmark className={`h-3 w-3 ${isSaved ? 'fill-current' : ''}`} />
-                        <span>{isSaved ? 'Saved' : 'Save'}</span>
-                      </button>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </Reveal>
-        </div>
-
-        {/* Trust Strip */}
-        <div className="py-7 text-center sm:py-9">
-          <p className="text-xs font-semibold tracking-wide text-ink-500 dark:text-slate-400 sm:text-sm">
-            Built for self-taught devs, CS students &amp; engineering teams
-          </p>
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 sm:gap-x-10">
-            {TRUST_STACKS.map((stack) => (
-              <div
-                key={stack}
-                className="inline-flex items-center gap-2 text-xs font-bold text-ink-900/85 dark:text-slate-200 sm:text-sm"
-              >
-                <span className="h-1.5 w-1.5 rounded-full bg-[#0F1115] dark:bg-[#D1D5DB]" />
-                <span>{stack}</span>
-              </div>
-            ))}
-          </div>
-        </div>
+    <section id="top" ref={sectionRef} className="relative overflow-hidden bg-[#0F1115] px-4 pb-10 pt-6 sm:px-6 sm:pb-14 sm:pt-10 lg:px-8 lg:pb-16">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div className="absolute -left-24 top-0 h-72 w-72 rounded-full bg-white/[0.04] blur-3xl" />
+        <div className="absolute right-0 top-10 h-96 w-96 rounded-full bg-[#9CA3AF]/10 blur-3xl" />
+        <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#4B5563]/60 to-transparent" />
       </div>
+
+      <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-12 lg:gap-8">
+        <motion.div
+          className="relative z-10 lg:col-span-6"
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#4B5563] bg-white/[0.03] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#D1D5DB]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#D1D5DB]" />
+            The developer resource vault
+          </div>
+
+          <h1 className="mt-6 max-w-3xl text-balance font-display text-4xl font-bold leading-[0.98] tracking-[-0.045em] text-[#F3F4F6] sm:text-5xl lg:text-6xl xl:text-[4.5rem]">
+            Everything Developers Need.
+            <span className="mt-2 block text-[#D1D5DB]">One Vault.</span>
+          </h1>
+
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-[#9CA3AF] sm:text-lg">
+            Discover powerful developer tools, curated repositories, programming courses and essential
+            resources. Everything you need to build smarter, learn faster and create more.
+          </p>
+
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <Magnetic strength={4}>
+              <button
+                type="button"
+                onClick={onExplore}
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#F3F4F6] px-7 py-3 text-sm font-bold text-[#0F1115] transition hover:bg-white"
+              >
+                Explore Resources
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            </Magnetic>
+            <button
+              type="button"
+              onClick={onDiscoverCollections}
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[#4B5563] bg-transparent px-7 py-3 text-sm font-semibold text-[#F3F4F6] transition hover:border-[#9CA3AF] hover:bg-white/[0.04]"
+            >
+              <Layers3 className="h-4 w-4 text-[#D1D5DB]" />
+              Discover Collections
+            </button>
+          </div>
+
+          <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-[#2A2F36] pt-6">
+            <div>
+              <p className="font-display text-2xl font-bold text-[#F3F4F6]">{totalResources}+</p>
+              <p className="mt-1 text-xs font-medium uppercase tracking-[0.14em] text-[#9CA3AF]">Curated resources</p>
+            </div>
+            <div className="h-10 w-px bg-[#2A2F36]" aria-hidden="true" />
+            <div>
+              <p className="font-display text-2xl font-bold text-[#F3F4F6]">6</p>
+              <p className="mt-1 text-xs font-medium uppercase tracking-[0.14em] text-[#9CA3AF]">Resource collections</p>
+            </div>
+            <div className="h-10 w-px bg-[#2A2F36]" aria-hidden="true" />
+            <div>
+              <p className="font-display text-2xl font-bold text-[#F3F4F6]">Free</p>
+              <p className="mt-1 text-xs font-medium uppercase tracking-[0.14em] text-[#9CA3AF]">Open access</p>
+            </div>
+          </div>
+        </motion.div>
+
+        <motion.div
+          className="relative lg:col-span-6"
+          initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.9, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <motion.div
+            className="relative h-[340px] overflow-hidden rounded-[28px] border border-[#2A2F36] bg-[radial-gradient(circle_at_30%_20%,rgba(243,244,246,0.12),transparent_35%),radial-gradient(circle_at_70%_70%,rgba(156,163,175,0.12),transparent_40%),linear-gradient(180deg,#171A1F_0%,#0F1115_100%)] sm:h-[440px] lg:h-[580px]"
+            style={visualStyle}
+          >
+            <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(209,213,219,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(209,213,219,0.05)_1px,transparent_1px)] bg-[size:72px_72px] [mask-image:radial-gradient(ellipse_70%_70%_at_50%_45%,black_30%,transparent_100%)]" />
+            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,transparent_35%,rgba(15,17,21,0.65)_100%)]" />
+            <div className="absolute inset-0">
+              {canRender3D ? (
+                <Suspense fallback={<HeroFallback />}>
+                  <VaultScene />
+                </Suspense>
+              ) : (
+                <HeroFallback />
+              )}
+            </div>
+
+            <div className="pointer-events-none absolute left-5 top-5 hidden rounded-full border border-[#4B5563]/70 bg-[#0F1115]/70 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#D1D5DB] backdrop-blur sm:inline-flex">
+              Live resource index
+            </div>
+            <div className="pointer-events-none absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
+              <div className="rounded-2xl border border-[#4B5563]/60 bg-[#0F1115]/72 px-4 py-3 backdrop-blur-md">
+                <p className="text-xs font-semibold text-[#F3F4F6]">Curated for builders</p>
+                <p className="mt-1 text-[11px] text-[#9CA3AF]">Tools, repos, courses, books & roadmaps</p>
+              </div>
+              <div className="hidden rounded-2xl border border-[#4B5563]/60 bg-[#0F1115]/72 px-4 py-3 text-right backdrop-blur-md sm:block">
+                <p className="font-mono text-xs text-[#D1D5DB]">{totalResources}+ entries</p>
+                <p className="mt-1 text-[11px] text-[#9CA3AF]">continuously organized</p>
+              </div>
+            </div>
+          </motion.div>
+        </motion.div>
+      </div>
+
+      <Reveal className="mx-auto mt-10 max-w-7xl" delay={0.1}>
+        <div className="flex flex-col gap-4 border-t border-[#2A2F36] pt-6 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#9CA3AF]">Inside the vault</p>
+            <p className="mt-2 max-w-2xl text-sm text-[#9CA3AF]">A focused selection of developer resources, ready to explore.</p>
+          </div>
+          <button type="button" onClick={onExplore} className="inline-flex items-center gap-2 text-sm font-semibold text-[#F3F4F6] transition hover:text-white">
+            Browse all resources <ArrowRight className="h-4 w-4" />
+          </button>
+        </div>
+        <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {(featuredResources.length ? featuredResources : []).slice(0, 4).map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={onExplore}
+              className="group rounded-2xl border border-[#2A2F36] bg-[#171A1F]/70 p-4 text-left transition hover:border-[#4B5563] hover:bg-[#1D2128]"
+            >
+              <div className="flex items-center justify-between gap-3">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#4B5563] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#D1D5DB]">
+                  <Compass className="h-3 w-3" />
+                  {item.category.replace('-', ' ')}
+                </span>
+                <Search className="h-3.5 w-3.5 text-[#9CA3AF] transition group-hover:text-[#F3F4F6]" />
+              </div>
+              <p className="mt-4 line-clamp-2 text-sm font-semibold leading-snug text-[#F3F4F6]">{item.title}</p>
+              <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#9CA3AF]">{item.subtitle}</p>
+            </button>
+          ))}
+        </div>
+      </Reveal>
     </section>
   );
 }
-
-function ClusterDots() {
-  const colors = ['#F3F4F6', '#D1D5DB', '#9CA3AF', '#6B7280', '#4B5563', '#2A2F36'];
-  return (
-    <div className="flex -space-x-1.5" aria-hidden="true">
-      {colors.map((color) => (
-        <span
-          key={color}
-          className="h-5 w-5 rounded-full border-2 border-slate-950"
-          style={{ backgroundColor: color }}
-        />
-      ))}
-      <span className="ml-3 inline-flex items-center gap-1 text-[11px] font-bold text-slate-300">
-        <ArrowUpRight className="h-3 w-3" />
-        live
-      </span>
-    </div>
-  );
-}
-
-
-
-

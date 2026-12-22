@@ -1,305 +1,168 @@
-﻿import { ReactNode } from 'react';
-import {
-  ArrowRight,
-  BookMarked,
-  BookOpen,
-  Compass,
-  GitBranch,
-  Sparkles,
-  Star,
-  Wrench,
-} from 'lucide-react';
-import { ResourceCategory } from '../types/devvault';
+﻿import { ArrowUpRight, BookOpen, Boxes, FolderLock, GitFork, LibraryBig, Wrench } from 'lucide-react';
 import { Reveal } from './motion/Reveal';
+import { ResourceCategory } from '../types/devvault';
 
 interface ToolkitShowcaseProps {
   onJumpToCategory: (cat: ResourceCategory) => void;
   onJumpToRoadmaps: () => void;
 }
 
-function PreviewPanel({ children }: { children: ReactNode }) {
+const cards: Array<{
+  title: string;
+  description: string;
+  category?: ResourceCategory;
+  roadmap?: boolean;
+  size: string;
+  visual: 'tools' | 'repos' | 'learn' | 'pdf' | 'collections' | 'vault';
+  icon: typeof Wrench;
+}> = [
+  { title: 'Developer Tools', description: 'Discover useful tools that improve developer productivity.', category: 'dev-tool', size: 'lg:col-span-7', visual: 'tools', icon: Wrench },
+  { title: 'GitHub Repositories', description: 'Explore useful open-source repositories and developer projects.', category: 'github-repo', size: 'lg:col-span-5', visual: 'repos', icon: GitFork },
+  { title: 'Learning Resources', description: 'Access programming courses, tutorials and technical documentation.', category: 'course-docs', size: 'lg:col-span-4', visual: 'learn', icon: BookOpen },
+  { title: 'PDF Library', description: 'Discover technical books and programming references.', size: 'lg:col-span-4', visual: 'pdf', icon: LibraryBig },
+  { title: 'Developer Collections', description: 'Explore curated collections of useful resources.', size: 'lg:col-span-4', visual: 'collections', icon: Boxes },
+  { title: 'Personal Vault', description: 'Save, organize and access your favourite resources.', size: 'lg:col-span-12', visual: 'vault', icon: FolderLock },
+];
+
+function Visual({ kind }: { kind: (typeof cards)[number]['visual'] }) {
+  const base = 'absolute inset-0';
+  if (kind === 'tools') {
+    return (
+      <div className={base}>
+        <div className="absolute right-6 top-8 grid grid-cols-2 gap-3 sm:right-10 sm:gap-4">
+          {['API', 'JSON', 'REGEX', 'DOCS'].map((t, i) => (
+            <div key={t} className={`rounded-2xl border border-[#4B5563]/70 bg-[#0F1115]/70 px-4 py-3 backdrop-blur ${i === 0 ? 'translate-y-6' : ''}`}>
+              <div className="h-2 w-10 rounded-full bg-[#9CA3AF]/50" />
+              <p className="mt-3 font-mono text-xs tracking-[0.18em] text-[#F3F4F6]">{t}</p>
+            </div>
+          ))}
+        </div>
+        <div className="absolute bottom-0 left-0 right-0 h-28 bg-gradient-to-t from-[#171A1F] to-transparent" />
+      </div>
+    );
+  }
+  if (kind === 'repos') {
+    return (
+      <div className={base}>
+        <svg className="absolute right-2 top-2 h-full w-[90%] text-[#D1D5DB]/40" viewBox="0 0 320 220" fill="none">
+          <circle cx="70" cy="70" r="16" stroke="currentColor" />
+          <circle cx="170" cy="52" r="16" stroke="currentColor" />
+          <circle cx="250" cy="110" r="16" stroke="currentColor" />
+          <circle cx="150" cy="150" r="16" stroke="currentColor" />
+          <path d="M86 70h68M180 66l54 32M236 122l-70 22M134 145l-50-60" stroke="currentColor" />
+          <circle cx="70" cy="70" r="4" fill="#F3F4F6" /><circle cx="170" cy="52" r="4" fill="#F3F4F6" />
+          <circle cx="250" cy="110" r="4" fill="#F3F4F6" /><circle cx="150" cy="150" r="4" fill="#F3F4F6" />
+        </svg>
+      </div>
+    );
+  }
+  if (kind === 'learn') {
+    return (
+      <div className={base}>
+        <div className="absolute left-6 right-6 top-10 space-y-3">
+          {[72, 100, 58].map((w, i) => (
+            <div key={i} className="flex items-center gap-3">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full border border-[#4B5563] text-[10px] text-[#D1D5DB]">{i + 1}</span>
+              <div className="h-2 rounded-full bg-[#2A2F36]" style={{ width: `${w}%` }}><div className="h-2 rounded-full bg-gradient-to-r from-[#D1D5DB] to-[#4B5563]" style={{ width: `${[100, 65, 30][i]}%` }} /></div>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+  if (kind === 'pdf') {
+    return (
+      <div className={base}>
+        <div className="absolute right-8 top-8">
+          {[0, 1, 2].map((i) => (
+            <div key={i} className="absolute h-28 w-20 rounded-xl border border-[#4B5563] bg-gradient-to-b from-[#2A2F36] to-[#0F1115]" style={{ transform: `translate(${i * 14}px, ${i * 10}px) rotate(${i * 4 - 4}deg)` }}>
+              <div className="mx-3 mt-4 h-1.5 rounded bg-[#9CA3AF]/40" /><div className="mx-3 mt-2 h-1.5 w-10 rounded bg-[#9CA3AF]/25" />
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+  if (kind === 'collections') {
+    return (
+      <div className={base}>
+        <div className="absolute right-6 top-8 grid grid-cols-3 gap-2">
+          {Array.from({ length: 9 }).map((_, i) => (
+            <div key={i} className={`h-10 w-10 rounded-xl border ${i % 3 === 0 ? 'border-[#9CA3AF]/60 bg-[#F3F4F6]/10' : 'border-[#4B5563]/70 bg-[#0F1115]/50'}`} />
+          ))}
+        </div>
+      </div>
+    );
+  }
   return (
-    <div className="relative overflow-hidden rounded-[20px] border border-white/10 bg-gradient-to-br from-[#070d1e] via-[#0b1734] to-[#060a17] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-50"
-        style={{
-          backgroundImage:
-            'radial-gradient(circle at 80% 10%, rgba(34,211,238,0.16), transparent 45%)',
-        }}
-      />
-      <div className="relative">{children}</div>
+    <div className={base}>
+      <div className="absolute right-8 top-1/2 h-40 w-40 -translate-y-1/2 rounded-[2rem] border border-[#9CA3AF]/25 bg-[radial-gradient(circle_at_30%_30%,rgba(243,244,246,0.16),transparent_55%),linear-gradient(180deg,#2A2F36,#0F1115)] shadow-[0_0_80px_rgba(243,244,246,0.06)] sm:right-16 sm:h-52 sm:w-52">
+        <div className="absolute inset-5 rounded-[1.4rem] border border-[#4B5563]/80" />
+        <div className="absolute left-1/2 top-1/2 h-10 w-14 -translate-x-1/2 -translate-y-1/2 rounded-lg border border-[#D1D5DB]/50 bg-[#0F1115]" />
+        <div className="absolute left-1/2 top-[calc(50%+18px)] h-4 w-1 -translate-x-1/2 bg-[#D1D5DB]/50" />
+      </div>
     </div>
   );
 }
 
-function StepBadge({ step }: { step: string }) {
-  return (
-    <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#2A2F36] to-[#4B5563] font-mono text-xs font-bold text-white shadow-none">
-      {step}
-    </span>
-  );
-}
+export function ToolkitShowcase({ onJumpToCategory, onJumpToRoadmaps }: ToolkitShowcaseProps) {
+  const handle = (card: (typeof cards)[number]) => {
+    if (card.visual === 'pdf') return onJumpToCategory('handbook');
+    if (card.visual === 'collections') return onJumpToRoadmaps();
+    if (card.visual === 'vault') {
+      const el = document.getElementById('explorer');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    if (card.category) onJumpToCategory(card.category);
+  };
 
-const linkButtonClass =
-  'tactile-btn inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-slate-900/10 bg-white px-4 py-2 text-xs font-semibold text-ink-900 shadow-sm hover:border-[#4B5563]/40 hover:text-[#2A2F36] dark:border-white/10 dark:bg-white/[0.05] dark:text-white dark:hover:border-[#9CA3AF]/40 dark:hover:text-[#F3F4F6]';
-
-export function ToolkitShowcase({
-  onJumpToCategory,
-  onJumpToRoadmaps,
-}: ToolkitShowcaseProps) {
   return (
-    <section id="toolkit" className="relative px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-      <div className="mx-auto max-w-7xl">
-        <Reveal className="mx-auto max-w-2xl text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#4B5563]/15 bg-[#F3F4F6] px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-[#2A2F36] dark:border-[#9CA3AF]/20 dark:bg-[#D1D5DB]/10 dark:text-[#F3F4F6]">
-            <Sparkles className="h-3.5 w-3.5" />
-            Ecosystem map
-          </div>
-          <h2 className="mt-4 text-balance font-display text-3xl font-bold tracking-[-0.03em] text-ink-950 dark:text-white sm:text-4xl">
-            Everything you need in one{' '}
-            <span className="text-[#0F1115] dark:text-[#F3F4F6]">toolkit</span>
+    <section id="collections" className="bg-[#0F1115] px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+      <div id="categories" className="mx-auto max-w-7xl">
+        <Reveal className="max-w-2xl">
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#9CA3AF]">Built for developers</p>
+          <h2 className="mt-4 font-display text-3xl font-bold tracking-[-0.035em] text-[#F3F4F6] sm:text-4xl lg:text-5xl">
+            A premium workspace for
+            <span className="text-[#9CA3AF]"> developer discovery.</span>
           </h2>
-          <p className="mt-3 text-sm font-medium text-ink-600 dark:text-slate-300 sm:text-base">
-            Four connected layers of developer knowledge â€” from first syntax to production
-            architecture.
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-[#9CA3AF]">
+            Curated tools, repositories, learning paths and references — organized in one calm, focused vault.
           </p>
         </Reveal>
 
-        <div className="mt-12 grid gap-5 lg:grid-cols-12">
-          {/* Step 1: Roadmaps */}
-          <Reveal className="lg:col-span-7">
-            <div className="glass-card flex h-full flex-col rounded-[28px] p-6 sm:p-8">
-              <div className="flex items-start gap-4">
-                <StepBadge step="01" />
-                <div>
-                  <h3 className="font-display text-2xl font-bold tracking-tight text-ink-950 dark:text-white">
-                    Interactive language roadmaps
-                  </h3>
-                  <p className="mt-2 max-w-lg text-sm font-medium leading-relaxed text-ink-600 dark:text-slate-300">
-                    Follow step-by-step milestones for TypeScript, Python AI, Rust, Go, and
-                    DevOps â€” complete with checklists and progress tracking.
-                  </p>
-                </div>
-              </div>
-              <div className="mt-6 flex-1">
-                <PreviewPanel>
-                  <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center gap-2 text-xs font-bold text-white">
-                      <Compass className="h-4 w-4 text-[#D1D5DB]" />
-                      TypeScript &amp; React Track
-                    </span>
-                    <span className="rounded-full border border-[#9CA3AF]/25 bg-[#D1D5DB]/10 px-2.5 py-0.5 text-[11px] font-bold text-[#F3F4F6]">
-                      4 stages
-                    </span>
-                  </div>
-                  <div className="mt-4 space-y-2">
-                    {[
-                      ['1. JS & DOM Foundations', '10h', true],
-                      ['2. Type System Mastery', '12h', true],
-                      ['3. State & Architecture', '14h', false],
-                    ].map(([label, hours, done]) => (
-                      <div
-                        key={label as string}
-                        className={`flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-xs ${
-                          done
-                            ? 'border-white/10 bg-white/[0.06] text-slate-100'
-                            : 'border-white/[0.06] bg-white/[0.02] text-slate-400'
-                        }`}
-                      >
-                        <span className="font-semibold">{label}</span>
-                        <span className="font-mono font-bold text-[#D1D5DB]">{hours}</span>
-                      </div>
-                    ))}
-                  </div>
-                </PreviewPanel>
-              </div>
-              <button type="button" onClick={onJumpToRoadmaps} className={`${linkButtonClass} mt-6 w-fit`}>
-                <span>Open roadmaps</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </button>
-            </div>
-          </Reveal>
-
-          {/* Step 2: Books & Handbooks */}
-          <Reveal className="lg:col-span-5" delay={0.08}>
-            <div className="glass-card flex h-full flex-col rounded-[28px] p-6 sm:p-8">
-              <div className="flex items-start gap-4">
-                <StepBadge step="02" />
-                <div>
-                  <h3 className="font-display text-2xl font-bold tracking-tight text-ink-950 dark:text-white">
-                    Courses, books &amp; handbooks
-                  </h3>
-                  <p className="mt-2 text-sm font-medium leading-relaxed text-ink-600 dark:text-slate-300">
-                    Read MIT lectures, OSTEP, Crafting Interpreters, You Don&apos;t Know JS Yet,
-                    and official MDN &amp; React docs without paywalls.
-                  </p>
-                </div>
-              </div>
-              <div className="mt-6 flex-1">
-                <PreviewPanel>
-                  <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center gap-2 text-xs font-bold text-white">
-                      <BookMarked className="h-4 w-4 text-violet-300" />
-                      Handbooks &amp; study notes
-                    </span>
-                    <span className="text-[11px] font-semibold text-slate-400">Free online</span>
-                  </div>
-                  <div className="mt-4 space-y-2">
-                    <div className="flex items-center justify-between rounded-xl bg-gradient-to-r from-vault-blue to-[#2A2F36] px-3.5 py-2.5 text-white shadow-sm">
-                      <div>
-                        <p className="text-xs font-bold">Crafting Interpreters</p>
-                        <p className="text-[11px] text-blue-100">Language &amp; VM Handbook</p>
-                      </div>
-                      <span className="rounded-full bg-white/20 px-2 py-0.5 text-[11px] font-bold">
-                        30 CH
-                      </span>
+        <div className="mt-10 grid gap-4 lg:grid-cols-12">
+          {cards.map((card, index) => {
+            const Icon = card.icon;
+            const large = card.visual === 'tools' || card.visual === 'repos' || card.visual === 'vault';
+            return (
+              <Reveal key={card.title} delay={index * 0.04} className={card.size}>
+                <button
+                  type="button"
+                  onClick={() => handle(card)}
+                  className={`group relative flex min-h-[260px] w-full flex-col overflow-hidden rounded-[28px] border border-[#2A2F36] bg-[linear-gradient(180deg,#1A1E24_0%,#12151A_100%)] p-7 text-left transition duration-300 hover:-translate-y-1 hover:border-[#4B5563] hover:shadow-[0_24px_80px_-30px_rgba(0,0,0,0.8)] ${large ? 'sm:min-h-[320px]' : ''} ${card.visual === 'vault' ? 'sm:min-h-[280px]' : ''}`}
+                >
+                  <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_0%,rgba(243,244,246,0.08),transparent_40%)] opacity-80" />
+                  <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#D1D5DB]/20 to-transparent" />
+                  <Visual kind={card.visual} />
+                  <div className="relative z-10 flex h-full max-w-[320px] flex-col">
+                    <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-[#4B5563] bg-[#0F1115]/60 text-[#F3F4F6]">
+                      <Icon className="h-5 w-5" />
                     </div>
-                    <div className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.05] px-3.5 py-2.5 text-white">
-                      <div>
-                        <p className="text-xs font-bold">You Don&apos;t Know JS Yet</p>
-                        <p className="text-[11px] text-slate-400">Scope, closures &amp; engine notes</p>
-                      </div>
-                      <span className="rounded-full bg-[#D1D5DB]/10 px-2 py-0.5 text-[11px] font-bold text-[#F3F4F6]">
-                        180k â˜…
+                    <div className="mt-auto pt-16">
+                      <h3 className="font-display text-2xl font-semibold tracking-tight text-[#F3F4F6]">{card.title}</h3>
+                      <p className="mt-3 text-sm leading-relaxed text-[#9CA3AF]">{card.description}</p>
+                      <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-[#D1D5DB] transition group-hover:text-[#F3F4F6]">
+                        Explore <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                       </span>
                     </div>
                   </div>
-                </PreviewPanel>
-              </div>
-              <div className="mt-6 flex flex-wrap gap-2">
-                <button
-                  type="button"
-                  onClick={() => onJumpToCategory('course-docs')}
-                  className={linkButtonClass}
-                >
-                  <BookOpen className="h-3.5 w-3.5" />
-                  <span>Courses &amp; Docs</span>
                 </button>
-                <button
-                  type="button"
-                  onClick={() => onJumpToCategory('handbook')}
-                  className={linkButtonClass}
-                >
-                  <BookMarked className="h-3.5 w-3.5" />
-                  <span>Books &amp; Notes</span>
-                </button>
-              </div>
-            </div>
-          </Reveal>
-
-          {/* Step 3: GitHub Repositories */}
-          <Reveal className="lg:col-span-5">
-            <div className="glass-card flex h-full flex-col rounded-[28px] p-6 sm:p-8">
-              <div className="flex items-start gap-4">
-                <StepBadge step="03" />
-                <div>
-                  <h3 className="font-display text-2xl font-bold tracking-tight text-ink-950 dark:text-white">
-                    High-signal GitHub repositories
-                  </h3>
-                  <p className="mt-2 text-sm font-medium leading-relaxed text-ink-600 dark:text-slate-300">
-                    Explore battle-tested repositories â€” from public APIs and clean-code guides
-                    to seminal CS papers and LLM agent templates.
-                  </p>
-                </div>
-              </div>
-              <div className="mt-6 flex-1">
-                <PreviewPanel>
-                  <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center gap-2 text-xs font-bold text-white">
-                      <GitBranch className="h-4 w-4 text-emerald-300" />
-                      Open-source picks
-                    </span>
-                    <span className="font-mono text-[11px] font-semibold text-emerald-300">MIT</span>
-                  </div>
-                  <div className="mt-4 space-y-2">
-                    {[
-                      ['build-your-own-x', 'Rebuild Redis, Git & Docker', '320k'],
-                      ['system-design-primer', 'Distributed architecture', '280k'],
-                    ].map(([name, desc, stars]) => (
-                      <div
-                        key={name}
-                        className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.05] px-3.5 py-2.5"
-                      >
-                        <div>
-                          <p className="text-xs font-bold text-white">{name}</p>
-                          <p className="text-[11px] text-slate-400">{desc}</p>
-                        </div>
-                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-300/10 px-2.5 py-1 font-mono text-xs font-bold text-emerald-200 tabular-nums">
-                          <Star className="h-3 w-3 fill-emerald-300" />
-                          {stars}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </PreviewPanel>
-              </div>
-              <button
-                type="button"
-                onClick={() => onJumpToCategory('github-repo')}
-                className={`${linkButtonClass} mt-6 w-fit`}
-              >
-                <span>Explore repositories</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </button>
-            </div>
-          </Reveal>
-
-          {/* Step 4: Dev Tools */}
-          <Reveal className="lg:col-span-7" delay={0.08}>
-            <div className="glass-card flex h-full flex-col rounded-[28px] p-6 sm:p-8">
-              <div className="flex items-start gap-4">
-                <StepBadge step="04" />
-                <div>
-                  <h3 className="font-display text-2xl font-bold tracking-tight text-ink-950 dark:text-white">
-                    Developer tools directory
-                  </h3>
-                  <p className="mt-2 max-w-lg text-sm font-medium leading-relaxed text-ink-600 dark:text-slate-300">
-                    Launch fast, zero-bloat tools for API debugging, JSON graphing, regex
-                    inspection, offline docsets, and diagramming.
-                  </p>
-                </div>
-              </div>
-              <div className="mt-6 flex-1">
-                <PreviewPanel>
-                  <div className="mb-3 flex items-center justify-between">
-                    <span className="inline-flex items-center gap-2 text-xs font-bold text-white">
-                      <Wrench className="h-4 w-4 text-amber-300" />
-                      Everyday dev utilities
-                    </span>
-                    <span className="text-[11px] font-semibold text-slate-400">Browser ready</span>
-                  </div>
-                  <div className="grid gap-3 sm:grid-cols-2">
-                    <div className="rounded-2xl border border-white/10 bg-slate-950/70 p-4">
-                      <p className="text-xs text-slate-400">Hoppscotch &amp; Bruno</p>
-                      <p className="mt-1 font-display text-lg font-bold text-white">API Suite</p>
-                      <p className="mt-2 font-mono text-[11px] text-[#D1D5DB]">REST â€¢ GraphQL</p>
-                    </div>
-                    <div className="rounded-2xl border border-white/10 bg-gradient-to-br from-vault-blue/40 to-cyan-500/10 p-4">
-                      <p className="text-xs text-slate-300">DevDocs &amp; CyberChef</p>
-                      <p className="mt-1 font-display text-lg font-bold text-white tabular-nums">
-                        100+ Docs
-                      </p>
-                      <p className="mt-2 text-[11px] font-bold text-[#F3F4F6]">Offline PWA</p>
-                    </div>
-                  </div>
-                </PreviewPanel>
-              </div>
-              <button
-                type="button"
-                onClick={() => onJumpToCategory('dev-tool')}
-                className={`${linkButtonClass} mt-6 w-fit`}
-              >
-                <span>Discover dev tools</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </button>
-            </div>
-          </Reveal>
+              </Reveal>
+            );
+          })}
         </div>
       </div>
     </section>
   );
 }
-
-
-

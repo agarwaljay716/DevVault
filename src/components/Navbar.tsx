@@ -1,8 +1,7 @@
 ﻿import { MouseEvent, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
-import { Bookmark, LogOut, Menu, Moon, Search, ShieldCheck, Sun, X } from 'lucide-react';
-import { PublicUser, ResourceCategory, ThemeMode } from '../types/devvault';
-import { Magnetic } from './motion/Magnetic';
+import { Bookmark, LogOut, Menu, Search, ShieldCheck, X } from 'lucide-react';
+import { PublicUser, ThemeMode } from '../types/devvault';
 
 interface NavbarProps {
   user: PublicUser | null;
@@ -16,18 +15,11 @@ interface NavbarProps {
   onOpenAdmin: () => void;
   onOpenAuth: (mode: 'signin' | 'signup') => void;
   onSignOut: () => void;
-  onQuickCategory: (category: ResourceCategory) => void;
-  onOpenBooks: () => void;
+  onNavigate: (section: 'home' | 'explorer' | 'collections' | 'categories') => void;
 }
-
-const NAV_LINK_CLASS =
-  'group relative whitespace-nowrap py-1 text-sm font-semibold transition-colors';
 
 export function Navbar({
   user,
-  theme,
-  activeSection,
-  onToggleTheme,
   savedCount,
   onOpenSaved,
   onOpenSearch,
@@ -35,224 +27,110 @@ export function Navbar({
   onOpenAdmin,
   onOpenAuth,
   onSignOut,
-  onQuickCategory,
-  onOpenBooks,
+  onNavigate,
 }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 26, restDelta: 0.001 });
 
-  const scrollToSection = (id: string) => {
+  const go = (section: 'home' | 'explorer' | 'collections' | 'categories') => {
     setMobileOpen(false);
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    onNavigate(section);
   };
 
-  const navTone = (active: boolean) =>
-    `${NAV_LINK_CLASS} ${active ? 'text-[#2A2F36] dark:text-[#F3F4F6]' : 'text-ink-600 hover:text-ink-950 dark:text-slate-300 dark:hover:text-white'}`;
-  const mobileItemClass = (active: boolean) =>
-    `min-h-[48px] rounded-xl px-3 py-3 text-left text-[15px] font-semibold transition-colors ${
-      active
-        ? 'bg-[#F3F4F6] text-[#2A2F36] dark:bg-[#D1D5DB]/10 dark:text-[#F3F4F6]'
-        : 'text-ink-900 hover:bg-slate-50 dark:text-slate-100 dark:hover:bg-white/[0.05]'
-    }`;
+  const linkClass =
+    'text-sm font-medium text-[#9CA3AF] transition-colors hover:text-[#F3F4F6]';
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-900/[0.06] bg-white/90 backdrop-blur-xl dark:border-white/[0.08] dark:bg-[#050814]/90">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
-        {/* Brand */}
-        <a
-          href="#top"
-          onClick={(event) => {
-            event.preventDefault();
-            scrollToSection('top');
-          }}
-          className="group flex shrink-0 items-center gap-2.5 text-ink-950 transition-opacity hover:opacity-90 dark:text-white"
+    <header className="sticky top-0 z-50 border-b border-[#2A2F36]/90 bg-[#0F1115]/82 backdrop-blur-xl">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
+        <button
+          type="button"
+          onClick={() => go('home')}
+          className="group flex items-center gap-3 text-[#F3F4F6]"
           aria-label="DevVault home"
         >
-          <span className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#2A2F36] via-[#4B5563] to-[#9CA3AF] text-white shadow-[0_10px_28px_-8px_rgba(34,211,238,0.7)] transition-transform duration-300 group-hover:scale-105">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              className="h-5 w-5"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z" />
-              <path d="M12 22V12" />
-              <path d="M21 7l-9 5-9-5" />
+          <span className="relative flex h-9 w-9 items-center justify-center rounded-xl border border-[#4B5563] bg-[#171A1F] text-[#F3F4F6] shadow-[0_0_0_1px_rgba(243,244,246,0.04)]">
+            <svg viewBox="0 0 24 24" fill="none" className="h-4.5 w-4.5" stroke="currentColor" strokeWidth="1.8">
+              <path d="M12 3 4.5 7.2v9.6L12 21l7.5-4.2V7.2L12 3Z" />
+              <path d="M12 21v-9" />
+              <path d="m19.5 7.2-7.5 4.8-7.5-4.8" />
             </svg>
           </span>
-          <span className="flex flex-col leading-none">
-            <span className="font-display whitespace-nowrap text-lg font-bold tracking-tight">
-              DevVault
-            </span>
-            <span className="mt-0.5 hidden text-[9px] font-bold uppercase tracking-[0.22em] text-ink-400 dark:text-slate-500 sm:block">
-              resource os
-            </span>
-          </span>
-        </a>
+          <span className="font-display text-[1.05rem] font-semibold tracking-[0.08em]">DEVVAULT</span>
+        </button>
 
-        {/* Desktop Nav */}
-        <nav className="hidden items-center gap-6 xl:flex" aria-label="Primary">
-          <button type="button" onClick={onOpenBooks} className={navTone(activeSection === 'books')} aria-current={activeSection === 'books' ? 'page' : undefined}>
-            Books
-            <span className={`absolute -bottom-0.5 left-0 h-px bg-[#0F1115] transition-all duration-300 ${activeSection === 'books' ? 'w-full' : 'w-0 group-hover:w-full'}`} />
-          </button>
-          <button
-            type="button"
-            onClick={() => scrollToSection('roadmaps')}
-            className={navTone(activeSection === 'roadmaps')}
-            aria-current={activeSection === 'roadmaps' ? 'page' : undefined}
-          >
-            Roadmaps
-            <span className={`absolute -bottom-0.5 left-0 h-px bg-[#0F1115] transition-all duration-300 ${activeSection === 'roadmaps' ? 'w-full' : 'w-0 group-hover:w-full'}`} />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              onQuickCategory('course-docs');
-              scrollToSection('explorer');
-            }}
-            className={navTone(activeSection === 'explorer')}
-            aria-current={activeSection === 'explorer' ? 'page' : undefined}
-          >
-            Explore
-            <span className={`absolute -bottom-0.5 left-0 h-px bg-[#0F1115] transition-all duration-300 ${activeSection === 'explorer' ? 'w-full' : 'w-0 group-hover:w-full'}`} />
-          </button>
-          {isAdmin && (
-            <button
-              type="button"
-              onClick={onOpenAdmin}
-              className="tactile-btn inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#4B5563]/20 bg-[#F3F4F6] px-3 py-2 text-xs font-semibold text-[#2A2F36] hover:border-[#4B5563]/50 dark:border-[#9CA3AF]/20 dark:bg-[#D1D5DB]/10 dark:text-[#F3F4F6]"
-            >
-              <ShieldCheck className="h-3.5 w-3.5" />
-              <span>Admin</span>
-            </button>
-          )}
+        <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
+          <button type="button" onClick={() => go('home')} className={linkClass}>Home</button>
+          <button type="button" onClick={() => go('explorer')} className={linkClass}>Explore</button>
+          <button type="button" onClick={() => go('categories')} className={linkClass}>Categories</button>
+          <button type="button" onClick={() => go('collections')} className={linkClass}>Collections</button>
         </nav>
 
-        {/* Actions */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 sm:gap-3">
           <button
             type="button"
             onClick={onOpenSearch}
-            className="tactile-btn hidden min-h-[44px] items-center gap-2 whitespace-nowrap rounded-full border border-slate-900/10 bg-slate-50/90 px-3 py-1.5 text-xs font-semibold text-ink-600 hover:border-[#4B5563]/40 hover:bg-white hover:text-ink-950 dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-300 dark:hover:border-[#9CA3AF]/40 dark:hover:bg-white/[0.08] dark:hover:text-white sm:inline-flex"
-            aria-label="Quick search resources"
-          >
-            <Search className="h-3.5 w-3.5" />
-            <span>Search</span>
-            <kbd className="rounded bg-white px-1.5 py-0.5 font-mono text-[11px] text-ink-500 shadow-sm ring-1 ring-slate-200 dark:bg-white/10 dark:text-slate-300 dark:ring-white/10">
-              Ctrl K
-            </kbd>
-          </button>
-
-          <button
-            type="button"
-            onClick={onOpenSearch}
-            className="tactile-btn inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-900/10 text-ink-700 hover:bg-slate-50 dark:border-white/10 dark:text-slate-200 dark:hover:bg-white/[0.08] sm:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#2A2F36] text-[#D1D5DB] transition hover:border-[#4B5563] hover:bg-white/[0.04] hover:text-[#F3F4F6]"
             aria-label="Search resources"
           >
-            <Search className="h-5 w-5" />
-          </button>
-
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            className="theme-toggle tactile-btn inline-flex h-11 min-w-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[#4B5563]/25 bg-[#F3F4F6] px-3 text-xs font-bold text-[#2A2F36] shadow-sm hover:border-[#4B5563]/60 hover:shadow-none dark:border-[#9CA3AF]/25 dark:bg-[#D1D5DB]/10 dark:text-[#F3F4F6]"
-            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-            title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-          >
-            {theme === 'dark' ? (
-              <>
-                <Sun className="theme-toggle-icon h-4 w-4 text-amber-300" />
-                <span className="hidden sm:inline">Light</span>
-              </>
-            ) : (
-              <>
-                <Moon className="theme-toggle-icon h-4 w-4 text-[#2A2F36]" />
-                <span className="hidden sm:inline">Dark</span>
-              </>
-            )}
+            <Search className="h-4 w-4" />
           </button>
 
           <button
             type="button"
             onClick={onOpenSaved}
-            className="tactile-btn hidden min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-full border border-slate-900/10 bg-white px-3 py-2 text-xs font-semibold text-ink-900 hover:border-[#4B5563]/40 hover:bg-[#F3F4F6]/60 dark:border-white/10 dark:bg-white/[0.05] dark:text-white dark:hover:border-[#9CA3AF]/40 dark:hover:bg-white/[0.08] md:inline-flex"
-            aria-label={`Open saved vault, ${savedCount} saved`}
+            className="hidden h-10 items-center gap-2 rounded-full border border-[#2A2F36] px-3.5 text-sm font-medium text-[#D1D5DB] transition hover:border-[#4B5563] hover:bg-white/[0.04] hover:text-[#F3F4F6] sm:inline-flex"
+            aria-label={`Saved resources: ${savedCount}`}
           >
-            <Bookmark
-              className={`h-3.5 w-3.5 ${
-                savedCount > 0
-                  ? 'fill-[#0F1115] text-[#2A2F36] dark:fill-[#D1D5DB] dark:text-[#D1D5DB]'
-                  : 'text-ink-500 dark:text-slate-400'
-              }`}
-            />
-            <span>Saved</span>
-            <span
-              className={`inline-flex h-5 min-w-[20px] items-center justify-center rounded-full px-1.5 text-[11px] font-bold tabular-nums ${
-                savedCount > 0
-                  ? 'bg-[#0F1115] text-white dark:bg-[#F3F4F6] dark:text-[#0F1115]'
-                  : 'bg-slate-100 text-ink-600 dark:bg-white/10 dark:text-slate-300'
-              }`}
-            >
-              {savedCount}
-            </span>
+            <Bookmark className={`h-4 w-4 ${savedCount > 0 ? 'fill-[#F3F4F6] text-[#F3F4F6]' : ''}`} />
+            <span className="tabular-nums">{savedCount}</span>
           </button>
 
+          {isAdmin && (
+            <button
+              type="button"
+              onClick={onOpenAdmin}
+              className="hidden h-10 items-center gap-2 rounded-full border border-[#4B5563] bg-[#171A1F] px-3.5 text-sm font-medium text-[#F3F4F6] transition hover:bg-[#2A2F36] lg:inline-flex"
+            >
+              <ShieldCheck className="h-4 w-4" />
+              Admin
+            </button>
+          )}
+
           {!user ? (
-            <div className="hidden items-center gap-1.5 md:flex">
+            <div className="hidden items-center gap-2 md:flex">
               <button
                 type="button"
                 onClick={() => onOpenAuth('signin')}
-                className="min-h-[44px] whitespace-nowrap rounded-full px-3 py-2 text-xs font-semibold text-ink-700 transition-colors hover:text-[#2A2F36] dark:text-slate-300 dark:hover:text-white"
+                className="h-10 rounded-full px-4 text-sm font-medium text-[#D1D5DB] transition hover:text-[#F3F4F6]"
               >
-                Log In
+                Log in
               </button>
-              <Magnetic strength={3}>
-                <button
-                  type="button"
-                  onClick={() => onOpenAuth('signup')}
-                  className="tactile-btn inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-full bg-[#0F1115] px-4 py-2 text-xs font-bold text-white shadow-none hover:bg-[#2A2F36]"
-                >
-                  <span>Sign Up</span>
-                </button>
-              </Magnetic>
+              <button
+                type="button"
+                onClick={() => onOpenAuth('signup')}
+                className="inline-flex h-10 items-center rounded-full bg-[#F3F4F6] px-5 text-sm font-semibold text-[#0F1115] transition hover:bg-white"
+              >
+                Sign up
+              </button>
             </div>
           ) : (
-            <div className="hidden items-center gap-1.5 md:flex">
-              <div className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-slate-900/10 bg-slate-50/90 py-1 pl-1.5 pr-3 text-xs font-bold text-ink-900 dark:border-white/10 dark:bg-white/[0.05] dark:text-white">
+            <div className="hidden items-center gap-2 md:flex">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#2A2F36] bg-[#171A1F] py-1.5 pl-1.5 pr-3 text-sm text-[#F3F4F6]">
                 {user.avatarUrl ? (
-                  <img
-                    src={user.avatarUrl}
-                    alt=""
-                    referrerPolicy="no-referrer"
-                    className="h-6 w-6 rounded-full object-cover"
-                  />
+                  <img src={user.avatarUrl} alt="" referrerPolicy="no-referrer" className="h-7 w-7 rounded-full object-cover" />
                 ) : (
-                  <span
-                    className={`flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-extrabold text-white ${user.avatarColor}`}
-                  >
-                    {user.name
-                      .split(' ')
-                      .filter(Boolean)
-                      .slice(0, 2)
-                      .map((p) => p[0]?.toUpperCase() ?? '')
-                      .join('')}
+                  <span className={`flex h-7 w-7 items-center justify-center rounded-full text-[10px] font-bold text-white ${user.avatarColor}`}>
+                    {user.name.split(' ').filter(Boolean).slice(0, 2).map((p) => p[0]?.toUpperCase() ?? '').join('')}
                   </span>
                 )}
-                <span className="max-w-[90px] truncate">{user.name.split(' ')[0]}</span>
+                <span className="max-w-[100px] truncate font-medium">{user.name.split(' ')[0]}</span>
               </div>
               <button
                 type="button"
                 onClick={onSignOut}
-                className="tactile-btn inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-900/10 text-ink-500 hover:border-rose-300 hover:bg-rose-50 hover:text-rose-600 dark:border-white/10 dark:text-slate-300 dark:hover:border-rose-500/40 dark:hover:bg-rose-950/40"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#2A2F36] text-[#9CA3AF] transition hover:border-[#4B5563] hover:text-[#F3F4F6]"
                 aria-label="Sign out"
                 title="Sign out"
               >
@@ -263,9 +141,9 @@ export function Navbar({
 
           <button
             type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            className="tactile-btn inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-900/10 text-ink-700 hover:bg-slate-50 dark:border-white/10 dark:text-slate-200 dark:hover:bg-white/[0.08] xl:hidden"
-            aria-label="Toggle navigation menu"
+            onClick={() => setMobileOpen((v) => !v)}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#2A2F36] text-[#D1D5DB] transition hover:bg-white/[0.04] md:hidden"
+            aria-label="Toggle menu"
             aria-expanded={mobileOpen}
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -275,7 +153,7 @@ export function Navbar({
 
       <motion.div
         aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-gradient-to-r from-vault-blue via-cyan-400 to-violet-500"
+        className="absolute inset-x-0 bottom-0 h-px origin-left bg-gradient-to-r from-[#4B5563] via-[#D1D5DB] to-[#4B5563]"
         style={{ scaleX: progress }}
       />
 
@@ -286,99 +164,36 @@ export function Navbar({
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-slate-900/[0.06] bg-white dark:border-white/10 dark:bg-[#070c1c] xl:hidden"
+            className="overflow-hidden border-t border-[#2A2F36] bg-[#0F1115] md:hidden"
           >
-            <div className="flex max-h-[calc(100svh-72px)] flex-col gap-1 overflow-y-auto px-4 pb-6 pt-3">
-              <button
-                type="button"
-                onClick={() => scrollToSection('roadmaps')}
-                className={mobileItemClass(activeSection === 'roadmaps')}
-                aria-current={activeSection === 'roadmaps' ? 'page' : undefined}
-              >
-                Roadmaps
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileOpen(false);
-                  onOpenBooks();
-                }}
-                className={mobileItemClass(activeSection === 'books')}
-                aria-current={activeSection === 'books' ? 'page' : undefined}
-              >
-                Books &amp; PDFs
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  onQuickCategory('course-docs');
-                  scrollToSection('explorer');
-                }}
-                className={mobileItemClass(activeSection === 'explorer')}
-                aria-current={activeSection === 'explorer' ? 'page' : undefined}
-              >
-                Explore resources
+            <div className="flex flex-col gap-1 px-4 py-4">
+              {(['home', 'explorer', 'categories', 'collections'] as const).map((item) => (
+                <button
+                  key={item}
+                  type="button"
+                  onClick={() => go(item)}
+                  className="rounded-xl px-3 py-3 text-left text-[15px] font-medium capitalize text-[#D1D5DB] transition hover:bg-white/[0.04] hover:text-[#F3F4F6]"
+                >
+                  {item}
+                </button>
+              ))}
+              <div className="my-2 h-px bg-[#2A2F36]" />
+              <button type="button" onClick={() => { setMobileOpen(false); onOpenSaved(); }} className="rounded-xl px-3 py-3 text-left text-[15px] font-medium text-[#D1D5DB] hover:bg-white/[0.04]">
+                Saved ({savedCount})
               </button>
               {isAdmin && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileOpen(false);
-                    onOpenAdmin();
-                  }}
-                  className="min-h-[48px] rounded-xl px-3 py-3 text-left text-[15px] font-semibold text-[#2A2F36] hover:bg-[#F3F4F6] dark:text-[#D1D5DB] dark:hover:bg-white/[0.05]"
-                >
+                <button type="button" onClick={() => { setMobileOpen(false); onOpenAdmin(); }} className="rounded-xl px-3 py-3 text-left text-[15px] font-medium text-[#D1D5DB] hover:bg-white/[0.04]">
                   Admin
                 </button>
               )}
-
-              <div className="my-2 h-px bg-slate-200 dark:bg-white/10" />
-
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileOpen(false);
-                  onOpenSaved();
-                }}
-                className="min-h-[48px] rounded-xl px-3 py-3 text-left text-[15px] font-semibold text-ink-900 hover:bg-slate-50 dark:text-slate-100 dark:hover:bg-white/[0.05]"
-              >
-                Saved ({savedCount})
-              </button>
-
               {!user ? (
-                <div className="mt-2 grid grid-cols-2 gap-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setMobileOpen(false);
-                      onOpenAuth('signin');
-                    }}
-                    className="min-h-[48px] whitespace-nowrap rounded-full border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-ink-900 dark:border-white/15 dark:bg-white/[0.05] dark:text-white"
-                  >
-                    Log In
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setMobileOpen(false);
-                      onOpenAuth('signup');
-                    }}
-                    className="min-h-[48px] whitespace-nowrap rounded-full bg-[#0F1115] px-4 py-2.5 text-sm font-bold text-white shadow-none"
-                  >
-                    Sign Up
-                  </button>
+                <div className="mt-3 grid grid-cols-2 gap-2">
+                  <button type="button" onClick={() => { setMobileOpen(false); onOpenAuth('signin'); }} className="min-h-[46px] rounded-full border border-[#4B5563] px-4 text-sm font-semibold text-[#F3F4F6]">Log in</button>
+                  <button type="button" onClick={() => { setMobileOpen(false); onOpenAuth('signup'); }} className="min-h-[46px] rounded-full bg-[#F3F4F6] px-4 text-sm font-semibold text-[#0F1115]">Sign up</button>
                 </div>
               ) : (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileOpen(false);
-                    onSignOut();
-                  }}
-                  className="mt-2 inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-full border border-rose-200 bg-rose-50 px-4 py-2.5 text-sm font-semibold text-rose-700 dark:border-rose-500/30 dark:bg-rose-950/40 dark:text-rose-300"
-                >
-                  <LogOut className="h-4 w-4" />
-                  <span>Sign Out ({user.name.split(' ')[0]})</span>
+                <button type="button" onClick={() => { setMobileOpen(false); onSignOut(); }} className="mt-3 inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-[#4B5563] px-4 text-sm font-semibold text-[#F3F4F6]">
+                  <LogOut className="h-4 w-4" /> Sign out
                 </button>
               )}
             </div>
@@ -388,6 +203,3 @@ export function Navbar({
     </header>
   );
 }
-
-
-
