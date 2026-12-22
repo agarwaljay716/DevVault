@@ -117,7 +117,7 @@ export function HeroSection({
 
               <h1 className="text-balance font-display text-4xl font-bold leading-[1.04] tracking-[-0.035em] text-white sm:text-5xl xl:text-[3.7rem]">
                 Every developer resource.
-                <span className="mt-1 block text-[#0F1115] dark:text-[#F3F4F6]">One intelligent vault.</span>
+                <span className="mt-1 block text-white">One intelligent vault.</span>
               </h1>
 
               <p className="mt-5 max-w-xl text-sm font-medium leading-relaxed text-slate-300 sm:text-base">
