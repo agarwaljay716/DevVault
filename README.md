@@ -1,4 +1,4 @@
-# DEVVAULT
+﻿# DEVVAULT
 
 DEVVAULT is a developer resource hub for programming tools, GitHub repositories, courses, books, PDFs, tutorials, roadmaps, and practical learning material.
 
@@ -28,7 +28,7 @@ The application deliberately keeps the browser credential limited to the Supabas
 
 ## Architecture
 
-DEVVAULT is a client-rendered SPA. React owns the interface and local UI state; Supabase owns authentication, persistence, authorization, database search, and private file storage.
+DEVVAULT is a Next.js App Router application. React owns the interface and local UI state; Supabase owns authentication, persistence, authorization, database search, and private file storage.
 
 ```mermaid
 flowchart LR
@@ -58,7 +58,7 @@ sequenceDiagram
     participant Files as Storage policies
 
     User->>Browser: Open DEVVAULT
-    Browser->>App: Load index.html and Vite bundle
+    Browser->>App: Load Next.js app/document shell
     App->>Supabase: Read current session
     Supabase->>Auth: Validate/refresh session when needed
     Auth-->>Supabase: Session or anonymous state
@@ -132,16 +132,16 @@ flowchart TD
 
 ```text
 DEVVAULT/
-|-- index.html                         SPA shell, SEO, OG/Twitter metadata, JSON-LD
+|-- src/app/                           Next.js App Router routes, layout, metadata, API routes
 |-- package.json                       Scripts and dependency manifest
 |-- package-lock.json                  Reproducible npm dependency lockfile
-|-- vite.config.ts                     Vite + React build configuration
+|-- next.config.mjs                    Next.js configuration
 |-- vercel.json                        Production security headers
 |-- tailwind.config.js                 Tailwind theme and content scanning
 |-- postcss.config.js                  PostCSS/Tailwind processing
 |-- tsconfig.json                      Root TypeScript project references
 |-- tsconfig.app.json                  Application TypeScript configuration
-|-- tsconfig.node.json                 Vite/build tooling TypeScript configuration
+|-- tsconfig.json                      TypeScript configuration
 |-- .env.example                       Placeholder public environment variables
 |-- .gitignore                         Ignores env files, build output, and TS caches
 |-- SECURITY_AUDIT.md                  Initial security findings, fixes, and manual actions
@@ -167,7 +167,7 @@ DEVVAULT/
 |   |-- main.tsx                       React entry point
 |   |-- App.tsx                        Application state and feature orchestration
 |   |-- index.css                      Tailwind layers, themes, motion, and surfaces
-|   |-- vite-env.d.ts                  Vite client type declarations
+|   |-- app/                           App Router pages/layout/api routes
 |   |-- types/
 |   |   `-- devvault.ts                Shared domain types
 |   |-- data/
@@ -243,10 +243,10 @@ Required variables:
 
 | Variable | Exposure | Purpose |
 | --- | --- | --- |
-| `VITE_SUPABASE_URL` | Browser-visible | Supabase project URL; must use HTTPS in the client configuration. |
-| `VITE_SUPABASE_PUBLISHABLE_KEY` | Browser-visible | Supabase publishable/anon key, protected by RLS. |
+| `NEXT_PUBLIC_SUPABASE_URL` | Browser-visible | Supabase project URL; must use HTTPS in the client configuration. |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Browser-visible | Supabase publishable/anon key, protected by RLS. |
 
-Never add a Supabase service-role key, database password, private API key, or secret token to any `VITE_*` variable. The Google OAuth Client ID and Client Secret are configured only in the Supabase Dashboard, not in Vercel or frontend environment files. `.env.local` is ignored by Git. If a secret is ever committed, revoke/rotate it and remove it from Git history; deleting the latest file alone is not enough.
+Never add a Supabase service-role key, database password, private API key, or secret token to any `NEXT_PUBLIC_*` variable. The Google OAuth Client ID and Client Secret are configured only in the Supabase Dashboard, not in Vercel or frontend environment files. `.env.local` is ignored by Git. If a secret is ever committed, revoke/rotate it and remove it from Git history; deleting the latest file alone is not enough.
 
 For Google Sign-In setup, redirect URLs, Vercel Preview warnings, database backup, and rollback steps, see [`docs/GOOGLE_AUTH_SETUP.md`](docs/GOOGLE_AUTH_SETUP.md).
 
@@ -344,11 +344,11 @@ The report uses `PASS`, `FAIL`, `NEEDS MANUAL VERIFICATION`, and `NOT APPLICABLE
 
 ## Deployment
 
-DEVVAULT is deployable as a Vercel static SPA:
+DEVVAULT is deployable on Vercel as a Next.js application:
 
 1. Connect the GitHub repository to Vercel.
-2. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in the correct development/preview/production scopes.
-3. Deploy the branch containing the updated `index.html`, public assets, and `vercel.json`.
+2. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in the correct development/preview/production scopes.
+3. Deploy the branch containing the app, public assets, and `vercel.json`.
 4. Verify the deployed title, favicon, `/og-preview.png`, canonical URL, JSON-LD, and response headers.
 5. Refresh cached previews using LinkedIn Post Inspector and the relevant social-platform debugger after deployment.
 
@@ -356,7 +356,7 @@ Do not paste secrets into GitHub issues, pull requests, chat, or documentation.
 
 ## Contribution guidelines
 
-1. Keep feature changes aligned with the existing React/Vite architecture.
+1. Keep feature changes aligned with the existing Next.js App Router architecture.
 2. Add SQL migrations for database behavior changes; do not silently edit production data.
 3. Keep public RPC responses minimal.
 4. Never trust frontend role state for authorization.

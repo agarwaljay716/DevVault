@@ -1,20 +1,35 @@
-# DevVault upgrade progress
+﻿# DevVault progress
 
-## Audit
+## Current status (verified 2026-03-12)
 
-- Existing frontend/design preserved; no visible UI changes made.
-- `npm run build`: passed (React 18 deprecation warning only).
-- `npm test`: passed (14 tests).
-- No prior `PROGRESS.md`, plan, or TODO file was present.
+- Active architecture: **Next.js App Router** (`next.config.mjs`, `src/app/*`, `npm run build` uses `next build`).
+- Build: `npm run build` passes.
+- Tests: `npm test` passes (16/16 Node tests for OAuth/password/migration/query contracts).
+- Prod audit: `npm audit --omit=dev --audit-level=high` reports 0 vulnerabilities.
+- Deployment config: `vercel.json` sets `"framework": "nextjs"` and security headers.
 
-## Sections
+## Completed in this pass
 
-- A Data: DONE — phase-1 schema/seed foundation verified; added one-flag-per-user/resource uniqueness and conflict-safe repeatable resource seeding.
-- B Search: DONE — database RPC now supports full-text search, aliases, trigram typo tolerance, filters, relevance/stars/date sorting, pagination, and total counts.
-- C Accounts/progress: DONE — email/password, Google and GitHub OAuth, guest merge, unique bookmark/progress persistence, sequential stage enforcement, pacing utilities, and admin-surface/RLS protection are implemented.
-- D Features/admin: DONE — added authenticated feed, JSON/Markdown exports, user flags, admin resource CRUD/review queue, and RLS-backed team-resource access routes.
-- E Quality: DONE — added SSR resource/roadmap pages, one-hour public-resource caching, flag/auth cooldown limits, regression contracts, and Next.js/API setup documentation.
+- Graphite-inspired premium monochrome UI transformation (hero, navbar, feature/collections grid, 3D hero visual, mobile nav consistency) using palette `#0F1115 #2A2F36 #4B5563 #9CA3AF #D1D5DB #F3F4F6`.
+- Preserved existing Supabase auth, vault sync, admin/resource/book flows, routing, and API routes.
+- Fixed hero headline visibility ("One Vault." white).
+- Updated stale README/Google setup env references from Vite/`VITE_*` to Next.js/`NEXT_PUBLIC_*` where they conflicted with actual code.
+- Added `FINAL_COMPLETION_AUDIT.md`.
 
-## Next approval
+## Existing implemented capabilities (code-verified)
 
-All requested sections are implemented; review the final diff and apply the Supabase migration before deployment.
+- Resource explorer: search, category/language/level/sort/saved-only filters, pagination/show more, details modal, external links.
+- Books/PDFs: browse/filter/book details, read/download when source permits.
+- Personal vault: save/remove, guest local persistence, authenticated Supabase sync, recent views, JSON/Markdown export.
+- Roadmaps: stage completion/progress persistence and sequential completion guard.
+- Auth: email/password signup/signin/signout, password recovery/update, Google OAuth callback handling, GitHub OAuth handler present, guest-to-account sync.
+- Admin: gated admin UI + protected API routes; resource/book CRUD/publish flows; upload validation/path safety utilities present.
+- Security: no service-role key in frontend source; `.env.local` ignored; CSP/security headers configured; RLS/policies defined in Supabase SQL migrations.
+
+## Manual/external actions (not executed)
+
+- Apply/verify Supabase migrations and RLS/storage policies in the target Supabase project dashboard.
+- Verify Google/GitHub OAuth provider settings, redirect URLs, and production credentials in Supabase/Vercel.
+- Confirm Vercel env vars (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, server-only secrets only in server scope).
+- Perform authenticated end-to-end browser QA on deployed preview/production (real sign-in, admin role, uploads, mobile devices).
+- Review/resolve any unrelated remote changes before push if they appear.

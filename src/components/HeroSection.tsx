@@ -52,7 +52,7 @@ export function HeroSection({
 
           <h1 className="mt-6 max-w-3xl text-balance font-display text-4xl font-bold leading-[0.98] tracking-[-0.045em] text-[#F3F4F6] sm:text-5xl lg:text-6xl xl:text-[4.5rem]">
             Everything Developers Need.
-            <span className="mt-2 block text-[#D1D5DB]">One Vault.</span>
+            <span className="mt-2 block text-white">One Vault.</span>
           </h1>
 
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#9CA3AF] sm:text-lg">

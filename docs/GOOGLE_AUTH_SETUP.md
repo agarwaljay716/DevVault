@@ -1,4 +1,4 @@
-# Google Sign-In Setup (Supabase OIDC)
+﻿# Google Sign-In Setup (Supabase OIDC)
 
 DevVault uses Supabase Auth as the OpenID Connect broker for Google. The browser only
 talks to Supabase; Supabase validates OAuth state, uses PKCE, exchanges the Google code
@@ -139,7 +139,7 @@ PR. See the preview URL in Vercel or the PR checks, then add it in Supabase. Rem
 preview patterns if you stop using preview auth.
 
 **Database warning:** Vercel Preview deployments normally read the same
-`VITE_SUPABASE_URL` values as Production, which means preview sign-ins and preview data
+`NEXT_PUBLIC_SUPABASE_URL` values as Production, which means preview sign-ins and preview data
 writes hit the production Supabase database. Use test accounts only, or configure a
 separate Supabase project/branch for Preview in Vercel **Project Settings -> Environment
 Variables** before enabling preview auth. Never use previews for destructive tests
@@ -152,13 +152,13 @@ stay server-side in the Supabase Dashboard.
 
 | Variable | Production | Preview | Development | Exposure |
 | --- | --- | --- | --- | --- |
-| `VITE_SUPABASE_URL` | Yes | Yes, same project unless you use a separate preview project | Yes (`.env.local`) | Browser-visible |
-| `VITE_SUPABASE_PUBLISHABLE_KEY` | Yes | Yes, same project unless you use a separate preview project | Yes (`.env.local`) | Browser-visible |
+| `NEXT_PUBLIC_SUPABASE_URL` | Yes | Yes, same project unless you use a separate preview project | Yes (`.env.local`) | Browser-visible |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Yes | Yes, same project unless you use a separate preview project | Yes (`.env.local`) | Browser-visible |
 
 1. In Vercel: **Project -> Settings -> Environment Variables**, confirm both variables
    exist for **Production**, **Preview**, and **Development** as needed.
 2. Never add a Google Client Secret, Supabase service-role key, or database password to
-   any `VITE_*` variable or to `.env.example`.
+   any NEXT_PUBLIC_* variable or to `.env.example`.
 3. `.gitignore` already ignores `.env` and `.env.*` while keeping `.env.example`
    tracked. Confirm with `git check-ignore -v .env.local`.
 4. If you add or change Vercel environment variables, redeploy Production and any
