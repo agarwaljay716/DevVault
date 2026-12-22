@@ -106,11 +106,11 @@ export function HeroSection({
           transition={{ duration: 0.9, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
         >
           <motion.div
-            className="relative h-[340px] overflow-hidden rounded-[28px] border border-[#2A2F36] bg-[radial-gradient(circle_at_30%_20%,rgba(243,244,246,0.12),transparent_35%),radial-gradient(circle_at_70%_70%,rgba(156,163,175,0.12),transparent_40%),linear-gradient(180deg,#171A1F_0%,#0F1115_100%)] sm:h-[440px] lg:h-[580px]"
+            className="relative h-[340px] overflow-hidden rounded-[28px] border border-[#D5DAE0] bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.95),transparent_35%),radial-gradient(circle_at_70%_70%,rgba(156,163,175,0.24),transparent_40%),linear-gradient(180deg,#FAFBFC_0%,#E9EDF1_100%)] shadow-[0_25px_80px_-45px_rgba(17,21,27,.5)] dark:border-[#343B45] dark:bg-[radial-gradient(circle_at_30%_20%,rgba(243,244,246,0.12),transparent_35%),radial-gradient(circle_at_70%_70%,rgba(156,163,175,0.12),transparent_40%),linear-gradient(180deg,#171A1F_0%,#0F1115_100%)] sm:h-[440px] lg:h-[580px]"
             style={visualStyle}
           >
-            <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(209,213,219,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(209,213,219,0.05)_1px,transparent_1px)] bg-[size:72px_72px] [mask-image:radial-gradient(ellipse_70%_70%_at_50%_45%,black_30%,transparent_100%)]" />
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,transparent_35%,rgba(15,17,21,0.65)_100%)]" />
+            <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(17,21,27,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(17,21,27,0.06)_1px,transparent_1px)] bg-[size:72px_72px] [mask-image:radial-gradient(ellipse_70%_70%_at_50%_45%,black_30%,transparent_100%)] dark:bg-[linear-gradient(rgba(209,213,219,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(209,213,219,0.05)_1px,transparent_1px)]" />
+            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,transparent_35%,rgba(233,237,241,0.7)_100%)] dark:bg-[radial-gradient(circle_at_50%_50%,transparent_35%,rgba(15,17,21,0.65)_100%)]" />
             <div className="absolute inset-0">
               {canRender3D ? (
                 <Suspense fallback={<HeroFallback />}>
@@ -121,17 +121,17 @@ export function HeroSection({
               )}
             </div>
 
-            <div className="pointer-events-none absolute left-5 top-5 hidden rounded-full border border-[#4B5563]/70 bg-white/85 dark:bg-[#F3F4F6]/70 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#D1D5DB] backdrop-blur sm:inline-flex">
+            <div className="pointer-events-none absolute left-5 top-5 hidden rounded-full border border-[#BFC7D1] bg-white/80 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#555D67] backdrop-blur dark:border-[#4B5563]/70 dark:bg-[#F3F4F6]/10 dark:text-[#D1D5DB] sm:inline-flex">
               Live resource index
             </div>
             <div className="pointer-events-none absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
-              <div className="rounded-2xl border border-[#4B5563]/60 bg-[#0F1115] dark:bg-[#F3F4F6]/72 px-4 py-3 backdrop-blur-md">
-                <p className="text-xs font-semibold text-[#F3F4F6]">Curated for builders</p>
-                <p className="mt-1 text-[11px] text-[#9CA3AF]">Tools, repos, courses, books & roadmaps</p>
+              <div className="rounded-2xl border border-[#D5DAE0] bg-white/80 px-4 py-3 shadow-sm backdrop-blur-md dark:border-[#4B5563]/60 dark:bg-[#0F1115]/80">
+                <p className="text-xs font-semibold text-[#11151B] dark:text-[#F3F4F6]">Curated for builders</p>
+                <p className="mt-1 text-[11px] text-[#89919B]">Tools, repos, courses, books & roadmaps</p>
               </div>
-              <div className="hidden rounded-2xl border border-[#4B5563]/60 bg-[#0F1115] dark:bg-[#F3F4F6]/72 px-4 py-3 text-right backdrop-blur-md sm:block">
-                <p className="font-mono text-xs text-[#D1D5DB]">{totalResources}+ entries</p>
-                <p className="mt-1 text-[11px] text-[#9CA3AF]">continuously organized</p>
+              <div className="hidden rounded-2xl border border-[#D5DAE0] bg-white/80 px-4 py-3 text-right shadow-sm backdrop-blur-md dark:border-[#4B5563]/60 dark:bg-[#0F1115]/80 sm:block">
+                <p className="font-mono text-xs text-[#555D67] dark:text-[#D1D5DB]">{totalResources}+ entries</p>
+                <p className="mt-1 text-[11px] text-[#89919B]">continuously organized</p>
               </div>
             </div>
           </motion.div>
@@ -139,12 +139,12 @@ export function HeroSection({
       </div>
 
       <Reveal className="mx-auto mt-10 max-w-7xl" delay={0.1}>
-        <div className="flex flex-col gap-4 border-t border-[#2A2F36] pt-6 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-4 border-t border-[#D5DAE0] pt-6 dark:border-[#2A2F36] sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#9CA3AF]">Inside the vault</p>
-            <p className="mt-2 max-w-2xl text-sm text-[#9CA3AF]">A focused selection of developer resources, ready to explore.</p>
+            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#89919B]">Inside the vault</p>
+            <p className="mt-2 max-w-2xl text-sm text-[#555D67] dark:text-[#9CA3AF]">A focused selection of developer resources, ready to explore.</p>
           </div>
-          <button type="button" onClick={onExplore} className="inline-flex items-center gap-2 text-sm font-semibold text-[#F3F4F6] transition hover:text-white">
+          <button type="button" onClick={onExplore} className="inline-flex items-center gap-2 text-sm font-semibold text-[#202831] transition hover:text-[#11151B] dark:text-[#F3F4F6] dark:hover:text-white">
             Browse all resources <ArrowRight className="h-4 w-4" />
           </button>
         </div>
@@ -154,17 +154,17 @@ export function HeroSection({
               key={item.id}
               type="button"
               onClick={onExplore}
-              className="group rounded-2xl border border-[#2A2F36] bg-[#171A1F]/70 p-4 text-left transition hover:border-[#4B5563] hover:bg-[#1D2128]"
+              className="group rounded-2xl border border-[#D5DAE0] bg-white/70 p-4 text-left transition hover:border-[#89919B] hover:bg-white dark:border-[#2A2F36] dark:bg-[#171A1F]/70 dark:hover:border-[#4B5563] dark:hover:bg-[#1D2128]"
             >
               <div className="flex items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#4B5563] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#D1D5DB]">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D5DAE0] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#555D67] dark:border-[#4B5563] dark:text-[#D1D5DB]">
                   <Compass className="h-3 w-3" />
                   {item.category.replace('-', ' ')}
                 </span>
-                <Search className="h-3.5 w-3.5 text-[#9CA3AF] transition group-hover:text-[#F3F4F6]" />
+                <Search className="h-3.5 w-3.5 text-[#89919B] transition group-hover:text-[#11151B] dark:group-hover:text-[#F3F4F6]" />
               </div>
-              <p className="mt-4 line-clamp-2 text-sm font-semibold leading-snug text-[#F3F4F6]">{item.title}</p>
-              <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#9CA3AF]">{item.subtitle}</p>
+              <p className="mt-4 line-clamp-2 text-sm font-semibold leading-snug text-[#11151B] dark:text-[#F3F4F6]">{item.title}</p>
+              <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#89919B]">{item.subtitle}</p>
             </button>
           ))}
         </div>

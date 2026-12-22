@@ -31,7 +31,7 @@ export function MobileNav({ active, savedCount, onHome, onExplore, onBooks, onRo
 
   return (
     <nav
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-[#D1D5DB] dark:border-[#2A2F36] bg-[#0F1115] dark:bg-[#F3F4F6]/96 pb-[max(env(safe-area-inset-bottom),0.5rem)] pt-2 backdrop-blur-xl md:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-[#D5DAE0] bg-[#FAFBFC]/95 pb-[max(env(safe-area-inset-bottom),0.5rem)] pt-2 backdrop-blur-xl dark:border-[#2A2F36] dark:bg-[#0F1115]/95 md:hidden"
       aria-label="Mobile navigation"
     >
       <div className="mx-auto grid max-w-lg grid-cols-5 gap-1 px-2">

@@ -68,7 +68,11 @@ export function Navbar({
             <ThemeIcon className="h-4 w-4" />
             <span className="hidden sm:inline">{themeLabel}</span>
           </button>
-          <button type="button" onClick={onOpenSearch} className={iconBtn} aria-label="Search resources">
+          <button type="button" onClick={onOpenSearch} className="hidden h-10 w-[210px] items-center gap-2 rounded-xl border border-[#D5DAE0] bg-white/75 px-3.5 text-left text-sm text-[#89919B] transition hover:border-[#89919B] hover:bg-white dark:border-[#343B45] dark:bg-[#20252D] dark:hover:border-[#4F5865] sm:flex" aria-label="Search resources">
+            <Search className="h-4 w-4 shrink-0 text-[#555D67] dark:text-[#B3BAC4]" />
+            <span>Search resources...</span>
+          </button>
+          <button type="button" onClick={onOpenSearch} className={iconBtn + ' sm:hidden'} aria-label="Search resources">
             <Search className="h-4 w-4" />
           </button>
           <button type="button" onClick={onOpenSaved} className="hidden h-10 items-center gap-2 rounded-full border border-[#D1D5DB] bg-white px-3.5 text-sm font-medium text-[#4B5563] transition hover:border-[#9CA3AF] hover:bg-[#F3F4F6] hover:text-[#0F1115] dark:border-[#2A2F36] dark:bg-transparent dark:text-[#D1D5DB] dark:hover:border-[#4B5563] dark:hover:bg-white/[0.04] dark:hover:text-[#F3F4F6] sm:inline-flex" aria-label={`Saved resources: ${savedCount}`}>
