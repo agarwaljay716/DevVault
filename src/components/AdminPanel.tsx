@@ -12,10 +12,13 @@ type ResourceRecord = {
   subtitle: string;
   description: string;
   category: ResourceCategory;
+  type: 'REPO' | 'BOOK' | 'ROADMAP' | 'TOOL' | 'DOC';
   language: string;
   languages: string[];
   level: LevelFilter;
+  difficulty: 'BEGINNER' | 'INTERMEDIATE' | 'ADVANCED' | null;
   format: string;
+  format_label: string;
   url: string | null;
   storage_path: string | null;
   badge: string;
@@ -25,6 +28,23 @@ type ResourceRecord = {
   featured: boolean;
   status: 'draft' | 'published' | 'archived';
 };
+
+function inferResourceType(category: ResourceCategory) {
+  if (category === 'roadmap') return 'ROADMAP';
+  if (category === 'github-repo') return 'REPO';
+  if (category === 'dev-tool') return 'TOOL';
+  return 'DOC';
+}
+
+function inferResourceFormat(label: string, type: ResourceRecord['type'], file: File | null) {
+  const value = label.toLowerCase();
+  if (type === 'BOOK' || file?.type === 'application/pdf' || value.includes('pdf')) return 'PDF';
+  if (value.includes('youtube') || value.includes('video')) return 'VIDEO';
+  if (['interactive', 'playground', 'practice', 'visualizer', 'web editor', 'visual', ' lab', 'sandbox'].some((word) => value.includes(word))) {
+    return 'INTERACTIVE';
+  }
+  return 'WEB';
+}
 
 const CATEGORIES: ResourceCategory[] = [
   'roadmap', 'course-docs', 'handbook', 'github-repo', 'dev-tool', 'dsa',
@@ -72,10 +92,16 @@ export function AdminPanel({ onClose, onChanged }: AdminPanelProps) {
     setLoading(true);
     const { data, error: queryError } = await supabase
       .from('resources')
-      .select('id,slug,title,subtitle,description,category,language,languages,level,format,url,storage_path,badge,metric,tags,highlights,featured,status')
+      .select('id,slug,title,subtitle,description,category,type,language,languages,level,difficulty,format,format_label,url,storage_path,badge,metric,tags,highlights,is_featured,status')
       .order('updated_at', { ascending: false });
     if (queryError) setError(queryError.message);
-    else setResources(data as ResourceRecord[]);
+    else {
+      setResources((data ?? []).map((row) => ({
+        ...row,
+        format: row.format_label,
+        featured: row.is_featured,
+      })) as ResourceRecord[]);
+    }
     setLoading(false);
   };
 
@@ -176,6 +202,9 @@ export function AdminPanel({ onClose, onChanged }: AdminPanelProps) {
         uploadedPath = nextPath;
       }
 
+      const existingType = resources.find((resource) => resource.id === form.id)?.type;
+      const resourceType = existingType === 'BOOK' ? 'BOOK' : inferResourceType(form.category);
+      const formatLabel = file ? 'Uploaded Resource' : form.format.trim();
       const payload = {
         id: resourceId,
         slug: resourceId.toLowerCase().replace(/[^a-z0-9-]/g, '-'),
@@ -183,17 +212,20 @@ export function AdminPanel({ onClose, onChanged }: AdminPanelProps) {
          subtitle,
          description,
         category: form.category,
+        type: resourceType,
         language: form.language,
         languages: form.language === 'Multi-Language' ? [...LANGUAGE_OPTIONS] : [form.language],
         level: form.level,
-        format: file ? 'Uploaded Resource' : form.format.trim(),
+        difficulty: form.level === 'All Levels' ? null : form.level.toUpperCase(),
+        format: inferResourceFormat(formatLabel, resourceType, file),
+        format_label: formatLabel,
          url: file || nextPath ? null : externalUrl || null,
-        storage_path: nextPath,
+         storage_path: nextPath,
          badge: normalizeText(form.badge, 40) || 'RESOURCE',
          metric: normalizeText(form.metric, 120) || 'Curated resource',
          tags: form.tags.split(',').map((tag) => normalizeText(tag, 60)).filter(Boolean).slice(0, 30),
          highlights: form.highlights.split(',').map((item) => normalizeText(item, 180)).filter(Boolean).slice(0, 20),
-        featured: form.featured,
+        is_featured: form.featured,
         status: form.status,
         created_by: (await supabase.auth.getUser()).data.user?.id,
         updated_at: new Date().toISOString(),

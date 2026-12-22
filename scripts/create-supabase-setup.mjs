@@ -9,11 +9,11 @@ const migrationFiles = fs
 const migrations = migrationFiles
   .map((file) => `-- ${file}\n${fs.readFileSync(new URL(`migrations/${file}`, root), 'utf8').trimEnd()}`)
   .join('\n\n');
-const seed = fs.readFileSync(new URL('seed.sql', root), 'utf8');
+const resourceSeed = fs.readFileSync(new URL('seed.sql', root), 'utf8');
 const booksSeed = fs.readFileSync(new URL('books_seed.sql', root), 'utf8');
+const roadmapSeed = fs.readFileSync(new URL('roadmaps_seed.sql', root), 'utf8');
 fs.writeFileSync(
   new URL('setup.sql', root),
-  `${migrations}\n\n-- Books & PDFs seed\n${booksSeed}\n-- Curated catalog seed\n${seed}`
+  `${migrations}\n\n-- Unified resource catalog seed\n${resourceSeed}\n-- Book details seed\n${booksSeed}\n-- Roadmap seed\n${roadmapSeed}`
 );
-console.log('Prepared supabase/setup.sql (all migrations, RLS, storage, and catalog seeds).');
-
+console.log('Prepared supabase/setup.sql (all migrations, RLS, storage, catalog, book, and roadmap seeds).');

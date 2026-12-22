@@ -8,18 +8,66 @@ interface ResourceRow {
   subtitle: string;
   description: string;
   category: DevResource['category'];
+  type: 'REPO' | 'BOOK' | 'ROADMAP' | 'TOOL' | 'DOC';
   language: DevResource['language'];
   languages: DevResource['languages'];
   level: DevResource['level'];
-  format: string;
+  difficulty: 'BEGINNER' | 'INTERMEDIATE' | 'ADVANCED' | null;
+  format: 'PDF' | 'WEB' | 'INTERACTIVE' | 'VIDEO';
+  format_label: string;
   url: string | null;
   storage_path: string | null;
   badge: string;
   metric: string;
   tags: string[];
   highlights: string[];
-  featured: boolean;
+  author: string | null;
+  stars: number | null;
+  last_updated: string | null;
+  is_featured: boolean;
   status: 'draft' | 'published' | 'archived';
+  total_count?: number;
+}
+
+export interface ResourceSearchOptions {
+  query?: string;
+  type?: 'REPO' | 'BOOK' | 'ROADMAP' | 'TOOL' | 'DOC';
+  difficulty?: 'BEGINNER' | 'INTERMEDIATE' | 'ADVANCED';
+  format?: 'PDF' | 'WEB' | 'INTERACTIVE' | 'VIDEO';
+  tags?: string[];
+  sort?: 'relevance' | 'stars' | 'lastUpdated';
+  page?: number;
+  pageSize?: number;
+}
+
+export interface ResourceSearchResult {
+  resources: DevResource[];
+  totalCount: number;
+}
+
+const DIFFICULTY_LABELS: Record<NonNullable<ResourceRow['difficulty']>, DevResource['level']> = {
+  BEGINNER: 'Beginner',
+  INTERMEDIATE: 'Intermediate',
+  ADVANCED: 'Advanced',
+};
+
+interface ProgressRow {
+  stage_id: string;
+  is_completed: boolean;
+  completed_at: string;
+}
+
+async function resolveResourceAliases(ids: string[]): Promise<Map<string, string>> {
+  if (!supabase || ids.length === 0) return new Map();
+  const { data, error } = await supabase
+    .from('resource_aliases')
+    .select('alias_id, resource_id')
+    .in('alias_id', [...new Set(ids)]);
+  if (error) {
+    if (error.code === '42P01') return new Map();
+    throw error;
+  }
+  return new Map((data ?? []).map((row) => [row.alias_id as string, row.resource_id as string]));
 };
 
 interface BookRow {
@@ -99,26 +147,37 @@ export async function getRemoteVault(userId: string): Promise<UserVaultData> {
   if (!supabase) return { savedIds: [], completedStages: [], activityLog: {} };
   const [saved, progress] = await Promise.all([
     supabase.from('saved_resources').select('resource_id').eq('user_id', userId),
-    supabase.from('roadmap_progress').select('stage_id, completed_at').eq('user_id', userId),
+    supabase.from('roadmap_progress').select('stage_id, is_completed, completed_at').eq('user_id', userId),
   ]);
   if (saved.error) throw saved.error;
   if (progress.error) throw progress.error;
+  const completed = (progress.data as ProgressRow[]).filter((item) => item.is_completed);
   const activityLog: Record<string, number> = {};
-  for (const item of progress.data) {
+  for (const item of completed) {
     const date = new Date(item.completed_at).toISOString().slice(0, 10);
     activityLog[date] = (activityLog[date] ?? 0) + 1;
   }
   return {
     savedIds: saved.data.map((item) => item.resource_id),
-    completedStages: progress.data.map((item) => item.stage_id),
+    completedStages: completed.map((item) => item.stage_id),
     activityLog,
   };
 }
 
 export async function syncRemoteVault(userId: string, data: UserVaultData): Promise<UserVaultData> {
   if (!supabase) throw new Error('Supabase is not configured.');
-  const savedRows = [...new Set(data.savedIds)].map((resource_id) => ({ user_id: userId, resource_id }));
-  const progressRows = [...new Set(data.completedStages)].map((stage_id) => ({ user_id: userId, stage_id }));
+  const savedIds = [...new Set(data.savedIds)];
+  const aliases = await resolveResourceAliases(savedIds);
+  const canonicalSavedIds = [...new Set(savedIds.map((id) => aliases.get(id) ?? id))];
+  const savedRows = canonicalSavedIds.map((resource_id) => ({ user_id: userId, resource_id }));
+  const now = new Date().toISOString();
+  const progressRows = [...new Set(data.completedStages)].map((stage_id) => ({
+    user_id: userId,
+    stage_id,
+    is_completed: true,
+    completed_at: now,
+    updated_at: now,
+  }));
   if (savedRows.length) {
     const { error } = await supabase.from('saved_resources').upsert(savedRows, {
       onConflict: 'user_id,resource_id',
@@ -129,7 +188,7 @@ export async function syncRemoteVault(userId: string, data: UserVaultData): Prom
   if (progressRows.length) {
     const { error } = await supabase.from('roadmap_progress').upsert(progressRows, {
       onConflict: 'user_id,stage_id',
-      ignoreDuplicates: true,
+      ignoreDuplicates: false,
     });
     if (error) throw error;
   }
@@ -138,9 +197,11 @@ export async function syncRemoteVault(userId: string, data: UserVaultData): Prom
 
 export async function setRemoteSaved(userId: string, resourceId: string, saved: boolean) {
   if (!supabase) throw new Error('Supabase is not configured.');
+  const aliases = await resolveResourceAliases([resourceId]);
+  const canonicalId = aliases.get(resourceId) ?? resourceId;
   if (saved) {
     const { error } = await supabase.from('saved_resources').upsert(
-      { user_id: userId, resource_id: resourceId },
+      { user_id: userId, resource_id: canonicalId },
       { onConflict: 'user_id,resource_id', ignoreDuplicates: true }
     );
     if (error) throw error;
@@ -149,27 +210,18 @@ export async function setRemoteSaved(userId: string, resourceId: string, saved: 
       .from('saved_resources')
       .delete()
       .eq('user_id', userId)
-      .eq('resource_id', resourceId);
+      .eq('resource_id', canonicalId);
     if (error) throw error;
   }
 }
 
-export async function setRemoteStage(userId: string, stageId: string, completed: boolean) {
+export async function setRemoteStage(stageId: string, completed: boolean) {
   if (!supabase) throw new Error('Supabase is not configured.');
-  if (completed) {
-    const { error } = await supabase.from('roadmap_progress').upsert(
-      { user_id: userId, stage_id: stageId },
-      { onConflict: 'user_id,stage_id', ignoreDuplicates: true }
-    );
-    if (error) throw error;
-  } else {
-    const { error } = await supabase
-      .from('roadmap_progress')
-      .delete()
-      .eq('user_id', userId)
-      .eq('stage_id', stageId);
-    if (error) throw error;
-  }
+  const { error } = await supabase.rpc('set_roadmap_stage_progress', {
+    target_stage_id: stageId,
+    completed,
+  });
+  if (error) throw error;
 }
 
 export async function clearRemoteSaved(userId: string) {
@@ -178,13 +230,22 @@ export async function clearRemoteSaved(userId: string) {
   if (error) throw error;
 }
 
-export async function fetchPublishedResources(searchText = ''): Promise<DevResource[]> {
-  if (!supabase) return [];
+export async function fetchPublishedResources(options: ResourceSearchOptions | string = {}): Promise<ResourceSearchResult> {
+  if (!supabase) return { resources: [], totalCount: 0 };
+  const normalized = typeof options === 'string' ? { query: options } : options;
   const { data, error } = await supabase.rpc('search_published_resources', {
-    search_text: searchText.trim() || null,
+    search_text: normalized.query?.trim() || null,
+    type_filter: normalized.type ?? null,
+    difficulty_filter: normalized.difficulty ?? null,
+    format_filter: normalized.format ?? null,
+    tag_filters: normalized.tags ?? [],
+    sort_by: normalized.sort ?? 'relevance',
+    page_number: Math.max(1, normalized.page ?? 1),
+    page_size: Math.min(100, Math.max(1, normalized.pageSize ?? 100)),
   });
   if (error) throw error;
-  return Promise.all((data as ResourceRow[]).map(async (row) => {
+  const rows = data as ResourceRow[];
+  const resources = await Promise.all(rows.map(async (row) => {
     let url = row.url ?? '';
     if (row.storage_path) {
       const { data: signed, error: signedError } = await supabase!.storage
@@ -201,18 +262,22 @@ export async function fetchPublishedResources(searchText = ''): Promise<DevResou
       category: row.category,
       language: row.language,
       languages: row.languages ?? [],
-      level: row.level,
-      format: row.format,
+      level: row.difficulty ? DIFFICULTY_LABELS[row.difficulty] : row.level,
+      format: row.format_label || row.format,
       url,
       badge: row.badge,
       metric: row.metric,
       tags: row.tags ?? [],
       highlights: row.highlights ?? [],
-      featured: row.featured,
+      featured: row.is_featured,
+      author: row.author ?? undefined,
+      stars: row.stars ?? undefined,
+      lastUpdated: row.last_updated ?? undefined,
       accentBg: 'bg-vault-soft',
       accentText: 'text-vault-blue',
     } satisfies DevResource;
   }));
+  return { resources, totalCount: rows[0]?.total_count ?? resources.length };
 }
 
 export async function fetchPublishedBooks(searchText = ''): Promise<DevResource[]> {

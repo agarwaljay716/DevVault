@@ -84,6 +84,8 @@ export interface DevResource {
   accentBg: string;
   accentText: string;
   author?: string;
+  stars?: number;
+  lastUpdated?: string;
   publisher?: string;
   license?: string;
   fileSize?: string;

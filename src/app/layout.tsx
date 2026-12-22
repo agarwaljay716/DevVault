@@ -1,0 +1,88 @@
+import type { Metadata, Viewport } from 'next';
+import { headers } from 'next/headers';
+import type { ReactNode } from 'react';
+import '../index.css';
+
+const siteUrl = 'https://dev-vault-black-five.vercel.app/';
+const title = 'DEVVAULT — Everything Developers Need. One Vault.';
+const description =
+  'DEVVAULT is your developer resource hub. Discover programming tools, GitHub repositories, courses, books, PDFs, tutorials, and essential resources to accelerate your development journey.';
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  title,
+  description,
+  applicationName: 'DEVVAULT',
+  robots: { index: true, follow: true, 'max-image-preview': 'large' },
+  alternates: { canonical: siteUrl },
+  openGraph: {
+    type: 'website',
+    siteName: 'DEVVAULT',
+    title,
+    description,
+    url: siteUrl,
+    images: [
+      {
+        url: '/og-preview.png',
+        width: 1200,
+        height: 630,
+        alt: title,
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title,
+    description:
+      'Your developer resource hub for tools, repositories, courses, books, PDFs, tutorials, and essential learning resources.',
+    images: [{ url: '/og-preview.png', alt: title }],
+  },
+  icons: {
+    icon: [
+      { url: '/favicon.ico', type: 'image/x-icon' },
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+    ],
+    apple: '/apple-touch-icon.png',
+  },
+};
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: '#0b1124',
+};
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'DEVVAULT',
+  url: siteUrl,
+  description,
+  inLanguage: 'en',
+};
+
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const nonce = (await headers()).get('x-nonce') ?? undefined;
+
+  return (
+    <html lang="en" className="scroll-smooth">
+      <head>
+        <link rel="alternate icon" href="/favicon.svg" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+          rel="stylesheet"
+        />
+        <script
+          nonce={nonce}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      </head>
+      <body className="bg-white text-ink-900 antialiased selection:bg-vault-blue/15 selection:text-vault-blue dark:bg-slate-950 dark:text-slate-100">
+        {children}
+      </body>
+    </html>
+  );
+}

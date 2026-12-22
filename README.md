@@ -8,7 +8,7 @@ DEVVAULT is a developer resource hub for programming tools, GitHub repositories,
 
 ## Product overview
 
-DEVVAULT is a Vite-powered React single-page application backed by Supabase. Visitors can browse the public catalog without signing in. Authenticated users can save resources and track roadmap progress. Administrators can manage the catalog through the protected admin panel, subject to Supabase Row Level Security (RLS) and Storage policies.
+DEVVAULT is a Next.js App Router application backed by Supabase. Visitors can browse the public catalog without signing in. Authenticated users can save resources and track roadmap progress. Administrators can manage the catalog through protected API routes and the admin panel, subject to Supabase Row Level Security (RLS) and Storage policies.
 
 The application deliberately keeps the browser credential limited to the Supabase publishable key. No service-role key belongs in the frontend, `.env.local`, Vercel client variables, or Git history.
 
@@ -268,37 +268,39 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Open the URL printed by Vite, normally `http://localhost:5173`.
+Open the URL printed by Next.js, normally `http://localhost:3000`.
 
 ### Supabase setup
 
 For a fresh project:
 
-1. Review `supabase/setup.sql`.
+1. Review `supabase/setup.sql` (or apply the migrations in filename order).
 2. Run it in the Supabase SQL Editor.
 3. Configure the Supabase Auth Site URL and redirect URLs.
 4. Confirm email authentication is enabled.
 5. Add only intended, confirmed administrator email addresses to the private allowlist.
 
-For an existing project, apply migrations in filename order. The latest migrations are:
+For an existing project, apply migrations in filename order. The latest migration is:
 
 ```text
 supabase/migrations/202612200001_security_hardening.sql
 supabase/migrations/202612220001_google_oauth_profiles.sql
 supabase/migrations/202612220002_google_auto_link.sql
+supabase/migrations/202612230001_phase1_data_model.sql
 supabase/fixes/202612220001_fix_freertos_link.sql
 ```
 
 The security hardening migration protects ownership/audit fields and narrows public search RPC result fields. The Google migrations add profile fields, verified same-email auto-linking, unconfirmed-password revocation, and mismatch rejection. The optional fix file updates the expired FreeRTOS catalog link in an existing live database. Review and apply them manually after backing up the database; this repository does not automatically modify production data or database settings. See [`docs/GOOGLE_AUTH_SETUP.md`](docs/GOOGLE_AUTH_SETUP.md) for the Google Cloud Console, Supabase, Vercel Preview, and rollback instructions.
 
+The Next.js API routes expose `/api/feed`, `/api/export?format=json|markdown`, `/api/flags`, `/api/admin/resources`, `/api/admin/flags`, `/api/teams/resources`, and the public `/api/resources` list. Authenticated routes require a Supabase bearer session; admin routes additionally check the database administrator role. Public resource lists and detail pages use a one-hour cache. Run `node scripts/generate-resource-seed.mjs`, `node scripts/generate-roadmap-seed.mjs`, and `node scripts/create-supabase-setup.mjs` after changing curated catalog data.
+
 ### Available commands
 
 | Command | Purpose |
 | --- | --- |
-| `npm run dev` | Start the Vite development server. |
+| `npm run dev` | Start the Next.js development server. |
 | `npm run build` | Run TypeScript project builds and create the production bundle. |
 | `npm test` | Run OAuth, password-validation, and migration guard tests with Node's built-in test runner. |
-| `npm run preview` | Serve the production bundle locally. |
 | `npm audit --omit=dev --audit-level=high` | Check production dependency advisories. |
 | `powershell -ExecutionPolicy Bypass -File .\\scripts\\generate-brand-assets.ps1` | Regenerate deterministic brand PNG/ICO files. |
 

@@ -1,13 +1,15 @@
 import { createClient } from '@supabase/supabase-js';
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-const supabasePublishableKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
-const hasHttpsUrl = typeof supabaseUrl === 'string' && supabaseUrl.startsWith('https://');
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const supabasePublishableKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+const configuredUrl =
+  typeof supabaseUrl === 'string' && supabaseUrl.startsWith('https://') ? supabaseUrl : undefined;
 
-export const isSupabaseConfigured = Boolean(hasHttpsUrl && supabasePublishableKey);
+export const isSupabaseConfigured = Boolean(configuredUrl && supabasePublishableKey);
 
-export const supabase = isSupabaseConfigured
-  ? createClient(supabaseUrl, supabasePublishableKey, {
+export const supabase =
+  configuredUrl && supabasePublishableKey
+    ? createClient(configuredUrl, supabasePublishableKey, {
       auth: {
         flowType: 'pkce',
         persistSession: true,

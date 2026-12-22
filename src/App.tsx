@@ -56,6 +56,7 @@ import {
 } from './utils/storage';
 import { enforceLoginCooldown } from './utils/security';
 import { isValidNewPassword, MIN_PASSWORD_LENGTH } from './utils/password';
+import { canCompleteStage, mergeVaultData } from './utils/vault';
 import {
   clearOAuthCallbackParams,
   clearOAuthIntent,
@@ -148,15 +149,16 @@ export function App() {
         const oauthIntent = getOAuthIntent();
         const pendingOAuthVault =
           oauthIntent === 'signin' || oauthIntent === 'signup' ? loadPendingOAuthVault() : null;
-        if (pendingOAuthVault) {
+        if (oauthIntent && (pendingOAuthVault || loadVaultData())) {
           try {
-            remoteVault = await syncRemoteVault(session.user.id, {
-              ...loadedVault,
-              savedIds: [...new Set([...loadedVault.savedIds, ...pendingOAuthVault.savedIds])],
-              completedStages: [
-                ...new Set([...loadedVault.completedStages, ...pendingOAuthVault.completedStages]),
-              ],
-            });
+            remoteVault = await syncRemoteVault(
+              session.user.id,
+              mergeVaultData(loadedVault, loadVaultData(), pendingOAuthVault ?? {
+                savedIds: [],
+                completedStages: [],
+                activityLog: {},
+              })
+            );
             clearPendingOAuthVault();
           } catch (syncError) {
             const id = `toast_${Date.now()}`;
@@ -201,7 +203,7 @@ export function App() {
     setRemoteCatalogPending(true);
     const timer = window.setTimeout(() => {
       void fetchPublishedResources(searchQuery)
-        .then((resources) => {
+        .then(({ resources }) => {
           if (!active) return;
           setRemoteResources(resources);
           setRemoteCatalogLoaded(true);
@@ -437,6 +439,10 @@ export function App() {
 
   const handleToggleStage = (stageId: string) => {
     const alreadyDone = vaultData.completedStages.includes(stageId);
+    if (!alreadyDone && !canCompleteStage(vaultData.completedStages, stageId)) {
+      addToast('Complete the previous stage first', 'Roadmaps are designed to be followed in sequence.', 'warning');
+      return;
+    }
 
     setVaultData((prev) => ({
       ...prev,
@@ -446,7 +452,7 @@ export function App() {
     }));
 
     if (currentUser) {
-      void setRemoteStage(currentUser.id, stageId, !alreadyDone).catch((error: unknown) => {
+      void setRemoteStage(stageId, !alreadyDone).catch((error: unknown) => {
         setVaultData((previous) => ({
           ...previous,
           completedStages: alreadyDone
@@ -486,15 +492,15 @@ export function App() {
         getRemoteVault(data.session.user.id),
         checkAdminAccess(),
       ]);
-      const pendingGuestData = loadPendingVaultSync(email);
+      const pendingGuestData = mergeVaultData(loadVaultData(), loadPendingVaultSync(email) ?? {
+        savedIds: [],
+        completedStages: [],
+        activityLog: {},
+      });
       let remoteVault = loadedVault;
-      if (pendingGuestData) {
+      if (pendingGuestData.savedIds.length || pendingGuestData.completedStages.length) {
         try {
-          remoteVault = await syncRemoteVault(user.id, {
-            ...loadedVault,
-            savedIds: [...new Set([...loadedVault.savedIds, ...pendingGuestData.savedIds])],
-            completedStages: [...new Set([...loadedVault.completedStages, ...pendingGuestData.completedStages])],
-          });
+          remoteVault = await syncRemoteVault(user.id, mergeVaultData(loadedVault, pendingGuestData));
           clearPendingVaultSync(email);
         } catch (syncError) {
           addToast('Some guest data is still pending sync', syncError instanceof Error ? syncError.message : 'Please retry after signing in.', 'warning');
@@ -512,6 +518,18 @@ export function App() {
   };
 
   const handleGoogleAuth = async (mode: 'signin' | 'signup', syncGuest: boolean) => {
+    return handleOAuthAuth('google', mode, syncGuest);
+  };
+
+  const handleGitHubAuth = async (mode: 'signin' | 'signup', syncGuest: boolean) => {
+    return handleOAuthAuth('github', mode, syncGuest);
+  };
+
+  const handleOAuthAuth = async (
+    provider: 'google' | 'github',
+    mode: 'signin' | 'signup',
+    syncGuest: boolean
+  ) => {
     if (!supabase || !isSupabaseConfigured) {
       return {
         ok: false as const,
@@ -526,10 +544,10 @@ export function App() {
     if (mode === 'signup' && syncGuest) savePendingOAuthVault(vaultData);
     else clearPendingOAuthVault();
     const { error } = await supabase.auth.signInWithOAuth({
-      provider: 'google',
+      provider,
       options: {
         redirectTo: window.location.origin,
-        queryParams: { prompt: 'select_account' },
+        ...(provider === 'google' ? { queryParams: { prompt: 'select_account' } } : {}),
       },
     });
     if (error) {
@@ -553,6 +571,8 @@ export function App() {
     if (!isValidNewPassword(params.password)) {
       return { ok: false as const, error: `Use at least ${MIN_PASSWORD_LENGTH} characters for your password.` };
     }
+    const cooldown = enforceLoginCooldown();
+    if (cooldown) return { ok: false as const, error: `Please wait ${cooldown} seconds before trying again.` };
     const normalizedEmail = params.email.trim().toLowerCase();
     if (params.syncGuest) savePendingVaultSync(normalizedEmail, vaultData);
     else clearPendingVaultSync(normalizedEmail);
@@ -574,11 +594,7 @@ export function App() {
         getRemoteVault(data.session.user.id),
       ]);
       const remoteVault = params.syncGuest
-        ? await syncRemoteVault(user.id, {
-            ...loadedVault,
-            savedIds: [...new Set([...loadedVault.savedIds, ...vaultData.savedIds])],
-            completedStages: [...new Set([...loadedVault.completedStages, ...vaultData.completedStages])],
-          })
+        ? await syncRemoteVault(user.id, mergeVaultData(loadedVault, vaultData))
         : loadedVault;
       clearPendingVaultSync(normalizedEmail);
       if (params.syncGuest) clearPendingVaultSync(normalizedEmail);
@@ -746,6 +762,7 @@ export function App() {
         onSignIn={handleSignIn}
         onSignUp={handleSignUp}
         onGoogleAuth={handleGoogleAuth}
+        onGitHubAuth={handleGitHubAuth}
         onForgotPassword={(email) => {
           setPasswordRecoveryEmail(email);
           setAuthModalState((previous) => ({ ...previous, isOpen: false }));

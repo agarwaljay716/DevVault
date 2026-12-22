@@ -1,5 +1,5 @@
 import { FormEvent, useEffect, useState } from 'react';
-import { Check, Eye, EyeOff, Lock, Mail, User, X } from 'lucide-react';
+import { Check, Eye, EyeOff, Github, Lock, Mail, User, X } from 'lucide-react';
 import { GoogleIcon } from './GoogleIcon';
 import { isValidNewPassword, MIN_PASSWORD_LENGTH } from '../utils/password';
 
@@ -17,6 +17,10 @@ interface AuthModalProps {
     syncGuest: boolean;
   }) => Promise<{ ok: true; needsConfirmation?: boolean } | { ok: false; error: string }>;
   onGoogleAuth: (
+    mode: 'signin' | 'signup',
+    syncGuest: boolean
+  ) => Promise<{ ok: true } | { ok: false; error: string }>;
+  onGitHubAuth: (
     mode: 'signin' | 'signup',
     syncGuest: boolean
   ) => Promise<{ ok: true } | { ok: false; error: string }>;
@@ -39,6 +43,7 @@ export function AuthModal({
   onSignIn,
   onSignUp,
   onGoogleAuth,
+  onGitHubAuth,
   onForgotPassword,
 }: AuthModalProps) {
   const [mode, setMode] = useState<'signin' | 'signup'>(initialMode);
@@ -142,6 +147,24 @@ export function AuthModal({
     }
   };
 
+  const handleGitHubAuth = async () => {
+    setError('');
+    setNotice('');
+    setSubmitting(true);
+    try {
+      const res = await onGitHubAuth(mode, mode === 'signup' && syncGuest);
+      if (!res.ok) setError(res.error);
+    } catch (githubError) {
+      setError(
+        githubError instanceof Error
+          ? githubError.message
+          : 'GitHub sign-in failed. Please try again.'
+      );
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   return (
     <div
       className="fixed inset-0 z-50 flex min-h-[100svh] items-center justify-center bg-ink-950/45 p-4 backdrop-blur-md"
@@ -227,6 +250,16 @@ export function AuthModal({
           >
             <GoogleIcon />
             <span>Continue with Google</span>
+          </button>
+          <button
+            type="button"
+            onClick={handleGitHubAuth}
+            disabled={submitting}
+            aria-label="Continue with GitHub"
+            className="tactile-btn inline-flex w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-full border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-ink-900 shadow-sm hover:border-vault-blue/40 hover:bg-slate-50 disabled:cursor-wait disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:hover:bg-slate-700"
+          >
+            <Github className="h-4 w-4" aria-hidden="true" />
+            <span>Continue with GitHub</span>
           </button>
           <div className="flex items-center gap-3" aria-hidden="true">
             <span className="h-px flex-1 bg-slate-200 dark:bg-slate-700" />

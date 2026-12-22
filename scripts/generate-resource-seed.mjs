@@ -1,46 +1,13 @@
 import fs from 'node:fs';
-import ts from 'typescript';
+import {
+  buildPhase1Catalog,
+  sqlArray,
+  sqlNullableText,
+  sqlText,
+} from './catalog-data.mjs';
 
-const source = fs.readFileSync(new URL('../src/data/resources.ts', import.meta.url), 'utf8');
-const outputModule = { exports: {} };
-const javascript = ts.transpile(source, {
-  module: ts.ModuleKind.CommonJS,
-  target: ts.ScriptTarget.ES2022,
-});
-const languageOptions = [
-  'JavaScript / TS', 'Python', 'C', 'C++', 'C#', 'Java', 'PHP', 'Ruby', 'Swift',
-  'Kotlin', 'Dart', 'Go', 'Rust', 'Scala', 'Elixir', 'Haskell', 'Clojure',
-  'Erlang', 'OCaml', 'F#', 'Julia', 'R', 'MATLAB', 'Lua', 'Perl', 'Zig',
-  'Fortran', 'Solidity', 'Groovy', 'SQL', 'Bash / Shell', 'DevOps', 'AI / ML',
-  'UI / CSS', 'Multi-Language',
-];
-const pdfBooksSource = fs.readFileSync(new URL('../src/data/freePdfBooks.ts', import.meta.url), 'utf8');
-const pdfBooksJavascript = ts.transpile(pdfBooksSource, {
-  module: ts.ModuleKind.CommonJS,
-  target: ts.ScriptTarget.ES2022,
-});
-const pdfBooksModule = { exports: {} };
-new Function('exports', 'require', 'module', pdfBooksJavascript)(
-  pdfBooksModule.exports,
-  (id) => id.includes('devvault') ? { LANGUAGE_OPTIONS: languageOptions } : {},
-  pdfBooksModule
-);
-const localRequire = (id) => {
-  if (id.includes('devvault')) return { LANGUAGE_OPTIONS: languageOptions };
-  if (id.includes('freePdfBooks')) return pdfBooksModule.exports;
-  throw new Error(`Unexpected local resource import: ${id}`);
-};
-new Function('exports', 'require', 'module', javascript)(
-  outputModule.exports,
-  localRequire,
-  outputModule
-);
-
-const sqlText = (value) => `'${String(value ?? '').replaceAll("'", "''")}'`;
-const sqlArray = (values = []) =>
-  values.length ? `array[${values.map(sqlText).join(', ')}]::text[]` : "array[]::text[]";
-const resources = outputModule.exports.INITIAL_RESOURCES;
-const rows = resources.map((resource) => {
+const catalog = buildPhase1Catalog();
+const rows = catalog.resources.map((resource) => {
   const slug = resource.id.replace(/^res-/, '').toLowerCase();
   return `(${[
     sqlText(resource.id),
@@ -49,28 +16,49 @@ const rows = resources.map((resource) => {
     sqlText(resource.subtitle),
     sqlText(resource.description),
     sqlText(resource.category),
+    sqlText(resource.type),
     sqlText(resource.language),
     sqlArray(resource.languages ?? []),
     sqlText(resource.level),
+    sqlNullableText(resource.difficulty),
+    sqlText(resource.formatType),
     sqlText(resource.format),
     sqlText(resource.url),
     sqlText(resource.badge),
     sqlText(resource.metric),
     sqlArray(resource.tags),
     sqlArray(resource.highlights),
+    sqlNullableText(resource.author ?? null),
+    sqlNullableText(resource.stars ?? null),
+    sqlNullableText(resource.lastUpdated ?? null),
     resource.featured ? 'true' : 'false',
     "'published'",
   ].join(', ')})`;
 });
-const sql = `-- Generated from src/data/resources.ts. Re-run with: node scripts/generate-resource-seed.mjs
+const aliasRows = catalog.aliases.map((alias) => `(${[
+  sqlText(alias.aliasId),
+  sqlText(alias.resourceId),
+].join(', ')})`);
+
+const sql = `-- Generated from src/data/resources.ts + freePdfBooks.ts. Re-run with: node scripts/generate-resource-seed.mjs
+-- ${catalog.resources.length} canonical resources, ${catalog.aliases.length} duplicate-ID aliases.
 insert into public.resources (
-  id, slug, title, subtitle, description, category, language, languages, level,
-  format, url, badge, metric, tags, highlights, featured, status
+  id, slug, title, subtitle, description, category, type, language, languages,
+  level, difficulty, format, format_label, url, badge, metric, tags, highlights,
+  author, stars, last_updated, is_featured, status
 )
 values
 ${rows.join(',\n')}
-on conflict (id) do nothing;
-`;
-fs.writeFileSync(new URL('../supabase/seed.sql', import.meta.url), sql);
-console.log(`Generated seed SQL for ${resources.length} curated resources.`);
+on conflict do nothing;
 
+-- Duplicate catalog IDs now resolve to canonical resources.
+insert into public.resource_aliases (alias_id, resource_id)
+values
+${aliasRows.join(',\n')}
+on conflict (alias_id) do update set resource_id = excluded.resource_id;
+`;
+
+fs.writeFileSync(new URL('../supabase/seed.sql', import.meta.url), sql);
+console.log(
+  `Generated seed SQL for ${catalog.resources.length} canonical resources and ${catalog.aliases.length} aliases.`
+);
