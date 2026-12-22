@@ -1,4 +1,4 @@
-import { CheckCircle2, Info, X } from 'lucide-react';
+﻿import { CheckCircle2, Info, X } from 'lucide-react';
 import { ToastItem } from '../types/devvault';
 
 interface ToastStackProps {
@@ -21,9 +21,9 @@ export function ToastStack({ toasts, onDismiss }: ToastStackProps) {
         >
           <div className="flex items-start gap-2.5">
             {toast.tone === 'info' ? (
-              <Info className="mt-0.5 h-4 w-4 shrink-0 text-vault-blue" />
+              <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#2A2F36]" />
             ) : (
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-vault-blue" />
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#2A2F36]" />
             )}
             <div className="min-w-0">
               <p className="text-xs font-bold text-ink-950 dark:text-white">
@@ -50,3 +50,4 @@ export function ToastStack({ toasts, onDismiss }: ToastStackProps) {
     </div>
   );
 }
+

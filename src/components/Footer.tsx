@@ -1,4 +1,4 @@
-import { ArrowRight, Bookmark } from 'lucide-react';
+﻿import { ArrowRight, Bookmark } from 'lucide-react';
 import { ResourceCategory } from '../types/devvault';
 import { Reveal } from './motion/Reveal';
 
@@ -28,7 +28,7 @@ export function Footer({
           <div className="hero-shell relative mb-12 flex flex-col items-start justify-between gap-6 overflow-hidden rounded-[28px] p-6 sm:flex-row sm:items-center sm:p-10">
             <div className="hero-grid-overlay" aria-hidden="true" />
             <div className="relative">
-              <span className="inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-white/[0.06] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-cyan-200">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#9CA3AF]/25 bg-white/[0.06] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-[#F3F4F6]">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                 Free forever
               </span>
@@ -43,7 +43,7 @@ export function Footer({
             <button
               type="button"
               onClick={onOpenSaved}
-              className="tactile-btn relative inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-gradient-to-r from-blue-500 to-cyan-400 px-5 py-2.5 text-sm font-bold text-white shadow-[0_14px_36px_-10px_rgba(34,211,238,0.7)] hover:brightness-110"
+              className="tactile-btn relative inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-gradient-to-r from-[#4B5563] to-[#9CA3AF] px-5 py-2.5 text-sm font-bold text-white shadow-[0_14px_36px_-10px_rgba(34,211,238,0.7)] hover:brightness-110"
             >
               <Bookmark className="h-4 w-4" />
               <span className="tabular-nums">Saved ({savedCount})</span>
@@ -56,7 +56,7 @@ export function Footer({
         <div className="flex flex-col justify-between gap-8 sm:flex-row sm:items-center">
           <div>
             <div className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-vault-blue via-indigo-500 to-cyan-400 text-white">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#2A2F36] via-[#4B5563] to-[#9CA3AF] text-white">
                 <svg
                   viewBox="0 0 24 24"
                   fill="none"
@@ -76,12 +76,12 @@ export function Footer({
               </span>
             </div>
             <p className="mt-2 text-xs font-medium text-ink-500 dark:text-slate-400">
-              Developer Resource Hub — Roadmaps, Handbooks, Courses, Repos &amp; Dev Tools.
+              Developer Resource Hub â€” Roadmaps, Handbooks, Courses, Repos &amp; Dev Tools.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-semibold text-ink-600 dark:text-slate-300">
-            <a href="#roadmaps" className="whitespace-nowrap hover:text-vault-blue dark:hover:text-cyan-300">
+            <a href="#roadmaps" className="whitespace-nowrap hover:text-[#2A2F36] dark:hover:text-[#D1D5DB]">
               Language Roadmaps
             </a>
             {FOOTER_LINKS.map((link) => (
@@ -89,7 +89,7 @@ export function Footer({
                 key={link.category}
                 type="button"
                 onClick={() => onJumpCategory(link.category)}
-                className="whitespace-nowrap hover:text-vault-blue dark:hover:text-cyan-300"
+                className="whitespace-nowrap hover:text-[#2A2F36] dark:hover:text-[#D1D5DB]"
               >
                 {link.label}
               </button>
@@ -100,3 +100,5 @@ export function Footer({
     </footer>
   );
 }
+
+

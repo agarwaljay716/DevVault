@@ -1,4 +1,4 @@
-@tailwind base;
+﻿@tailwind base;
 @tailwind components;
 @tailwind utilities;
 
@@ -10,28 +10,28 @@
   }
 
   body {
-    background-color: #f5f7ff;
-    color: #111827;
+    background-color: #F3F4F6;
+    color: #0F1115;
     overflow-x: clip;
     transition: background-color 320ms ease, color 320ms ease;
   }
 
   .dark body {
-    background-color: #050814;
+    background-color: #0F1115;
     background-image:
-      radial-gradient(ellipse 85% 45% at 50% -8%, rgba(67, 97, 238, 0.2), transparent 62%),
-      radial-gradient(circle at 100% 12%, rgba(34, 211, 238, 0.07), transparent 34%);
+      radial-gradient(ellipse 85% 45% at 50% -8%, rgba(209, 213, 219, 0.08), transparent 62%),
+      radial-gradient(circle at 100% 12%, rgba(156, 163, 175, 0.08), transparent 34%);
     background-attachment: fixed;
-    color: #f1f5f9;
+    color: #F3F4F6;
   }
 
   ::selection {
-    background-color: rgba(67, 97, 238, 0.28);
+    background-color: rgba(156, 163, 175, 0.35);
     color: inherit;
   }
 
   :focus-visible {
-    outline: 2px solid #22d3ee;
+    outline: 2px solid #9CA3AF;
     outline-offset: 2px;
   }
 
@@ -71,31 +71,31 @@
 /* ---------- Brand surfaces ---------- */
 .hero-mesh {
   background:
-    radial-gradient(circle at 12% 18%, rgba(94, 129, 244, 0.3) 0%, transparent 50%),
-    radial-gradient(circle at 86% 20%, rgba(34, 211, 238, 0.18) 0%, transparent 46%),
-    linear-gradient(140deg, #eef3ff 0%, #f4f7ff 50%, #ecf2ff 100%);
+    radial-gradient(circle at 12% 18%, rgba(209, 213, 219, 0.55) 0%, transparent 50%),
+    radial-gradient(circle at 86% 20%, rgba(156, 163, 175, 0.25) 0%, transparent 46%),
+    linear-gradient(140deg, #F3F4F6 0%, #FFFFFF 50%, #D1D5DB 100%);
 }
 
 .dark .hero-mesh {
   background:
-    radial-gradient(circle at 14% 18%, rgba(67, 97, 238, 0.32) 0%, transparent 52%),
-    radial-gradient(circle at 85% 22%, rgba(34, 211, 238, 0.14) 0%, transparent 46%),
-    linear-gradient(140deg, #0a1226 0%, #0c1730 50%, #070d1c 100%);
+    radial-gradient(circle at 14% 18%, rgba(209, 213, 219, 0.10) 0%, transparent 52%),
+    radial-gradient(circle at 85% 22%, rgba(156, 163, 175, 0.08) 0%, transparent 46%),
+    linear-gradient(140deg, #0F1115 0%, #2A2F36 55%, #0F1115 100%);
 }
 
 .hero-shell {
   position: relative;
   isolation: isolate;
   background:
-    radial-gradient(110% 90% at 8% 0%, rgba(67, 97, 238, 0.38) 0%, transparent 56%),
-    radial-gradient(85% 75% at 92% 14%, rgba(34, 211, 238, 0.2) 0%, transparent 54%),
-    radial-gradient(70% 65% at 70% 100%, rgba(139, 92, 246, 0.18) 0%, transparent 58%),
-    linear-gradient(150deg, #070c1c 0%, #0a1228 46%, #050915 100%);
-  border: 1px solid rgba(148, 163, 184, 0.18);
+    radial-gradient(110% 90% at 8% 0%, rgba(209, 213, 219, 0.10) 0%, transparent 56%),
+    radial-gradient(85% 75% at 92% 14%, rgba(156, 163, 175, 0.10) 0%, transparent 54%),
+    radial-gradient(70% 65% at 70% 100%, rgba(75, 85, 99, 0.18) 0%, transparent 58%),
+    linear-gradient(150deg, #0F1115 0%, #2A2F36 48%, #0F1115 100%);
+  border: 1px solid rgba(156, 163, 175, 0.22);
   box-shadow:
-    0 44px 120px -44px rgba(37, 99, 235, 0.55),
+    0 44px 120px -44px rgba(0, 0, 0, 0.7),
     0 20px 50px -30px rgba(0, 0, 0, 0.8),
-    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    inset 0 1px 0 rgba(243, 244, 246, 0.08);
 }
 
 .hero-grid-overlay {
@@ -103,102 +103,88 @@
   inset: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(rgba(148, 163, 184, 0.09) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 163, 184, 0.09) 1px, transparent 1px);
+    linear-gradient(rgba(156, 163, 175, 0.10) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(156, 163, 175, 0.10) 1px, transparent 1px);
   background-size: 56px 56px;
   -webkit-mask-image: radial-gradient(ellipse 78% 78% at 50% 42%, black 20%, transparent 78%);
   mask-image: radial-gradient(ellipse 78% 78% at 50% 42%, black 20%, transparent 78%);
 }
 
 .text-gradient {
-  background-image: linear-gradient(100deg, #f8fafc 0%, #93c5fd 34%, #67e8f9 66%, #c4b5fd 100%);
+  background-image: linear-gradient(100deg, #F3F4F6 0%, #D1D5DB 45%, #9CA3AF 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .text-gradient-blue {
-  background-image: linear-gradient(120deg, #4361ee 0%, #22d3ee 100%);
+  background-image: linear-gradient(120deg, #0F1115 0%, #4B5563 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .dark .text-gradient-blue {
-  background-image: linear-gradient(120deg, #93c5fd 0%, #67e8f9 100%);
+  background-image: linear-gradient(120deg, #F3F4F6 0%, #9CA3AF 100%);
 }
 
 .pastel-panel-blue {
   background:
-    radial-gradient(circle at 18% 20%, rgba(94, 129, 244, 0.26) 0%, transparent 56%),
-    linear-gradient(145deg, #eef4ff 0%, #e5eeff 100%);
+    radial-gradient(circle at 18% 20%, rgba(156, 163, 175, 0.18) 0%, transparent 56%),
+    linear-gradient(145deg, #F3F4F6 0%, #E5E7EB 100%);
 }
 .dark .pastel-panel-blue {
   background:
-    radial-gradient(circle at 18% 20%, rgba(67, 97, 238, 0.24) 0%, transparent 58%),
-    linear-gradient(145deg, #0d152d 0%, #080e20 100%);
+    radial-gradient(circle at 18% 20%, rgba(209, 213, 219, 0.08) 0%, transparent 58%),
+    linear-gradient(145deg, #2A2F36 0%, #0F1115 100%);
 }
-
 .pastel-panel-lavender {
   background:
-    radial-gradient(circle at 82% 18%, rgba(129, 140, 248, 0.26) 0%, transparent 56%),
-    linear-gradient(145deg, #f0f3ff 0%, #e9edff 100%);
+    radial-gradient(circle at 82% 18%, rgba(156, 163, 175, 0.16) 0%, transparent 56%),
+    linear-gradient(145deg, #F3F4F6 0%, #E5E7EB 100%);
 }
 .dark .pastel-panel-lavender {
   background:
-    radial-gradient(circle at 82% 18%, rgba(139, 92, 246, 0.2), transparent 56%),
-    linear-gradient(145deg, #0d142a 0%, #080d1e 100%);
+    radial-gradient(circle at 82% 18%, rgba(209, 213, 219, 0.07), transparent 56%),
+    linear-gradient(145deg, #2A2F36 0%, #0F1115 100%);
 }
-
 .course-showcase-panel {
   background:
-    radial-gradient(circle at 82% 18%, rgba(94, 129, 244, 0.32) 0%, transparent 54%),
-    linear-gradient(145deg, #e0e8ff 0%, #cbd8ff 100%);
-  border: 1px solid rgba(54, 81, 212, 0.3);
+    radial-gradient(circle at 82% 18%, rgba(156, 163, 175, 0.20) 0%, transparent 54%),
+    linear-gradient(145deg, #E5E7EB 0%, #D1D5DB 100%);
+  border: 1px solid rgba(75, 85, 99, 0.28);
 }
 .dark .course-showcase-panel {
   background:
-    radial-gradient(circle at 82% 18%, rgba(34, 211, 238, 0.14), transparent 56%),
-    linear-gradient(145deg, #101d3d 0%, #0a1228 100%);
-  border: 1px solid rgba(103, 232, 249, 0.2);
+    radial-gradient(circle at 82% 18%, rgba(209, 213, 219, 0.08), transparent 56%),
+    linear-gradient(145deg, #2A2F36 0%, #0F1115 100%);
+  border: 1px solid rgba(156, 163, 175, 0.2);
 }
-
-.pastel-panel-mint {
+.pastel-panel-mint, .pastel-panel-amber {
   background:
-    radial-gradient(circle at 20% 25%, rgba(34, 211, 238, 0.18), transparent 55%),
-    linear-gradient(145deg, #ecf7ff 0%, #e6f2ff 100%);
+    radial-gradient(circle at 20% 25%, rgba(156, 163, 175, 0.14), transparent 55%),
+    linear-gradient(145deg, #F3F4F6 0%, #E5E7EB 100%);
 }
-.dark .pastel-panel-mint {
+.dark .pastel-panel-mint, .dark .pastel-panel-amber {
   background:
-    radial-gradient(circle at 20% 25%, rgba(52, 211, 153, 0.14), transparent 55%),
-    linear-gradient(145deg, #0a1626 0%, #070f1e 100%);
-}
-
-.pastel-panel-amber {
-  background:
-    radial-gradient(circle at 84% 20%, rgba(129, 140, 248, 0.22), transparent 55%),
-    linear-gradient(145deg, #f3f6ff 0%, #eaefff 100%);
-}
-.dark .pastel-panel-amber {
-  background:
-    radial-gradient(circle at 84% 20%, rgba(251, 191, 36, 0.1), transparent 55%),
-    linear-gradient(145deg, #101425 0%, #090d1c 100%);
+    radial-gradient(circle at 20% 25%, rgba(209, 213, 219, 0.07), transparent 55%),
+    linear-gradient(145deg, #2A2F36 0%, #0F1115 100%);
 }
 
 /* ---------- Glass surfaces ---------- */
 .spatial-panel {
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(244, 247, 255, 0.94));
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(243, 244, 246, 0.94));
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(67, 97, 238, 0.14);
+  border: 1px solid rgba(75, 85, 99, 0.18);
   box-shadow:
-    0 24px 60px -22px rgba(67, 97, 238, 0.2),
+    0 24px 60px -22px rgba(15, 17, 21, 0.16),
     0 8px 20px -8px rgba(15, 23, 42, 0.05),
     inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 .dark .spatial-panel {
   background: linear-gradient(150deg, rgba(15, 24, 49, 0.88), rgba(7, 13, 29, 0.92));
-  border: 1px solid rgba(125, 211, 252, 0.14);
+  border: 1px solid rgba(156, 163, 175, 0.16);
   box-shadow:
     0 30px 70px -32px rgba(0, 0, 0, 0.75),
     inset 0 1px 0 rgba(255, 255, 255, 0.07);
@@ -208,14 +194,14 @@
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(67, 97, 238, 0.16);
+  border: 1px solid rgba(75, 85, 99, 0.18);
   box-shadow:
-    0 16px 38px -16px rgba(32, 55, 137, 0.2),
+    0 16px 38px -16px rgba(15, 17, 21, 0.16),
     inset 0 1px 0 rgba(255, 255, 255, 1);
 }
 .dark .glass-card {
   background: linear-gradient(155deg, rgba(16, 27, 55, 0.84), rgba(8, 14, 31, 0.9));
-  border: 1px solid rgba(125, 211, 252, 0.13);
+  border: 1px solid rgba(156, 163, 175, 0.14);
   box-shadow:
     0 18px 44px -20px rgba(0, 0, 0, 0.7),
     inset 0 1px 0 rgba(255, 255, 255, 0.07);
@@ -275,7 +261,7 @@
   z-index: -1;
   inset: 0;
   content: '';
-  background: linear-gradient(110deg, transparent 20%, rgba(94, 129, 244, 0.16), transparent 80%);
+  background: linear-gradient(110deg, transparent 20%, rgba(156, 163, 175, 0.12), transparent 80%);
   transform: translateX(-120%);
   transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -311,7 +297,7 @@
   animation: shimmer 1.4s ease-in-out infinite;
 }
 .dark .skeleton::after {
-  background: linear-gradient(90deg, transparent, rgba(125, 211, 252, 0.12), transparent);
+  background: linear-gradient(90deg, transparent, rgba(209, 213, 219, 0.10), transparent);
 }
 @keyframes shimmer {
   100% {
@@ -323,8 +309,8 @@
 .vault-orbit {
   position: absolute;
   border-radius: 9999px;
-  border: 1px solid rgba(103, 232, 249, 0.22);
-  box-shadow: inset 0 0 30px rgba(59, 130, 246, 0.08);
+  border: 1px solid rgba(209, 213, 219, 0.18);
+  box-shadow: inset 0 0 30px rgba(156, 163, 175, 0.08);
   pointer-events: none;
 }
 .vault-orbit-one {
@@ -335,13 +321,13 @@
 .vault-orbit-two {
   width: 92%;
   height: 92%;
-  border-color: rgba(129, 140, 248, 0.2);
+  border-color: rgba(156, 163, 175, 0.16);
   animation: orbitTwo 30s linear infinite;
 }
 .vault-orbit-three {
   width: 58%;
   height: 58%;
-  border-color: rgba(192, 132, 252, 0.18);
+  border-color: rgba(156, 163, 175, 0.14);
   animation: orbitThree 16s linear infinite;
 }
 @keyframes orbitOne {
@@ -374,8 +360,8 @@
   width: 148px;
   height: 148px;
   border-radius: 32px;
-  background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(30, 58, 138, 0.78));
-  border: 1px solid rgba(103, 232, 249, 0.52);
+  background: linear-gradient(145deg, rgba(15, 17, 21, 0.96), rgba(42, 47, 54, 0.9));
+  border: 1px solid rgba(209, 213, 219, 0.35);
   box-shadow:
     0 0 70px rgba(34, 211, 238, 0.36),
     inset 0 0 34px rgba(56, 189, 248, 0.24);
@@ -385,8 +371,8 @@
   position: absolute;
   inset: 34px;
   border-radius: 18px;
-  background: radial-gradient(circle at 34% 30%, #a5f3fc, #22d3ee 44%, #4338ca 100%);
-  box-shadow: 0 0 42px rgba(34, 211, 238, 0.85);
+  background: radial-gradient(circle at 34% 30%, #F3F4F6, #9CA3AF 44%, #2A2F36 100%);
+  box-shadow: 0 0 42px rgba(209, 213, 219, 0.35);
 }
 @keyframes coreFloat {
   0%,
@@ -406,7 +392,7 @@
   padding: 6px 10px;
   border-radius: 9999px;
   border: 1px solid rgba(148, 163, 184, 0.16);
-  background: rgba(8, 14, 31, 0.72);
+  background: rgba(15, 17, 21, 0.78);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   box-shadow: 0 10px 26px -12px rgba(0, 0, 0, 0.7);
@@ -558,3 +544,6 @@
 .dark ::-webkit-scrollbar-thumb:hover {
   background: rgba(103, 232, 249, 0.45);
 }
+
+
+

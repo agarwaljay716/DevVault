@@ -47,20 +47,20 @@ export function MobileNav({ active, savedCount, onHome, onExplore, onBooks, onRo
               aria-label={isSaved ? `Saved, ${savedCount} items` : label}
               className={`relative flex min-h-[52px] flex-col items-center justify-center gap-1 rounded-xl px-1 text-[11px] font-semibold transition-colors ${
                 isActive
-                  ? 'text-vault-blue dark:text-cyan-300'
+                  ? 'text-[#2A2F36] dark:text-[#D1D5DB]'
                   : 'text-ink-500 hover:text-ink-900 dark:text-slate-400 dark:hover:text-white'
               }`}
             >
-              <span className={`relative inline-flex h-8 w-8 items-center justify-center rounded-full ${isActive ? 'bg-vault-soft dark:bg-cyan-300/10' : ''}`}>
+              <span className={`relative inline-flex h-8 w-8 items-center justify-center rounded-full ${isActive ? 'bg-[#F3F4F6] dark:bg-[#D1D5DB]/10' : ''}`}>
                 <Icon className={`h-5 w-5 ${isSaved && savedCount > 0 ? 'fill-current' : ''}`} />
                 {isSaved && savedCount > 0 && (
-                  <span className="absolute -right-1 -top-1 inline-flex min-w-[18px] items-center justify-center rounded-full bg-vault-blue px-1 text-[10px] font-bold leading-4 text-white dark:bg-cyan-400 dark:text-slate-950">
+                  <span className="absolute -right-1 -top-1 inline-flex min-w-[18px] items-center justify-center rounded-full bg-[#0F1115] px-1 text-[10px] font-bold leading-4 text-white dark:bg-[#F3F4F6] dark:text-[#0F1115]">
                     {savedCount > 99 ? '99+' : savedCount}
                   </span>
                 )}
               </span>
               <span className="leading-none">{label}</span>
-              {isActive && <span className="absolute top-1 h-1 w-1 rounded-full bg-vault-blue dark:bg-cyan-300" />}
+              {isActive && <span className="absolute top-1 h-1 w-1 rounded-full bg-[#0F1115] dark:bg-[#D1D5DB]" />}
             </button>
           );
         })}
@@ -68,3 +68,4 @@ export function MobileNav({ active, savedCount, onHome, onExplore, onBooks, onRo
     </nav>
   );
 }
+

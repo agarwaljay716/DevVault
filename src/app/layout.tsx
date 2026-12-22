@@ -1,10 +1,10 @@
-import type { Metadata, Viewport } from 'next';
+﻿import type { Metadata, Viewport } from 'next';
 import { headers } from 'next/headers';
 import type { ReactNode } from 'react';
 import '../index.css';
 
 const siteUrl = 'https://dev-vault-black-five.vercel.app/';
-const title = 'DEVVAULT — Everything Developers Need. One Vault.';
+const title = 'DEVVAULT â€” Everything Developers Need. One Vault.';
 const description =
   'DEVVAULT is your developer resource hub. Discover programming tools, GitHub repositories, courses, books, PDFs, tutorials, and essential resources to accelerate your development journey.';
 
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#0b1124',
+  themeColor: '#0F1115',
 };
 
 const jsonLd = {
@@ -80,9 +80,10 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="bg-white text-ink-900 antialiased selection:bg-vault-blue/15 selection:text-vault-blue dark:bg-slate-950 dark:text-slate-100">
+      <body className="bg-[#F3F4F6] text-ink-900 antialiased selection:bg-[#9CA3AF]/30 selection:text-[#0F1115] dark:bg-[#0F1115] dark:text-[#F3F4F6]">
         {children}
       </body>
     </html>
   );
 }
+

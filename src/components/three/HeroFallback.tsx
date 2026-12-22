@@ -1,4 +1,4 @@
-export function HeroFallback() {
+﻿export function HeroFallback() {
   return (
     <div
       className="relative flex h-full min-h-[320px] w-full items-center justify-center overflow-hidden"
@@ -13,7 +13,7 @@ export function HeroFallback() {
       </div>
       <div className="absolute inset-0">
         {[
-          { top: '16%', left: '12%', color: 'bg-cyan-400', delay: '0s' },
+          { top: '16%', left: '12%', color: 'bg-[#D1D5DB]', delay: '0s' },
           { top: '26%', right: '8%', color: 'bg-indigo-400', delay: '-1.4s' },
           { bottom: '22%', left: '18%', color: 'bg-violet-400', delay: '-2.6s' },
           { bottom: '14%', right: '20%', color: 'bg-emerald-400', delay: '-0.7s' },
@@ -32,3 +32,4 @@ export function HeroFallback() {
     </div>
   );
 }
+

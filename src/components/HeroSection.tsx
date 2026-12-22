@@ -1,4 +1,4 @@
-import { FormEvent, Suspense, lazy, useRef } from 'react';
+﻿import { FormEvent, Suspense, lazy, useRef } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -105,24 +105,24 @@ export function HeroSection({
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             >
-              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-white/[0.06] px-3.5 py-1.5 text-xs font-bold text-cyan-100 backdrop-blur-md">
+              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#9CA3AF]/25 bg-white/[0.06] px-3.5 py-1.5 text-xs font-bold text-[#F3F4F6] backdrop-blur-md">
                 <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-400 opacity-70" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-cyan-300" />
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#D1D5DB] opacity-70" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#D1D5DB]" />
                 </span>
                 <span>
-                  <OdometerNumber value={totalResources} />+ curated resources · live index
+                  <OdometerNumber value={totalResources} />+ curated resources Â· live index
                 </span>
               </div>
 
               <h1 className="text-balance font-display text-4xl font-bold leading-[1.04] tracking-[-0.035em] text-white sm:text-5xl xl:text-[3.7rem]">
                 Every developer resource.
-                <span className="mt-1 block text-gradient">One intelligent vault.</span>
+                <span className="mt-1 block text-[#0F1115] dark:text-[#F3F4F6]">One intelligent vault.</span>
               </h1>
 
               <p className="mt-5 max-w-xl text-sm font-medium leading-relaxed text-slate-300 sm:text-base">
                 Stop losing your best documentation tabs. Discover handbooks, free university
-                courses, GitHub repositories, and dev tools — organized, searchable, and ready
+                courses, GitHub repositories, and dev tools â€” organized, searchable, and ready
                 to save.
               </p>
 
@@ -133,7 +133,7 @@ export function HeroSection({
                 role="search"
               >
                 <div className="flex flex-1 items-center gap-2.5 px-3 py-1.5 sm:py-0">
-                  <Search className="h-4 w-4 shrink-0 text-cyan-300" />
+                  <Search className="h-4 w-4 shrink-0 text-[#D1D5DB]" />
                   <input
                     type="text"
                     value={searchQuery}
@@ -146,7 +146,7 @@ export function HeroSection({
                 <Magnetic className="shrink-0" strength={4}>
                   <button
                     type="submit"
-                    className="tactile-btn inline-flex w-full shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-gradient-to-r from-blue-500 via-indigo-500 to-cyan-400 px-5 py-2.5 text-sm font-bold text-white shadow-[0_12px_32px_-8px_rgba(34,211,238,0.7)] hover:brightness-110 sm:w-auto sm:rounded-full"
+                    className="tactile-btn inline-flex w-full shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-[#0F1115] px-5 py-2.5 text-sm font-bold text-white shadow-[0_12px_32px_-8px_rgba(34,211,238,0.7)] hover:bg-[#2A2F36] sm:w-auto sm:rounded-full"
                   >
                     <span>Explore Vault</span>
                     <ArrowRight className="h-4 w-4" />
@@ -166,9 +166,9 @@ export function HeroSection({
                       key={category.id}
                       type="button"
                       onClick={() => onSelectCategory(category.id)}
-                      className="tactile-btn inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/10 bg-white/[0.05] px-3 py-1.5 text-xs font-semibold text-slate-200 transition-colors hover:border-cyan-300/40 hover:bg-cyan-300/10 hover:text-white"
+                      className="tactile-btn inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/10 bg-white/[0.05] px-3 py-1.5 text-xs font-semibold text-slate-200 transition-colors hover:border-[#9CA3AF]/40 hover:bg-[#D1D5DB]/10 hover:text-white"
                     >
-                      <Icon className="h-3.5 w-3.5 text-cyan-300" />
+                      <Icon className="h-3.5 w-3.5 text-[#D1D5DB]" />
                       <span>{category.label}</span>
                     </button>
                   );
@@ -177,15 +177,15 @@ export function HeroSection({
 
               <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-slate-300">
                 <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-cyan-300" />
+                  <CheckCircle2 className="h-3.5 w-3.5 text-[#D1D5DB]" />
                   100% Free &amp; Curated
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-cyan-300" />
+                  <CheckCircle2 className="h-3.5 w-3.5 text-[#D1D5DB]" />
                   Roadmaps &amp; Handbooks
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-cyan-300" />
+                  <CheckCircle2 className="h-3.5 w-3.5 text-[#D1D5DB]" />
                   Save, Sync &amp; Export
                 </span>
               </div>
@@ -214,9 +214,9 @@ export function HeroSection({
                 </div>
 
                 {/* HUD overlays */}
-                <div className="pointer-events-none absolute left-4 top-4 z-20 hidden items-center gap-2 rounded-full border border-white/10 bg-slate-950/60 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-cyan-200 backdrop-blur-md sm:inline-flex">
+                <div className="pointer-events-none absolute left-4 top-4 z-20 hidden items-center gap-2 rounded-full border border-white/10 bg-slate-950/60 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#F3F4F6] backdrop-blur-md sm:inline-flex">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                  Vault core · live
+                  Vault core Â· live
                 </div>
                 <div className="pointer-events-none absolute right-4 top-4 z-20 hidden rounded-full border border-white/10 bg-slate-950/60 px-3 py-1.5 font-mono text-[11px] font-semibold text-slate-300 backdrop-blur-md sm:block">
                   6 categories
@@ -225,7 +225,7 @@ export function HeroSection({
                   <div>
                     <p className="text-xs font-bold text-white">Spatial Knowledge Vault</p>
                     <p className="text-[11px] font-medium text-slate-400">
-                      Handbooks · Repos · Courses · Tools
+                      Handbooks Â· Repos Â· Courses Â· Tools
                     </p>
                   </div>
                   <ClusterDots />
@@ -250,7 +250,7 @@ export function HeroSection({
                 </div>
                 <a
                   href="#roadmaps"
-                  className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-xs font-bold text-vault-blue hover:underline dark:text-cyan-300"
+                  className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-xs font-bold text-[#2A2F36] hover:underline dark:text-[#D1D5DB]"
                 >
                   <span>All tracks</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -265,9 +265,9 @@ export function HeroSection({
                       key={track.id}
                       type="button"
                       onClick={() => onSelectRoadmap(track.id)}
-                      className="tactile-btn group flex flex-col items-center rounded-2xl border border-transparent p-2.5 text-center transition-colors hover:border-vault-blue/20 hover:bg-vault-blue/[0.06] dark:hover:border-cyan-300/20 dark:hover:bg-cyan-300/[0.07]"
+                      className="tactile-btn group flex flex-col items-center rounded-2xl border border-transparent p-2.5 text-center transition-colors hover:border-[#4B5563]/20 hover:bg-[#0F1115]/[0.06] dark:hover:border-[#9CA3AF]/20 dark:hover:bg-[#D1D5DB]/[0.07]"
                     >
-                      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-vault-blue to-vault-indigo text-white shadow-pill transition-transform group-hover:scale-105 dark:from-blue-500 dark:to-cyan-500">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#0F1115] to-[#2A2F36] text-white shadow-none transition-transform group-hover:scale-105 dark:from-[#D1D5DB] dark:to-[#9CA3AF]">
                         <Icon className="h-4 w-4" />
                       </span>
                       <span className="mt-2 text-xs font-bold text-ink-900 dark:text-white">
@@ -289,7 +289,7 @@ export function HeroSection({
                 <h3 className="text-xs font-extrabold uppercase tracking-[0.16em] text-ink-500 dark:text-slate-400">
                   Featured in Vault
                 </h3>
-                <Sparkles className="h-4 w-4 text-vault-blue dark:text-cyan-300" />
+                <Sparkles className="h-4 w-4 text-[#2A2F36] dark:text-[#D1D5DB]" />
               </div>
               <div className="space-y-2.5">
                 {featuredResources.slice(0, 2).map((item) => {
@@ -304,7 +304,7 @@ export function HeroSection({
                           {item.title}
                         </p>
                         <p className="truncate text-[11px] font-medium text-ink-500 tabular-nums dark:text-slate-400">
-                          {item.language} · {item.metric}
+                          {item.language} Â· {item.metric}
                         </p>
                       </div>
                       <button
@@ -312,8 +312,8 @@ export function HeroSection({
                         onClick={() => onToggleSave(item.id)}
                         className={`tactile-btn inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold ${
                           isSaved
-                            ? 'bg-vault-blue text-white dark:bg-cyan-500 dark:text-slate-950'
-                            : 'bg-slate-100 text-ink-700 hover:bg-vault-soft hover:text-vault-blue dark:bg-white/10 dark:text-slate-200 dark:hover:bg-cyan-300/15 dark:hover:text-cyan-200'
+                            ? 'bg-[#0F1115] text-white dark:bg-[#F3F4F6] dark:text-[#0F1115]'
+                            : 'bg-slate-100 text-ink-700 hover:bg-[#F3F4F6] hover:text-[#2A2F36] dark:bg-white/10 dark:text-slate-200 dark:hover:bg-[#D1D5DB]/15 dark:hover:text-[#F3F4F6]'
                         }`}
                       >
                         <Bookmark className={`h-3 w-3 ${isSaved ? 'fill-current' : ''}`} />
@@ -338,7 +338,7 @@ export function HeroSection({
                 key={stack}
                 className="inline-flex items-center gap-2 text-xs font-bold text-ink-900/85 dark:text-slate-200 sm:text-sm"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-vault-blue dark:bg-cyan-400" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#0F1115] dark:bg-[#D1D5DB]" />
                 <span>{stack}</span>
               </div>
             ))}
@@ -350,7 +350,7 @@ export function HeroSection({
 }
 
 function ClusterDots() {
-  const colors = ['#38bdf8', '#818cf8', '#c084fc', '#34d399', '#fbbf24', '#60a5fa'];
+  const colors = ['#F3F4F6', '#D1D5DB', '#9CA3AF', '#6B7280', '#4B5563', '#2A2F36'];
   return (
     <div className="flex -space-x-1.5" aria-hidden="true">
       {colors.map((color) => (
@@ -367,3 +367,7 @@ function ClusterDots() {
     </div>
   );
 }
+
+
+
+

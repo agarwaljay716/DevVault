@@ -1,4 +1,4 @@
-// 105 direct PDF links checked for PDF content type and a file size of at most 20 MiB.
+﻿// 105 direct PDF links checked for PDF content type and a file size of at most 20 MiB.
 // Files remain hosted by their original publishers and authors.
 import { DevResource } from '../types/devvault';
 
@@ -59,8 +59,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "GoalKicker",
     "license": "See source licence"
@@ -121,8 +121,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": false,
     "publisher": "Free Programming Books",
     "license": "See official source"
@@ -183,8 +183,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": false,
     "publisher": "Free Programming Books",
     "license": "See official source"
@@ -245,8 +245,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "Open Textbook Library",
     "license": "See source licence"
@@ -307,8 +307,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": false,
     "publisher": "Free Programming Books",
     "license": "See official source"
@@ -369,8 +369,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": false,
     "publisher": "Free Programming Books",
     "license": "See official source"
@@ -431,8 +431,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": false,
     "publisher": "Free Programming Books",
     "license": "See official source"
@@ -493,8 +493,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": false,
     "publisher": "Free Programming Books",
     "license": "See official source"
@@ -555,8 +555,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "GoalKicker",
     "license": "See source licence"
@@ -617,15 +617,15 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": false,
     "publisher": "Free Programming Books",
     "license": "See official source"
   },
   {
     "id": "res-pdf-16d80c70e03c",
-    "title": "Android® Notes for Professionals",
+    "title": "AndroidÂ® Notes for Professionals",
     "subtitle": "Direct PDF - GoalKicker programming notes",
     "description": "PDF linked by GoalKicker and served by downloads.goalkicker.com. The file is 11.9 MB; visit the source for its terms and current edition.",
     "category": "handbook",
@@ -679,8 +679,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "GoalKicker",
     "license": "See source licence"
@@ -741,8 +741,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "GoalKicker",
     "license": "See source licence"
@@ -803,8 +803,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "GoalKicker",
     "license": "See source licence"
@@ -865,8 +865,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "GoalKicker",
     "license": "See source licence"
@@ -927,8 +927,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "Open Textbook Library",
     "license": "See source licence"
@@ -989,8 +989,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": false,
     "publisher": "Free Programming Books",
     "license": "See official source"
@@ -1051,8 +1051,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "GoalKicker",
     "license": "See source licence"
@@ -1113,8 +1113,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": false,
     "publisher": "Free Programming Books",
     "license": "See official source"
@@ -1175,8 +1175,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": false,
     "publisher": "Free Programming Books",
     "license": "See official source"
@@ -1237,8 +1237,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": false,
     "publisher": "Free Programming Books",
     "license": "See official source"
@@ -1299,8 +1299,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": false,
     "publisher": "Free Programming Books",
     "license": "See official source"
@@ -1361,8 +1361,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": false,
     "publisher": "Free Programming Books",
     "license": "See official source"
@@ -1423,8 +1423,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": false,
     "publisher": "Free Programming Books",
     "license": "See official source"
@@ -1485,8 +1485,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": false,
     "publisher": "Free Programming Books",
     "license": "See official source"
@@ -1547,8 +1547,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": false,
     "publisher": "Free Programming Books",
     "license": "See official source"
@@ -1609,8 +1609,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "GoalKicker",
     "license": "See source licence"
@@ -1671,8 +1671,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": false,
     "publisher": "Free Programming Books",
     "license": "See official source"
@@ -1733,8 +1733,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": false,
     "publisher": "Free Programming Books",
     "license": "See official source"
@@ -1795,8 +1795,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": false,
     "publisher": "Free Programming Books",
     "license": "See official source"
@@ -1857,8 +1857,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": false,
     "publisher": "Free Programming Books",
     "license": "See official source"
@@ -1919,8 +1919,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": false,
     "publisher": "Free Programming Books",
     "license": "See official source"
@@ -1981,8 +1981,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": false,
     "publisher": "Free Programming Books",
     "license": "See official source"
@@ -2043,8 +2043,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": false,
     "publisher": "Free Programming Books",
     "license": "See official source"
@@ -2105,8 +2105,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": false,
     "publisher": "Free Programming Books",
     "license": "See official source"
@@ -2167,8 +2167,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "Open Textbook Library",
     "license": "See source licence"
@@ -2229,8 +2229,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": false,
     "publisher": "Free Programming Books",
     "license": "See official source"
@@ -2291,15 +2291,15 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "GoalKicker",
     "license": "See source licence"
   },
   {
     "id": "res-pdf-45478a0bad8f",
-    "title": "Excel® VBA Notes for Professionals",
+    "title": "ExcelÂ® VBA Notes for Professionals",
     "subtitle": "Direct PDF - GoalKicker programming notes",
     "description": "PDF linked by GoalKicker and served by downloads.goalkicker.com. The file is 2.5 MB; visit the source for its terms and current edition.",
     "category": "handbook",
@@ -2353,8 +2353,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "GoalKicker",
     "license": "See source licence"
@@ -2415,8 +2415,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": false,
     "publisher": "Free Programming Books",
     "license": "See official source"
@@ -2477,8 +2477,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": false,
     "publisher": "Free Programming Books",
     "license": "See official source"
@@ -2539,8 +2539,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "Open Textbook Library",
     "license": "See source licence"
@@ -2601,15 +2601,15 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "Open Textbook Library",
     "license": "See source licence"
   },
   {
     "id": "res-pdf-2681bb570033",
-    "title": "Git® Notes for Professionals",
+    "title": "GitÂ® Notes for Professionals",
     "subtitle": "Direct PDF - GoalKicker programming notes",
     "description": "PDF linked by GoalKicker and served by downloads.goalkicker.com. The file is 2.5 MB; visit the source for its terms and current edition.",
     "category": "handbook",
@@ -2663,8 +2663,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "GoalKicker",
     "license": "See source licence"
@@ -2725,8 +2725,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "GoalKicker",
     "license": "See source licence"
@@ -2787,8 +2787,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "GoalKicker",
     "license": "See source licence"
@@ -2849,8 +2849,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "Open Textbook Library",
     "license": "See source licence"
@@ -2911,8 +2911,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "GoalKicker",
     "license": "See source licence"
@@ -2973,8 +2973,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "GoalKicker",
     "license": "See source licence"
@@ -3035,8 +3035,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": false,
     "publisher": "Free Programming Books",
     "license": "See official source"
@@ -3097,8 +3097,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": false,
     "publisher": "Free Programming Books",
     "license": "See official source"
@@ -3159,8 +3159,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "Open Textbook Library",
     "license": "See source licence"
@@ -3221,8 +3221,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "Open Textbook Library",
     "license": "See source licence"
@@ -3283,15 +3283,15 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "Open Textbook Library",
     "license": "See source licence"
   },
   {
     "id": "res-pdf-2f8331cea2aa",
-    "title": "iOS® Notes for Professionals",
+    "title": "iOSÂ® Notes for Professionals",
     "subtitle": "Direct PDF - GoalKicker programming notes",
     "description": "PDF linked by GoalKicker and served by downloads.goalkicker.com. The file is 14.2 MB; visit the source for its terms and current edition.",
     "category": "handbook",
@@ -3345,8 +3345,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "GoalKicker",
     "license": "See source licence"
@@ -3407,15 +3407,15 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "Open Textbook Library",
     "license": "See source licence"
   },
   {
     "id": "res-pdf-d7a5aea566ca",
-    "title": "Java® Notes for Professionals",
+    "title": "JavaÂ® Notes for Professionals",
     "subtitle": "Direct PDF - GoalKicker programming notes",
     "description": "PDF linked by GoalKicker and served by downloads.goalkicker.com. The file is 7.0 MB; visit the source for its terms and current edition.",
     "category": "handbook",
@@ -3469,15 +3469,15 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "GoalKicker",
     "license": "See source licence"
   },
   {
     "id": "res-pdf-faedc8111dd7",
-    "title": "JavaScript® Notes for Professionals",
+    "title": "JavaScriptÂ® Notes for Professionals",
     "subtitle": "Direct PDF - GoalKicker programming notes",
     "description": "PDF linked by GoalKicker and served by downloads.goalkicker.com. The file is 4.1 MB; visit the source for its terms and current edition.",
     "category": "handbook",
@@ -3531,15 +3531,15 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "GoalKicker",
     "license": "See source licence"
   },
   {
     "id": "res-pdf-edb1e04b0604",
-    "title": "jQuery® Notes for Professionals",
+    "title": "jQueryÂ® Notes for Professionals",
     "subtitle": "Direct PDF - GoalKicker programming notes",
     "description": "PDF linked by GoalKicker and served by downloads.goalkicker.com. The file is 0.9 MB; visit the source for its terms and current edition.",
     "category": "handbook",
@@ -3593,15 +3593,15 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "GoalKicker",
     "license": "See source licence"
   },
   {
     "id": "res-pdf-709fbf945656",
-    "title": "Kotlin® Notes for Professionals",
+    "title": "KotlinÂ® Notes for Professionals",
     "subtitle": "Direct PDF - GoalKicker programming notes",
     "description": "PDF linked by GoalKicker and served by downloads.goalkicker.com. The file is 1.0 MB; visit the source for its terms and current edition.",
     "category": "handbook",
@@ -3655,8 +3655,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "GoalKicker",
     "license": "See source licence"
@@ -3717,8 +3717,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "GoalKicker",
     "license": "See source licence"
@@ -3779,8 +3779,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": false,
     "publisher": "Free Programming Books",
     "license": "See official source"
@@ -3841,15 +3841,15 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": false,
     "publisher": "Free Programming Books",
     "license": "See official source"
   },
   {
     "id": "res-pdf-4cb3c195e24e",
-    "title": "Linux® Notes for Professionals",
+    "title": "LinuxÂ® Notes for Professionals",
     "subtitle": "Direct PDF - GoalKicker programming notes",
     "description": "PDF linked by GoalKicker and served by downloads.goalkicker.com. The file is 0.8 MB; visit the source for its terms and current edition.",
     "category": "handbook",
@@ -3903,8 +3903,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "GoalKicker",
     "license": "See source licence"
@@ -3965,8 +3965,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": false,
     "publisher": "Free Programming Books",
     "license": "See official source"
@@ -4027,8 +4027,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": false,
     "publisher": "Free Programming Books",
     "license": "See official source"
@@ -4089,8 +4089,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "Open Textbook Library",
     "license": "See source licence"
@@ -4151,15 +4151,15 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": false,
     "publisher": "Free Programming Books",
     "license": "See official source"
   },
   {
     "id": "res-pdf-979a8a48c890",
-    "title": "MATLAB® Notes for Professionals",
+    "title": "MATLABÂ® Notes for Professionals",
     "subtitle": "Direct PDF - GoalKicker programming notes",
     "description": "PDF linked by GoalKicker and served by downloads.goalkicker.com. The file is 2.8 MB; visit the source for its terms and current edition.",
     "category": "handbook",
@@ -4213,8 +4213,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "GoalKicker",
     "license": "See source licence"
@@ -4275,8 +4275,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": false,
     "publisher": "Free Programming Books",
     "license": "See official source"
@@ -4337,15 +4337,15 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": false,
     "publisher": "Free Programming Books",
     "license": "See official source"
   },
   {
     "id": "res-pdf-46b1c25662df",
-    "title": "Microsoft® SQL Server® Notes for Professionals",
+    "title": "MicrosoftÂ® SQL ServerÂ® Notes for Professionals",
     "subtitle": "Direct PDF - GoalKicker programming notes",
     "description": "PDF linked by GoalKicker and served by downloads.goalkicker.com. The file is 2.6 MB; visit the source for its terms and current edition.",
     "category": "handbook",
@@ -4399,15 +4399,15 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "GoalKicker",
     "license": "See source licence"
   },
   {
     "id": "res-pdf-dd4bae97a59e",
-    "title": "MongoDB® Notes for Professionals",
+    "title": "MongoDBÂ® Notes for Professionals",
     "subtitle": "Direct PDF - GoalKicker programming notes",
     "description": "PDF linked by GoalKicker and served by downloads.goalkicker.com. The file is 0.9 MB; visit the source for its terms and current edition.",
     "category": "handbook",
@@ -4461,15 +4461,15 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "GoalKicker",
     "license": "See source licence"
   },
   {
     "id": "res-pdf-3caa6ca737d7",
-    "title": "MySQL® Notes for Professionals",
+    "title": "MySQLÂ® Notes for Professionals",
     "subtitle": "Direct PDF - GoalKicker programming notes",
     "description": "PDF linked by GoalKicker and served by downloads.goalkicker.com. The file is 1.9 MB; visit the source for its terms and current edition.",
     "category": "handbook",
@@ -4523,15 +4523,15 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "GoalKicker",
     "license": "See source licence"
   },
   {
     "id": "res-pdf-80046320bbfc",
-    "title": "Node.JS® Notes for Professionals",
+    "title": "Node.JSÂ® Notes for Professionals",
     "subtitle": "Direct PDF - GoalKicker programming notes",
     "description": "PDF linked by GoalKicker and served by downloads.goalkicker.com. The file is 2.8 MB; visit the source for its terms and current edition.",
     "category": "handbook",
@@ -4585,8 +4585,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "GoalKicker",
     "license": "See source licence"
@@ -4647,15 +4647,15 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "Open Textbook Library",
     "license": "See source licence"
   },
   {
     "id": "res-pdf-c52c78589e0a",
-    "title": "Objective-C® Notes for Professionals",
+    "title": "Objective-CÂ® Notes for Professionals",
     "subtitle": "Direct PDF - GoalKicker programming notes",
     "description": "PDF linked by GoalKicker and served by downloads.goalkicker.com. The file is 1.3 MB; visit the source for its terms and current edition.",
     "category": "handbook",
@@ -4709,15 +4709,15 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "GoalKicker",
     "license": "See source licence"
   },
   {
     "id": "res-pdf-2957d5ece561",
-    "title": "Oracle® Database Notes for Professionals",
+    "title": "OracleÂ® Database Notes for Professionals",
     "subtitle": "Direct PDF - GoalKicker programming notes",
     "description": "PDF linked by GoalKicker and served by downloads.goalkicker.com. The file is 1.2 MB; visit the source for its terms and current edition.",
     "category": "handbook",
@@ -4771,8 +4771,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "GoalKicker",
     "license": "See source licence"
@@ -4833,8 +4833,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": false,
     "publisher": "Free Programming Books",
     "license": "See official source"
@@ -4895,15 +4895,15 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": false,
     "publisher": "Free Programming Books",
     "license": "See official source"
   },
   {
     "id": "res-pdf-f25e40e4bc16",
-    "title": "Perl® Notes for Professionals",
+    "title": "PerlÂ® Notes for Professionals",
     "subtitle": "Direct PDF - GoalKicker programming notes",
     "description": "PDF linked by GoalKicker and served by downloads.goalkicker.com. The file is 1.2 MB; visit the source for its terms and current edition.",
     "category": "handbook",
@@ -4957,8 +4957,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "GoalKicker",
     "license": "See source licence"
@@ -5019,15 +5019,15 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "GoalKicker",
     "license": "See source licence"
   },
   {
     "id": "res-pdf-4b78d4f88a13",
-    "title": "PostgreSQL® Notes for Professionals",
+    "title": "PostgreSQLÂ® Notes for Professionals",
     "subtitle": "Direct PDF - GoalKicker programming notes",
     "description": "PDF linked by GoalKicker and served by downloads.goalkicker.com. The file is 0.9 MB; visit the source for its terms and current edition.",
     "category": "handbook",
@@ -5081,15 +5081,15 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "GoalKicker",
     "license": "See source licence"
   },
   {
     "id": "res-pdf-ebe28626ef3c",
-    "title": "PowerShell® Notes for Professionals",
+    "title": "PowerShellÂ® Notes for Professionals",
     "subtitle": "Direct PDF - GoalKicker programming notes",
     "description": "PDF linked by GoalKicker and served by downloads.goalkicker.com. The file is 1.7 MB; visit the source for its terms and current edition.",
     "category": "handbook",
@@ -5143,8 +5143,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "GoalKicker",
     "license": "See source licence"
@@ -5205,8 +5205,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": false,
     "publisher": "Free Programming Books",
     "license": "See official source"
@@ -5267,8 +5267,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "Open Textbook Library",
     "license": "See source licence"
@@ -5329,8 +5329,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "Open Textbook Library",
     "license": "See source licence"
@@ -5391,15 +5391,15 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": false,
     "publisher": "Free Programming Books",
     "license": "See official source"
   },
   {
     "id": "res-pdf-159d6c7de708",
-    "title": "Python® Notes for Professionals",
+    "title": "PythonÂ® Notes for Professionals",
     "subtitle": "Direct PDF - GoalKicker programming notes",
     "description": "PDF linked by GoalKicker and served by downloads.goalkicker.com. The file is 6.1 MB; visit the source for its terms and current edition.",
     "category": "handbook",
@@ -5453,8 +5453,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "GoalKicker",
     "license": "See source licence"
@@ -5515,8 +5515,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "GoalKicker",
     "license": "See source licence"
@@ -5577,8 +5577,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "GoalKicker",
     "license": "See source licence"
@@ -5639,15 +5639,15 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "GoalKicker",
     "license": "See source licence"
   },
   {
     "id": "res-pdf-fd73b7dbbd2c",
-    "title": "Ruby on Rails® Notes for Professionals",
+    "title": "Ruby on RailsÂ® Notes for Professionals",
     "subtitle": "Direct PDF - GoalKicker programming notes",
     "description": "PDF linked by GoalKicker and served by downloads.goalkicker.com. The file is 2.1 MB; visit the source for its terms and current edition.",
     "category": "handbook",
@@ -5701,15 +5701,15 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "GoalKicker",
     "license": "See source licence"
   },
   {
     "id": "res-pdf-3d6f70d5efc4",
-    "title": "Ruby® Notes for Professionals",
+    "title": "RubyÂ® Notes for Professionals",
     "subtitle": "Direct PDF - GoalKicker programming notes",
     "description": "PDF linked by GoalKicker and served by downloads.goalkicker.com. The file is 1.9 MB; visit the source for its terms and current edition.",
     "category": "handbook",
@@ -5763,15 +5763,15 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "GoalKicker",
     "license": "See source licence"
   },
   {
     "id": "res-pdf-6ee37b464764",
-    "title": "Spring® Framework Notes for Professionals",
+    "title": "SpringÂ® Framework Notes for Professionals",
     "subtitle": "Direct PDF - GoalKicker programming notes",
     "description": "PDF linked by GoalKicker and served by downloads.goalkicker.com. The file is 0.8 MB; visit the source for its terms and current edition.",
     "category": "handbook",
@@ -5825,8 +5825,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "GoalKicker",
     "license": "See source licence"
@@ -5887,8 +5887,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "GoalKicker",
     "license": "See source licence"
@@ -5949,15 +5949,15 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "Open Textbook Library",
     "license": "See source licence"
   },
   {
     "id": "res-pdf-3a9a5df1da5d",
-    "title": "Swift™ Notes for Professionals",
+    "title": "Swiftâ„¢ Notes for Professionals",
     "subtitle": "Direct PDF - GoalKicker programming notes",
     "description": "PDF linked by GoalKicker and served by downloads.goalkicker.com. The file is 2.7 MB; visit the source for its terms and current edition.",
     "category": "handbook",
@@ -6011,8 +6011,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "GoalKicker",
     "license": "See source licence"
@@ -6073,8 +6073,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "Open Textbook Library",
     "license": "See source licence"
@@ -6135,8 +6135,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": false,
     "publisher": "Free Programming Books",
     "license": "See official source"
@@ -6197,8 +6197,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": false,
     "publisher": "Free Programming Books",
     "license": "See official source"
@@ -6259,8 +6259,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "GoalKicker",
     "license": "See source licence"
@@ -6321,15 +6321,15 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": false,
     "publisher": "Free Programming Books",
     "license": "See official source"
   },
   {
     "id": "res-pdf-9e9d5a03b7a9",
-    "title": "Visual Basic® .NET Notes for Professionals",
+    "title": "Visual BasicÂ® .NET Notes for Professionals",
     "subtitle": "Direct PDF - GoalKicker programming notes",
     "description": "PDF linked by GoalKicker and served by downloads.goalkicker.com. The file is 2.2 MB; visit the source for its terms and current edition.",
     "category": "handbook",
@@ -6383,8 +6383,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "GoalKicker",
     "license": "See source licence"
@@ -6445,8 +6445,8 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "GoalKicker",
     "license": "See source licence"
@@ -6507,10 +6507,11 @@ export const FREE_PDF_BOOKS: DevResource[] = [
       "Use the PDF toolbar to download a local copy",
       "The file stays hosted by its original source"
     ],
-    "accentBg": "bg-vault-soft",
-    "accentText": "text-vault-blue",
+    "accentBg": "bg-[#F3F4F6]",
+    "accentText": "text-[#2A2F36]",
     "downloadable": true,
     "publisher": "Open Textbook Library",
     "license": "See source licence"
   }
 ];
+

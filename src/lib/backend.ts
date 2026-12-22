@@ -1,4 +1,4 @@
-import { Session, User } from '@supabase/supabase-js';
+﻿import { Session, User } from '@supabase/supabase-js';
 import { DevResource, PublicUser, UserVaultData } from '../types/devvault';
 import { RESOURCE_BUCKET, supabase } from './supabase';
 
@@ -120,7 +120,7 @@ export function toPublicUser(user: User, profile?: ProfileRow | null): PublicUse
       'Developer',
     email: user.email ?? '',
     focusRole: profile?.focus_role || metadata.focus_role || 'Full-Stack Developer',
-    avatarColor: profile?.avatar_color || 'bg-vault-blue',
+    avatarColor: profile?.avatar_color || 'bg-[#0F1115]',
     avatarUrl: safeAvatarUrl(profile?.avatar_url ?? metadata.avatar_url ?? metadata.picture),
     googleLinked: providers.has('google') || Boolean(profile?.google_id),
     createdAt: user.created_at,
@@ -273,8 +273,8 @@ export async function fetchPublishedResources(options: ResourceSearchOptions | s
       author: row.author ?? undefined,
       stars: row.stars ?? undefined,
       lastUpdated: row.last_updated ?? undefined,
-      accentBg: 'bg-vault-soft',
-      accentText: 'text-vault-blue',
+      accentBg: 'bg-[#F3F4F6]',
+      accentText: 'text-[#2A2F36]',
     } satisfies DevResource;
   }));
   return { resources, totalCount: rows[0]?.total_count ?? resources.length };
@@ -289,7 +289,7 @@ export async function fetchPublishedBooks(searchText = ''): Promise<DevResource[
   return (data as BookRow[]).map((book) => ({
     id: book.id,
     title: book.title,
-    subtitle: `${book.author} · ${book.publisher}`,
+    subtitle: `${book.author} Â· ${book.publisher}`,
     description: book.description,
     category: 'handbook',
     language: book.language as DevResource['language'],
@@ -309,8 +309,8 @@ export async function fetchPublishedBooks(searchText = ''): Promise<DevResource[
     coverImageUrl: book.cover_image_url ?? undefined,
     downloadable: book.download_allowed && Boolean(book.file_url),
     tableOfContents: book.table_of_contents,
-    accentBg: 'bg-vault-soft',
-    accentText: 'text-vault-blue',
+    accentBg: 'bg-[#F3F4F6]',
+    accentText: 'text-[#2A2F36]',
   } satisfies DevResource));
 }
 
@@ -320,3 +320,4 @@ export async function checkAdminAccess(): Promise<boolean> {
   if (error) return false;
   return data === true;
 }
+

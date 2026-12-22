@@ -1,4 +1,4 @@
-import { FormEvent, useEffect, useState } from 'react';
+﻿import { FormEvent, useEffect, useState } from 'react';
 import { Check, FileUp, Pencil, Plus, Search, Trash2, X } from 'lucide-react';
 import { LANGUAGE_OPTIONS, LevelFilter, ResourceCategory } from '../types/devvault';
 import { RESOURCE_BUCKET, supabase } from '../lib/supabase';
@@ -262,7 +262,7 @@ export function AdminPanel({ onClose, onChanged }: AdminPanelProps) {
 
   const deleteResource = async (resource: ResourceRecord) => {
     if (!supabase) return;
-    if (!window.confirm(`Delete “${resource.title}” permanently?`)) return;
+    if (!window.confirm(`Delete â€œ${resource.title}â€ permanently?`)) return;
     const { error: deleteError } = await supabase.from('resources').delete().eq('id', resource.id);
     if (deleteError) {
       setError(deleteError.message);
@@ -287,8 +287,8 @@ export function AdminPanel({ onClose, onChanged }: AdminPanelProps) {
         </header>
 
         <div className="flex gap-2 border-b border-slate-900/10 px-5 pt-3 dark:border-white/10 sm:px-7">
-          <button type="button" onClick={() => setActiveSection('resources')} className={`rounded-t-xl px-4 py-2 text-sm font-bold ${activeSection === 'resources' ? 'bg-vault-soft text-vault-blue' : 'text-ink-500 dark:text-slate-400'}`}>Resources</button>
-          <button type="button" onClick={() => setActiveSection('books')} className={`rounded-t-xl px-4 py-2 text-sm font-bold ${activeSection === 'books' ? 'bg-vault-soft text-vault-blue' : 'text-ink-500 dark:text-slate-400'}`}>Books &amp; PDFs</button>
+          <button type="button" onClick={() => setActiveSection('resources')} className={`rounded-t-xl px-4 py-2 text-sm font-bold ${activeSection === 'resources' ? 'bg-[#F3F4F6] text-[#2A2F36]' : 'text-ink-500 dark:text-slate-400'}`}>Resources</button>
+          <button type="button" onClick={() => setActiveSection('books')} className={`rounded-t-xl px-4 py-2 text-sm font-bold ${activeSection === 'books' ? 'bg-[#F3F4F6] text-[#2A2F36]' : 'text-ink-500 dark:text-slate-400'}`}>Books &amp; PDFs</button>
         </div>
 
         {activeSection === 'books' ? <div className="min-h-0 flex-1 overflow-y-auto p-5 lg:p-7"><BooksAdminPanel onChanged={onChanged} /></div> : <div className="grid min-h-0 flex-1 gap-5 overflow-y-auto p-5 lg:grid-cols-[1.1fr_0.9fr] lg:p-7">
@@ -303,18 +303,18 @@ export function AdminPanel({ onClose, onChanged }: AdminPanelProps) {
                   setResourceQuery(event.target.value);
                   setVisibleCount(RESOURCE_PAGE_SIZE);
                 }}
-                placeholder="Search resources by name, category, tag…"
+                placeholder="Search resources by name, category, tagâ€¦"
                 aria-label="Search admin resources"
                 className="min-w-0 flex-1 bg-transparent py-2.5 text-sm text-ink-900 outline-none placeholder:text-ink-400 dark:text-white"
               />
             </label>
-            {loading ? <p className="text-sm text-ink-500">Loading resources…</p> : (
+            {loading ? <p className="text-sm text-ink-500">Loading resourcesâ€¦</p> : (
               <div className="space-y-2">
                 {visibleResources.map((resource) => (
                   <article key={resource.id} className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200 p-3 dark:border-white/10">
                     <div className="min-w-0">
                       <p className="truncate text-sm font-bold text-ink-900 dark:text-white">{resource.title}</p>
-                      <p className="mt-0.5 text-xs text-ink-500">{resource.category} · {resource.status}</p>
+                      <p className="mt-0.5 text-xs text-ink-500">{resource.category} Â· {resource.status}</p>
                     </div>
                     <div className="flex shrink-0 items-center gap-1">
                       <button type="button" onClick={() => void setStatus(resource, resource.status === 'published' ? 'draft' : 'published')} title={resource.status === 'published' ? 'Unpublish' : 'Publish'} className="rounded-lg p-2 text-emerald-700 hover:bg-emerald-50 dark:text-emerald-300 dark:hover:bg-emerald-950/30">{resource.status === 'published' ? <Check className="h-4 w-4" /> : <span className="text-xs font-bold">Publish</span>}</button>
@@ -324,7 +324,7 @@ export function AdminPanel({ onClose, onChanged }: AdminPanelProps) {
                   </article>
                 ))}
                 {!resources.length && <p className="rounded-xl bg-slate-50 p-4 text-sm text-ink-500 dark:bg-slate-800">No database resources yet.</p>}
-                {resources.length > 0 && filteredResources.length === 0 && <p className="rounded-xl bg-slate-50 p-4 text-sm text-ink-500 dark:bg-slate-800">No resources match “{resourceQuery}”.</p>}
+                {resources.length > 0 && filteredResources.length === 0 && <p className="rounded-xl bg-slate-50 p-4 text-sm text-ink-500 dark:bg-slate-800">No resources match â€œ{resourceQuery}â€.</p>}
                 {filteredResources.length > visibleResources.length && (
                   <div className="pt-2 text-center">
                     <p className="mb-2 text-xs text-ink-500 dark:text-slate-400">
@@ -333,7 +333,7 @@ export function AdminPanel({ onClose, onChanged }: AdminPanelProps) {
                     <button
                       type="button"
                       onClick={() => setVisibleCount((count) => count + RESOURCE_PAGE_SIZE)}
-                      className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-bold text-vault-blue hover:bg-slate-50 dark:border-white/10 dark:hover:bg-slate-800"
+                      className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-bold text-[#2A2F36] hover:bg-slate-50 dark:border-white/10 dark:hover:bg-slate-800"
                     >
                       Show more resources
                     </button>
@@ -346,7 +346,7 @@ export function AdminPanel({ onClose, onChanged }: AdminPanelProps) {
           <form id="admin-resource-form" onSubmit={(event) => void handleSave(event)} className="space-y-3 rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/70">
             <div className="flex items-center justify-between gap-3">
               <h3 className="text-sm font-extrabold text-ink-900 dark:text-white">{form.id ? 'Edit resource' : 'Add resource'}</h3>
-              <button type="button" onClick={resetForm} className="inline-flex items-center gap-1 text-xs font-bold text-vault-blue"><Plus className="h-3.5 w-3.5" />New</button>
+              <button type="button" onClick={resetForm} className="inline-flex items-center gap-1 text-xs font-bold text-[#2A2F36]"><Plus className="h-3.5 w-3.5" />New</button>
             </div>
             {error && <p role="alert" className="rounded-xl bg-rose-50 p-3 text-xs font-semibold text-rose-700 dark:bg-rose-950/30 dark:text-rose-300">{error}</p>}
             <input required maxLength={180} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder="Resource title" className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm dark:border-white/10 dark:bg-slate-900 dark:text-white" />
@@ -378,7 +378,7 @@ export function AdminPanel({ onClose, onChanged }: AdminPanelProps) {
             <label className="flex items-center gap-2 text-sm font-semibold text-ink-700 dark:text-slate-300"><input type="checkbox" checked={form.featured} onChange={(e) => setForm({ ...form, featured: e.target.checked })} />Feature on homepage</label>
             <div className="grid grid-cols-2 gap-2">
               <select value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value as ResourceRecord['status'] })} className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm dark:border-white/10 dark:bg-slate-900 dark:text-white"><option value="draft">Draft</option><option value="published">Published</option><option value="archived">Archived</option></select>
-              <button disabled={saving} type="submit" className="rounded-xl bg-vault-blue px-4 py-2 text-sm font-bold text-white disabled:opacity-60">{saving ? 'Saving…' : form.id ? 'Save changes' : 'Save resource'}</button>
+              <button disabled={saving} type="submit" className="rounded-xl bg-[#0F1115] px-4 py-2 text-sm font-bold text-white disabled:opacity-60">{saving ? 'Savingâ€¦' : form.id ? 'Save changes' : 'Save resource'}</button>
             </div>
           </form>
         </div>}
@@ -386,4 +386,5 @@ export function AdminPanel({ onClose, onChanged }: AdminPanelProps) {
     </div>
   );
 }
+
 

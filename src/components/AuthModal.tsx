@@ -1,4 +1,4 @@
-import { FormEvent, useEffect, useState } from 'react';
+﻿import { FormEvent, useEffect, useState } from 'react';
 import { Check, Eye, EyeOff, Github, Lock, Mail, User, X } from 'lucide-react';
 import { GoogleIcon } from './GoogleIcon';
 import { isValidNewPassword, MIN_PASSWORD_LENGTH } from '../utils/password';
@@ -207,7 +207,7 @@ export function AuthModal({
               }}
               className={`whitespace-nowrap rounded-full py-1.5 text-xs font-bold transition-all ${
                 mode === 'signup'
-                  ? 'bg-vault-blue text-white shadow-sm'
+                  ? 'bg-[#0F1115] text-white shadow-sm'
                   : 'text-ink-600 hover:text-ink-950 dark:text-slate-300'
               }`}
             >
@@ -221,7 +221,7 @@ export function AuthModal({
               }}
               className={`whitespace-nowrap rounded-full py-1.5 text-xs font-bold transition-all ${
                 mode === 'signin'
-                  ? 'bg-vault-blue text-white shadow-sm'
+                  ? 'bg-[#0F1115] text-white shadow-sm'
                   : 'text-ink-600 hover:text-ink-950 dark:text-slate-300'
               }`}
             >
@@ -246,7 +246,7 @@ export function AuthModal({
             type="button"
             onClick={handleGoogleAuth}
             disabled={submitting}
-            className="tactile-btn inline-flex w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-full border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-ink-900 shadow-sm hover:border-vault-blue/40 hover:bg-slate-50 disabled:cursor-wait disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:hover:bg-slate-700"
+            className="tactile-btn inline-flex w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-full border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-ink-900 shadow-sm hover:border-[#4B5563]/40 hover:bg-slate-50 disabled:cursor-wait disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:hover:bg-slate-700"
           >
             <GoogleIcon />
             <span>Continue with Google</span>
@@ -256,7 +256,7 @@ export function AuthModal({
             onClick={handleGitHubAuth}
             disabled={submitting}
             aria-label="Continue with GitHub"
-            className="tactile-btn inline-flex w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-full border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-ink-900 shadow-sm hover:border-vault-blue/40 hover:bg-slate-50 disabled:cursor-wait disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:hover:bg-slate-700"
+            className="tactile-btn inline-flex w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-full border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-ink-900 shadow-sm hover:border-[#4B5563]/40 hover:bg-slate-50 disabled:cursor-wait disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:hover:bg-slate-700"
           >
             <Github className="h-4 w-4" aria-hidden="true" />
             <span>Continue with GitHub</span>
@@ -294,7 +294,7 @@ export function AuthModal({
                   onBlur={() => setTouched((t) => ({ ...t, name: true }))}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Alex Rivera"
-                  className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-9 text-sm font-medium text-ink-900 focus:border-vault-blue focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                  className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-9 text-sm font-medium text-ink-900 focus:border-[#4B5563] focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                 />
                 {nameValid && (
                   <Check className="absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-emerald-500" />
@@ -323,7 +323,7 @@ export function AuthModal({
                 onBlur={() => setTouched((t) => ({ ...t, email: true }))}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-9 text-sm font-medium text-ink-900 focus:border-vault-blue focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-9 text-sm font-medium text-ink-900 focus:border-[#4B5563] focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               />
               {emailValid && (
                 <Check className="absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-emerald-500" />
@@ -352,7 +352,7 @@ export function AuthModal({
                 onBlur={() => setTouched((t) => ({ ...t, password: true }))}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder={mode === 'signup' ? `At least ${MIN_PASSWORD_LENGTH} characters` : 'Your password'}
-                className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-10 text-sm font-medium text-ink-900 focus:border-vault-blue focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-10 text-sm font-medium text-ink-900 focus:border-[#4B5563] focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               />
               <button
                 type="button"
@@ -370,7 +370,7 @@ export function AuthModal({
               <button
                 type="button"
                 onClick={() => onForgotPassword(email)}
-                className="text-xs font-semibold text-vault-blue hover:underline dark:text-sky-300"
+                className="text-xs font-semibold text-[#2A2F36] hover:underline dark:text-sky-300"
               >
                 Forgot password?
               </button>
@@ -386,7 +386,7 @@ export function AuthModal({
                 <select
                   value={focusRole}
                   onChange={(e) => setFocusRole(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-medium text-ink-800 focus:border-vault-blue focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                  className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-medium text-ink-800 focus:border-[#4B5563] focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                 >
                   {FOCUS_ROLES.map((role) => (
                     <option key={role} value={role}>
@@ -401,7 +401,7 @@ export function AuthModal({
                   type="checkbox"
                   checked={syncGuest}
                   onChange={(e) => setSyncGuest(e.target.checked)}
-                  className="h-4 w-4 rounded border-slate-300 text-vault-blue focus:ring-vault-blue"
+                  className="h-4 w-4 rounded border-slate-300 text-[#2A2F36] focus:ring-[#4B5563]"
                 />
                 <span>Carry over my current bookmarks &amp; roadmap progress</span>
               </label>
@@ -412,12 +412,13 @@ export function AuthModal({
           <button
             type="submit"
             disabled={submitting}
-            className="tactile-btn w-full whitespace-nowrap rounded-full bg-vault-blue py-3 text-sm font-semibold text-white shadow-pill hover:bg-vault-indigo disabled:cursor-wait disabled:opacity-60"
+            className="tactile-btn w-full whitespace-nowrap rounded-full bg-[#0F1115] py-3 text-sm font-semibold text-white shadow-none hover:bg-vault-indigo disabled:cursor-wait disabled:opacity-60"
           >
-            {submitting ? 'Please wait…' : mode === 'signup' ? 'Create Account & Save Data' : 'Sign In to DevVault'}
+            {submitting ? 'Please waitâ€¦' : mode === 'signup' ? 'Create Account & Save Data' : 'Sign In to DevVault'}
           </button>
         </form>
       </div>
     </div>
   );
 }
+

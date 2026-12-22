@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+﻿import { ReactNode } from 'react';
 import {
   ArrowRight,
   BookMarked,
@@ -35,14 +35,14 @@ function PreviewPanel({ children }: { children: ReactNode }) {
 
 function StepBadge({ step }: { step: string }) {
   return (
-    <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-vault-blue to-cyan-500 font-mono text-xs font-bold text-white shadow-pill">
+    <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#2A2F36] to-[#4B5563] font-mono text-xs font-bold text-white shadow-none">
       {step}
     </span>
   );
 }
 
 const linkButtonClass =
-  'tactile-btn inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-slate-900/10 bg-white px-4 py-2 text-xs font-semibold text-ink-900 shadow-sm hover:border-vault-blue/40 hover:text-vault-blue dark:border-white/10 dark:bg-white/[0.05] dark:text-white dark:hover:border-cyan-300/40 dark:hover:text-cyan-200';
+  'tactile-btn inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-slate-900/10 bg-white px-4 py-2 text-xs font-semibold text-ink-900 shadow-sm hover:border-[#4B5563]/40 hover:text-[#2A2F36] dark:border-white/10 dark:bg-white/[0.05] dark:text-white dark:hover:border-[#9CA3AF]/40 dark:hover:text-[#F3F4F6]';
 
 export function ToolkitShowcase({
   onJumpToCategory,
@@ -52,16 +52,16 @@ export function ToolkitShowcase({
     <section id="toolkit" className="relative px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <Reveal className="mx-auto max-w-2xl text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-vault-blue/15 bg-vault-soft px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-vault-blue dark:border-cyan-300/20 dark:bg-cyan-300/10 dark:text-cyan-200">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#4B5563]/15 bg-[#F3F4F6] px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-[#2A2F36] dark:border-[#9CA3AF]/20 dark:bg-[#D1D5DB]/10 dark:text-[#F3F4F6]">
             <Sparkles className="h-3.5 w-3.5" />
             Ecosystem map
           </div>
           <h2 className="mt-4 text-balance font-display text-3xl font-bold tracking-[-0.03em] text-ink-950 dark:text-white sm:text-4xl">
             Everything you need in one{' '}
-            <span className="text-gradient-blue">toolkit</span>
+            <span className="text-[#0F1115] dark:text-[#F3F4F6]">toolkit</span>
           </h2>
           <p className="mt-3 text-sm font-medium text-ink-600 dark:text-slate-300 sm:text-base">
-            Four connected layers of developer knowledge — from first syntax to production
+            Four connected layers of developer knowledge â€” from first syntax to production
             architecture.
           </p>
         </Reveal>
@@ -78,7 +78,7 @@ export function ToolkitShowcase({
                   </h3>
                   <p className="mt-2 max-w-lg text-sm font-medium leading-relaxed text-ink-600 dark:text-slate-300">
                     Follow step-by-step milestones for TypeScript, Python AI, Rust, Go, and
-                    DevOps — complete with checklists and progress tracking.
+                    DevOps â€” complete with checklists and progress tracking.
                   </p>
                 </div>
               </div>
@@ -86,10 +86,10 @@ export function ToolkitShowcase({
                 <PreviewPanel>
                   <div className="flex items-center justify-between">
                     <span className="inline-flex items-center gap-2 text-xs font-bold text-white">
-                      <Compass className="h-4 w-4 text-cyan-300" />
+                      <Compass className="h-4 w-4 text-[#D1D5DB]" />
                       TypeScript &amp; React Track
                     </span>
-                    <span className="rounded-full border border-cyan-300/20 bg-cyan-300/10 px-2.5 py-0.5 text-[11px] font-bold text-cyan-200">
+                    <span className="rounded-full border border-[#9CA3AF]/25 bg-[#D1D5DB]/10 px-2.5 py-0.5 text-[11px] font-bold text-[#F3F4F6]">
                       4 stages
                     </span>
                   </div>
@@ -108,7 +108,7 @@ export function ToolkitShowcase({
                         }`}
                       >
                         <span className="font-semibold">{label}</span>
-                        <span className="font-mono font-bold text-cyan-300">{hours}</span>
+                        <span className="font-mono font-bold text-[#D1D5DB]">{hours}</span>
                       </div>
                     ))}
                   </div>
@@ -146,7 +146,7 @@ export function ToolkitShowcase({
                     <span className="text-[11px] font-semibold text-slate-400">Free online</span>
                   </div>
                   <div className="mt-4 space-y-2">
-                    <div className="flex items-center justify-between rounded-xl bg-gradient-to-r from-vault-blue to-indigo-500 px-3.5 py-2.5 text-white shadow-sm">
+                    <div className="flex items-center justify-between rounded-xl bg-gradient-to-r from-vault-blue to-[#2A2F36] px-3.5 py-2.5 text-white shadow-sm">
                       <div>
                         <p className="text-xs font-bold">Crafting Interpreters</p>
                         <p className="text-[11px] text-blue-100">Language &amp; VM Handbook</p>
@@ -160,8 +160,8 @@ export function ToolkitShowcase({
                         <p className="text-xs font-bold">You Don&apos;t Know JS Yet</p>
                         <p className="text-[11px] text-slate-400">Scope, closures &amp; engine notes</p>
                       </div>
-                      <span className="rounded-full bg-cyan-300/10 px-2 py-0.5 text-[11px] font-bold text-cyan-200">
-                        180k ★
+                      <span className="rounded-full bg-[#D1D5DB]/10 px-2 py-0.5 text-[11px] font-bold text-[#F3F4F6]">
+                        180k â˜…
                       </span>
                     </div>
                   </div>
@@ -198,7 +198,7 @@ export function ToolkitShowcase({
                     High-signal GitHub repositories
                   </h3>
                   <p className="mt-2 text-sm font-medium leading-relaxed text-ink-600 dark:text-slate-300">
-                    Explore battle-tested repositories — from public APIs and clean-code guides
+                    Explore battle-tested repositories â€” from public APIs and clean-code guides
                     to seminal CS papers and LLM agent templates.
                   </p>
                 </div>
@@ -273,14 +273,14 @@ export function ToolkitShowcase({
                     <div className="rounded-2xl border border-white/10 bg-slate-950/70 p-4">
                       <p className="text-xs text-slate-400">Hoppscotch &amp; Bruno</p>
                       <p className="mt-1 font-display text-lg font-bold text-white">API Suite</p>
-                      <p className="mt-2 font-mono text-[11px] text-cyan-300">REST • GraphQL</p>
+                      <p className="mt-2 font-mono text-[11px] text-[#D1D5DB]">REST â€¢ GraphQL</p>
                     </div>
                     <div className="rounded-2xl border border-white/10 bg-gradient-to-br from-vault-blue/40 to-cyan-500/10 p-4">
                       <p className="text-xs text-slate-300">DevDocs &amp; CyberChef</p>
                       <p className="mt-1 font-display text-lg font-bold text-white tabular-nums">
                         100+ Docs
                       </p>
-                      <p className="mt-2 text-[11px] font-bold text-cyan-200">Offline PWA</p>
+                      <p className="mt-2 text-[11px] font-bold text-[#F3F4F6]">Offline PWA</p>
                     </div>
                   </div>
                 </PreviewPanel>
@@ -300,3 +300,6 @@ export function ToolkitShowcase({
     </section>
   );
 }
+
+
+
