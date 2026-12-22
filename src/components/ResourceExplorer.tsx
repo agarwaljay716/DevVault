@@ -103,30 +103,30 @@ const CATEGORY_META: Record<
   handbook: {
     label: 'Book & Notes',
     icon: BookMarked,
-    accent: 'text-violet-600 dark:text-violet-300',
+    accent: 'text-[#4B5563] dark:text-[#D1D5DB]',
     chip: 'bg-[#F3F4F6] text-[#2A2F36] dark:bg-[#D1D5DB]/10 dark:text-[#F3F4F6]',
     bar: 'from-[#4B5563] to-[#2A2F36]',
   },
   'github-repo': {
     label: 'GitHub Repo',
     icon: GitFork,
-    accent: 'text-emerald-600 dark:text-emerald-300',
-    chip: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-200',
-    bar: 'from-emerald-500 to-teal-500',
+    accent: 'text-[#4B5563] dark:text-[#D1D5DB]',
+    chip: 'bg-[#F3F4F6] text-[#2A2F36] dark:bg-[#F3F4F6]0/15 dark:text-[#D1D5DB]',
+    bar: 'from-[#4B5563] to-[#4B5563]',
   },
   'dev-tool': {
     label: 'Dev Tool',
     icon: Wrench,
-    accent: 'text-amber-600 dark:text-amber-300',
-    chip: 'bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-200',
-    bar: 'from-amber-400 to-orange-500',
+    accent: 'text-[#4B5563] dark:text-[#D1D5DB]',
+    chip: 'bg-[#F3F4F6] text-[#2A2F36] dark:bg-[#D1D5DB]/10 dark:text-[#D1D5DB]',
+    bar: 'from-[#9CA3AF] to-[#4B5563]',
   },
   dsa: {
     label: 'DSA & Algorithms',
     icon: Binary,
     accent: 'text-rose-600 dark:text-rose-300',
     chip: 'bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-200',
-    bar: 'from-rose-500 to-pink-500',
+    bar: 'from-[#4B5563] to-[#2A2F36]',
   },
 };
 
@@ -455,7 +455,7 @@ export function ResourceExplorer({
                           }
                           className={`tactile-btn inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border ${
                             isSaved
-                              ? 'border-[#4B5563] bg-[#0F1115] text-white shadow-sm dark:border-cyan-400 dark:bg-[#F3F4F6] dark:text-[#0F1115]'
+                              ? 'border-[#4B5563] bg-[#0F1115] text-white shadow-sm dark:border-[#D1D5DB] dark:bg-[#F3F4F6] dark:text-[#0F1115]'
                               : 'border-slate-900/10 bg-white text-ink-500 hover:border-[#4B5563]/40 hover:text-[#2A2F36] dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:border-[#9CA3AF]/50 dark:hover:text-[#F3F4F6]'
                           }`}
                         >

@@ -52,12 +52,12 @@ const categoryFor = (book: DevResource): BookCategory => {
 };
 
 const COVER_GRADIENTS = [
-  'from-blue-600 via-indigo-600 to-slate-950',
+  'from-[#2A2F36] via-[#4B5563] to-slate-950',
   'from-[#4B5563] via-[#2A2F36] to-[#0F1115]',
-  'from-violet-600 via-purple-700 to-slate-950',
-  'from-emerald-500 via-teal-700 to-slate-950',
-  'from-amber-500 via-orange-600 to-slate-950',
-  'from-rose-500 via-pink-700 to-slate-950',
+  'from-[#4B5563] via-[#2A2F36] to-slate-950',
+  'from-[#4B5563] via-[#2A2F36] to-slate-950',
+  'from-[#9CA3AF] via-[#4B5563] to-slate-950',
+  'from-[#4B5563] via-[#2A2F36] to-[#0F1115]',
 ];
 
 interface BooksLibraryProps {
@@ -298,11 +298,11 @@ export function BooksLibrary({ books, onVisit }: BooksLibraryProps) {
           aria-label={selected.title}
         >
           <div className="absolute inset-0" onClick={() => setSelected(null)} />
-          <div className="modal-pop relative z-10 max-h-[92svh] w-full max-w-4xl overflow-y-auto rounded-3xl border border-white/70 bg-white shadow-float dark:border-white/10 dark:bg-slate-900">
+          <div className="modal-pop relative z-10 max-h-[92svh] w-full max-w-4xl overflow-y-auto rounded-3xl border border-[#2A2F36] bg-[#12151A] shadow-[0_30px_100px_-35px_rgba(0,0,0,0.9)]">
             <button
               type="button"
               onClick={() => setSelected(null)}
-              className="absolute right-4 top-4 z-10 rounded-full bg-white/90 p-2 text-ink-700 shadow dark:bg-slate-800 dark:text-white"
+              className="absolute right-4 top-4 z-10 rounded-full bg-white/90 p-2 text-ink-700 shadow dark:bg-[#2A2F36] dark:text-[#F3F4F6]"
               aria-label="Close book details"
             >
               <X className="h-4 w-4" />

@@ -26,27 +26,27 @@ export function ResourceModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex min-h-[100svh] items-center justify-center bg-ink-950/45 p-4 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex min-h-[100svh] items-center justify-center bg-black/65 p-4 backdrop-blur-md"
       role="dialog"
       aria-modal="true"
       aria-label={resource.title}
     >
       <div className="absolute inset-0" onClick={onClose} />
-      <div className="modal-pop relative z-10 max-h-[92svh] w-full max-w-4xl overflow-y-auto rounded-[28px] border border-white/80 bg-white shadow-float dark:border-white/10 dark:bg-[#0b1428]">
+      <div className="modal-pop relative z-10 max-h-[92svh] w-full max-w-4xl overflow-y-auto rounded-[28px] border border-[#2A2F36] bg-[#12151A] shadow-[0_30px_100px_-35px_rgba(0,0,0,0.9)]">
         {/* Pastel Header Strip */}
-        <div className="hero-mesh border-b border-slate-900/[0.06] px-6 py-5 dark:border-white/10">
+        <div className="border-b border-[#2A2F36] bg-[linear-gradient(180deg,#1C2027_0%,#12151A_100%)] px-6 py-5">
           <div className="flex items-start justify-between gap-4">
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <span
-                  className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${resource.accentBg} ${resource.accentText} dark:bg-[#0F1115]/25 dark:text-sky-300`}
+                  className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${resource.accentBg} ${resource.accentText} dark:bg-[#0F1115]/25 dark:text-[#D1D5DB]`}
                 >
                   {resource.language}
                 </span>
-                <span className="rounded-full bg-white/90 px-2.5 py-0.5 text-xs font-semibold text-ink-700 dark:bg-slate-800 dark:text-slate-200">
+                <span className="rounded-full bg-white/90 px-2.5 py-0.5 text-xs font-semibold text-ink-700 dark:bg-[#2A2F36] dark:text-[#F3F4F6]">
                   {resource.level}
                 </span>
-                <span className="rounded-full bg-white/90 px-2.5 py-0.5 text-xs font-semibold text-ink-700 dark:bg-slate-800 dark:text-slate-200">
+                <span className="rounded-full bg-white/90 px-2.5 py-0.5 text-xs font-semibold text-ink-700 dark:bg-[#2A2F36] dark:text-[#F3F4F6]">
                   {resource.format}
                 </span>
               </div>
@@ -57,7 +57,7 @@ export function ResourceModal({
             <button
               type="button"
               onClick={onClose}
-              className="tactile-btn inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/90 text-ink-600 shadow-sm hover:text-ink-950 dark:bg-slate-800 dark:text-slate-200"
+              className="tactile-btn inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/90 text-ink-600 shadow-sm hover:text-ink-950 dark:bg-[#2A2F36] dark:text-[#F3F4F6]"
               aria-label="Close details"
             >
               <X className="h-4 w-4" />
@@ -76,7 +76,7 @@ export function ResourceModal({
               <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-50 px-4 py-3 dark:bg-slate-800">
                 <p className="text-sm font-bold text-ink-800 dark:text-slate-100">Read this PDF</p>
                 <div className="flex flex-wrap items-center gap-2">
-                  {canDownload && <a href={resource.url} download className="inline-flex items-center gap-2 rounded-full bg-[#0F1115] px-4 py-2 text-sm font-semibold text-white hover:bg-vault-indigo"><Download className="h-4 w-4" />Download PDF</a>}
+                  {canDownload && <a href={resource.url} download className="inline-flex items-center gap-2 rounded-full bg-[#0F1115] px-4 py-2 text-sm font-semibold text-white hover:bg-[#2A2F36]"><Download className="h-4 w-4" />Download PDF</a>}
                   <a href={resource.url} target="_blank" rel="noopener noreferrer" className="rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-ink-700 hover:bg-white dark:border-white/15 dark:text-slate-200 dark:hover:bg-slate-700">
                     Open separately
                   </a>
@@ -113,7 +113,7 @@ export function ResourceModal({
                   key={hl}
                   className="flex items-start gap-2 text-sm font-medium text-ink-800 dark:text-slate-200"
                 >
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#2A2F36] dark:text-sky-400" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#2A2F36] dark:text-[#D1D5DB]" />
                   <span>{hl}</span>
                 </li>
               ))}
@@ -124,7 +124,7 @@ export function ResourceModal({
             {resource.tags.map((tag) => (
               <span
                 key={tag}
-                className="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-semibold text-ink-600 dark:bg-slate-800 dark:text-slate-300"
+                className="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-semibold text-ink-600 dark:bg-[#2A2F36] dark:text-[#D1D5DB]"
               >
                 #{tag}
               </span>
@@ -138,11 +138,11 @@ export function ResourceModal({
               onClick={() => onToggleSave(resource.id)}
               className={`tactile-btn inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 py-2.5 text-sm font-semibold ${
                 isSaved
-                  ? 'bg-[#F3F4F6] text-[#2A2F36] ring-1 ring-[#4B5563]/30 dark:bg-[#0F1115]/25 dark:text-sky-300'
-                  : 'border border-slate-200 bg-white text-ink-700 hover:border-[#4B5563]/40 dark:border-white/15 dark:bg-slate-800 dark:text-slate-200'
+                  ? 'bg-[#F3F4F6] text-[#2A2F36] ring-1 ring-[#4B5563]/30 dark:bg-[#0F1115]/25 dark:text-[#D1D5DB]'
+                  : 'border border-slate-200 bg-white text-ink-700 hover:border-[#4B5563]/40 dark:border-white/15 dark:bg-[#2A2F36] dark:text-[#F3F4F6]'
               }`}
             >
-              <Bookmark className={`h-4 w-4 ${isSaved ? 'fill-[#0F1115] dark:fill-sky-300' : ''}`} />
+              <Bookmark className={`h-4 w-4 ${isSaved ? 'fill-[#0F1115] dark:fill-[#D1D5DB]' : ''}`} />
               <span>{isSaved ? 'Saved in Vault' : 'Save to Favorites'}</span>
             </button>
 
@@ -151,7 +151,7 @@ export function ResourceModal({
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => onVisitResource(resource)}
-              className="tactile-btn inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#0F1115] px-5 py-2.5 text-sm font-semibold text-white shadow-none hover:bg-vault-indigo"
+              className="tactile-btn inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#0F1115] px-5 py-2.5 text-sm font-semibold text-white shadow-none hover:bg-[#2A2F36]"
             >
               <span>Visit Official Resource</span>
               <ArrowUpRight className="h-4 w-4" />

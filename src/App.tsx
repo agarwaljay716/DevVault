@@ -686,7 +686,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-[100svh] bg-[#f5f7ff] text-ink-900 dark:bg-[#050814] dark:text-slate-100">
+    <div className="min-h-[100svh] bg-[#0F1115] text-[#F3F4F6]">
       <Navbar
         user={currentUser}
         theme={theme}

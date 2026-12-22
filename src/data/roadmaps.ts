@@ -7,7 +7,7 @@ export const ROADMAPS: LanguageRoadmap[] = [
     tagline: 'Modern type-safe frontend & full-stack web architecture',
     levelRange: 'Beginner → Production',
     totalHours: '~48 hours',
-    badgeColor: 'bg-blue-600',
+    badgeColor: 'bg-[#2A2F36]',
     gradientClass: 'pastel-panel-blue',
     stages: [
       {
@@ -86,7 +86,7 @@ export const ROADMAPS: LanguageRoadmap[] = [
     tagline: 'From clean Python backends to PyTorch & production LLM apps',
     levelRange: 'Beginner → Applied AI',
     totalHours: '~56 hours',
-    badgeColor: 'bg-emerald-600',
+    badgeColor: 'bg-[#4B5563]',
     gradientClass: 'pastel-panel-mint',
     stages: [
       {
@@ -165,7 +165,7 @@ export const ROADMAPS: LanguageRoadmap[] = [
     tagline: 'Safe, fearless concurrency, CLI tools, and high-throughput backends',
     levelRange: 'Intermediate → Systems',
     totalHours: '~50 hours',
-    badgeColor: 'bg-orange-600',
+    badgeColor: 'bg-[#4B5563]',
     gradientClass: 'pastel-panel-amber',
     stages: [
       {
@@ -244,7 +244,7 @@ export const ROADMAPS: LanguageRoadmap[] = [
     tagline: 'Simple, fast, reliable backend services built the idiomatic Go way',
     levelRange: 'Beginner → Cloud Scale',
     totalHours: '~38 hours',
-    badgeColor: 'bg-cyan-600',
+    badgeColor: 'bg-[#4B5563]',
     gradientClass: 'pastel-panel-lavender',
     stages: [
       {
@@ -322,7 +322,7 @@ export const ROADMAPS: LanguageRoadmap[] = [
     tagline: 'Containers, CI/CD automation, Terraform IaC & observability',
     levelRange: 'Beginner → SRE',
     totalHours: '~44 hours',
-    badgeColor: 'bg-indigo-600',
+    badgeColor: 'bg-[#4B5563]',
     gradientClass: 'pastel-panel-blue',
     stages: [
       {
@@ -400,7 +400,7 @@ export const ROADMAPS: LanguageRoadmap[] = [
     tagline: 'From core language skills to modern JVM application development',
     levelRange: 'Beginner → Production',
     totalHours: '~48 hours',
-    badgeColor: 'bg-orange-600',
+    badgeColor: 'bg-[#4B5563]',
     gradientClass: 'pastel-panel-amber',
     stages: [
       {
@@ -459,7 +459,7 @@ export const ROADMAPS: LanguageRoadmap[] = [
     tagline: 'Modern C++, resource safety, the standard library, and systems projects',
     levelRange: 'Beginner → Systems',
     totalHours: '~52 hours',
-    badgeColor: 'bg-indigo-600',
+    badgeColor: 'bg-[#4B5563]',
     gradientClass: 'pastel-panel-blue',
     stages: [
       {
@@ -518,7 +518,7 @@ export const ROADMAPS: LanguageRoadmap[] = [
     tagline: 'Build algorithmic thinking from complexity basics to advanced problem solving',
     levelRange: 'Beginner → Advanced',
     totalHours: '~100+ hours',
-    badgeColor: 'bg-violet-600',
+    badgeColor: 'bg-[#4B5563]',
     gradientClass: 'pastel-panel-blue',
     stages: [
       {

@@ -34,7 +34,7 @@ export function HeroSection({
     <section id="top" ref={sectionRef} className="relative overflow-hidden bg-[#0F1115] px-4 pb-10 pt-6 sm:px-6 sm:pb-14 sm:pt-10 lg:px-8 lg:pb-16">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="absolute -left-24 top-0 h-72 w-72 rounded-full bg-white/[0.04] blur-3xl" />
-        <div className="absolute right-0 top-10 h-96 w-96 rounded-full bg-[#9CA3AF]/10 blur-3xl" />
+        <div className="absolute right-0 top-10 h-96 w-96 rounded-full bg-[#D1D5DB]/10 blur-3xl" />
         <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#4B5563]/60 to-transparent" />
       </div>
 
