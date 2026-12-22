@@ -429,15 +429,11 @@ export function ResourceExplorer({
                   style={{ animationDelay: `${Math.min(index, 8) * 35}ms` }}
                 >
                   <TiltCard className="glass-card flex h-full flex-col justify-between overflow-hidden rounded-[24px] p-5">
-                    <span
-                      aria-hidden="true"
-                      className={`absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r ${meta.bar} opacity-80`}
-                    />
                     <div>
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex flex-wrap items-center gap-2">
                           <span
-                            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold ${meta.chip}`}
+                            className="inline-flex items-center gap-1.5 rounded-full border border-[#D5DAE0] bg-[#F2F4F7] px-2.5 py-1 text-xs font-bold text-[#555D67] dark:border-[#343B45] dark:bg-[#292F38] dark:text-[#B3BAC4]"
                           >
                             <CategoryIcon className="h-3.5 w-3.5" />
                             {meta.label}
