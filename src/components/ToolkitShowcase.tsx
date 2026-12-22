@@ -31,7 +31,7 @@ function Visual({ kind }: { kind: (typeof cards)[number]['visual'] }) {
       <div className={base}>
         <div className="absolute right-6 top-8 grid grid-cols-2 gap-3 sm:right-10 sm:gap-4">
           {['API', 'JSON', 'REGEX', 'DOCS'].map((t, i) => (
-            <div key={t} className={`rounded-2xl border border-[#9CA3AF] dark:border-[#4B5563]/70 bg-white/85 dark:bg-[#0F1115] dark:bg-[#F3F4F6]/70 px-4 py-3 backdrop-blur ${i === 0 ? 'translate-y-6' : ''}`}>
+            <div key={t} className={`rounded-2xl border border-[#9CA3AF] dark:border-[#4B5563]/70 bg-white/85 dark:bg-[#F3F4F6]/70 px-4 py-3 backdrop-blur ${i === 0 ? 'translate-y-6' : ''}`}>
               <div className="h-2 w-10 rounded-full bg-[#9CA3AF]/50" />
               <p className="mt-3 font-mono text-xs tracking-[0.18em] text-[#0F1115] dark:text-[#F3F4F6]">{t}</p>
             </div>

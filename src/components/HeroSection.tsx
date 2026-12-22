@@ -31,7 +31,7 @@ export function HeroSection({
   const visualStyle = prefersReducedMotion ? undefined : { y: visualY, opacity: visualOpacity };
 
   return (
-    <section id="top" ref={sectionRef} className="relative overflow-hidden bg-[#0F1115] dark:bg-[#F3F4F6] px-4 pb-10 pt-6 sm:px-6 sm:pb-14 sm:pt-10 lg:px-8 lg:pb-16">
+    <section id="top" ref={sectionRef} className="relative overflow-hidden bg-[#0F1115] px-4 pb-10 pt-6 text-[#F3F4F6] sm:px-6 sm:pb-14 sm:pt-10 lg:px-8 lg:pb-16">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="absolute -left-24 top-0 h-72 w-72 rounded-full bg-white/[0.04] blur-3xl" />
         <div className="absolute right-0 top-10 h-96 w-96 rounded-full bg-[#D1D5DB]/10 blur-3xl" />
@@ -47,7 +47,7 @@ export function HeroSection({
         >
           <div className="inline-flex items-center gap-2 rounded-full border border-[#4B5563] bg-white/[0.03] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#D1D5DB]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#D1D5DB]" />
-            The developer resource vault
+            BUILD · LEARN · SHARE · GROW
           </div>
 
           <h1 className="mt-6 max-w-3xl text-balance font-display text-4xl font-bold leading-[0.98] tracking-[-0.045em] text-[#F3F4F6] sm:text-5xl lg:text-6xl xl:text-[4.5rem]">
@@ -121,7 +121,7 @@ export function HeroSection({
               )}
             </div>
 
-            <div className="pointer-events-none absolute left-5 top-5 hidden rounded-full border border-[#4B5563]/70 bg-white/85 dark:bg-[#0F1115] dark:bg-[#F3F4F6]/70 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#D1D5DB] backdrop-blur sm:inline-flex">
+            <div className="pointer-events-none absolute left-5 top-5 hidden rounded-full border border-[#4B5563]/70 bg-white/85 dark:bg-[#F3F4F6]/70 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#D1D5DB] backdrop-blur sm:inline-flex">
               Live resource index
             </div>
             <div className="pointer-events-none absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
@@ -172,3 +172,4 @@ export function HeroSection({
     </section>
   );
 }
+

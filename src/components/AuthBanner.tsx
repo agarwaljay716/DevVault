@@ -37,7 +37,7 @@ export function AuthBanner({
                   <ShieldCheck className="h-6 w-6" />
                 </span>
                 <div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0F1115] text-[#F3F4F6] dark:bg-[#F3F4F6] dark:text-[#0F1115] px-3 py-0.5 text-xs font-bold text-[#2A2F36] dark:bg-[#0F1115] dark:bg-[#F3F4F6]/20 dark:text-[#2A2F36] dark:text-[#D1D5DB]">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0F1115] text-[#F3F4F6] dark:bg-[#F3F4F6] dark:text-[#0F1115] px-3 py-0.5 text-xs font-bold text-[#2A2F36] dark:bg-[#F3F4F6]/20 dark:text-[#2A2F36] dark:text-[#D1D5DB]">
                     Personal Account Sync
                   </span>
                   <h2 className="mt-2 text-balance text-lg font-extrabold tracking-tight text-ink-950 dark:text-white sm:text-xl">
@@ -92,7 +92,7 @@ export function AuthBanner({
                   <p className="truncate text-base font-extrabold text-ink-950 dark:text-white">
                     {user.name}
                   </p>
-                  <span className="rounded-full bg-[#0F1115] text-[#F3F4F6] dark:bg-[#F3F4F6] dark:text-[#0F1115] px-2.5 py-0.5 text-xs font-bold text-[#2A2F36] dark:bg-[#0F1115] dark:bg-[#F3F4F6]/20 dark:text-[#2A2F36] dark:text-[#D1D5DB]">
+                  <span className="rounded-full bg-[#0F1115] text-[#F3F4F6] dark:bg-[#F3F4F6] dark:text-[#0F1115] px-2.5 py-0.5 text-xs font-bold text-[#2A2F36] dark:bg-[#F3F4F6]/20 dark:text-[#2A2F36] dark:text-[#D1D5DB]">
                     {user.focusRole}
                   </span>
                 </div>

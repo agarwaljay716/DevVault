@@ -90,28 +90,28 @@ const CATEGORY_META: Record<
     label: 'Roadmap',
     icon: Compass,
     accent: 'text-[#4B5563] dark:text-[#2A2F36] dark:text-[#D1D5DB]',
-    chip: 'bg-[#0F1115] dark:bg-[#F3F4F6] text-[#2A2F36] dark:bg-[#D1D5DB]/10 dark:text-[#0F1115] dark:text-[#F3F4F6]',
+    chip: 'bg-[#0F1115] dark:bg-[#F3F4F6] text-[#2A2F36] dark:bg-[#D1D5DB]/10 dark:text-[#F3F4F6]',
     bar: 'from-[#4B5563] to-[#2A2F36]',
   },
   'course-docs': {
     label: 'Course & Docs',
     icon: BookOpen,
     accent: 'text-[#4B5563] dark:text-[#2A2F36] dark:text-[#D1D5DB]',
-    chip: 'bg-[#0F1115] dark:bg-[#F3F4F6] text-[#2A2F36] dark:bg-[#0F1115] dark:bg-[#F3F4F6]0/15 dark:text-[#0F1115] dark:text-[#F3F4F6]',
+    chip: 'bg-[#0F1115] dark:bg-[#F3F4F6] text-[#2A2F36] dark:bg-[#F3F4F6]0/15 dark:text-[#F3F4F6]',
     bar: 'from-[#4B5563] to-[#2A2F36]',
   },
   handbook: {
     label: 'Book & Notes',
     icon: BookMarked,
     accent: 'text-[#4B5563] dark:text-[#2A2F36] dark:text-[#D1D5DB]',
-    chip: 'bg-[#0F1115] dark:bg-[#F3F4F6] text-[#2A2F36] dark:bg-[#D1D5DB]/10 dark:text-[#0F1115] dark:text-[#F3F4F6]',
+    chip: 'bg-[#0F1115] dark:bg-[#F3F4F6] text-[#2A2F36] dark:bg-[#D1D5DB]/10 dark:text-[#F3F4F6]',
     bar: 'from-[#4B5563] to-[#2A2F36]',
   },
   'github-repo': {
     label: 'GitHub Repo',
     icon: GitFork,
     accent: 'text-[#4B5563] dark:text-[#2A2F36] dark:text-[#D1D5DB]',
-    chip: 'bg-[#0F1115] dark:bg-[#F3F4F6] text-[#2A2F36] dark:bg-[#0F1115] dark:bg-[#F3F4F6]0/15 dark:text-[#2A2F36] dark:text-[#D1D5DB]',
+    chip: 'bg-[#0F1115] dark:bg-[#F3F4F6] text-[#2A2F36] dark:bg-[#F3F4F6]0/15 dark:text-[#2A2F36] dark:text-[#D1D5DB]',
     bar: 'from-[#4B5563] to-[#4B5563]',
   },
   'dev-tool': {
@@ -174,12 +174,12 @@ export function ResourceExplorer({
       <div className="mx-auto max-w-7xl">
         {/* Section Heading */}
         <Reveal className="mx-auto max-w-2xl text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#9CA3AF] dark:border-[#4B5563]/15 bg-[#0F1115] text-[#F3F4F6] dark:bg-[#F3F4F6] dark:text-[#0F1115] px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-[#2A2F36] dark:border-[#9CA3AF]/20 dark:bg-[#D1D5DB]/10 dark:text-[#0F1115] dark:text-[#F3F4F6]">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#9CA3AF] dark:border-[#4B5563]/15 bg-[#0F1115] text-[#F3F4F6] dark:bg-[#F3F4F6] dark:text-[#0F1115] px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-[#2A2F36] dark:border-[#9CA3AF]/20 dark:bg-[#D1D5DB]/10 dark:text-[#F3F4F6]">
             <Sparkles className="h-3.5 w-3.5" />
             Resource explorer
           </div>
           <h2 className="mt-4 text-balance font-display text-3xl font-bold tracking-[-0.03em] text-ink-950 dark:text-white sm:text-4xl">
-            Discover <span className="text-[#0F1115] dark:text-[#0F1115] dark:text-[#F3F4F6]">curated</span> resources
+            Discover <span className="text-[#0F1115] dark:text-[#F3F4F6]">curated</span> resources
           </h2>
           <p className="mt-3 text-sm font-medium text-ink-600 dark:text-slate-300 sm:text-base">
             Forgiving search across roadmaps, free university courses, handbooks, GitHub
@@ -292,7 +292,7 @@ export function ResourceExplorer({
                 onClick={() => onSavedOnlyChange(!savedOnly)}
                 className={`tactile-btn inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold ${
                   savedOnly
-                    ? 'bg-[#0F1115] dark:bg-[#F3F4F6] text-white shadow-sm dark:bg-[#0F1115] dark:bg-[#F3F4F6] dark:text-[#0F1115]'
+                    ? 'bg-[#0F1115] dark:bg-[#F3F4F6] text-white shadow-sm dark:bg-[#F3F4F6] dark:text-[#0F1115]'
                     : 'border border-slate-900/10 bg-white text-ink-700 hover:border-[#9CA3AF] dark:border-[#4B5563]/40 dark:border-[#0F1115]/10 dark:border-white/10 dark:bg-[#0F1115]/[0.03] dark:bg-white/[0.04] dark:text-slate-200'
                 }`}
               >
@@ -313,7 +313,7 @@ export function ResourceExplorer({
                   }
                   className={`tactile-btn inline-flex whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold ${
                     languageFilter === quickLang
-                      ? 'bg-ink-950 text-white dark:bg-[#0F1115] dark:bg-[#F3F4F6] dark:text-[#0F1115]'
+                      ? 'bg-ink-950 text-white dark:bg-[#F3F4F6] dark:text-[#0F1115]'
                       : 'border border-slate-900/10 bg-white text-ink-600 hover:bg-slate-100 dark:border-[#0F1115]/10 dark:border-white/10 dark:bg-[#0F1115]/[0.03] dark:bg-white/[0.04] dark:text-slate-300 dark:hover:bg-[#2A2F36] dark:hover:bg-white/[0.08]'
                   }`}
                 >
@@ -410,7 +410,7 @@ export function ResourceExplorer({
             <button
               type="button"
               onClick={onResetFilters}
-              className="tactile-btn mt-5 inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-[#0F1115] dark:bg-[#F3F4F6] px-5 py-2.5 text-sm font-semibold text-white shadow-none hover:bg-[#E5E7EB] dark:bg-[#2A2F36] dark:bg-[#0F1115] dark:bg-[#F3F4F6] dark:text-[#0F1115]"
+              className="tactile-btn mt-5 inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-[#0F1115] dark:bg-[#F3F4F6] px-5 py-2.5 text-sm font-semibold text-white shadow-none hover:bg-[#E5E7EB] dark:bg-[#2A2F36] dark:bg-[#F3F4F6] dark:text-[#0F1115]"
             >
               <RotateCcw className="h-4 w-4" />
               <span>Reset All Filters</span>
@@ -455,7 +455,7 @@ export function ResourceExplorer({
                           }
                           className={`tactile-btn inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border ${
                             isSaved
-                              ? 'border-[#9CA3AF] dark:border-[#4B5563] bg-[#0F1115] dark:bg-[#F3F4F6] text-white shadow-sm dark:border-[#D1D5DB] dark:bg-[#0F1115] dark:bg-[#F3F4F6] dark:text-[#0F1115]'
+                              ? 'border-[#9CA3AF] dark:border-[#4B5563] bg-[#0F1115] dark:bg-[#F3F4F6] text-white shadow-sm dark:border-[#D1D5DB] dark:bg-[#F3F4F6] dark:text-[#0F1115]'
                               : 'border-slate-900/10 bg-white text-ink-500 hover:border-[#9CA3AF] dark:border-[#4B5563]/40 hover:text-[#2A2F36] dark:border-[#0F1115]/10 dark:border-white/10 dark:bg-[#0F1115]/[0.03] dark:bg-white/[0.04] dark:text-slate-300 dark:hover:border-[#9CA3AF]/50 dark:hover:text-[#0F1115] dark:hover:text-[#F3F4F6]'
                           }`}
                         >
@@ -507,7 +507,7 @@ export function ResourceExplorer({
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={() => onVisitResource(item)}
-                          className="tactile-btn inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-[#0F1115] dark:bg-[#F3F4F6] px-3 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-[#E5E7EB] dark:bg-[#2A2F36] dark:bg-[#0F1115] dark:bg-[#F3F4F6] dark:text-[#0F1115] dark:hover:bg-[#D1D5DB]"
+                          className="tactile-btn inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-[#0F1115] dark:bg-[#F3F4F6] px-3 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-[#E5E7EB] dark:bg-[#2A2F36] dark:bg-[#F3F4F6] dark:text-[#0F1115] dark:hover:bg-[#D1D5DB]"
                         >
                           <span>Visit</span>
                           <ArrowUpRight className="h-3.5 w-3.5" />
@@ -526,7 +526,7 @@ export function ResourceExplorer({
             <button
               type="button"
               onClick={() => setVisibleCount((count) => count + RESOURCE_PAGE_SIZE)}
-              className="tactile-btn rounded-full border border-[#9CA3AF] dark:border-[#4B5563]/20 bg-white px-6 py-3 text-sm font-bold text-[#2A2F36] shadow-sm transition hover:border-[#9CA3AF] dark:border-[#4B5563]/50 hover:bg-[#0F1115] dark:bg-[#F3F4F6] dark:border-[#9CA3AF]/25 dark:bg-[#0F1115]/[0.03] dark:bg-white/[0.04] dark:text-[#0F1115] dark:text-[#F3F4F6] dark:hover:bg-[#D1D5DB]/10"
+              className="tactile-btn rounded-full border border-[#9CA3AF] dark:border-[#4B5563]/20 bg-white px-6 py-3 text-sm font-bold text-[#2A2F36] shadow-sm transition hover:border-[#9CA3AF] dark:border-[#4B5563]/50 hover:bg-[#0F1115] dark:bg-[#F3F4F6] dark:border-[#9CA3AF]/25 dark:bg-[#0F1115]/[0.03] dark:bg-white/[0.04] dark:text-[#F3F4F6] dark:hover:bg-[#D1D5DB]/10"
             >
               Show more resources
             </button>
@@ -546,7 +546,7 @@ export function ResourceExplorer({
             <button
               type="button"
               onClick={onOpenSavedDrawer}
-              className="whitespace-nowrap rounded-full bg-[#0F1115] text-[#F3F4F6] dark:bg-[#F3F4F6] dark:text-[#0F1115] px-3 py-1 text-xs font-bold text-[#2A2F36] hover:bg-[#0F1115] dark:bg-[#F3F4F6] dark:bg-[#D1D5DB]/10 dark:text-[#0F1115] dark:text-[#F3F4F6]"
+              className="whitespace-nowrap rounded-full bg-[#0F1115] text-[#F3F4F6] dark:bg-[#F3F4F6] dark:text-[#0F1115] px-3 py-1 text-xs font-bold text-[#2A2F36] hover:bg-[#0F1115] dark:bg-[#F3F4F6] dark:bg-[#D1D5DB]/10 dark:text-[#F3F4F6]"
             >
               Open Saved ({savedIds.length})
             </button>

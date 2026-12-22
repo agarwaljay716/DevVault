@@ -39,14 +39,14 @@ export function ResourceModal({
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <span
-                  className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${resource.accentBg} ${resource.accentText} dark:bg-[#0F1115] dark:bg-[#F3F4F6]/25 dark:text-[#2A2F36] dark:text-[#D1D5DB]`}
+                  className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${resource.accentBg} ${resource.accentText} dark:bg-[#F3F4F6]/25 dark:text-[#2A2F36] dark:text-[#D1D5DB]`}
                 >
                   {resource.language}
                 </span>
-                <span className="rounded-full bg-white/90 px-2.5 py-0.5 text-xs font-semibold text-ink-700 dark:bg-[#E5E7EB] dark:bg-[#2A2F36] dark:text-[#0F1115] dark:text-[#F3F4F6]">
+                <span className="rounded-full bg-white/90 px-2.5 py-0.5 text-xs font-semibold text-ink-700 dark:bg-[#E5E7EB] dark:bg-[#2A2F36] dark:text-[#F3F4F6]">
                   {resource.level}
                 </span>
-                <span className="rounded-full bg-white/90 px-2.5 py-0.5 text-xs font-semibold text-ink-700 dark:bg-[#E5E7EB] dark:bg-[#2A2F36] dark:text-[#0F1115] dark:text-[#F3F4F6]">
+                <span className="rounded-full bg-white/90 px-2.5 py-0.5 text-xs font-semibold text-ink-700 dark:bg-[#E5E7EB] dark:bg-[#2A2F36] dark:text-[#F3F4F6]">
                   {resource.format}
                 </span>
               </div>
@@ -57,7 +57,7 @@ export function ResourceModal({
             <button
               type="button"
               onClick={onClose}
-              className="tactile-btn inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/90 text-ink-600 shadow-sm hover:text-ink-950 dark:bg-[#E5E7EB] dark:bg-[#2A2F36] dark:text-[#0F1115] dark:text-[#F3F4F6]"
+              className="tactile-btn inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/90 text-ink-600 shadow-sm hover:text-ink-950 dark:bg-[#E5E7EB] dark:bg-[#2A2F36] dark:text-[#F3F4F6]"
               aria-label="Close details"
             >
               <X className="h-4 w-4" />
@@ -138,8 +138,8 @@ export function ResourceModal({
               onClick={() => onToggleSave(resource.id)}
               className={`tactile-btn inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 py-2.5 text-sm font-semibold ${
                 isSaved
-                  ? 'bg-[#0F1115] dark:bg-[#F3F4F6] text-[#2A2F36] ring-1 ring-[#4B5563]/30 dark:bg-[#0F1115] dark:bg-[#F3F4F6]/25 dark:text-[#2A2F36] dark:text-[#D1D5DB]'
-                  : 'border border-slate-200 bg-white text-ink-700 hover:border-[#9CA3AF] dark:border-[#4B5563]/40 dark:border-white/15 dark:bg-[#E5E7EB] dark:bg-[#2A2F36] dark:text-[#0F1115] dark:text-[#F3F4F6]'
+                  ? 'bg-[#0F1115] dark:bg-[#F3F4F6] text-[#2A2F36] ring-1 ring-[#4B5563]/30 dark:bg-[#F3F4F6]/25 dark:text-[#2A2F36] dark:text-[#D1D5DB]'
+                  : 'border border-slate-200 bg-white text-ink-700 hover:border-[#9CA3AF] dark:border-[#4B5563]/40 dark:border-white/15 dark:bg-[#E5E7EB] dark:bg-[#2A2F36] dark:text-[#F3F4F6]'
               }`}
             >
               <Bookmark className={`h-4 w-4 ${isSaved ? 'fill-[#0F1115] dark:fill-[#D1D5DB]' : ''}`} />

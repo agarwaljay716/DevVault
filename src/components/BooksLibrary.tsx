@@ -5,7 +5,6 @@ import {
   ExternalLink,
   Filter,
   Search,
-  Sparkles,
   X,
 } from 'lucide-react';
 import { DevResource } from '../types/devvault';
@@ -113,26 +112,32 @@ export function BooksLibrary({ books, onVisit }: BooksLibraryProps) {
       className="relative border-y border-slate-900/[0.06] bg-white/50 px-4 py-16 dark:border-white/[0.08] dark:bg-white/[0.015] sm:px-6 lg:px-8"
     >
       <div className="mx-auto max-w-7xl">
-        <Reveal className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+        <Reveal className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
           <div>
-            <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#2A2F36] dark:text-[#2A2F36] dark:text-[#D1D5DB]">
-              <BookOpen className="h-3.5 w-3.5" />
-              Free learning library
-            </p>
-            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-ink-950 dark:text-white sm:text-4xl">
-              Books &amp; <span className="text-[#0F1115] dark:text-[#0F1115] dark:text-[#F3F4F6]">PDFs</span>
+            <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#89919B]">DEVVAULT BOOKS LIBRARY</p>
+            <h2 className="mt-4 max-w-3xl font-display text-4xl font-bold tracking-[-0.04em] text-[#11151B] dark:text-[#F3F4F6] sm:text-5xl">
+              Read. Learn. Build.
+              <span className="mt-1 block text-[#555D67] dark:text-[#B3BAC4]">A Brighter Tomorrow.</span>
             </h2>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-600 dark:text-slate-300">
-              Open textbooks, programming references, and study material from their original
-              authors and publishers. Read in DevVault or download when the source provides a
-              PDF.
-            </p>
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#555D67] dark:text-[#B3BAC4]">Discover programming books, technical references, and learning material curated for developers. Search by title, author, or topic and open trusted sources directly.</p>
+            <div className="mt-6 inline-flex w-fit items-center gap-2 rounded-full border border-[#D5DAE0] bg-white px-4 py-2.5 text-sm font-semibold text-[#555D67] dark:border-[#343B45] dark:bg-[#20252D] dark:text-[#B3BAC4]">
+              <BookOpen className="h-4 w-4" />
+              <span className="tabular-nums">{books.length} books and PDFs</span>
+            </div>
           </div>
-          <div className="inline-flex w-fit items-center gap-2 rounded-2xl border border-[#9CA3AF] dark:border-[#4B5563]/15 bg-white px-4 py-3 text-sm font-semibold text-ink-700 shadow-sm dark:border-[#9CA3AF]/15 dark:bg-[#0F1115]/[0.03] dark:bg-white/[0.04] dark:text-slate-200">
-            <Sparkles className="h-4 w-4 text-[#2A2F36] dark:text-[#2A2F36] dark:text-[#D1D5DB]" />
-            <span className="tabular-nums">{books.length} books and PDFs</span>
-          </div>
-        </Reveal>
+          <div className="relative overflow-hidden rounded-[28px] border border-[#D5DAE0] bg-[linear-gradient(180deg,#F8FAFC_0%,#E7EBF0_100%)] p-6 dark:border-[#343B45] dark:bg-[linear-gradient(180deg,#20252D_0%,#141920_100%)]">
+            <div className="absolute inset-0 opacity-70 [background-image:linear-gradient(rgba(17,21,27,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(17,21,27,0.05)_1px,transparent_1px)] [background-size:36px_36px] dark:[background-image:linear-gradient(rgba(243,244,246,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(243,244,246,0.05)_1px,transparent_1px)]" />
+            <div className="relative mx-auto flex min-h-[220px] max-w-[420px] items-center justify-center">
+              <div className="absolute left-[10%] top-[18%] h-10 w-10 rounded-full bg-[radial-gradient(circle_at_30%_30%,#FFFFFF,#C5CDD7)] shadow-md dark:bg-[radial-gradient(circle_at_30%_30%,#D1D5DB,#4B5563)]" />
+              <div className="absolute right-[12%] top-[16%] h-14 w-14 rotate-12 rounded-2xl border border-white/70 bg-white/40 dark:border-white/10 dark:bg-white/5" />
+              <div className="absolute bottom-[14%] right-[16%] h-12 w-12 rounded-full bg-[radial-gradient(circle_at_30%_30%,#FFFFFF,#C5CDD7)] shadow-md dark:bg-[radial-gradient(circle_at_30%_30%,#D1D5DB,#4B5563)]" />
+              <div className="relative h-28 w-72">
+                <div className="absolute left-1/2 top-4 h-24 w-32 -translate-x-[92%] -skew-y-6 rounded-l-xl rounded-r-sm border border-[#BFC8D2] bg-[linear-gradient(145deg,#F7F8FA,#C9D1DA)] shadow-xl dark:border-[#4F5865] dark:bg-[linear-gradient(145deg,#5A6370,#232830)]" />
+                <div className="absolute left-1/2 top-4 h-24 w-32 -translate-x-[8%] skew-y-6 rounded-l-sm rounded-r-xl border border-[#BFC8D2] bg-[linear-gradient(145deg,#F7F8FA,#C9D1DA)] shadow-xl dark:border-[#4F5865] dark:bg-[linear-gradient(145deg,#5A6370,#232830)]" />
+                <div className="absolute left-1/2 top-3 h-28 w-3 -translate-x-1/2 rounded-full bg-[#9AA4B2] dark:bg-[#89919B]" />
+              </div>
+            </div>
+          </div>        </Reveal>
 
         <div className="mt-7 grid gap-3 rounded-2xl border border-slate-200/80 bg-white/80 p-3 shadow-sm backdrop-blur-md dark:border-[#0F1115]/10 dark:border-white/10 dark:bg-[#0F1115]/[0.03] dark:bg-white/[0.04] sm:grid-cols-2 lg:grid-cols-[minmax(220px,1.5fr)_repeat(3,minmax(0,1fr))]">
           <label className="flex items-center gap-2 rounded-xl border border-slate-200 px-3 dark:border-[#0F1115]/10 dark:border-white/10 dark:bg-slate-900/60">
@@ -140,9 +145,9 @@ export function BooksLibrary({ books, onVisit }: BooksLibraryProps) {
             <input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search title, author, or topic"
+              placeholder="Search books by title, author, or topic..."
               aria-label="Search books"
-              className="min-w-0 flex-1 bg-transparent py-2.5 text-sm outline-none dark:text-white"
+              className="min-w-0 flex-1 bg-transparent py-2.5 text-sm text-[#11151B] outline-none placeholder:text-[#89919B] dark:text-[#F3F4F6]"
             />
           </label>
           <select
@@ -248,7 +253,7 @@ export function BooksLibrary({ books, onVisit }: BooksLibraryProps) {
                     <button
                       type="button"
                       onClick={() => onVisit(book)}
-                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#0F1115] dark:bg-[#F3F4F6] px-3 py-2 text-xs font-bold text-white hover:bg-[#E5E7EB] dark:bg-[#2A2F36] dark:bg-[#0F1115] dark:bg-[#F3F4F6] dark:text-[#0F1115] dark:hover:bg-[#D1D5DB]"
+                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#0F1115] dark:bg-[#F3F4F6] px-3 py-2 text-xs font-bold text-white hover:bg-[#E5E7EB] dark:bg-[#2A2F36] dark:bg-[#F3F4F6] dark:text-[#0F1115] dark:hover:bg-[#D1D5DB]"
                     >
                       <ExternalLink className="h-3.5 w-3.5" />
                       Read online
@@ -282,7 +287,7 @@ export function BooksLibrary({ books, onVisit }: BooksLibraryProps) {
             <button
               type="button"
               onClick={() => setVisibleCount((count) => count + 12)}
-              className="tactile-btn rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-[#2A2F36] dark:border-[#0F1115]/10 dark:border-white/10 dark:bg-[#0F1115]/[0.03] dark:bg-white/[0.04] dark:text-[#0F1115] dark:text-[#F3F4F6]"
+              className="tactile-btn rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-[#2A2F36] dark:border-[#0F1115]/10 dark:border-white/10 dark:bg-[#0F1115]/[0.03] dark:bg-white/[0.04] dark:text-[#F3F4F6]"
             >
               Show more books
             </button>
@@ -302,7 +307,7 @@ export function BooksLibrary({ books, onVisit }: BooksLibraryProps) {
             <button
               type="button"
               onClick={() => setSelected(null)}
-              className="absolute right-4 top-4 z-10 rounded-full bg-white/90 p-2 text-ink-700 shadow dark:bg-[#E5E7EB] dark:bg-[#2A2F36] dark:text-[#0F1115] dark:text-[#F3F4F6]"
+              className="absolute right-4 top-4 z-10 rounded-full bg-white/90 p-2 text-ink-700 shadow dark:bg-[#E5E7EB] dark:bg-[#2A2F36] dark:text-[#F3F4F6]"
               aria-label="Close book details"
             >
               <X className="h-4 w-4" />
@@ -348,7 +353,7 @@ export function BooksLibrary({ books, onVisit }: BooksLibraryProps) {
                 <button
                   type="button"
                   onClick={() => onVisit(selected)}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#0F1115] dark:bg-[#F3F4F6] px-5 py-2.5 text-sm font-bold text-white dark:bg-[#0F1115] dark:bg-[#F3F4F6] dark:text-[#0F1115]"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#0F1115] dark:bg-[#F3F4F6] px-5 py-2.5 text-sm font-bold text-white dark:bg-[#F3F4F6] dark:text-[#0F1115]"
                 >
                   <ExternalLink className="h-4 w-4" />
                   Read online
@@ -371,5 +376,8 @@ export function BooksLibrary({ books, onVisit }: BooksLibraryProps) {
     </section>
   );
 }
+
+
+
 
 

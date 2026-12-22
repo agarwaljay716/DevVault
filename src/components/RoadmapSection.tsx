@@ -40,13 +40,13 @@ export function RoadmapSection({
         {/* Header */}
         <Reveal className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#9CA3AF] dark:border-[#4B5563]/15 bg-[#0F1115] text-[#F3F4F6] dark:bg-[#F3F4F6] dark:text-[#0F1115] px-3 py-1 text-xs font-bold text-[#2A2F36] dark:border-[#9CA3AF]/20 dark:bg-[#D1D5DB]/10 dark:text-[#0F1115] dark:text-[#F3F4F6]">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#9CA3AF] dark:border-[#4B5563]/15 bg-[#0F1115] text-[#F3F4F6] dark:bg-[#F3F4F6] dark:text-[#0F1115] px-3 py-1 text-xs font-bold text-[#2A2F36] dark:border-[#9CA3AF]/20 dark:bg-[#D1D5DB]/10 dark:text-[#F3F4F6]">
               <Compass className="h-3.5 w-3.5" />
               <span>Interactive learning paths</span>
             </div>
             <h2 className="mt-4 text-balance font-display text-3xl font-bold tracking-[-0.03em] text-ink-950 dark:text-white sm:text-4xl">
               Programming language{' '}
-              <span className="text-[#0F1115] dark:text-[#0F1115] dark:text-[#F3F4F6]">roadmaps</span>
+              <span className="text-[#0F1115] dark:text-[#F3F4F6]">roadmaps</span>
             </h2>
             <p className="mt-3 max-w-2xl text-sm font-medium text-ink-600 dark:text-slate-300 sm:text-base">
               Pick a language track, study each milestone in sequence, and check off completed
@@ -156,7 +156,7 @@ export function RoadmapSection({
                   <h3 className="font-display text-xl font-bold text-ink-950 dark:text-white sm:text-2xl">
                     {activeRoadmap.name} Roadmap
                   </h3>
-                  <span className="rounded-full bg-[#0F1115] text-[#F3F4F6] dark:bg-[#F3F4F6] dark:text-[#0F1115] px-2.5 py-0.5 text-xs font-bold text-[#2A2F36] dark:bg-[#D1D5DB]/10 dark:text-[#0F1115] dark:text-[#F3F4F6]">
+                  <span className="rounded-full bg-[#0F1115] text-[#F3F4F6] dark:bg-[#F3F4F6] dark:text-[#0F1115] px-2.5 py-0.5 text-xs font-bold text-[#2A2F36] dark:bg-[#D1D5DB]/10 dark:text-[#F3F4F6]">
                     {activeRoadmap.levelRange}
                   </span>
                 </div>
@@ -204,7 +204,7 @@ export function RoadmapSection({
                         <span
                           className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-xs font-bold tabular-nums ${
                             isDone
-                              ? 'bg-[#0F1115] dark:bg-[#F3F4F6] text-white dark:bg-[#0F1115] dark:bg-[#F3F4F6] dark:text-[#0F1115]'
+                              ? 'bg-[#0F1115] dark:bg-[#F3F4F6] text-white dark:bg-[#F3F4F6] dark:text-[#0F1115]'
                               : 'bg-ink-950 text-white dark:bg-[#0F1115]/10 dark:bg-white/10'
                           }`}
                         >
@@ -239,7 +239,7 @@ export function RoadmapSection({
                         onClick={() => onToggleStage(stage.id)}
                         className={`tactile-btn inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold ${
                           isDone
-                            ? 'bg-[#0F1115] dark:bg-[#F3F4F6] text-white shadow-sm dark:bg-[#0F1115] dark:bg-[#F3F4F6] dark:text-[#0F1115]'
+                            ? 'bg-[#0F1115] dark:bg-[#F3F4F6] text-white shadow-sm dark:bg-[#F3F4F6] dark:text-[#0F1115]'
                             : 'bg-slate-100 text-ink-700 hover:bg-[#0F1115] dark:bg-[#F3F4F6] hover:text-[#2A2F36] dark:bg-white/[0.07] dark:text-slate-200 dark:hover:bg-[#D1D5DB]/15 dark:hover:text-[#0F1115] dark:hover:text-[#F3F4F6]'
                         }`}
                       >
