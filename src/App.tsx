@@ -1,10 +1,11 @@
-import { lazy, MouseEvent, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+﻿import { lazy, MouseEvent, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { AuthBanner } from './components/AuthBanner';
 import { AuthModal } from './components/AuthModal';
 import { CommandSearchModal } from './components/CommandSearchModal';
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
+import { MobileNav, type MobileSection } from './components/MobileNav';
 import { Navbar } from './components/Navbar';
 import { PasswordRecoveryModal } from './components/PasswordRecoveryModal';
 import { ResourceExplorer } from './components/ResourceExplorer';
@@ -111,6 +112,7 @@ export function App() {
   const oauthCallbackHandledRef = useRef(false);
   const [selectedResource, setSelectedResource] = useState<DevResource | null>(null);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
+  const [activeSection, setActiveSection] = useState<MobileSection>('home');
 
   // Apply theme class to <html>
   useEffect(() => {
@@ -154,9 +156,7 @@ export function App() {
             remoteVault = await syncRemoteVault(
               session.user.id,
               mergeVaultData(loadedVault, loadVaultData(), pendingOAuthVault ?? {
-                savedIds: [],
-                completedStages: [],
-                activityLog: {},
+                savedIds: [], completedStages: [], activityLog: {},
               })
             );
             clearPendingOAuthVault();
@@ -240,6 +240,27 @@ export function App() {
   useEffect(() => {
     saveRecentlyViewed(recentlyViewedIds);
   }, [recentlyViewedIds]);
+
+  useEffect(() => {
+    const sectionIds: MobileSection[] = ['home', 'explorer', 'books', 'roadmaps'];
+    const elements = sectionIds
+      .map((id) => document.getElementById(id === 'home' ? 'top' : id))
+      .filter((el): el is HTMLElement => Boolean(el));
+    if (!elements.length) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (!visible) return;
+        const id = visible.target.id === 'top' ? 'home' : (visible.target.id as MobileSection);
+        setActiveSection(id);
+      },
+      { rootMargin: '-20% 0px -55% 0px', threshold: [0.1, 0.35, 0.6] }
+    );
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
 
   const addToast = useCallback(
     (title: string, subtitle?: string, tone: ToastItem['tone'] = 'success') => {
@@ -484,37 +505,29 @@ export function App() {
     }
     const cooldown = enforceLoginCooldown();
     if (cooldown) return { ok: false as const, error: `Please wait ${cooldown} seconds before trying again.` };
+    const normalizedEmail = email.trim().toLowerCase();
+    const pendingVault = loadPendingVaultSync(normalizedEmail);
     const { data, error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
-    if (error || !data.session) return { ok: false as const, error: 'Unable to sign in. Check your credentials and try again.' };
-    try {
-      const [user, loadedVault, admin] = await Promise.all([
-        getPublicUser(data.session),
-        getRemoteVault(data.session.user.id),
-        checkAdminAccess(),
-      ]);
-      const pendingGuestData = mergeVaultData(loadVaultData(), loadPendingVaultSync(email) ?? {
-        savedIds: [],
-        completedStages: [],
-        activityLog: {},
-      });
-      let remoteVault = loadedVault;
-      if (pendingGuestData.savedIds.length || pendingGuestData.completedStages.length) {
-        try {
-          remoteVault = await syncRemoteVault(user.id, mergeVaultData(loadedVault, pendingGuestData));
-          clearPendingVaultSync(email);
-        } catch (syncError) {
-          addToast('Some guest data is still pending sync', syncError instanceof Error ? syncError.message : 'Please retry after signing in.', 'warning');
-        }
+    if (error) return { ok: false as const, error: error.message };
+    if (!data.session) return { ok: false as const, error: 'Sign in did not return a session.' };
+    const [user, loadedVault] = await Promise.all([
+      getPublicUser(data.session),
+      getRemoteVault(data.session.user.id),
+    ]);
+    let remoteVault = loadedVault;
+    if (pendingVault) {
+      try {
+        remoteVault = await syncRemoteVault(user.id, mergeVaultData(loadedVault, vaultData, pendingVault));
+        clearPendingVaultSync(normalizedEmail);
+      } catch (syncError) {
+        return { ok: false as const, error: syncError instanceof Error ? syncError.message : 'Signed in, but pending vault data could not be synced.' };
       }
-      setCurrentUser(user);
-      setVaultData(remoteVault);
-      setIsAdmin(admin);
-      addToast(`Welcome back, ${user.name.split(' ')[0]}`, 'Your saved vault is loaded.');
-      return { ok: true as const };
-    } catch (loadError) {
-      await supabase.auth.signOut();
-      return { ok: false as const, error: loadError instanceof Error ? loadError.message : 'Could not load your account data.' };
     }
+    setCurrentUser(user);
+    setVaultData(remoteVault);
+    setIsAdmin(await checkAdminAccess());
+    addToast(`Welcome back, ${user.name.split(' ')[0]}`, 'Your DevVault data is synced.');
+    return { ok: true as const };
   };
 
   const handleGoogleAuth = async (mode: 'signin' | 'signup', syncGuest: boolean) => {
@@ -597,7 +610,6 @@ export function App() {
         ? await syncRemoteVault(user.id, mergeVaultData(loadedVault, vaultData))
         : loadedVault;
       clearPendingVaultSync(normalizedEmail);
-      if (params.syncGuest) clearPendingVaultSync(normalizedEmail);
       setCurrentUser(user);
       setVaultData(remoteVault);
       setIsAdmin(await checkAdminAccess());
@@ -667,11 +679,18 @@ export function App() {
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
+  const scrollToTop = () => {
+    const el = document.getElementById('top');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    else window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <div className="min-h-[100svh] bg-[#f5f7ff] text-ink-900 dark:bg-[#050814] dark:text-slate-100">
       <Navbar
         user={currentUser}
         theme={theme}
+        activeSection={activeSection}
         onToggleTheme={handleToggleTheme}
         savedCount={vaultData.savedIds.length}
         onOpenSaved={() => setIsSavedDrawerOpen(true)}
@@ -684,7 +703,7 @@ export function App() {
         onOpenBooks={openBooks}
       />
 
-      <main>
+      <main className="pb-24 md:pb-0">
         <HeroSection
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
@@ -753,7 +772,19 @@ export function App() {
         onOpenSaved={() => setIsSavedDrawerOpen(true)}
       />
 
-      {/* Overlays */}
+      <MobileNav
+        active={activeSection}
+        savedCount={vaultData.savedIds.length}
+        onHome={scrollToTop}
+        onExplore={() => {
+          const el = document.getElementById('explorer');
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }}
+        onBooks={openBooks}
+        onRoadmaps={() => jumpToRoadmap(selectedRoadmapId)}
+        onSaved={() => setIsSavedDrawerOpen(true)}
+      />
+
       <AuthModal
         isOpen={authModalState.isOpen}
         initialMode={authModalState.mode}
@@ -812,7 +843,7 @@ export function App() {
       />
 
       {isAdminPanelOpen && isAdmin && (
-        <Suspense fallback={<div className="fixed inset-0 z-[60] grid place-items-center bg-ink-950/40 text-sm font-semibold text-white">Loading resource admin…</div>}>
+        <Suspense fallback={<div className="fixed inset-0 z-[60] grid place-items-center bg-ink-950/40 text-sm font-semibold text-white">Loading resource admin...</div>}>
           <AdminPanel
             onClose={() => setIsAdminPanelOpen(false)}
             onChanged={() => setResourceReloadKey((key) => key + 1)}

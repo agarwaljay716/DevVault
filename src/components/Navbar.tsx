@@ -1,4 +1,4 @@
-import { MouseEvent, useState } from 'react';
+﻿import { MouseEvent, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
 import { Bookmark, LogOut, Menu, Moon, Search, ShieldCheck, Sun, X } from 'lucide-react';
 import { PublicUser, ResourceCategory, ThemeMode } from '../types/devvault';
@@ -7,6 +7,7 @@ import { Magnetic } from './motion/Magnetic';
 interface NavbarProps {
   user: PublicUser | null;
   theme: ThemeMode;
+  activeSection: 'home' | 'explorer' | 'books' | 'roadmaps';
   onToggleTheme: (e: MouseEvent<HTMLButtonElement>) => void;
   savedCount: number;
   onOpenSaved: () => void;
@@ -20,11 +21,12 @@ interface NavbarProps {
 }
 
 const NAV_LINK_CLASS =
-  'group relative whitespace-nowrap py-1 text-sm font-semibold text-ink-600 transition-colors hover:text-ink-950 dark:text-slate-300 dark:hover:text-white';
+  'group relative whitespace-nowrap py-1 text-sm font-semibold transition-colors';
 
 export function Navbar({
   user,
   theme,
+  activeSection,
   onToggleTheme,
   savedCount,
   onOpenSaved,
@@ -48,12 +50,25 @@ export function Navbar({
     }
   };
 
+  const navTone = (active: boolean) =>
+    `${NAV_LINK_CLASS} ${active ? 'text-vault-blue dark:text-cyan-200' : 'text-ink-600 hover:text-ink-950 dark:text-slate-300 dark:hover:text-white'}`;
+  const mobileItemClass = (active: boolean) =>
+    `min-h-[48px] rounded-xl px-3 py-3 text-left text-[15px] font-semibold transition-colors ${
+      active
+        ? 'bg-vault-soft text-vault-blue dark:bg-cyan-300/10 dark:text-cyan-200'
+        : 'text-ink-900 hover:bg-slate-50 dark:text-slate-100 dark:hover:bg-white/[0.05]'
+    }`;
+
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-900/[0.06] bg-white/80 backdrop-blur-xl dark:border-white/[0.08] dark:bg-[#050814]/80">
+    <header className="sticky top-0 z-40 border-b border-slate-900/[0.06] bg-white/90 backdrop-blur-xl dark:border-white/[0.08] dark:bg-[#050814]/90">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
         {/* Brand */}
         <a
           href="#top"
+          onClick={(event) => {
+            event.preventDefault();
+            scrollToSection('top');
+          }}
           className="group flex shrink-0 items-center gap-2.5 text-ink-950 transition-opacity hover:opacity-90 dark:text-white"
           aria-label="DevVault home"
         >
@@ -84,19 +99,32 @@ export function Navbar({
 
         {/* Desktop Nav */}
         <nav className="hidden items-center gap-6 xl:flex" aria-label="Primary">
-          <button type="button" onClick={onOpenBooks} className={NAV_LINK_CLASS}>
-            Books &amp; PDFs
-            <span className="absolute -bottom-0.5 left-0 h-px w-0 bg-gradient-to-r from-vault-blue to-cyan-400 transition-all duration-300 group-hover:w-full" />
+          <button type="button" onClick={onOpenBooks} className={navTone(activeSection === 'books')} aria-current={activeSection === 'books' ? 'page' : undefined}>
+            Books
+            <span className={`absolute -bottom-0.5 left-0 h-px bg-gradient-to-r from-vault-blue to-cyan-400 transition-all duration-300 ${activeSection === 'books' ? 'w-full' : 'w-0 group-hover:w-full'}`} />
           </button>
           <button
             type="button"
             onClick={() => scrollToSection('roadmaps')}
-            className={NAV_LINK_CLASS}
+            className={navTone(activeSection === 'roadmaps')}
+            aria-current={activeSection === 'roadmaps' ? 'page' : undefined}
           >
             Roadmaps
-            <span className="absolute -bottom-0.5 left-0 h-px w-0 bg-gradient-to-r from-vault-blue to-cyan-400 transition-all duration-300 group-hover:w-full" />
+            <span className={`absolute -bottom-0.5 left-0 h-px bg-gradient-to-r from-vault-blue to-cyan-400 transition-all duration-300 ${activeSection === 'roadmaps' ? 'w-full' : 'w-0 group-hover:w-full'}`} />
           </button>
 
+          <button
+            type="button"
+            onClick={() => {
+              onQuickCategory('course-docs');
+              scrollToSection('explorer');
+            }}
+            className={navTone(activeSection === 'explorer')}
+            aria-current={activeSection === 'explorer' ? 'page' : undefined}
+          >
+            Explore
+            <span className={`absolute -bottom-0.5 left-0 h-px bg-gradient-to-r from-vault-blue to-cyan-400 transition-all duration-300 ${activeSection === 'explorer' ? 'w-full' : 'w-0 group-hover:w-full'}`} />
+          </button>
           {isAdmin && (
             <button
               type="button"
@@ -107,50 +135,6 @@ export function Navbar({
               <span>Admin</span>
             </button>
           )}
-          <button
-            type="button"
-            onClick={() => {
-              onQuickCategory('course-docs');
-              scrollToSection('explorer');
-            }}
-            className={NAV_LINK_CLASS}
-          >
-            Courses &amp; Docs
-            <span className="absolute -bottom-0.5 left-0 h-px w-0 bg-gradient-to-r from-vault-blue to-cyan-400 transition-all duration-300 group-hover:w-full" />
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              onQuickCategory('handbook');
-              scrollToSection('explorer');
-            }}
-            className={NAV_LINK_CLASS}
-          >
-            Notes &amp; Books
-            <span className="absolute -bottom-0.5 left-0 h-px w-0 bg-gradient-to-r from-vault-blue to-cyan-400 transition-all duration-300 group-hover:w-full" />
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              onQuickCategory('github-repo');
-              scrollToSection('explorer');
-            }}
-            className={NAV_LINK_CLASS}
-          >
-            Repos
-            <span className="absolute -bottom-0.5 left-0 h-px w-0 bg-gradient-to-r from-vault-blue to-cyan-400 transition-all duration-300 group-hover:w-full" />
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              onQuickCategory('dev-tool');
-              scrollToSection('explorer');
-            }}
-            className={NAV_LINK_CLASS}
-          >
-            Dev Tools
-            <span className="absolute -bottom-0.5 left-0 h-px w-0 bg-gradient-to-r from-vault-blue to-cyan-400 transition-all duration-300 group-hover:w-full" />
-          </button>
         </nav>
 
         {/* Actions */}
@@ -158,30 +142,29 @@ export function Navbar({
           <button
             type="button"
             onClick={onOpenSearch}
-            className="tactile-btn hidden items-center gap-2 whitespace-nowrap rounded-full border border-slate-900/10 bg-slate-50/90 px-3 py-1.5 text-xs font-semibold text-ink-600 hover:border-vault-blue/40 hover:bg-white hover:text-ink-950 dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-300 dark:hover:border-cyan-300/40 dark:hover:bg-white/[0.08] dark:hover:text-white sm:inline-flex"
+            className="tactile-btn hidden min-h-[44px] items-center gap-2 whitespace-nowrap rounded-full border border-slate-900/10 bg-slate-50/90 px-3 py-1.5 text-xs font-semibold text-ink-600 hover:border-vault-blue/40 hover:bg-white hover:text-ink-950 dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-300 dark:hover:border-cyan-300/40 dark:hover:bg-white/[0.08] dark:hover:text-white sm:inline-flex"
             aria-label="Quick search resources"
           >
             <Search className="h-3.5 w-3.5" />
             <span>Search</span>
             <kbd className="rounded bg-white px-1.5 py-0.5 font-mono text-[11px] text-ink-500 shadow-sm ring-1 ring-slate-200 dark:bg-white/10 dark:text-slate-300 dark:ring-white/10">
-              ⌘K
+              Ctrl K
             </kbd>
           </button>
 
           <button
             type="button"
             onClick={onOpenSearch}
-            className="tactile-btn inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-900/10 text-ink-700 hover:bg-slate-50 dark:border-white/10 dark:text-slate-200 dark:hover:bg-white/[0.08] sm:hidden"
+            className="tactile-btn inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-900/10 text-ink-700 hover:bg-slate-50 dark:border-white/10 dark:text-slate-200 dark:hover:bg-white/[0.08] sm:hidden"
             aria-label="Search resources"
           >
-            <Search className="h-4 w-4" />
+            <Search className="h-5 w-5" />
           </button>
 
-          {/* Dark Mode Wipe Toggle */}
           <button
             type="button"
             onClick={onToggleTheme}
-            className="theme-toggle tactile-btn inline-flex h-9 items-center gap-2 whitespace-nowrap rounded-full border border-vault-blue/25 bg-vault-soft px-3 text-xs font-bold text-vault-blue shadow-sm hover:border-vault-blue/60 hover:shadow-pill dark:border-cyan-300/25 dark:bg-cyan-300/10 dark:text-cyan-200"
+            className="theme-toggle tactile-btn inline-flex h-11 min-w-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-full border border-vault-blue/25 bg-vault-soft px-3 text-xs font-bold text-vault-blue shadow-sm hover:border-vault-blue/60 hover:shadow-pill dark:border-cyan-300/25 dark:bg-cyan-300/10 dark:text-cyan-200"
             aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
             title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
           >
@@ -201,7 +184,7 @@ export function Navbar({
           <button
             type="button"
             onClick={onOpenSaved}
-            className="tactile-btn inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-slate-900/10 bg-white px-3 py-2 text-xs font-semibold text-ink-900 hover:border-vault-blue/40 hover:bg-vault-ice/60 dark:border-white/10 dark:bg-white/[0.05] dark:text-white dark:hover:border-cyan-300/40 dark:hover:bg-white/[0.08] sm:px-3.5"
+            className="tactile-btn hidden min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-full border border-slate-900/10 bg-white px-3 py-2 text-xs font-semibold text-ink-900 hover:border-vault-blue/40 hover:bg-vault-ice/60 dark:border-white/10 dark:bg-white/[0.05] dark:text-white dark:hover:border-cyan-300/40 dark:hover:bg-white/[0.08] md:inline-flex"
             aria-label={`Open saved vault, ${savedCount} saved`}
           >
             <Bookmark
@@ -211,7 +194,7 @@ export function Navbar({
                   : 'text-ink-500 dark:text-slate-400'
               }`}
             />
-            <span className="hidden sm:inline">Saved</span>
+            <span>Saved</span>
             <span
               className={`inline-flex h-5 min-w-[20px] items-center justify-center rounded-full px-1.5 text-[11px] font-bold tabular-nums ${
                 savedCount > 0
@@ -224,11 +207,11 @@ export function Navbar({
           </button>
 
           {!user ? (
-            <div className="hidden items-center gap-1.5 sm:flex">
+            <div className="hidden items-center gap-1.5 md:flex">
               <button
                 type="button"
                 onClick={() => onOpenAuth('signin')}
-                className="whitespace-nowrap rounded-full px-3 py-2 text-xs font-semibold text-ink-700 transition-colors hover:text-vault-blue dark:text-slate-300 dark:hover:text-white"
+                className="min-h-[44px] whitespace-nowrap rounded-full px-3 py-2 text-xs font-semibold text-ink-700 transition-colors hover:text-vault-blue dark:text-slate-300 dark:hover:text-white"
               >
                 Log In
               </button>
@@ -236,14 +219,14 @@ export function Navbar({
                 <button
                   type="button"
                   onClick={() => onOpenAuth('signup')}
-                  className="tactile-btn inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-r from-vault-blue to-cyan-500 px-4 py-2 text-xs font-bold text-white shadow-pill hover:brightness-110"
+                  className="tactile-btn inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-r from-vault-blue to-cyan-500 px-4 py-2 text-xs font-bold text-white shadow-pill hover:brightness-110"
                 >
-                  <span>Sign Up Free</span>
+                  <span>Sign Up</span>
                 </button>
               </Magnetic>
             </div>
           ) : (
-            <div className="hidden items-center gap-1.5 sm:flex">
+            <div className="hidden items-center gap-1.5 md:flex">
               <div className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-slate-900/10 bg-slate-50/90 py-1 pl-1.5 pr-3 text-xs font-bold text-ink-900 dark:border-white/10 dark:bg-white/[0.05] dark:text-white">
                 {user.avatarUrl ? (
                   <img
@@ -269,11 +252,11 @@ export function Navbar({
               <button
                 type="button"
                 onClick={onSignOut}
-                className="tactile-btn inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-900/10 text-ink-500 hover:border-rose-300 hover:bg-rose-50 hover:text-rose-600 dark:border-white/10 dark:text-slate-300 dark:hover:border-rose-500/40 dark:hover:bg-rose-950/40"
+                className="tactile-btn inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-900/10 text-ink-500 hover:border-rose-300 hover:bg-rose-50 hover:text-rose-600 dark:border-white/10 dark:text-slate-300 dark:hover:border-rose-500/40 dark:hover:bg-rose-950/40"
                 aria-label="Sign out"
                 title="Sign out"
               >
-                <LogOut className="h-3.5 w-3.5" />
+                <LogOut className="h-4 w-4" />
               </button>
             </div>
           )}
@@ -281,23 +264,21 @@ export function Navbar({
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="tactile-btn inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-900/10 text-ink-700 hover:bg-slate-50 dark:border-white/10 dark:text-slate-200 dark:hover:bg-white/[0.08] xl:hidden"
+            className="tactile-btn inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-900/10 text-ink-700 hover:bg-slate-50 dark:border-white/10 dark:text-slate-200 dark:hover:bg-white/[0.08] xl:hidden"
             aria-label="Toggle navigation menu"
             aria-expanded={mobileOpen}
           >
-            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </div>
 
-      {/* Scroll progress */}
       <motion.div
         aria-hidden="true"
         className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-gradient-to-r from-vault-blue via-cyan-400 to-violet-500"
         style={{ scaleX: progress }}
       />
 
-      {/* Mobile & Tablet Drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -307,27 +288,14 @@ export function Navbar({
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
             className="overflow-hidden border-t border-slate-900/[0.06] bg-white dark:border-white/10 dark:bg-[#070c1c] xl:hidden"
           >
-            <div className="flex flex-col gap-1 px-4 pb-5 pt-3">
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileOpen(false);
-                  onOpenSearch();
-                }}
-                className="mb-2 inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-left text-sm font-semibold text-ink-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200"
-              >
-                <Search className="h-4 w-4 text-vault-blue dark:text-cyan-300" />
-                Quick search
-                <kbd className="ml-auto rounded bg-white px-1.5 py-0.5 font-mono text-[11px] text-ink-500 ring-1 ring-slate-200 dark:bg-white/10 dark:text-slate-300 dark:ring-white/10">
-                  ⌘K
-                </kbd>
-              </button>
+            <div className="flex max-h-[calc(100svh-72px)] flex-col gap-1 overflow-y-auto px-4 pb-6 pt-3">
               <button
                 type="button"
                 onClick={() => scrollToSection('roadmaps')}
-                className="rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-ink-900 hover:bg-slate-50 dark:text-slate-100 dark:hover:bg-white/[0.05]"
+                className={mobileItemClass(activeSection === 'roadmaps')}
+                aria-current={activeSection === 'roadmaps' ? 'page' : undefined}
               >
-                Programming Roadmaps
+                Roadmaps
               </button>
               <button
                 type="button"
@@ -335,7 +303,8 @@ export function Navbar({
                   setMobileOpen(false);
                   onOpenBooks();
                 }}
-                className="rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-ink-900 hover:bg-slate-50 dark:text-slate-100 dark:hover:bg-white/[0.05]"
+                className={mobileItemClass(activeSection === 'books')}
+                aria-current={activeSection === 'books' ? 'page' : undefined}
               >
                 Books &amp; PDFs
               </button>
@@ -345,39 +314,10 @@ export function Navbar({
                   onQuickCategory('course-docs');
                   scrollToSection('explorer');
                 }}
-                className="rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-ink-900 hover:bg-slate-50 dark:text-slate-100 dark:hover:bg-white/[0.05]"
+                className={mobileItemClass(activeSection === 'explorer')}
+                aria-current={activeSection === 'explorer' ? 'page' : undefined}
               >
-                Free Courses &amp; Docs
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  onQuickCategory('handbook');
-                  scrollToSection('explorer');
-                }}
-                className="rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-ink-900 hover:bg-slate-50 dark:text-slate-100 dark:hover:bg-white/[0.05]"
-              >
-                Books, Notes &amp; Handbooks
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  onQuickCategory('github-repo');
-                  scrollToSection('explorer');
-                }}
-                className="rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-ink-900 hover:bg-slate-50 dark:text-slate-100 dark:hover:bg-white/[0.05]"
-              >
-                Useful GitHub Repos
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  onQuickCategory('dev-tool');
-                  scrollToSection('explorer');
-                }}
-                className="rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-ink-900 hover:bg-slate-50 dark:text-slate-100 dark:hover:bg-white/[0.05]"
-              >
-                Developer Tools Directory
+                Explore resources
               </button>
               {isAdmin && (
                 <button
@@ -386,11 +326,25 @@ export function Navbar({
                     setMobileOpen(false);
                     onOpenAdmin();
                   }}
-                  className="rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-vault-blue hover:bg-vault-soft dark:text-cyan-300 dark:hover:bg-white/[0.05]"
+                  className="min-h-[48px] rounded-xl px-3 py-3 text-left text-[15px] font-semibold text-vault-blue hover:bg-vault-soft dark:text-cyan-300 dark:hover:bg-white/[0.05]"
                 >
-                  Resource Admin
+                  Admin
                 </button>
               )}
+
+              <div className="my-2 h-px bg-slate-200 dark:bg-white/10" />
+
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  onOpenSaved();
+                }}
+                className="min-h-[48px] rounded-xl px-3 py-3 text-left text-[15px] font-semibold text-ink-900 hover:bg-slate-50 dark:text-slate-100 dark:hover:bg-white/[0.05]"
+              >
+                Saved ({savedCount})
+              </button>
+
               {!user ? (
                 <div className="mt-2 grid grid-cols-2 gap-2">
                   <button
@@ -399,7 +353,7 @@ export function Navbar({
                       setMobileOpen(false);
                       onOpenAuth('signin');
                     }}
-                    className="whitespace-nowrap rounded-full border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-ink-900 dark:border-white/15 dark:bg-white/[0.05] dark:text-white"
+                    className="min-h-[48px] whitespace-nowrap rounded-full border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-ink-900 dark:border-white/15 dark:bg-white/[0.05] dark:text-white"
                   >
                     Log In
                   </button>
@@ -409,9 +363,9 @@ export function Navbar({
                       setMobileOpen(false);
                       onOpenAuth('signup');
                     }}
-                    className="whitespace-nowrap rounded-full bg-gradient-to-r from-vault-blue to-cyan-500 px-4 py-2.5 text-sm font-bold text-white shadow-pill"
+                    className="min-h-[48px] whitespace-nowrap rounded-full bg-gradient-to-r from-vault-blue to-cyan-500 px-4 py-2.5 text-sm font-bold text-white shadow-pill"
                   >
-                    Sign Up Free
+                    Sign Up
                   </button>
                 </div>
               ) : (
@@ -421,7 +375,7 @@ export function Navbar({
                     setMobileOpen(false);
                     onSignOut();
                   }}
-                  className="mt-2 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-rose-200 bg-rose-50 px-4 py-2.5 text-sm font-semibold text-rose-700 dark:border-rose-500/30 dark:bg-rose-950/40 dark:text-rose-300"
+                  className="mt-2 inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-full border border-rose-200 bg-rose-50 px-4 py-2.5 text-sm font-semibold text-rose-700 dark:border-rose-500/30 dark:bg-rose-950/40 dark:text-rose-300"
                 >
                   <LogOut className="h-4 w-4" />
                   <span>Sign Out ({user.name.split(' ')[0]})</span>
