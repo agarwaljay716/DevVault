@@ -4,6 +4,8 @@
 
 - `migrations/202612180001_devvault_backend.sql`: profile, resource, saved-resource, and roadmap-progress tables; search function and indexes; RLS; allowlisted administrator; and a private Storage bucket with admin-only uploads.
 - `migrations/202612190001_books_library.sql`: Books & PDFs categories, metadata, search, RLS, admin policies, and a private book-files bucket.
+- `migrations/202612200001_security_hardening.sql`: Security-hardening triggers and narrowed public search RPC results.
+- `migrations/202612220001_google_oauth_profiles.sql`: Additive Google OAuth profile fields (`avatar_url`, `google_id`), verified-email checks, and manual-link-only triggers/RPCs for existing email/password users.
 - `seed.sql`: the 317 currently curated frontend resources, including more than 100 direct PDF links.
 - `books_seed.sql`: 105 direct PDF book records with publisher/source links and download permissions.
 - `setup.sql`: generated combination of the migration and seed for a one-time dashboard run.
@@ -27,6 +29,10 @@ The project API was reachable during inspection, but `public.resources` returned
 4. The **Admin** control appears in the navbar. It can add/edit/delete resources, publish or unpublish them, and upload PDFs, Markdown/text, images, or ZIP files up to 20 MB. External URLs are also supported.
 
 Admin status is determined in PostgreSQL and enforced by RLS. Hiding the admin UI is only a convenience; it is not the security boundary.
+
+## Google OAuth
+
+Google Sign-In uses Supabase Auth as the OIDC broker. Back up the database before applying the latest migration, then follow [`docs/GOOGLE_AUTH_SETUP.md`](../docs/GOOGLE_AUTH_SETUP.md) for Google Cloud Console, Supabase redirect URLs, manual linking, Vercel Preview warnings, and rollback. Google Client ID/Secret belong only in the Supabase Dashboard, never in `.env` files or any `VITE_*` variable.
 
 ## Local environment
 

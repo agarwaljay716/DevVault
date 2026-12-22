@@ -20,7 +20,7 @@ The application deliberately keeps the browser credential limited to the Supabas
 | Books and PDFs | Browse book metadata and open permitted PDF resources. |
 | Roadmaps | Follow structured learning paths and record completed stages. |
 | Personal vault | Save resources and view recently visited items. |
-| Authentication | Supabase email/password sign-in, signup, sign-out, and password recovery. |
+| Authentication | Supabase email/password sign-in, signup, sign-out, password recovery, and Google OAuth (OIDC) with safe account linking. |
 | Admin panel | Create, edit, publish, unpublish, delete, and search resources and books. |
 | Secure uploads | Admin-only private Storage buckets with size, MIME, signature, and filename validation. |
 | Branding | DEVVAULT favicon assets, SEO metadata, Open Graph/Twitter previews, JSON-LD, and Vercel security headers. |
@@ -162,6 +162,7 @@ DEVVAULT/
 |   |-- lib/supabase.ts                 Publishable Supabase client with PKCE
 |   |-- lib/backend.ts                  Authenticated reads/writes and public RPC mapping
 |   |-- utils/storage.ts                Safe browser persistence helpers
+|   |-- utils/googleAuth.ts             Google OAuth scopes, intent, and error messages
 |   |-- utils/fuzzySearch.ts            Client-side resource matching
 |   |-- utils/security.ts               URL, text, upload, path, and login safeguards
 |   `-- components/                    Auth, catalog, book, roadmap, admin, and UI components
@@ -179,6 +180,8 @@ DEVVAULT/
 |   |-- generate-books-seed.mjs         Generates book seed data
 |   `-- generate-brand-assets.ps1       Rebuilds deterministic ICO/PNG brand assets
 |
+|-- docs/GOOGLE_AUTH_SETUP.md          Beginner-friendly Google OAuth and Vercel setup
+|-- tests/googleAuth.test.mjs          OAuth callback and error-message unit tests
 |-- SECURITY_AUDIT.md                   Initial security findings, fixes, and manual actions
 `-- SECURITY_AUDIT_REPORT.md            Current audit report with PASS/manual statuses
 ```
@@ -198,7 +201,9 @@ Required variables:
 | `VITE_SUPABASE_URL` | Browser-visible | Supabase project URL; must use HTTPS in the client configuration. |
 | `VITE_SUPABASE_PUBLISHABLE_KEY` | Browser-visible | Supabase publishable/anon key, protected by RLS. |
 
-Never add a Supabase service-role key, database password, private API key, or secret token to any `VITE_*` variable. `.env.local` is ignored by Git. If a secret is ever committed, revoke/rotate it and remove it from Git history; deleting the latest file alone is not enough.
+Never add a Supabase service-role key, database password, private API key, or secret token to any `VITE_*` variable. The Google OAuth Client ID and Client Secret are configured only in the Supabase Dashboard, not in Vercel or frontend environment files. `.env.local` is ignored by Git. If a secret is ever committed, revoke/rotate it and remove it from Git history; deleting the latest file alone is not enough.
+
+For Google Sign-In setup, redirect URLs, Vercel Preview warnings, database backup, and rollback steps, see [`docs/GOOGLE_AUTH_SETUP.md`](docs/GOOGLE_AUTH_SETUP.md).
 
 ## Local development
 
@@ -230,13 +235,14 @@ For a fresh project:
 4. Confirm email authentication is enabled.
 5. Add only intended, confirmed administrator email addresses to the private allowlist.
 
-For an existing project, apply migrations in filename order. The latest security migration is:
+For an existing project, apply migrations in filename order. The latest migrations are:
 
 ```text
 supabase/migrations/202612200001_security_hardening.sql
+supabase/migrations/202612220001_google_oauth_profiles.sql
 ```
 
-It protects ownership/audit fields and narrows public search RPC result fields. Review and apply it manually; this repository does not automatically modify production data or database settings.
+The first protects ownership/audit fields and narrows public search RPC result fields. The second adds additive Google profile fields and safe account-linking triggers. Review and apply them manually after backing up the database; this repository does not automatically modify production data or database settings. See [`docs/GOOGLE_AUTH_SETUP.md`](docs/GOOGLE_AUTH_SETUP.md) for the Google Cloud Console, Supabase, Vercel Preview, and rollback instructions.
 
 ### Available commands
 
@@ -244,6 +250,7 @@ It protects ownership/audit fields and narrows public search RPC result fields. 
 | --- | --- |
 | `npm run dev` | Start the Vite development server. |
 | `npm run build` | Run TypeScript project builds and create the production bundle. |
+| `npm test` | Run Google OAuth error-mapping unit tests with Node's built-in test runner. |
 | `npm run preview` | Serve the production bundle locally. |
 | `npm audit --omit=dev --audit-level=high` | Check production dependency advisories. |
 | `powershell -ExecutionPolicy Bypass -File .\\scripts\\generate-brand-assets.ps1` | Regenerate deterministic brand PNG/ICO files. |

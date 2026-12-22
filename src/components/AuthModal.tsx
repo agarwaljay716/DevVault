@@ -1,9 +1,11 @@
 import { FormEvent, useEffect, useState } from 'react';
 import { Check, Eye, EyeOff, Lock, Mail, User, X } from 'lucide-react';
+import { GoogleIcon } from './GoogleIcon';
 
 interface AuthModalProps {
   isOpen: boolean;
   initialMode: 'signin' | 'signup';
+  initialError?: string;
   onClose: () => void;
   onSignIn: (email: string, password: string) => Promise<{ ok: true } | { ok: false; error: string }>;
   onSignUp: (params: {
@@ -13,6 +15,10 @@ interface AuthModalProps {
     focusRole: string;
     syncGuest: boolean;
   }) => Promise<{ ok: true; needsConfirmation?: boolean } | { ok: false; error: string }>;
+  onGoogleAuth: (
+    mode: 'signin' | 'signup',
+    syncGuest: boolean
+  ) => Promise<{ ok: true } | { ok: false; error: string }>;
   onForgotPassword: (email: string) => void;
 }
 
@@ -27,9 +33,11 @@ const FOCUS_ROLES = [
 export function AuthModal({
   isOpen,
   initialMode,
+  initialError,
   onClose,
   onSignIn,
   onSignUp,
+  onGoogleAuth,
   onForgotPassword,
 }: AuthModalProps) {
   const [mode, setMode] = useState<'signin' | 'signup'>(initialMode);
@@ -47,11 +55,11 @@ export function AuthModal({
   useEffect(() => {
     if (isOpen) {
       setMode(initialMode);
-      setError('');
+      setError(initialError ?? '');
       setNotice('');
       setTouched({});
     }
-  }, [isOpen, initialMode]);
+  }, [isOpen, initialMode, initialError]);
 
   if (!isOpen) return null;
 
@@ -91,6 +99,24 @@ export function AuthModal({
       }
     } catch (submitError) {
       setError(submitError instanceof Error ? submitError.message : 'Authentication failed. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleGoogleAuth = async () => {
+    setError('');
+    setNotice('');
+    setSubmitting(true);
+    try {
+      const res = await onGoogleAuth(mode, mode === 'signup' && syncGuest);
+      if (!res.ok) setError(res.error);
+    } catch (googleError) {
+      setError(
+        googleError instanceof Error
+          ? googleError.message
+          : 'Google sign-in failed. Please try again.'
+      );
     } finally {
       setSubmitting(false);
     }
@@ -172,6 +198,26 @@ export function AuthModal({
             </div>
           )}
           {notice && <p role="status" className="rounded-2xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs font-semibold text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-950/40 dark:text-emerald-300">{notice}</p>}
+
+          <button
+            type="button"
+            onClick={handleGoogleAuth}
+            disabled={submitting}
+            className="tactile-btn inline-flex w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-full border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-ink-900 shadow-sm hover:border-vault-blue/40 hover:bg-slate-50 disabled:cursor-wait disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:hover:bg-slate-700"
+          >
+            <GoogleIcon />
+            <span>Continue with Google</span>
+          </button>
+          <p className="text-center text-[11px] font-medium leading-relaxed text-ink-500 dark:text-slate-400">
+            We only request the openid, email and profile scopes.
+          </p>
+          <div className="flex items-center gap-3" aria-hidden="true">
+            <span className="h-px flex-1 bg-slate-200 dark:bg-slate-700" />
+            <span className="text-[11px] font-semibold uppercase tracking-wide text-ink-400 dark:text-slate-400">
+              or continue with email
+            </span>
+            <span className="h-px flex-1 bg-slate-200 dark:bg-slate-700" />
+          </div>
 
           {mode === 'signup' && (
             <div>

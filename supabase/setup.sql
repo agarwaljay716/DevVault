@@ -1,3 +1,4 @@
+-- 202612180001_devvault_backend.sql
 -- DevVault backend schema. Safe to run once in Supabase SQL Editor.
 create extension if not exists pgcrypto with schema extensions;
 create extension if not exists pg_trgm with schema extensions;
@@ -239,7 +240,7 @@ create policy "Published files are readable" on storage.objects
     )
   );
 
--- Books & PDFs library
+-- 202612190001_books_library.sql
 -- DevVault Books & PDFs library. Safe to run after the core backend migration.
 create table if not exists public.book_categories (
   id text primary key check (id ~ '^[a-z0-9-]+$'),
@@ -330,6 +331,298 @@ drop policy if exists "Admins delete book files" on storage.objects;
 create policy "Admins delete book files" on storage.objects for delete to authenticated using (bucket_id = 'devvault-book-files' and (select private.is_admin()));
 drop policy if exists "Published books files are readable" on storage.objects;
 create policy "Published books files are readable" on storage.objects for select to anon, authenticated using (bucket_id = 'devvault-book-files' and ((select private.is_admin()) or exists (select 1 from public.books b where (b.file_url = name or b.cover_image_url = name) and b.is_published)));
+
+-- 202612200001_security_hardening.sql
+-- Security hardening for the browser-only SPA.
+-- Review this migration and run it in Supabase SQL Editor after the existing migrations.
+
+-- Keep administrator ownership and audit fields server-controlled. RLS decides who may
+-- write; these triggers prevent an authorized writer from mass-assigning ownership.
+create or replace function public.protect_devvault_resource_fields()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  if tg_table_name = 'resources' then
+    if tg_op = 'UPDATE' then
+      new.created_by := old.created_by;
+      new.created_at := old.created_at;
+    end if;
+    if new.storage_path is not null and (new.storage_path like '/%' or new.storage_path like '%..%' or new.storage_path like '%//%') then
+      raise exception 'Invalid storage path';
+    end if;
+  elsif tg_table_name = 'books' then
+    if tg_op = 'UPDATE' then
+      new.created_by := old.created_by;
+      new.created_at := old.created_at;
+    end if;
+    if new.file_url is not null and (new.file_url like '/%' or new.file_url like '%..%' or new.file_url like '%//%') then
+      raise exception 'Invalid book storage path';
+    end if;
+  end if;
+  new.updated_at := now();
+  return new;
+end;
+$$;
+
+drop trigger if exists resources_security_fields on public.resources;
+create trigger resources_security_fields
+before insert or update on public.resources
+for each row execute function public.protect_devvault_resource_fields();
+
+drop trigger if exists books_security_fields on public.books;
+create trigger books_security_fields
+before insert or update on public.books
+for each row execute function public.protect_devvault_resource_fields();
+
+revoke all on function public.protect_devvault_resource_fields() from public, anon, authenticated;
+
+-- Do not expose audit/ownership columns through the public RPC result. The application
+-- only needs the curated catalog fields; administrators query their own table directly.
+drop function if exists public.search_published_resources(text);
+create or replace function public.search_published_resources(search_text text default null)
+returns table (
+  id text, title text, subtitle text, description text, category text,
+  language text, languages text[], level text, format text, url text,
+  storage_path text, badge text, metric text, tags text[], highlights text[], featured boolean, status text
+)
+language sql stable security invoker set search_path = ''
+as $$
+  select r.id, r.title, r.subtitle, r.description, r.category, r.language,
+    r.languages, r.level, r.format, r.url, r.storage_path, r.badge, r.metric,
+    r.tags, r.highlights, r.featured, r.status
+  from public.resources r
+  where r.status = 'published'
+    and (nullif(btrim(search_text), '') is null
+      or to_tsvector('english'::regconfig, coalesce(r.title,'') || ' ' || coalesce(r.subtitle,'') || ' ' || coalesce(r.description,'')) @@ websearch_to_tsquery('english', search_text)
+      or r.title ilike '%' || search_text || '%'
+      or exists (select 1 from unnest(r.tags) as resource_tag where resource_tag ilike '%' || search_text || '%'))
+  order by r.featured desc, r.title;
+$$;
+revoke all on function public.search_published_resources(text) from public;
+grant execute on function public.search_published_resources(text) to anon, authenticated;
+
+-- RPC for public books omits creator and timestamps. Keep the existing RLS policies as
+-- the authorization boundary for direct administrator table operations.
+drop function if exists public.search_published_books(text);
+create or replace function public.search_published_books(search_text text default null)
+returns table (
+  id text, title text, author text, description text, category_id text,
+  cover_image_url text, source_url text, file_url text, file_format text,
+  language text, difficulty text, publisher text, licence text, file_size bigint,
+  download_allowed boolean, table_of_contents text[], is_featured boolean, is_published boolean
+)
+language sql stable security invoker set search_path = ''
+as $$
+  select b.id, b.title, b.author, b.description, b.category_id, b.cover_image_url,
+    b.source_url, b.file_url, b.file_format, b.language, b.difficulty, b.publisher,
+    b.licence, b.file_size, b.download_allowed, b.table_of_contents,
+    b.is_featured, b.is_published
+  from public.books b
+  where b.is_published
+    and (nullif(btrim(search_text), '') is null
+      or to_tsvector('english'::regconfig, coalesce(b.title,'') || ' ' || coalesce(b.author,'') || ' ' || coalesce(b.description,'')) @@ websearch_to_tsquery('english', search_text)
+      or b.title ilike '%' || search_text || '%' or b.author ilike '%' || search_text || '%')
+  order by b.is_featured desc, b.updated_at desc, b.title;
+$$;
+revoke all on function public.search_published_books(text) from public;
+grant execute on function public.search_published_books(text) to anon, authenticated;
+
+-- 202612220001_google_oauth_profiles.sql
+-- Google OAuth profile support.
+-- Additive and backward compatible: existing email/password users keep working unchanged.
+-- Review this file and back up the database before running it in the Supabase SQL Editor.
+
+begin;
+
+alter table public.profiles add column if not exists avatar_url text;
+alter table public.profiles add column if not exists google_id text;
+
+create unique index if not exists profiles_google_id_key
+  on public.profiles (google_id)
+  where google_id is not null;
+
+-- Google profile data is server-controlled. Signed-in users may still edit their own
+-- display fields, but cannot assign a google_id or avatar_url through the browser API.
+revoke update on public.profiles from authenticated;
+grant update (display_name, focus_role, avatar_color) on public.profiles to authenticated;
+
+create table if not exists private.google_link_intents (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  expires_at timestamptz not null
+);
+revoke all on private.google_link_intents from public, anon, authenticated;
+
+-- Store only the short-lived intent created by an authenticated user who explicitly
+-- starts "Link Google". The identity trigger consumes it when Google returns.
+create or replace function public.begin_google_link()
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if (select auth.uid()) is null then
+    raise exception 'Not authenticated' using errcode = '28000';
+  end if;
+  insert into private.google_link_intents (user_id, expires_at)
+  values ((select auth.uid()), now() + interval '5 minutes')
+  on conflict (user_id) do update set expires_at = excluded.expires_at;
+end;
+$$;
+revoke all on function public.begin_google_link() from public, anon;
+grant execute on function public.begin_google_link() to authenticated;
+
+create or replace function public.cancel_google_link()
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if (select auth.uid()) is null then
+    return;
+  end if;
+  delete from private.google_link_intents where user_id = (select auth.uid());
+end;
+$$;
+revoke all on function public.cancel_google_link() from public, anon;
+grant execute on function public.cancel_google_link() to authenticated;
+
+-- New Google users get their name, avatar, and Google subject (sub) from verified
+-- Google claims. Existing rows are untouched by this trigger.
+create or replace function public.handle_new_user()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  insert into public.profiles (id, display_name, focus_role, avatar_url, google_id)
+  values (
+    new.id,
+    coalesce(
+      nullif(btrim(coalesce(new.raw_user_meta_data ->> 'name', new.raw_user_meta_data ->> 'full_name')), ''),
+      split_part(coalesce(new.email, ''), '@', 1)
+    ),
+    coalesce(nullif(btrim(new.raw_user_meta_data ->> 'focus_role'), ''), 'Full-Stack Developer'),
+    nullif(btrim(coalesce(new.raw_user_meta_data ->> 'avatar_url', new.raw_user_meta_data ->> 'picture')), ''),
+    case
+      when coalesce(new.raw_app_meta_data ->> 'provider', '') = 'google'
+        then nullif(btrim(coalesce(new.raw_user_meta_data ->> 'sub', new.raw_user_meta_data ->> 'provider_id')), '')
+      else null
+    end
+  )
+  on conflict (id) do nothing;
+  return new;
+end;
+$$;
+revoke all on function public.handle_new_user() from public, anon, authenticated;
+
+-- Capture the Google sub/avatar reliably from the identity row, and require existing
+-- email/password accounts to link from an authenticated session (the intent row can
+-- only be created by an authenticated user). This blocks passwordless auto-linking.
+create or replace function public.handle_google_identity()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  google_sub text;
+  google_email text;
+  google_verified boolean;
+  google_name text;
+  google_avatar text;
+  account_email text;
+  existing_google_id text;
+  has_email_identity boolean;
+  has_link_intent boolean;
+begin
+  if new.provider is distinct from 'google' then
+    return new;
+  end if;
+
+  google_sub := nullif(btrim(coalesce(
+    new.provider_id,
+    new.identity_data ->> 'sub',
+    new.identity_data ->> 'provider_id'
+  )), '');
+  if google_sub is null then
+    raise exception 'Google identity is missing a subject identifier' using errcode = '23514';
+  end if;
+
+  google_email := lower(nullif(btrim(coalesce(new.identity_data ->> 'email', '')), ''));
+  google_verified := lower(coalesce(new.identity_data ->> 'email_verified', 'false')) in ('true', 't', '1');
+  google_name := nullif(btrim(coalesce(new.identity_data ->> 'name', new.identity_data ->> 'full_name')), '');
+  google_avatar := nullif(btrim(coalesce(new.identity_data ->> 'avatar_url', new.identity_data ->> 'picture')), '');
+
+  if not google_verified or google_email is null then
+    raise exception 'Google account email must be verified before linking' using errcode = '23514';
+  end if;
+
+  select p.google_id into existing_google_id
+  from public.profiles p
+  where p.id = new.user_id;
+
+  if existing_google_id is not null and existing_google_id <> google_sub then
+    raise exception 'This DevVault account is already linked to a different Google account'
+      using errcode = '23505';
+  end if;
+
+  select exists (
+    select 1 from auth.identities i
+    where i.user_id = new.user_id and i.provider = 'email'
+  ) into has_email_identity;
+
+  if existing_google_id is null and has_email_identity then
+    select exists (
+      select 1 from private.google_link_intents l
+      where l.user_id = new.user_id and l.expires_at > now()
+    ) into has_link_intent;
+
+    if not has_link_intent then
+      raise exception 'Existing email accounts must sign in with their password before linking Google'
+        using errcode = '42501';
+    end if;
+  end if;
+
+  select lower(nullif(btrim(coalesce(u.email, '')), '')) into account_email
+  from auth.users u
+  where u.id = new.user_id;
+
+  if account_email is null then
+    raise exception 'DevVault account is missing an email address' using errcode = '23514';
+  end if;
+
+  delete from private.google_link_intents where user_id = new.user_id;
+
+  insert into public.profiles (id, display_name, avatar_url, google_id)
+  values (
+    new.user_id,
+    coalesce(google_name, split_part(account_email, '@', 1)),
+    google_avatar,
+    google_sub
+  )
+  on conflict (id) do update
+    set google_id = excluded.google_id,
+        avatar_url = coalesce(public.profiles.avatar_url, excluded.avatar_url),
+        display_name = coalesce(nullif(btrim(public.profiles.display_name), ''), excluded.display_name),
+        updated_at = now()
+    where public.profiles.google_id is null or public.profiles.google_id = excluded.google_id;
+
+  return new;
+end;
+$$;
+revoke all on function public.handle_google_identity() from public, anon, authenticated;
+
+drop trigger if exists on_auth_identity_google_devvault on auth.identities;
+create trigger on_auth_identity_google_devvault
+  after insert or update of identity_data, provider_id on auth.identities
+  for each row execute function public.handle_google_identity();
+
+commit;
 
 -- Books & PDFs seed
 -- Generated from src/data/freePdfBooks.ts.
