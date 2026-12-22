@@ -31,7 +31,7 @@ export function HeroSection({
   const visualStyle = prefersReducedMotion ? undefined : { y: visualY, opacity: visualOpacity };
 
   return (
-    <section id="top" ref={sectionRef} className="relative overflow-hidden bg-[#0F1115] px-4 pb-10 pt-6 sm:px-6 sm:pb-14 sm:pt-10 lg:px-8 lg:pb-16">
+    <section id="top" ref={sectionRef} className="relative overflow-hidden bg-[#0F1115] dark:bg-[#F3F4F6] px-4 pb-10 pt-6 sm:px-6 sm:pb-14 sm:pt-10 lg:px-8 lg:pb-16">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="absolute -left-24 top-0 h-72 w-72 rounded-full bg-white/[0.04] blur-3xl" />
         <div className="absolute right-0 top-10 h-96 w-96 rounded-full bg-[#D1D5DB]/10 blur-3xl" />
@@ -65,7 +65,7 @@ export function HeroSection({
               <button
                 type="button"
                 onClick={onExplore}
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#F3F4F6] px-7 py-3 text-sm font-bold text-[#0F1115] transition hover:bg-white"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#F3F4F6] text-[#0F1115] px-7 py-3 text-sm font-bold text-[#0F1115] transition hover:bg-white"
               >
                 Explore Resources
                 <ArrowRight className="h-4 w-4" />
@@ -121,15 +121,15 @@ export function HeroSection({
               )}
             </div>
 
-            <div className="pointer-events-none absolute left-5 top-5 hidden rounded-full border border-[#4B5563]/70 bg-[#0F1115]/70 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#D1D5DB] backdrop-blur sm:inline-flex">
+            <div className="pointer-events-none absolute left-5 top-5 hidden rounded-full border border-[#4B5563]/70 bg-white/85 dark:bg-[#0F1115] dark:bg-[#F3F4F6]/70 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#D1D5DB] backdrop-blur sm:inline-flex">
               Live resource index
             </div>
             <div className="pointer-events-none absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
-              <div className="rounded-2xl border border-[#4B5563]/60 bg-[#0F1115]/72 px-4 py-3 backdrop-blur-md">
+              <div className="rounded-2xl border border-[#4B5563]/60 bg-[#0F1115] dark:bg-[#F3F4F6]/72 px-4 py-3 backdrop-blur-md">
                 <p className="text-xs font-semibold text-[#F3F4F6]">Curated for builders</p>
                 <p className="mt-1 text-[11px] text-[#9CA3AF]">Tools, repos, courses, books & roadmaps</p>
               </div>
-              <div className="hidden rounded-2xl border border-[#4B5563]/60 bg-[#0F1115]/72 px-4 py-3 text-right backdrop-blur-md sm:block">
+              <div className="hidden rounded-2xl border border-[#4B5563]/60 bg-[#0F1115] dark:bg-[#F3F4F6]/72 px-4 py-3 text-right backdrop-blur-md sm:block">
                 <p className="font-mono text-xs text-[#D1D5DB]">{totalResources}+ entries</p>
                 <p className="mt-1 text-[11px] text-[#9CA3AF]">continuously organized</p>
               </div>

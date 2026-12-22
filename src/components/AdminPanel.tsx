@@ -277,24 +277,24 @@ export function AdminPanel({ onClose, onChanged }: AdminPanelProps) {
 
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center bg-ink-950/55 p-3 backdrop-blur-sm sm:p-6">
-      <section className="flex max-h-[92svh] w-full max-w-5xl flex-col overflow-hidden rounded-[28px] border border-[#2A2F36] bg-[#12151A] shadow-[0_30px_100px_-35px_rgba(0,0,0,0.9)]">
-        <header className="flex items-center justify-between border-b border-slate-900/10 px-5 py-4 dark:border-white/10 sm:px-7">
+      <section className="flex max-h-[92svh] w-full max-w-5xl flex-col overflow-hidden rounded-[28px] border border-[#D1D5DB] dark:border-[#2A2F36] bg-[#12151A] shadow-[0_30px_100px_-35px_rgba(0,0,0,0.9)]">
+        <header className="flex items-center justify-between border-b border-slate-900/10 px-5 py-4 dark:border-[#0F1115]/10 dark:border-white/10 sm:px-7">
           <div>
-            <h2 className="text-xl font-extrabold text-[#F3F4F6]">Resource Admin</h2>
-            <p className="mt-1 text-sm text-[#9CA3AF]">Create, edit, publish, and remove resources.</p>
+            <h2 className="text-xl font-extrabold text-[#0F1115] dark:text-[#F3F4F6]">Resource Admin</h2>
+            <p className="mt-1 text-sm text-[#4B5563] dark:text-[#9CA3AF]">Create, edit, publish, and remove resources.</p>
           </div>
-          <button type="button" onClick={onClose} aria-label="Close admin panel" className="rounded-full border p-2 text-[#9CA3AF] dark:border-white/15 dark:text-[#D1D5DB]"><X className="h-4 w-4" /></button>
+          <button type="button" onClick={onClose} aria-label="Close admin panel" className="rounded-full border p-2 text-[#4B5563] dark:text-[#9CA3AF] dark:border-white/15 dark:text-[#2A2F36] dark:text-[#D1D5DB]"><X className="h-4 w-4" /></button>
         </header>
 
-        <div className="flex gap-2 border-b border-slate-900/10 px-5 pt-3 dark:border-white/10 sm:px-7">
-          <button type="button" onClick={() => setActiveSection('resources')} className={`rounded-t-xl px-4 py-2 text-sm font-bold ${activeSection === 'resources' ? 'bg-[#F3F4F6] text-[#2A2F36]' : 'text-[#9CA3AF]'}`}>Resources</button>
-          <button type="button" onClick={() => setActiveSection('books')} className={`rounded-t-xl px-4 py-2 text-sm font-bold ${activeSection === 'books' ? 'bg-[#F3F4F6] text-[#2A2F36]' : 'text-[#9CA3AF]'}`}>Books &amp; PDFs</button>
+        <div className="flex gap-2 border-b border-slate-900/10 px-5 pt-3 dark:border-[#0F1115]/10 dark:border-white/10 sm:px-7">
+          <button type="button" onClick={() => setActiveSection('resources')} className={`rounded-t-xl px-4 py-2 text-sm font-bold ${activeSection === 'resources' ? 'bg-[#0F1115] dark:bg-[#F3F4F6] text-[#2A2F36]' : 'text-[#4B5563] dark:text-[#9CA3AF]'}`}>Resources</button>
+          <button type="button" onClick={() => setActiveSection('books')} className={`rounded-t-xl px-4 py-2 text-sm font-bold ${activeSection === 'books' ? 'bg-[#0F1115] dark:bg-[#F3F4F6] text-[#2A2F36]' : 'text-[#4B5563] dark:text-[#9CA3AF]'}`}>Books &amp; PDFs</button>
         </div>
 
         {activeSection === 'books' ? <div className="min-h-0 flex-1 overflow-y-auto p-5 lg:p-7"><BooksAdminPanel onChanged={onChanged} /></div> : <div className="grid min-h-0 flex-1 gap-5 overflow-y-auto p-5 lg:grid-cols-[1.1fr_0.9fr] lg:p-7">
           <div>
-            <h3 className="mb-3 text-sm font-extrabold text-[#F3F4F6]">Resources ({resources.length})</h3>
-            <label className="mb-3 flex items-center gap-2 rounded-xl border border-[#2A2F36] bg-[#171A1F] px-3 ">
+            <h3 className="mb-3 text-sm font-extrabold text-[#0F1115] dark:text-[#F3F4F6]">Resources ({resources.length})</h3>
+            <label className="mb-3 flex items-center gap-2 rounded-xl border border-[#D1D5DB] dark:border-[#2A2F36] bg-white dark:bg-[#171A1F] px-3 ">
               <Search aria-hidden="true" className="h-4 w-4 shrink-0 text-ink-400" />
               <input
                 type="search"
@@ -305,35 +305,35 @@ export function AdminPanel({ onClose, onChanged }: AdminPanelProps) {
                 }}
                 placeholder="Search resources by name, category, tagâ€¦"
                 aria-label="Search admin resources"
-                className="min-w-0 flex-1 bg-transparent py-2.5 text-sm text-ink-900 outline-none placeholder:text-ink-400 dark:text-[#F3F4F6]"
+                className="min-w-0 flex-1 bg-transparent py-2.5 text-sm text-ink-900 outline-none placeholder:text-ink-400 dark:text-[#0F1115] dark:text-[#F3F4F6]"
               />
             </label>
-            {loading ? <p className="text-sm text-[#9CA3AF]">Loading resourcesâ€¦</p> : (
+            {loading ? <p className="text-sm text-[#4B5563] dark:text-[#9CA3AF]">Loading resourcesâ€¦</p> : (
               <div className="space-y-2">
                 {visibleResources.map((resource) => (
-                  <article key={resource.id} className="flex items-center justify-between gap-3 rounded-2xl border border-[#2A2F36] p-3 dark:border-white/10">
+                  <article key={resource.id} className="flex items-center justify-between gap-3 rounded-2xl border border-[#D1D5DB] dark:border-[#2A2F36] p-3 dark:border-[#0F1115]/10 dark:border-white/10">
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-bold text-[#F3F4F6]">{resource.title}</p>
-                      <p className="mt-0.5 text-xs text-[#9CA3AF]">{resource.category} Â· {resource.status}</p>
+                      <p className="truncate text-sm font-bold text-[#0F1115] dark:text-[#F3F4F6]">{resource.title}</p>
+                      <p className="mt-0.5 text-xs text-[#4B5563] dark:text-[#9CA3AF]">{resource.category} Â· {resource.status}</p>
                     </div>
                     <div className="flex shrink-0 items-center gap-1">
-                      <button type="button" onClick={() => void setStatus(resource, resource.status === 'published' ? 'draft' : 'published')} title={resource.status === 'published' ? 'Unpublish' : 'Publish'} className="rounded-lg p-2 text-[#2A2F36] hover:bg-[#F3F4F6] dark:text-[#D1D5DB] dark:hover:bg-[#2A2F36]/40">{resource.status === 'published' ? <Check className="h-4 w-4" /> : <span className="text-xs font-bold">Publish</span>}</button>
-                      <button type="button" onClick={() => beginEdit(resource)} aria-label={`Edit ${resource.title}`} className="rounded-lg p-2 text-[#9CA3AF] hover:bg-white/[0.05] hover:text-[#F3F4F6] dark:text-[#D1D5DB] dark:hover:bg-[#2A2F36]"><Pencil className="h-4 w-4" /></button>
-                      <button type="button" onClick={() => void deleteResource(resource)} aria-label={`Delete ${resource.title}`} className="rounded-lg p-2 text-[#D1D5DB] hover:bg-white/[0.05] hover:text-[#F3F4F6] dark:hover:bg-[#2A2F36]"><Trash2 className="h-4 w-4" /></button>
+                      <button type="button" onClick={() => void setStatus(resource, resource.status === 'published' ? 'draft' : 'published')} title={resource.status === 'published' ? 'Unpublish' : 'Publish'} className="rounded-lg p-2 text-[#2A2F36] hover:bg-[#0F1115] dark:bg-[#F3F4F6] dark:text-[#2A2F36] dark:text-[#D1D5DB] dark:hover:bg-[#E5E7EB] dark:bg-[#2A2F36]/40">{resource.status === 'published' ? <Check className="h-4 w-4" /> : <span className="text-xs font-bold">Publish</span>}</button>
+                      <button type="button" onClick={() => beginEdit(resource)} aria-label={`Edit ${resource.title}`} className="rounded-lg p-2 text-[#4B5563] dark:text-[#9CA3AF] hover:bg-[#2A2F36] dark:hover:bg-white/[0.05] hover:text-[#0F1115] dark:hover:text-[#F3F4F6] dark:text-[#2A2F36] dark:text-[#D1D5DB] dark:hover:bg-[#E5E7EB] dark:bg-[#2A2F36]"><Pencil className="h-4 w-4" /></button>
+                      <button type="button" onClick={() => void deleteResource(resource)} aria-label={`Delete ${resource.title}`} className="rounded-lg p-2 text-[#2A2F36] dark:text-[#D1D5DB] hover:bg-[#2A2F36] dark:hover:bg-white/[0.05] hover:text-[#0F1115] dark:hover:text-[#F3F4F6] dark:hover:bg-[#E5E7EB] dark:bg-[#2A2F36]"><Trash2 className="h-4 w-4" /></button>
                     </div>
                   </article>
                 ))}
-                {!resources.length && <p className="rounded-xl bg-[#0F1115] p-4 text-sm text-[#9CA3AF] dark:bg-slate-800">No database resources yet.</p>}
-                {resources.length > 0 && filteredResources.length === 0 && <p className="rounded-xl bg-[#0F1115] p-4 text-sm text-[#9CA3AF] dark:bg-slate-800">No resources match â€œ{resourceQuery}â€.</p>}
+                {!resources.length && <p className="rounded-xl bg-[#0F1115] dark:bg-[#F3F4F6] p-4 text-sm text-[#4B5563] dark:text-[#9CA3AF] dark:bg-slate-800">No database resources yet.</p>}
+                {resources.length > 0 && filteredResources.length === 0 && <p className="rounded-xl bg-[#0F1115] dark:bg-[#F3F4F6] p-4 text-sm text-[#4B5563] dark:text-[#9CA3AF] dark:bg-slate-800">No resources match â€œ{resourceQuery}â€.</p>}
                 {filteredResources.length > visibleResources.length && (
                   <div className="pt-2 text-center">
-                    <p className="mb-2 text-xs text-[#9CA3AF]">
+                    <p className="mb-2 text-xs text-[#4B5563] dark:text-[#9CA3AF]">
                       Showing {visibleResources.length} of {filteredResources.length} resources
                     </p>
                     <button
                       type="button"
                       onClick={() => setVisibleCount((count) => count + RESOURCE_PAGE_SIZE)}
-                      className="rounded-xl border border-[#2A2F36] px-4 py-2 text-sm font-bold text-[#2A2F36] hover:bg-[#0F1115] dark:border-white/10 dark:hover:bg-[#2A2F36]"
+                      className="rounded-xl border border-[#D1D5DB] dark:border-[#2A2F36] px-4 py-2 text-sm font-bold text-[#2A2F36] hover:bg-[#0F1115] dark:bg-[#F3F4F6] dark:border-[#0F1115]/10 dark:border-white/10 dark:hover:bg-[#E5E7EB] dark:bg-[#2A2F36]"
                     >
                       Show more resources
                     </button>
@@ -343,42 +343,42 @@ export function AdminPanel({ onClose, onChanged }: AdminPanelProps) {
             )}
           </div>
 
-          <form id="admin-resource-form" onSubmit={(event) => void handleSave(event)} className="space-y-3 rounded-2xl bg-[#0F1115] p-4 dark:bg-slate-800/70">
+          <form id="admin-resource-form" onSubmit={(event) => void handleSave(event)} className="space-y-3 rounded-2xl bg-[#0F1115] dark:bg-[#F3F4F6] p-4 dark:bg-slate-800/70">
             <div className="flex items-center justify-between gap-3">
-              <h3 className="text-sm font-extrabold text-[#F3F4F6]">{form.id ? 'Edit resource' : 'Add resource'}</h3>
+              <h3 className="text-sm font-extrabold text-[#0F1115] dark:text-[#F3F4F6]">{form.id ? 'Edit resource' : 'Add resource'}</h3>
               <button type="button" onClick={resetForm} className="inline-flex items-center gap-1 text-xs font-bold text-[#2A2F36]"><Plus className="h-3.5 w-3.5" />New</button>
             </div>
-            {error && <p role="alert" className="rounded-xl bg-[#2A2F36] p-3 text-xs font-semibold text-rose-700 dark:bg-rose-950/30 dark:text-rose-300">{error}</p>}
-            <input required maxLength={180} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder="Resource title" className="w-full rounded-xl border border-[#2A2F36] bg-[#171A1F] px-3 py-2.5 text-sm text-[#F3F4F6] placeholder:text-[#9CA3AF] focus:border-[#9CA3AF] focus:outline-none" />
-            <input value={form.subtitle} onChange={(e) => setForm({ ...form, subtitle: e.target.value })} placeholder="Short summary" className="w-full rounded-xl border border-[#2A2F36] bg-[#171A1F] px-3 py-2.5 text-sm text-[#F3F4F6] placeholder:text-[#9CA3AF] focus:border-[#9CA3AF] focus:outline-none" />
-            <textarea value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} placeholder="Description" rows={3} className="w-full rounded-xl border border-[#2A2F36] bg-[#171A1F] px-3 py-2.5 text-sm text-[#F3F4F6] placeholder:text-[#9CA3AF] focus:border-[#9CA3AF] focus:outline-none" />
+            {error && <p role="alert" className="rounded-xl bg-[#E5E7EB] dark:bg-[#2A2F36] p-3 text-xs font-semibold text-rose-700 dark:bg-rose-950/30 dark:text-rose-300">{error}</p>}
+            <input required maxLength={180} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder="Resource title" className="w-full rounded-xl border border-[#D1D5DB] dark:border-[#2A2F36] bg-white dark:bg-[#171A1F] px-3 py-2.5 text-sm text-[#0F1115] dark:text-[#F3F4F6] placeholder:text-[#6B7280] dark:placeholder:text-[#6B7280] dark:placeholder:text-[#9CA3AF] focus:border-[#9CA3AF] focus:outline-none" />
+            <input value={form.subtitle} onChange={(e) => setForm({ ...form, subtitle: e.target.value })} placeholder="Short summary" className="w-full rounded-xl border border-[#D1D5DB] dark:border-[#2A2F36] bg-white dark:bg-[#171A1F] px-3 py-2.5 text-sm text-[#0F1115] dark:text-[#F3F4F6] placeholder:text-[#6B7280] dark:placeholder:text-[#6B7280] dark:placeholder:text-[#9CA3AF] focus:border-[#9CA3AF] focus:outline-none" />
+            <textarea value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} placeholder="Description" rows={3} className="w-full rounded-xl border border-[#D1D5DB] dark:border-[#2A2F36] bg-white dark:bg-[#171A1F] px-3 py-2.5 text-sm text-[#0F1115] dark:text-[#F3F4F6] placeholder:text-[#6B7280] dark:placeholder:text-[#6B7280] dark:placeholder:text-[#9CA3AF] focus:border-[#9CA3AF] focus:outline-none" />
             <div className="grid grid-cols-2 gap-2">
-              <select value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value as ResourceCategory })} className="rounded-xl border border-[#2A2F36] bg-[#171A1F] px-2 py-2 text-sm  dark:text-[#F3F4F6]">{CATEGORIES.map((category) => <option key={category} value={category}>{category}</option>)}</select>
-              <select value={form.language} onChange={(e) => setForm({ ...form, language: e.target.value })} className="rounded-xl border border-[#2A2F36] bg-[#171A1F] px-2 py-2 text-sm  dark:text-[#F3F4F6]">{LANGUAGE_OPTIONS.map((language) => <option key={language}>{language}</option>)}</select>
-              <select value={form.level} onChange={(e) => setForm({ ...form, level: e.target.value as LevelFilter })} className="rounded-xl border border-[#2A2F36] bg-[#171A1F] px-2 py-2 text-sm  dark:text-[#F3F4F6]">{LEVELS.map((level) => <option key={level}>{level}</option>)}</select>
-              <input value={form.format} onChange={(e) => setForm({ ...form, format: e.target.value })} placeholder="Format (course, book...)" className="min-w-0 rounded-xl border border-[#2A2F36] bg-[#171A1F] px-2 py-2 text-sm  dark:text-[#F3F4F6]" />
+              <select value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value as ResourceCategory })} className="rounded-xl border border-[#D1D5DB] dark:border-[#2A2F36] bg-white dark:bg-[#171A1F] px-2 py-2 text-sm  dark:text-[#0F1115] dark:text-[#F3F4F6]">{CATEGORIES.map((category) => <option key={category} value={category}>{category}</option>)}</select>
+              <select value={form.language} onChange={(e) => setForm({ ...form, language: e.target.value })} className="rounded-xl border border-[#D1D5DB] dark:border-[#2A2F36] bg-white dark:bg-[#171A1F] px-2 py-2 text-sm  dark:text-[#0F1115] dark:text-[#F3F4F6]">{LANGUAGE_OPTIONS.map((language) => <option key={language}>{language}</option>)}</select>
+              <select value={form.level} onChange={(e) => setForm({ ...form, level: e.target.value as LevelFilter })} className="rounded-xl border border-[#D1D5DB] dark:border-[#2A2F36] bg-white dark:bg-[#171A1F] px-2 py-2 text-sm  dark:text-[#0F1115] dark:text-[#F3F4F6]">{LEVELS.map((level) => <option key={level}>{level}</option>)}</select>
+              <input value={form.format} onChange={(e) => setForm({ ...form, format: e.target.value })} placeholder="Format (course, book...)" className="min-w-0 rounded-xl border border-[#D1D5DB] dark:border-[#2A2F36] bg-white dark:bg-[#171A1F] px-2 py-2 text-sm  dark:text-[#0F1115] dark:text-[#F3F4F6]" />
             </div>
-            <input type="url" value={form.url} onChange={(e) => setForm({ ...form, url: e.target.value })} placeholder="https://resource-url (optional with upload)" className="w-full rounded-xl border border-[#2A2F36] bg-[#171A1F] px-3 py-2.5 text-sm text-[#F3F4F6] placeholder:text-[#9CA3AF] focus:border-[#9CA3AF] focus:outline-none" />
-            <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-slate-300 bg-white px-3 py-2.5 text-sm text-[#9CA3AF] dark:border-white/20 dark:bg-slate-900 dark:text-[#D1D5DB]">
+            <input type="url" value={form.url} onChange={(e) => setForm({ ...form, url: e.target.value })} placeholder="https://resource-url (optional with upload)" className="w-full rounded-xl border border-[#D1D5DB] dark:border-[#2A2F36] bg-white dark:bg-[#171A1F] px-3 py-2.5 text-sm text-[#0F1115] dark:text-[#F3F4F6] placeholder:text-[#6B7280] dark:placeholder:text-[#6B7280] dark:placeholder:text-[#9CA3AF] focus:border-[#9CA3AF] focus:outline-none" />
+            <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-slate-300 bg-white px-3 py-2.5 text-sm text-[#4B5563] dark:text-[#9CA3AF] dark:border-[#0F1115]/15 dark:border-white/20 dark:bg-slate-900 dark:text-[#2A2F36] dark:text-[#D1D5DB]">
               <FileUp className="h-4 w-4" /><span className="min-w-0 flex-1 truncate">{file?.name ?? (existingPath ? 'Replace uploaded file (optional)' : 'Upload PDF or permitted file (max 20 MB)')}</span>
               <input type="file" accept=".pdf,.txt,.md,.png,.jpg,.jpeg,.webp,.zip" onChange={(e) => setFile(e.target.files?.[0] ?? null)} className="sr-only" />
             </label>
             {existingPath && !file && (
-              <label className="flex items-center gap-2 text-xs font-medium text-[#9CA3AF]">
+              <label className="flex items-center gap-2 text-xs font-medium text-[#4B5563] dark:text-[#9CA3AF]">
                 <input type="checkbox" checked={removeExistingFile} onChange={(e) => setRemoveExistingFile(e.target.checked)} />
                 Remove the uploaded file and use the external URL
               </label>
             )}
-            <input value={form.tags} onChange={(e) => setForm({ ...form, tags: e.target.value })} placeholder="Tags, comma separated" className="w-full rounded-xl border border-[#2A2F36] bg-[#171A1F] px-3 py-2.5 text-sm text-[#F3F4F6] placeholder:text-[#9CA3AF] focus:border-[#9CA3AF] focus:outline-none" />
-            <input value={form.highlights} onChange={(e) => setForm({ ...form, highlights: e.target.value })} placeholder="Highlights, comma separated" className="w-full rounded-xl border border-[#2A2F36] bg-[#171A1F] px-3 py-2.5 text-sm text-[#F3F4F6] placeholder:text-[#9CA3AF] focus:border-[#9CA3AF] focus:outline-none" />
+            <input value={form.tags} onChange={(e) => setForm({ ...form, tags: e.target.value })} placeholder="Tags, comma separated" className="w-full rounded-xl border border-[#D1D5DB] dark:border-[#2A2F36] bg-white dark:bg-[#171A1F] px-3 py-2.5 text-sm text-[#0F1115] dark:text-[#F3F4F6] placeholder:text-[#6B7280] dark:placeholder:text-[#6B7280] dark:placeholder:text-[#9CA3AF] focus:border-[#9CA3AF] focus:outline-none" />
+            <input value={form.highlights} onChange={(e) => setForm({ ...form, highlights: e.target.value })} placeholder="Highlights, comma separated" className="w-full rounded-xl border border-[#D1D5DB] dark:border-[#2A2F36] bg-white dark:bg-[#171A1F] px-3 py-2.5 text-sm text-[#0F1115] dark:text-[#F3F4F6] placeholder:text-[#6B7280] dark:placeholder:text-[#6B7280] dark:placeholder:text-[#9CA3AF] focus:border-[#9CA3AF] focus:outline-none" />
             <div className="grid grid-cols-2 gap-2">
-              <input value={form.badge} onChange={(e) => setForm({ ...form, badge: e.target.value })} placeholder="Badge" className="min-w-0 rounded-xl border border-[#2A2F36] bg-[#171A1F] px-2 py-2 text-sm  dark:text-[#F3F4F6]" />
-              <input value={form.metric} onChange={(e) => setForm({ ...form, metric: e.target.value })} placeholder="Metric label" className="min-w-0 rounded-xl border border-[#2A2F36] bg-[#171A1F] px-2 py-2 text-sm  dark:text-[#F3F4F6]" />
+              <input value={form.badge} onChange={(e) => setForm({ ...form, badge: e.target.value })} placeholder="Badge" className="min-w-0 rounded-xl border border-[#D1D5DB] dark:border-[#2A2F36] bg-white dark:bg-[#171A1F] px-2 py-2 text-sm  dark:text-[#0F1115] dark:text-[#F3F4F6]" />
+              <input value={form.metric} onChange={(e) => setForm({ ...form, metric: e.target.value })} placeholder="Metric label" className="min-w-0 rounded-xl border border-[#D1D5DB] dark:border-[#2A2F36] bg-white dark:bg-[#171A1F] px-2 py-2 text-sm  dark:text-[#0F1115] dark:text-[#F3F4F6]" />
             </div>
-            <label className="flex items-center gap-2 text-sm font-semibold text-ink-700 dark:text-[#D1D5DB]"><input type="checkbox" checked={form.featured} onChange={(e) => setForm({ ...form, featured: e.target.checked })} />Feature on homepage</label>
+            <label className="flex items-center gap-2 text-sm font-semibold text-ink-700 dark:text-[#2A2F36] dark:text-[#D1D5DB]"><input type="checkbox" checked={form.featured} onChange={(e) => setForm({ ...form, featured: e.target.checked })} />Feature on homepage</label>
             <div className="grid grid-cols-2 gap-2">
-              <select value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value as ResourceRecord['status'] })} className="rounded-xl border border-[#2A2F36] bg-[#171A1F] px-3 py-2 text-sm text-[#F3F4F6]  dark:text-[#F3F4F6]"><option value="draft">Draft</option><option value="published">Published</option><option value="archived">Archived</option></select>
-              <button disabled={saving} type="submit" className="rounded-xl bg-[#0F1115] px-4 py-2 text-sm font-bold text-white disabled:opacity-60">{saving ? 'Savingâ€¦' : form.id ? 'Save changes' : 'Save resource'}</button>
+              <select value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value as ResourceRecord['status'] })} className="rounded-xl border border-[#D1D5DB] dark:border-[#2A2F36] bg-white dark:bg-[#171A1F] px-3 py-2 text-sm text-[#0F1115] dark:text-[#F3F4F6]  dark:text-[#0F1115] dark:text-[#F3F4F6]"><option value="draft">Draft</option><option value="published">Published</option><option value="archived">Archived</option></select>
+              <button disabled={saving} type="submit" className="rounded-xl bg-[#0F1115] dark:bg-[#F3F4F6] px-4 py-2 text-sm font-bold text-white disabled:opacity-60">{saving ? 'Savingâ€¦' : form.id ? 'Save changes' : 'Save resource'}</button>
             </div>
           </form>
         </div>}

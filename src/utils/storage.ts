@@ -52,12 +52,13 @@ function writeJson<T>(key: string, value: T): void {
   }
 }
 
-export function loadTheme(): 'light' | 'dark' {
-  const saved = readJson<'light' | 'dark'>(KEYS.THEME, 'light');
-  return saved === 'dark' ? 'dark' : 'light';
+export function loadTheme(): 'light' | 'dark' | 'system' {
+  const saved = readJson<string>(KEYS.THEME, 'system');
+  if (saved === 'dark' || saved === 'light' || saved === 'system') return saved;
+  return 'system';
 }
 
-export function saveTheme(theme: 'light' | 'dark'): void {
+export function saveTheme(theme: 'light' | 'dark' | 'system'): void {
   writeJson(KEYS.THEME, theme);
 }
 

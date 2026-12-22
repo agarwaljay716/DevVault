@@ -65,8 +65,14 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const nonce = (await headers()).get('x-nonce') ?? undefined;
 
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <head>
+        <script
+          nonce={nonce}
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var m=localStorage.getItem('devvault_theme_v1');m=m?JSON.parse(m):'system';var d=m==='dark'||(m==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);var r=document.documentElement;r.classList.toggle('dark',d);r.dataset.theme=d?'dark':'light';r.style.colorScheme=d?'dark':'light';}catch(e){}})();`,
+          }}
+        />
         <link rel="alternate icon" href="/favicon.svg" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -80,7 +86,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="bg-[#F3F4F6] text-ink-900 antialiased selection:bg-[#9CA3AF]/30 selection:text-[#0F1115] dark:bg-[#0F1115] dark:text-[#F3F4F6]">
+      <body className="bg-[#F3F4F6] text-[#0F1115] antialiased selection:bg-[#9CA3AF]/30 selection:text-[#0F1115] dark:bg-[#0F1115] dark:text-[#F3F4F6]">
         {children}
       </body>
     </html>

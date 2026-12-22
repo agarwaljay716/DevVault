@@ -89,36 +89,36 @@ const CATEGORY_META: Record<
   roadmap: {
     label: 'Roadmap',
     icon: Compass,
-    accent: 'text-[#4B5563] dark:text-[#D1D5DB]',
-    chip: 'bg-[#F3F4F6] text-[#2A2F36] dark:bg-[#D1D5DB]/10 dark:text-[#F3F4F6]',
+    accent: 'text-[#4B5563] dark:text-[#2A2F36] dark:text-[#D1D5DB]',
+    chip: 'bg-[#0F1115] dark:bg-[#F3F4F6] text-[#2A2F36] dark:bg-[#D1D5DB]/10 dark:text-[#0F1115] dark:text-[#F3F4F6]',
     bar: 'from-[#4B5563] to-[#2A2F36]',
   },
   'course-docs': {
     label: 'Course & Docs',
     icon: BookOpen,
-    accent: 'text-[#4B5563] dark:text-[#D1D5DB]',
-    chip: 'bg-[#F3F4F6] text-[#2A2F36] dark:bg-[#F3F4F6]0/15 dark:text-[#F3F4F6]',
+    accent: 'text-[#4B5563] dark:text-[#2A2F36] dark:text-[#D1D5DB]',
+    chip: 'bg-[#0F1115] dark:bg-[#F3F4F6] text-[#2A2F36] dark:bg-[#0F1115] dark:bg-[#F3F4F6]0/15 dark:text-[#0F1115] dark:text-[#F3F4F6]',
     bar: 'from-[#4B5563] to-[#2A2F36]',
   },
   handbook: {
     label: 'Book & Notes',
     icon: BookMarked,
-    accent: 'text-[#4B5563] dark:text-[#D1D5DB]',
-    chip: 'bg-[#F3F4F6] text-[#2A2F36] dark:bg-[#D1D5DB]/10 dark:text-[#F3F4F6]',
+    accent: 'text-[#4B5563] dark:text-[#2A2F36] dark:text-[#D1D5DB]',
+    chip: 'bg-[#0F1115] dark:bg-[#F3F4F6] text-[#2A2F36] dark:bg-[#D1D5DB]/10 dark:text-[#0F1115] dark:text-[#F3F4F6]',
     bar: 'from-[#4B5563] to-[#2A2F36]',
   },
   'github-repo': {
     label: 'GitHub Repo',
     icon: GitFork,
-    accent: 'text-[#4B5563] dark:text-[#D1D5DB]',
-    chip: 'bg-[#F3F4F6] text-[#2A2F36] dark:bg-[#F3F4F6]0/15 dark:text-[#D1D5DB]',
+    accent: 'text-[#4B5563] dark:text-[#2A2F36] dark:text-[#D1D5DB]',
+    chip: 'bg-[#0F1115] dark:bg-[#F3F4F6] text-[#2A2F36] dark:bg-[#0F1115] dark:bg-[#F3F4F6]0/15 dark:text-[#2A2F36] dark:text-[#D1D5DB]',
     bar: 'from-[#4B5563] to-[#4B5563]',
   },
   'dev-tool': {
     label: 'Dev Tool',
     icon: Wrench,
-    accent: 'text-[#4B5563] dark:text-[#D1D5DB]',
-    chip: 'bg-[#F3F4F6] text-[#2A2F36] dark:bg-[#D1D5DB]/10 dark:text-[#D1D5DB]',
+    accent: 'text-[#4B5563] dark:text-[#2A2F36] dark:text-[#D1D5DB]',
+    chip: 'bg-[#0F1115] dark:bg-[#F3F4F6] text-[#2A2F36] dark:bg-[#D1D5DB]/10 dark:text-[#2A2F36] dark:text-[#D1D5DB]',
     bar: 'from-[#9CA3AF] to-[#4B5563]',
   },
   dsa: {
@@ -174,12 +174,12 @@ export function ResourceExplorer({
       <div className="mx-auto max-w-7xl">
         {/* Section Heading */}
         <Reveal className="mx-auto max-w-2xl text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#4B5563]/15 bg-[#F3F4F6] px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-[#2A2F36] dark:border-[#9CA3AF]/20 dark:bg-[#D1D5DB]/10 dark:text-[#F3F4F6]">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#9CA3AF] dark:border-[#4B5563]/15 bg-[#0F1115] text-[#F3F4F6] dark:bg-[#F3F4F6] dark:text-[#0F1115] px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-[#2A2F36] dark:border-[#9CA3AF]/20 dark:bg-[#D1D5DB]/10 dark:text-[#0F1115] dark:text-[#F3F4F6]">
             <Sparkles className="h-3.5 w-3.5" />
             Resource explorer
           </div>
           <h2 className="mt-4 text-balance font-display text-3xl font-bold tracking-[-0.03em] text-ink-950 dark:text-white sm:text-4xl">
-            Discover <span className="text-[#0F1115] dark:text-[#F3F4F6]">curated</span> resources
+            Discover <span className="text-[#0F1115] dark:text-[#0F1115] dark:text-[#F3F4F6]">curated</span> resources
           </h2>
           <p className="mt-3 text-sm font-medium text-ink-600 dark:text-slate-300 sm:text-base">
             Forgiving search across roadmaps, free university courses, handbooks, GitHub
@@ -189,7 +189,7 @@ export function ResourceExplorer({
 
         {/* Category Pill Tabs */}
         <div className="mt-8">
-          <div className="mask-scroll-x flex gap-1.5 overflow-x-auto rounded-2xl border border-slate-900/[0.06] bg-white/70 p-1.5 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-white/[0.04] sm:justify-center">
+          <div className="mask-scroll-x flex gap-1.5 overflow-x-auto rounded-2xl border border-slate-900/[0.06] bg-white/70 p-1.5 shadow-sm backdrop-blur-md dark:border-[#0F1115]/10 dark:border-white/10 dark:bg-[#0F1115]/[0.03] dark:bg-white/[0.04] sm:justify-center">
             {CATEGORY_TABS.map((tab) => {
               const isActive = activeCategory === tab.id;
               const Icon = tab.icon;
@@ -201,8 +201,8 @@ export function ResourceExplorer({
                   aria-pressed={isActive}
                   className={`inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl px-3.5 py-2.5 text-xs font-bold transition-all sm:text-sm ${
                     isActive
-                      ? 'bg-[#0F1115] text-white shadow-none dark:from-[#D1D5DB] dark:to-[#9CA3AF] dark:text-[#0F1115]'
-                      : 'text-ink-600 hover:bg-slate-100 hover:text-ink-950 dark:text-slate-300 dark:hover:bg-white/[0.06] dark:hover:text-white'
+                      ? 'bg-[#0F1115] dark:bg-[#F3F4F6] text-white shadow-none dark:from-[#D1D5DB] dark:to-[#9CA3AF] dark:text-[#0F1115]'
+                      : 'text-ink-600 hover:bg-slate-100 hover:text-ink-950 dark:text-slate-300 dark:hover:bg-[#0F1115]/[0.05] dark:bg-white/[0.06] dark:hover:text-white'
                   }`}
                 >
                   <Icon className="h-4 w-4" />
@@ -217,13 +217,13 @@ export function ResourceExplorer({
         <div className="spatial-panel mt-5 rounded-[24px] p-4 sm:p-5">
           <div className="grid gap-3 md:grid-cols-12 md:items-center">
             <div className="relative md:col-span-5">
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400 dark:text-[#D1D5DB]/70" />
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400 dark:text-[#2A2F36] dark:text-[#D1D5DB]/70" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => onSearchChange(e.target.value)}
                 placeholder="Search (e.g. ts, k8s, handbook, api, rust)..."
-                className="w-full rounded-xl border border-slate-900/10 bg-white py-2.5 pl-10 pr-9 text-sm font-medium text-ink-900 placeholder:text-ink-400 focus:border-[#4B5563] focus:outline-none dark:border-white/10 dark:bg-white/[0.05] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-[#9CA3AF]"
+                className="w-full rounded-xl border border-slate-900/10 bg-white py-2.5 pl-10 pr-9 text-sm font-medium text-ink-900 placeholder:text-ink-400 focus:border-[#9CA3AF] dark:border-[#4B5563] focus:outline-none dark:border-[#0F1115]/10 dark:border-white/10 dark:bg-white/[0.05] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-[#9CA3AF]"
               />
               {searchQuery && (
                 <button
@@ -239,12 +239,12 @@ export function ResourceExplorer({
 
             <div className="md:col-span-3">
               <div className="relative flex items-center">
-                <Filter className="pointer-events-none absolute left-3 h-3.5 w-3.5 text-ink-400 dark:text-[#D1D5DB]/70" />
+                <Filter className="pointer-events-none absolute left-3 h-3.5 w-3.5 text-ink-400 dark:text-[#2A2F36] dark:text-[#D1D5DB]/70" />
                 <select
                   value={languageFilter}
                   onChange={(e) => onLanguageChange(e.target.value as LanguageFilter)}
                   aria-label="Filter by language or stack"
-                  className="w-full appearance-none rounded-xl border border-slate-900/10 bg-white py-2.5 pl-8 pr-8 text-sm font-semibold text-ink-700 focus:border-[#4B5563] focus:outline-none dark:border-white/10 dark:bg-slate-900 dark:text-slate-200 dark:focus:border-[#9CA3AF]"
+                  className="w-full appearance-none rounded-xl border border-slate-900/10 bg-white py-2.5 pl-8 pr-8 text-sm font-semibold text-ink-700 focus:border-[#9CA3AF] dark:border-[#4B5563] focus:outline-none dark:border-[#0F1115]/10 dark:border-white/10 dark:bg-slate-900 dark:text-slate-200 dark:focus:border-[#9CA3AF]"
                 >
                   {LANGUAGES.map((lang) => (
                     <option key={lang} value={lang}>
@@ -260,7 +260,7 @@ export function ResourceExplorer({
                 value={levelFilter}
                 onChange={(e) => onLevelChange(e.target.value as LevelFilter)}
                 aria-label="Filter by difficulty level"
-                className="w-full rounded-xl border border-slate-900/10 bg-white px-3 py-2.5 text-sm font-semibold text-ink-700 focus:border-[#4B5563] focus:outline-none dark:border-white/10 dark:bg-slate-900 dark:text-slate-200 dark:focus:border-[#9CA3AF]"
+                className="w-full rounded-xl border border-slate-900/10 bg-white px-3 py-2.5 text-sm font-semibold text-ink-700 focus:border-[#9CA3AF] dark:border-[#4B5563] focus:outline-none dark:border-[#0F1115]/10 dark:border-white/10 dark:bg-slate-900 dark:text-slate-200 dark:focus:border-[#9CA3AF]"
               >
                 {LEVELS.map((lvl) => (
                   <option key={lvl} value={lvl}>
@@ -275,7 +275,7 @@ export function ResourceExplorer({
                 value={sortBy}
                 onChange={(e) => onSortChange(e.target.value as SortOption)}
                 aria-label="Sort resources"
-                className="w-full rounded-xl border border-slate-900/10 bg-white px-3 py-2.5 text-sm font-semibold text-ink-700 focus:border-[#4B5563] focus:outline-none dark:border-white/10 dark:bg-slate-900 dark:text-slate-200 dark:focus:border-[#9CA3AF]"
+                className="w-full rounded-xl border border-slate-900/10 bg-white px-3 py-2.5 text-sm font-semibold text-ink-700 focus:border-[#9CA3AF] dark:border-[#4B5563] focus:outline-none dark:border-[#0F1115]/10 dark:border-white/10 dark:bg-slate-900 dark:text-slate-200 dark:focus:border-[#9CA3AF]"
               >
                 <option value="popular">Featured First</option>
                 <option value="az">Name (Aâ€“Z)</option>
@@ -292,8 +292,8 @@ export function ResourceExplorer({
                 onClick={() => onSavedOnlyChange(!savedOnly)}
                 className={`tactile-btn inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold ${
                   savedOnly
-                    ? 'bg-[#0F1115] text-white shadow-sm dark:bg-[#F3F4F6] dark:text-[#0F1115]'
-                    : 'border border-slate-900/10 bg-white text-ink-700 hover:border-[#4B5563]/40 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200'
+                    ? 'bg-[#0F1115] dark:bg-[#F3F4F6] text-white shadow-sm dark:bg-[#0F1115] dark:bg-[#F3F4F6] dark:text-[#0F1115]'
+                    : 'border border-slate-900/10 bg-white text-ink-700 hover:border-[#9CA3AF] dark:border-[#4B5563]/40 dark:border-[#0F1115]/10 dark:border-white/10 dark:bg-[#0F1115]/[0.03] dark:bg-white/[0.04] dark:text-slate-200'
                 }`}
               >
                 <Bookmark className={`h-3.5 w-3.5 ${savedOnly ? 'fill-current' : ''}`} />
@@ -313,8 +313,8 @@ export function ResourceExplorer({
                   }
                   className={`tactile-btn inline-flex whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold ${
                     languageFilter === quickLang
-                      ? 'bg-ink-950 text-white dark:bg-[#F3F4F6] dark:text-[#0F1115]'
-                      : 'border border-slate-900/10 bg-white text-ink-600 hover:bg-slate-100 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:bg-white/[0.08]'
+                      ? 'bg-ink-950 text-white dark:bg-[#0F1115] dark:bg-[#F3F4F6] dark:text-[#0F1115]'
+                      : 'border border-slate-900/10 bg-white text-ink-600 hover:bg-slate-100 dark:border-[#0F1115]/10 dark:border-white/10 dark:bg-[#0F1115]/[0.03] dark:bg-white/[0.04] dark:text-slate-300 dark:hover:bg-[#2A2F36] dark:hover:bg-white/[0.08]'
                   }`}
                 >
                   {quickLang}
@@ -325,7 +325,7 @@ export function ResourceExplorer({
                 <button
                   type="button"
                   onClick={onResetFilters}
-                  className="inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold text-[#2A2F36] hover:bg-[#F3F4F6] dark:text-[#D1D5DB] dark:hover:bg-[#D1D5DB]/10"
+                  className="inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold text-[#2A2F36] hover:bg-[#0F1115] dark:bg-[#F3F4F6] dark:text-[#2A2F36] dark:text-[#D1D5DB] dark:hover:bg-[#D1D5DB]/10"
                 >
                   <RotateCcw className="h-3 w-3" />
                   <span>Reset</span>
@@ -347,7 +347,7 @@ export function ResourceExplorer({
         {recentlyViewed.length > 0 && (
           <div className="mt-5 flex items-center gap-3 overflow-x-auto pb-1">
             <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-bold text-ink-500 dark:text-slate-400">
-              <History className="h-3.5 w-3.5 text-[#2A2F36] dark:text-[#D1D5DB]" />
+              <History className="h-3.5 w-3.5 text-[#2A2F36] dark:text-[#2A2F36] dark:text-[#D1D5DB]" />
               <span>Recently viewed:</span>
             </span>
             <div className="mask-scroll-x flex items-center gap-2 overflow-x-auto px-1">
@@ -356,7 +356,7 @@ export function ResourceExplorer({
                   key={item.id}
                   type="button"
                   onClick={() => onSelectResource(item)}
-                  className="tactile-btn shrink-0 whitespace-nowrap rounded-full border border-slate-900/10 bg-white px-3 py-1 text-xs font-semibold text-ink-700 hover:border-[#4B5563]/40 hover:text-[#2A2F36] dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200 dark:hover:border-[#9CA3AF]/40 dark:hover:text-[#F3F4F6]"
+                  className="tactile-btn shrink-0 whitespace-nowrap rounded-full border border-slate-900/10 bg-white px-3 py-1 text-xs font-semibold text-ink-700 hover:border-[#9CA3AF] dark:border-[#4B5563]/40 hover:text-[#2A2F36] dark:border-[#0F1115]/10 dark:border-white/10 dark:bg-[#0F1115]/[0.03] dark:bg-white/[0.04] dark:text-slate-200 dark:hover:border-[#9CA3AF]/40 dark:hover:text-[#0F1115] dark:hover:text-[#F3F4F6]"
                 >
                   {item.title}
                 </button>
@@ -388,7 +388,7 @@ export function ResourceExplorer({
                   <div className="skeleton h-6 w-20 rounded-lg" />
                   <div className="skeleton h-6 w-14 rounded-lg" />
                 </div>
-                <div className="mt-6 flex items-center justify-between border-t border-slate-900/[0.06] pt-4 dark:border-white/10">
+                <div className="mt-6 flex items-center justify-between border-t border-slate-900/[0.06] pt-4 dark:border-[#0F1115]/10 dark:border-white/10">
                   <div className="skeleton h-4 w-28 rounded-lg" />
                   <div className="flex gap-2">
                     <div className="skeleton h-7 w-16 rounded-full" />
@@ -410,7 +410,7 @@ export function ResourceExplorer({
             <button
               type="button"
               onClick={onResetFilters}
-              className="tactile-btn mt-5 inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-[#0F1115] px-5 py-2.5 text-sm font-semibold text-white shadow-none hover:bg-[#2A2F36] dark:bg-[#F3F4F6] dark:text-[#0F1115]"
+              className="tactile-btn mt-5 inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-[#0F1115] dark:bg-[#F3F4F6] px-5 py-2.5 text-sm font-semibold text-white shadow-none hover:bg-[#E5E7EB] dark:bg-[#2A2F36] dark:bg-[#0F1115] dark:bg-[#F3F4F6] dark:text-[#0F1115]"
             >
               <RotateCcw className="h-4 w-4" />
               <span>Reset All Filters</span>
@@ -455,8 +455,8 @@ export function ResourceExplorer({
                           }
                           className={`tactile-btn inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border ${
                             isSaved
-                              ? 'border-[#4B5563] bg-[#0F1115] text-white shadow-sm dark:border-[#D1D5DB] dark:bg-[#F3F4F6] dark:text-[#0F1115]'
-                              : 'border-slate-900/10 bg-white text-ink-500 hover:border-[#4B5563]/40 hover:text-[#2A2F36] dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:border-[#9CA3AF]/50 dark:hover:text-[#F3F4F6]'
+                              ? 'border-[#9CA3AF] dark:border-[#4B5563] bg-[#0F1115] dark:bg-[#F3F4F6] text-white shadow-sm dark:border-[#D1D5DB] dark:bg-[#0F1115] dark:bg-[#F3F4F6] dark:text-[#0F1115]'
+                              : 'border-slate-900/10 bg-white text-ink-500 hover:border-[#9CA3AF] dark:border-[#4B5563]/40 hover:text-[#2A2F36] dark:border-[#0F1115]/10 dark:border-white/10 dark:bg-[#0F1115]/[0.03] dark:bg-white/[0.04] dark:text-slate-300 dark:hover:border-[#9CA3AF]/50 dark:hover:text-[#0F1115] dark:hover:text-[#F3F4F6]'
                           }`}
                         >
                           <Bookmark className={`h-4 w-4 ${isSaved ? 'fill-current' : ''}`} />
@@ -465,7 +465,7 @@ export function ResourceExplorer({
 
                       <h3
                         onClick={() => onSelectResource(item)}
-                        className="mt-4 cursor-pointer text-base font-bold leading-snug text-ink-950 transition-colors group-hover:text-[#2A2F36] dark:text-white dark:group-hover:text-[#F3F4F6]"
+                        className="mt-4 cursor-pointer text-base font-bold leading-snug text-ink-950 transition-colors group-hover:text-[#2A2F36] dark:text-white dark:group-hover:text-[#0F1115] dark:hover:text-[#F3F4F6]"
                       >
                         {item.title}
                       </h3>
@@ -477,7 +477,7 @@ export function ResourceExplorer({
                         {item.tags.slice(0, 3).map((tag) => (
                           <span
                             key={tag}
-                            className="rounded-lg bg-slate-50 px-2 py-1 text-xs font-semibold text-ink-600 ring-1 ring-slate-900/[0.06] dark:bg-white/[0.04] dark:text-slate-300 dark:ring-white/10"
+                            className="rounded-lg bg-slate-50 px-2 py-1 text-xs font-semibold text-ink-600 ring-1 ring-slate-900/[0.06] dark:bg-[#0F1115]/[0.03] dark:bg-white/[0.04] dark:text-slate-300 dark:ring-white/10"
                           >
                             #{tag}
                           </span>
@@ -485,7 +485,7 @@ export function ResourceExplorer({
                       </div>
                     </div>
 
-                    <div className="mt-5 flex items-center justify-between border-t border-slate-900/[0.06] pt-3.5 dark:border-white/10">
+                    <div className="mt-5 flex items-center justify-between border-t border-slate-900/[0.06] pt-3.5 dark:border-[#0F1115]/10 dark:border-white/10">
                       <div className="flex items-center gap-2 text-xs font-semibold text-ink-500 tabular-nums dark:text-slate-400">
                         <span className="font-bold text-ink-800 dark:text-slate-200">
                           {item.language}
@@ -498,7 +498,7 @@ export function ResourceExplorer({
                         <button
                           type="button"
                           onClick={() => onSelectResource(item)}
-                          className="whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold text-ink-600 transition-colors hover:bg-slate-100 hover:text-ink-950 dark:text-slate-300 dark:hover:bg-white/[0.07] dark:hover:text-white"
+                          className="whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold text-ink-600 transition-colors hover:bg-slate-100 hover:text-ink-950 dark:text-slate-300 dark:hover:bg-[#2A2F36] dark:hover:bg-white/[0.07] dark:hover:text-white"
                         >
                           Details
                         </button>
@@ -507,7 +507,7 @@ export function ResourceExplorer({
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={() => onVisitResource(item)}
-                          className="tactile-btn inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-[#0F1115] px-3 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-[#2A2F36] dark:bg-[#F3F4F6] dark:text-[#0F1115] dark:hover:bg-[#D1D5DB]"
+                          className="tactile-btn inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-[#0F1115] dark:bg-[#F3F4F6] px-3 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-[#E5E7EB] dark:bg-[#2A2F36] dark:bg-[#0F1115] dark:bg-[#F3F4F6] dark:text-[#0F1115] dark:hover:bg-[#D1D5DB]"
                         >
                           <span>Visit</span>
                           <ArrowUpRight className="h-3.5 w-3.5" />
@@ -526,7 +526,7 @@ export function ResourceExplorer({
             <button
               type="button"
               onClick={() => setVisibleCount((count) => count + RESOURCE_PAGE_SIZE)}
-              className="tactile-btn rounded-full border border-[#4B5563]/20 bg-white px-6 py-3 text-sm font-bold text-[#2A2F36] shadow-sm transition hover:border-[#4B5563]/50 hover:bg-[#F3F4F6] dark:border-[#9CA3AF]/25 dark:bg-white/[0.04] dark:text-[#F3F4F6] dark:hover:bg-[#D1D5DB]/10"
+              className="tactile-btn rounded-full border border-[#9CA3AF] dark:border-[#4B5563]/20 bg-white px-6 py-3 text-sm font-bold text-[#2A2F36] shadow-sm transition hover:border-[#9CA3AF] dark:border-[#4B5563]/50 hover:bg-[#0F1115] dark:bg-[#F3F4F6] dark:border-[#9CA3AF]/25 dark:bg-[#0F1115]/[0.03] dark:bg-white/[0.04] dark:text-[#0F1115] dark:text-[#F3F4F6] dark:hover:bg-[#D1D5DB]/10"
             >
               Show more resources
             </button>
@@ -546,7 +546,7 @@ export function ResourceExplorer({
             <button
               type="button"
               onClick={onOpenSavedDrawer}
-              className="whitespace-nowrap rounded-full bg-[#F3F4F6] px-3 py-1 text-xs font-bold text-[#2A2F36] hover:bg-[#F3F4F6] dark:bg-[#D1D5DB]/10 dark:text-[#F3F4F6]"
+              className="whitespace-nowrap rounded-full bg-[#0F1115] text-[#F3F4F6] dark:bg-[#F3F4F6] dark:text-[#0F1115] px-3 py-1 text-xs font-bold text-[#2A2F36] hover:bg-[#0F1115] dark:bg-[#F3F4F6] dark:bg-[#D1D5DB]/10 dark:text-[#0F1115] dark:text-[#F3F4F6]"
             >
               Open Saved ({savedIds.length})
             </button>

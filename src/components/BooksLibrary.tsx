@@ -105,7 +105,7 @@ export function BooksLibrary({ books, onVisit }: BooksLibraryProps) {
   const visible = filtered.slice(0, visibleCount);
 
   const selectClass =
-    'rounded-xl border border-slate-900/10 bg-white px-3 py-2.5 text-sm font-medium text-ink-700 focus:border-[#4B5563] focus:outline-none dark:border-white/10 dark:bg-slate-900 dark:text-slate-200 dark:focus:border-[#9CA3AF]';
+    'rounded-xl border border-slate-900/10 bg-white px-3 py-2.5 text-sm font-medium text-ink-700 focus:border-[#9CA3AF] dark:border-[#4B5563] focus:outline-none dark:border-[#0F1115]/10 dark:border-white/10 dark:bg-slate-900 dark:text-slate-200 dark:focus:border-[#9CA3AF]';
 
   return (
     <section
@@ -115,12 +115,12 @@ export function BooksLibrary({ books, onVisit }: BooksLibraryProps) {
       <div className="mx-auto max-w-7xl">
         <Reveal className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
           <div>
-            <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#2A2F36] dark:text-[#D1D5DB]">
+            <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#2A2F36] dark:text-[#2A2F36] dark:text-[#D1D5DB]">
               <BookOpen className="h-3.5 w-3.5" />
               Free learning library
             </p>
             <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-ink-950 dark:text-white sm:text-4xl">
-              Books &amp; <span className="text-[#0F1115] dark:text-[#F3F4F6]">PDFs</span>
+              Books &amp; <span className="text-[#0F1115] dark:text-[#0F1115] dark:text-[#F3F4F6]">PDFs</span>
             </h2>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-600 dark:text-slate-300">
               Open textbooks, programming references, and study material from their original
@@ -128,15 +128,15 @@ export function BooksLibrary({ books, onVisit }: BooksLibraryProps) {
               PDF.
             </p>
           </div>
-          <div className="inline-flex w-fit items-center gap-2 rounded-2xl border border-[#4B5563]/15 bg-white px-4 py-3 text-sm font-semibold text-ink-700 shadow-sm dark:border-[#9CA3AF]/15 dark:bg-white/[0.04] dark:text-slate-200">
-            <Sparkles className="h-4 w-4 text-[#2A2F36] dark:text-[#D1D5DB]" />
+          <div className="inline-flex w-fit items-center gap-2 rounded-2xl border border-[#9CA3AF] dark:border-[#4B5563]/15 bg-white px-4 py-3 text-sm font-semibold text-ink-700 shadow-sm dark:border-[#9CA3AF]/15 dark:bg-[#0F1115]/[0.03] dark:bg-white/[0.04] dark:text-slate-200">
+            <Sparkles className="h-4 w-4 text-[#2A2F36] dark:text-[#2A2F36] dark:text-[#D1D5DB]" />
             <span className="tabular-nums">{books.length} books and PDFs</span>
           </div>
         </Reveal>
 
-        <div className="mt-7 grid gap-3 rounded-2xl border border-slate-200/80 bg-white/80 p-3 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-white/[0.04] sm:grid-cols-2 lg:grid-cols-[minmax(220px,1.5fr)_repeat(3,minmax(0,1fr))]">
-          <label className="flex items-center gap-2 rounded-xl border border-slate-200 px-3 dark:border-white/10 dark:bg-slate-900/60">
-            <Search className="h-4 w-4 shrink-0 text-ink-400 dark:text-[#D1D5DB]/70" />
+        <div className="mt-7 grid gap-3 rounded-2xl border border-slate-200/80 bg-white/80 p-3 shadow-sm backdrop-blur-md dark:border-[#0F1115]/10 dark:border-white/10 dark:bg-[#0F1115]/[0.03] dark:bg-white/[0.04] sm:grid-cols-2 lg:grid-cols-[minmax(220px,1.5fr)_repeat(3,minmax(0,1fr))]">
+          <label className="flex items-center gap-2 rounded-xl border border-slate-200 px-3 dark:border-[#0F1115]/10 dark:border-white/10 dark:bg-slate-900/60">
+            <Search className="h-4 w-4 shrink-0 text-ink-400 dark:text-[#2A2F36] dark:text-[#D1D5DB]/70" />
             <input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
@@ -221,12 +221,12 @@ export function BooksLibrary({ books, onVisit }: BooksLibraryProps) {
                           {book.title.slice(0, 54)}
                         </span>
                       )}
-                      <span className="absolute right-3 top-3 rounded-full border border-white/20 bg-slate-950/40 px-2 py-1 text-[10px] font-bold uppercase tracking-wide backdrop-blur">
+                      <span className="absolute right-3 top-3 rounded-full border border-[#0F1115]/15 dark:border-white/20 bg-slate-950/40 px-2 py-1 text-[10px] font-bold uppercase tracking-wide backdrop-blur">
                         Free access
                       </span>
                     </div>
                     <div className="p-4">
-                      <p className="text-[11px] font-bold uppercase tracking-wide text-[#2A2F36] dark:text-[#D1D5DB]">
+                      <p className="text-[11px] font-bold uppercase tracking-wide text-[#2A2F36] dark:text-[#2A2F36] dark:text-[#D1D5DB]">
                         {categoryFor(book)}
                       </p>
                       <h3 className="mt-1 line-clamp-2 text-base font-bold text-ink-950 dark:text-white">
@@ -248,7 +248,7 @@ export function BooksLibrary({ books, onVisit }: BooksLibraryProps) {
                     <button
                       type="button"
                       onClick={() => onVisit(book)}
-                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#0F1115] px-3 py-2 text-xs font-bold text-white hover:bg-[#2A2F36] dark:bg-[#F3F4F6] dark:text-[#0F1115] dark:hover:bg-[#D1D5DB]"
+                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#0F1115] dark:bg-[#F3F4F6] px-3 py-2 text-xs font-bold text-white hover:bg-[#E5E7EB] dark:bg-[#2A2F36] dark:bg-[#0F1115] dark:bg-[#F3F4F6] dark:text-[#0F1115] dark:hover:bg-[#D1D5DB]"
                     >
                       <ExternalLink className="h-3.5 w-3.5" />
                       Read online
@@ -257,7 +257,7 @@ export function BooksLibrary({ books, onVisit }: BooksLibraryProps) {
                       <a
                         href={book.url}
                         download
-                        className="inline-flex items-center justify-center rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-ink-700 hover:bg-slate-50 dark:border-white/15 dark:text-slate-200 dark:hover:bg-white/[0.06]"
+                        className="inline-flex items-center justify-center rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-ink-700 hover:bg-slate-50 dark:border-white/15 dark:text-slate-200 dark:hover:bg-[#0F1115]/[0.05] dark:bg-white/[0.06]"
                         aria-label={`Download ${book.title}`}
                       >
                         <Download className="h-3.5 w-3.5" />
@@ -269,7 +269,7 @@ export function BooksLibrary({ books, onVisit }: BooksLibraryProps) {
             })}
           </div>
         ) : (
-          <div className="mt-7 rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-ink-500 dark:border-white/15 dark:bg-white/[0.03] dark:text-slate-400">
+          <div className="mt-7 rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-ink-500 dark:border-white/15 dark:bg-[#0F1115]/[0.02] dark:bg-white/[0.03] dark:text-slate-400">
             No books match these filters.
           </div>
         )}
@@ -282,7 +282,7 @@ export function BooksLibrary({ books, onVisit }: BooksLibraryProps) {
             <button
               type="button"
               onClick={() => setVisibleCount((count) => count + 12)}
-              className="tactile-btn rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-[#2A2F36] dark:border-white/10 dark:bg-white/[0.04] dark:text-[#F3F4F6]"
+              className="tactile-btn rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-[#2A2F36] dark:border-[#0F1115]/10 dark:border-white/10 dark:bg-[#0F1115]/[0.03] dark:bg-white/[0.04] dark:text-[#0F1115] dark:text-[#F3F4F6]"
             >
               Show more books
             </button>
@@ -298,17 +298,17 @@ export function BooksLibrary({ books, onVisit }: BooksLibraryProps) {
           aria-label={selected.title}
         >
           <div className="absolute inset-0" onClick={() => setSelected(null)} />
-          <div className="modal-pop relative z-10 max-h-[92svh] w-full max-w-4xl overflow-y-auto rounded-3xl border border-[#2A2F36] bg-[#12151A] shadow-[0_30px_100px_-35px_rgba(0,0,0,0.9)]">
+          <div className="modal-pop relative z-10 max-h-[92svh] w-full max-w-4xl overflow-y-auto rounded-3xl border border-[#D1D5DB] dark:border-[#2A2F36] bg-[#12151A] shadow-[0_30px_100px_-35px_rgba(0,0,0,0.9)]">
             <button
               type="button"
               onClick={() => setSelected(null)}
-              className="absolute right-4 top-4 z-10 rounded-full bg-white/90 p-2 text-ink-700 shadow dark:bg-[#2A2F36] dark:text-[#F3F4F6]"
+              className="absolute right-4 top-4 z-10 rounded-full bg-white/90 p-2 text-ink-700 shadow dark:bg-[#E5E7EB] dark:bg-[#2A2F36] dark:text-[#0F1115] dark:text-[#F3F4F6]"
               aria-label="Close book details"
             >
               <X className="h-4 w-4" />
             </button>
             <div className="p-6 sm:p-8">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#2A2F36] dark:text-[#D1D5DB]">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#2A2F36] dark:text-[#2A2F36] dark:text-[#D1D5DB]">
                 Book details
               </p>
               <h3 className="mt-2 max-w-3xl font-display text-2xl font-bold text-ink-950 dark:text-white">
@@ -348,7 +348,7 @@ export function BooksLibrary({ books, onVisit }: BooksLibraryProps) {
                 <button
                   type="button"
                   onClick={() => onVisit(selected)}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#0F1115] px-5 py-2.5 text-sm font-bold text-white dark:bg-[#F3F4F6] dark:text-[#0F1115]"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#0F1115] dark:bg-[#F3F4F6] px-5 py-2.5 text-sm font-bold text-white dark:bg-[#0F1115] dark:bg-[#F3F4F6] dark:text-[#0F1115]"
                 >
                   <ExternalLink className="h-4 w-4" />
                   Read online

@@ -33,11 +33,11 @@ export function AuthBanner({
           <div className="spatial-panel rounded-[28px] p-5 sm:p-7">
             <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
               <div className="flex items-start gap-4">
-                <span className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#0F1115]/10 text-[#2A2F36] ring-1 ring-[#4B5563]/20 sm:flex">
+                <span className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#0F1115] dark:bg-[#F3F4F6]/10 text-[#2A2F36] ring-1 ring-[#4B5563]/20 sm:flex">
                   <ShieldCheck className="h-6 w-6" />
                 </span>
                 <div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F3F4F6] px-3 py-0.5 text-xs font-bold text-[#2A2F36] dark:bg-[#0F1115]/20 dark:text-[#D1D5DB]">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0F1115] text-[#F3F4F6] dark:bg-[#F3F4F6] dark:text-[#0F1115] px-3 py-0.5 text-xs font-bold text-[#2A2F36] dark:bg-[#0F1115] dark:bg-[#F3F4F6]/20 dark:text-[#2A2F36] dark:text-[#D1D5DB]">
                     Personal Account Sync
                   </span>
                   <h2 className="mt-2 text-balance text-lg font-extrabold tracking-tight text-ink-950 dark:text-white sm:text-xl">
@@ -54,7 +54,7 @@ export function AuthBanner({
                 <button
                   type="button"
                   onClick={() => onOpenAuth('signin')}
-                  className="tactile-btn inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-slate-900/10 bg-white/90 px-4 py-2.5 text-sm font-semibold text-ink-900 shadow-sm hover:border-[#4B5563]/40 hover:text-[#2A2F36] dark:border-white/15 dark:bg-slate-800/80 dark:text-white"
+                  className="tactile-btn inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-slate-900/10 bg-white/90 px-4 py-2.5 text-sm font-semibold text-ink-900 shadow-sm hover:border-[#9CA3AF] dark:border-[#4B5563]/40 hover:text-[#2A2F36] dark:border-white/15 dark:bg-slate-800/80 dark:text-white"
                 >
                   <LogIn className="h-4 w-4" />
                   <span>Sign In</span>
@@ -62,7 +62,7 @@ export function AuthBanner({
                 <button
                   type="button"
                   onClick={() => onOpenAuth('signup')}
-                  className="tactile-btn inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#0F1115] px-5 py-2.5 text-sm font-semibold text-white shadow-none hover:bg-[#2A2F36]"
+                  className="tactile-btn inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#0F1115] dark:bg-[#F3F4F6] px-5 py-2.5 text-sm font-semibold text-white shadow-none hover:bg-[#E5E7EB] dark:bg-[#2A2F36]"
                 >
                   <UserPlus className="h-4 w-4" />
                   <span>Create Free Account</span>
@@ -92,7 +92,7 @@ export function AuthBanner({
                   <p className="truncate text-base font-extrabold text-ink-950 dark:text-white">
                     {user.name}
                   </p>
-                  <span className="rounded-full bg-[#F3F4F6] px-2.5 py-0.5 text-xs font-bold text-[#2A2F36] dark:bg-[#0F1115]/20 dark:text-[#D1D5DB]">
+                  <span className="rounded-full bg-[#0F1115] text-[#F3F4F6] dark:bg-[#F3F4F6] dark:text-[#0F1115] px-2.5 py-0.5 text-xs font-bold text-[#2A2F36] dark:bg-[#0F1115] dark:bg-[#F3F4F6]/20 dark:text-[#2A2F36] dark:text-[#D1D5DB]">
                     {user.focusRole}
                   </span>
                 </div>
@@ -104,7 +104,7 @@ export function AuthBanner({
 
             <div className="flex flex-wrap items-center gap-2.5">
               {user.googleLinked && (
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F3F4F6] px-3 py-1.5 text-xs font-semibold text-[#2A2F36] ring-1 ring-[#D1D5DB] dark:bg-[#2A2F36]/40 dark:text-[#D1D5DB] dark:ring-[#9CA3AF]/30">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0F1115] text-[#F3F4F6] dark:bg-[#F3F4F6] dark:text-[#0F1115] px-3 py-1.5 text-xs font-semibold text-[#2A2F36] ring-1 ring-[#D1D5DB] dark:bg-[#E5E7EB] dark:bg-[#2A2F36]/40 dark:text-[#2A2F36] dark:text-[#D1D5DB] dark:ring-[#9CA3AF]/30">
                   <GoogleIcon className="h-3.5 w-3.5" />
                   Google connected
                 </span>

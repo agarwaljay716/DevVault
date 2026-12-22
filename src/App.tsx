@@ -37,6 +37,7 @@ import {
   ResourceCategory,
   SortOption,
   ThemeMode,
+  ResolvedTheme,
   ToastItem,
   UserVaultData,
 } from './types/devvault';
@@ -72,8 +73,15 @@ const AdminPanel = lazy(() =>
   import('./components/AdminPanel').then((module) => ({ default: module.AdminPanel }))
 );
 
+function resolveTheme(mode: ThemeMode): ResolvedTheme {
+  if (mode !== 'system') return mode;
+  if (typeof window === 'undefined') return 'light';
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
 export function App() {
   const [theme, setTheme] = useState<ThemeMode>(() => loadTheme());
+  const [resolvedTheme, setResolvedTheme] = useState<ResolvedTheme>(() => resolveTheme(loadTheme()));
   const [currentUser, setCurrentUser] = useState<PublicUser | null>(null);
   const [vaultData, setVaultData] = useState<UserVaultData>(() => loadVaultData());
   const [recentlyViewedIds, setRecentlyViewedIds] = useState<string[]>(() =>
@@ -116,13 +124,21 @@ export function App() {
 
   // Apply theme class to <html>
   useEffect(() => {
-    const root = document.documentElement;
-    if (theme === 'dark') {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
-    saveTheme(theme);
+    const apply = () => {
+      const next = resolveTheme(theme);
+      setResolvedTheme(next);
+      const root = document.documentElement;
+      root.classList.toggle('dark', next === 'dark');
+      root.dataset.theme = next;
+      root.style.colorScheme = next;
+      saveTheme(theme);
+    };
+    apply();
+    if (theme !== 'system') return;
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    const onChange = () => apply();
+    media.addEventListener('change', onChange);
+    return () => media.removeEventListener('change', onChange);
   }, [theme]);
 
   // Persist current user's (or guest's) vault data
@@ -297,47 +313,29 @@ export function App() {
     addToast(`Welcome, ${currentUser.name.split(' ')[0]}`, 'Signed in with Google.');
   }, [currentUser, addToast]);
 
-  // Dark Mode Radial Wipe using View Transitions API when supported
   const handleToggleTheme = (e: MouseEvent<HTMLButtonElement>) => {
-    const nextTheme: ThemeMode = theme === 'dark' ? 'light' : 'dark';
+    const order: ThemeMode[] = ['light', 'dark', 'system'];
+    const nextTheme = order[(order.indexOf(theme) + 1) % order.length];
     const docWithTransition = document as Document & {
       startViewTransition?: (cb: () => void) => { ready: Promise<void> };
     };
-
     if (!docWithTransition.startViewTransition) {
       setTheme(nextTheme);
       return;
     }
-
     const rect = e.currentTarget.getBoundingClientRect();
     const x = rect.left + rect.width / 2;
     const y = rect.top + rect.height / 2;
-    const endRadius = Math.hypot(
-      Math.max(x, window.innerWidth - x),
-      Math.max(y, window.innerHeight - y)
-    );
-
+    const endRadius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
     const transition = docWithTransition.startViewTransition(() => {
-      flushSync(() => {
-        setTheme(nextTheme);
-      });
+      flushSync(() => { setTheme(nextTheme); });
     });
-
     transition.ready.then(() => {
       document.documentElement.animate(
-        {
-          clipPath: [
-            `circle(0px at ${x}px ${y}px)`,
-            `circle(${endRadius}px at ${x}px ${y}px)`,
-          ],
-        },
-        {
-          duration: 460,
-          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-          pseudoElement: '::view-transition-new(root)',
-        }
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${endRadius}px at ${x}px ${y}px)`] },
+        { duration: 420, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', pseudoElement: '::view-transition-new(root)' }
       );
-    });
+    }).catch(() => {});
   };
 
   // Global Cmd+K / Ctrl+K shortcut for quick search
@@ -686,10 +684,11 @@ export function App() {
   };
 
   return (
-    <div className="min-h-[100svh] bg-[#0F1115] text-[#F3F4F6]">
+    <div className="min-h-[100svh] bg-[#F3F4F6] text-[#0F1115] transition-colors dark:bg-[#0F1115] dark:text-[#F3F4F6]">
       <Navbar
         user={currentUser}
         theme={theme}
+        resolvedTheme={resolvedTheme}
         activeSection={activeSection}
         onToggleTheme={handleToggleTheme}
         savedCount={vaultData.savedIds.length}
@@ -867,3 +866,7 @@ export function App() {
 }
 
 export default App;
+
+
+
+

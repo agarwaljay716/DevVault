@@ -6,7 +6,8 @@ export type ResourceCategory =
   | 'dev-tool'
   | 'dsa';
 
-export type ThemeMode = 'light' | 'dark';
+export type ThemeMode = 'light' | 'dark' | 'system';
+export type ResolvedTheme = 'light' | 'dark';
 
 export interface ToastItem {
   id: string;

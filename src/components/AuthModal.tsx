@@ -173,9 +173,9 @@ export function AuthModal({
       aria-label={mode === 'signup' ? 'Create DevVault account' : 'Sign in to DevVault'}
     >
       <div className="absolute inset-0" onClick={onClose} />
-      <div className="modal-pop relative z-10 w-full max-w-md overflow-hidden rounded-[28px] border border-[#2A2F36] bg-[#12151A] shadow-[0_30px_100px_-35px_rgba(0,0,0,0.9)]">
+      <div className="modal-pop relative z-10 w-full max-w-md overflow-hidden rounded-[28px] border border-[#D1D5DB] dark:border-[#2A2F36] bg-[#12151A] shadow-[0_30px_100px_-35px_rgba(0,0,0,0.9)]">
         {/* Header */}
-        <div className="border-b border-[#2A2F36] bg-[linear-gradient(180deg,#1C2027_0%,#12151A_100%)] px-6 py-5">
+        <div className="border-b border-[#D1D5DB] dark:border-[#2A2F36] bg-[linear-gradient(180deg,#1C2027_0%,#12151A_100%)] px-6 py-5">
           <div className="flex items-start justify-between gap-3">
             <div>
               <h3 className="text-balance text-xl font-extrabold text-ink-950 dark:text-white">
@@ -190,7 +190,7 @@ export function AuthModal({
             <button
               type="button"
               onClick={onClose}
-              className="tactile-btn inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/90 text-ink-700 shadow-sm hover:text-ink-950 dark:bg-[#2A2F36] dark:text-[#F3F4F6]"
+              className="tactile-btn inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/90 text-ink-700 shadow-sm hover:text-ink-950 dark:bg-[#E5E7EB] dark:bg-[#2A2F36] dark:text-[#0F1115] dark:text-[#F3F4F6]"
               aria-label="Close authentication modal"
             >
               <X className="h-4 w-4" />
@@ -207,7 +207,7 @@ export function AuthModal({
               }}
               className={`whitespace-nowrap rounded-full py-1.5 text-xs font-bold transition-all ${
                 mode === 'signup'
-                  ? 'bg-[#0F1115] text-white shadow-sm'
+                  ? 'bg-[#0F1115] dark:bg-[#F3F4F6] text-white shadow-sm'
                   : 'text-ink-600 hover:text-ink-950 dark:text-slate-300'
               }`}
             >
@@ -221,7 +221,7 @@ export function AuthModal({
               }}
               className={`whitespace-nowrap rounded-full py-1.5 text-xs font-bold transition-all ${
                 mode === 'signin'
-                  ? 'bg-[#0F1115] text-white shadow-sm'
+                  ? 'bg-[#0F1115] dark:bg-[#F3F4F6] text-white shadow-sm'
                   : 'text-ink-600 hover:text-ink-950 dark:text-slate-300'
               }`}
             >
@@ -240,13 +240,13 @@ export function AuthModal({
               {error}
             </div>
           )}
-          {notice && <p role="status" className="rounded-2xl border border-[#D1D5DB] bg-[#F3F4F6] px-3.5 py-2.5 text-xs font-semibold text-[#2A2F36] dark:border-[#9CA3AF]/30 dark:bg-[#2A2F36]/40 dark:text-[#D1D5DB]">{notice}</p>}
+          {notice && <p role="status" className="rounded-2xl border border-[#D1D5DB] bg-[#0F1115] text-[#F3F4F6] dark:bg-[#F3F4F6] dark:text-[#0F1115] px-3.5 py-2.5 text-xs font-semibold text-[#2A2F36] dark:border-[#9CA3AF]/30 dark:bg-[#E5E7EB] dark:bg-[#2A2F36]/40 dark:text-[#2A2F36] dark:text-[#D1D5DB]">{notice}</p>}
 
           <button
             type="button"
             onClick={handleGoogleAuth}
             disabled={submitting}
-            className="tactile-btn inline-flex w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-full border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-ink-900 shadow-sm hover:border-[#4B5563]/40 hover:bg-slate-50 disabled:cursor-wait disabled:opacity-60 dark:border-slate-700 dark:bg-[#2A2F36] dark:text-[#F3F4F6] dark:hover:bg-slate-700"
+            className="tactile-btn inline-flex w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-full border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-ink-900 shadow-sm hover:border-[#9CA3AF] dark:border-[#4B5563]/40 hover:bg-slate-50 disabled:cursor-wait disabled:opacity-60 dark:border-slate-700 dark:bg-[#E5E7EB] dark:bg-[#2A2F36] dark:text-[#0F1115] dark:text-[#F3F4F6] dark:hover:bg-slate-700"
           >
             <GoogleIcon />
             <span>Continue with Google</span>
@@ -256,7 +256,7 @@ export function AuthModal({
             onClick={handleGitHubAuth}
             disabled={submitting}
             aria-label="Continue with GitHub"
-            className="tactile-btn inline-flex w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-full border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-ink-900 shadow-sm hover:border-[#4B5563]/40 hover:bg-slate-50 disabled:cursor-wait disabled:opacity-60 dark:border-slate-700 dark:bg-[#2A2F36] dark:text-[#F3F4F6] dark:hover:bg-slate-700"
+            className="tactile-btn inline-flex w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-full border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-ink-900 shadow-sm hover:border-[#9CA3AF] dark:border-[#4B5563]/40 hover:bg-slate-50 disabled:cursor-wait disabled:opacity-60 dark:border-slate-700 dark:bg-[#E5E7EB] dark:bg-[#2A2F36] dark:text-[#0F1115] dark:text-[#F3F4F6] dark:hover:bg-slate-700"
           >
             <Github className="h-4 w-4" aria-hidden="true" />
             <span>Continue with GitHub</span>
@@ -294,7 +294,7 @@ export function AuthModal({
                   onBlur={() => setTouched((t) => ({ ...t, name: true }))}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Alex Rivera"
-                  className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-9 text-sm font-medium text-ink-900 focus:border-[#4B5563] focus:outline-none dark:border-slate-700 dark:bg-[#2A2F36] dark:text-[#F3F4F6]"
+                  className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-9 text-sm font-medium text-ink-900 focus:border-[#9CA3AF] dark:border-[#4B5563] focus:outline-none dark:border-slate-700 dark:bg-[#E5E7EB] dark:bg-[#2A2F36] dark:text-[#0F1115] dark:text-[#F3F4F6]"
                 />
                 {nameValid && (
                   <Check className="absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#4B5563]" />
@@ -323,7 +323,7 @@ export function AuthModal({
                 onBlur={() => setTouched((t) => ({ ...t, email: true }))}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-9 text-sm font-medium text-ink-900 focus:border-[#4B5563] focus:outline-none dark:border-slate-700 dark:bg-[#2A2F36] dark:text-[#F3F4F6]"
+                className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-9 text-sm font-medium text-ink-900 focus:border-[#9CA3AF] dark:border-[#4B5563] focus:outline-none dark:border-slate-700 dark:bg-[#E5E7EB] dark:bg-[#2A2F36] dark:text-[#0F1115] dark:text-[#F3F4F6]"
               />
               {emailValid && (
                 <Check className="absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#4B5563]" />
@@ -352,7 +352,7 @@ export function AuthModal({
                 onBlur={() => setTouched((t) => ({ ...t, password: true }))}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder={mode === 'signup' ? `At least ${MIN_PASSWORD_LENGTH} characters` : 'Your password'}
-                className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-10 text-sm font-medium text-ink-900 focus:border-[#4B5563] focus:outline-none dark:border-slate-700 dark:bg-[#2A2F36] dark:text-[#F3F4F6]"
+                className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-10 text-sm font-medium text-ink-900 focus:border-[#9CA3AF] dark:border-[#4B5563] focus:outline-none dark:border-slate-700 dark:bg-[#E5E7EB] dark:bg-[#2A2F36] dark:text-[#0F1115] dark:text-[#F3F4F6]"
               />
               <button
                 type="button"
@@ -370,7 +370,7 @@ export function AuthModal({
               <button
                 type="button"
                 onClick={() => onForgotPassword(email)}
-                className="text-xs font-semibold text-[#2A2F36] hover:underline dark:text-[#D1D5DB]"
+                className="text-xs font-semibold text-[#2A2F36] hover:underline dark:text-[#2A2F36] dark:text-[#D1D5DB]"
               >
                 Forgot password?
               </button>
@@ -386,7 +386,7 @@ export function AuthModal({
                 <select
                   value={focusRole}
                   onChange={(e) => setFocusRole(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-medium text-ink-800 focus:border-[#4B5563] focus:outline-none dark:border-slate-700 dark:bg-[#2A2F36] dark:text-[#F3F4F6]"
+                  className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-medium text-ink-800 focus:border-[#9CA3AF] dark:border-[#4B5563] focus:outline-none dark:border-slate-700 dark:bg-[#E5E7EB] dark:bg-[#2A2F36] dark:text-[#0F1115] dark:text-[#F3F4F6]"
                 >
                   {FOCUS_ROLES.map((role) => (
                     <option key={role} value={role}>
@@ -412,7 +412,7 @@ export function AuthModal({
           <button
             type="submit"
             disabled={submitting}
-            className="tactile-btn w-full whitespace-nowrap rounded-full bg-[#0F1115] py-3 text-sm font-semibold text-white shadow-none hover:bg-[#2A2F36] disabled:cursor-wait disabled:opacity-60"
+            className="tactile-btn w-full whitespace-nowrap rounded-full bg-[#0F1115] dark:bg-[#F3F4F6] py-3 text-sm font-semibold text-white shadow-none hover:bg-[#E5E7EB] dark:bg-[#2A2F36] disabled:cursor-wait disabled:opacity-60"
           >
             {submitting ? 'Please waitâ€¦' : mode === 'signup' ? 'Create Account & Save Data' : 'Sign In to DevVault'}
           </button>

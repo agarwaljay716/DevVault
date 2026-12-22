@@ -31,9 +31,9 @@ function Visual({ kind }: { kind: (typeof cards)[number]['visual'] }) {
       <div className={base}>
         <div className="absolute right-6 top-8 grid grid-cols-2 gap-3 sm:right-10 sm:gap-4">
           {['API', 'JSON', 'REGEX', 'DOCS'].map((t, i) => (
-            <div key={t} className={`rounded-2xl border border-[#4B5563]/70 bg-[#0F1115]/70 px-4 py-3 backdrop-blur ${i === 0 ? 'translate-y-6' : ''}`}>
+            <div key={t} className={`rounded-2xl border border-[#9CA3AF] dark:border-[#4B5563]/70 bg-white/85 dark:bg-[#0F1115] dark:bg-[#F3F4F6]/70 px-4 py-3 backdrop-blur ${i === 0 ? 'translate-y-6' : ''}`}>
               <div className="h-2 w-10 rounded-full bg-[#9CA3AF]/50" />
-              <p className="mt-3 font-mono text-xs tracking-[0.18em] text-[#F3F4F6]">{t}</p>
+              <p className="mt-3 font-mono text-xs tracking-[0.18em] text-[#0F1115] dark:text-[#F3F4F6]">{t}</p>
             </div>
           ))}
         </div>
@@ -44,7 +44,7 @@ function Visual({ kind }: { kind: (typeof cards)[number]['visual'] }) {
   if (kind === 'repos') {
     return (
       <div className={base}>
-        <svg className="absolute right-2 top-2 h-full w-[90%] text-[#D1D5DB]/40" viewBox="0 0 320 220" fill="none">
+        <svg className="absolute right-2 top-2 h-full w-[90%] text-[#2A2F36] dark:text-[#D1D5DB]/40" viewBox="0 0 320 220" fill="none">
           <circle cx="70" cy="70" r="16" stroke="currentColor" />
           <circle cx="170" cy="52" r="16" stroke="currentColor" />
           <circle cx="250" cy="110" r="16" stroke="currentColor" />
@@ -62,8 +62,8 @@ function Visual({ kind }: { kind: (typeof cards)[number]['visual'] }) {
         <div className="absolute left-6 right-6 top-10 space-y-3">
           {[72, 100, 58].map((w, i) => (
             <div key={i} className="flex items-center gap-3">
-              <span className="flex h-7 w-7 items-center justify-center rounded-full border border-[#4B5563] text-[10px] text-[#D1D5DB]">{i + 1}</span>
-              <div className="h-2 rounded-full bg-[#2A2F36]" style={{ width: `${w}%` }}><div className="h-2 rounded-full bg-gradient-to-r from-[#D1D5DB] to-[#4B5563]" style={{ width: `${[100, 65, 30][i]}%` }} /></div>
+              <span className="flex h-7 w-7 items-center justify-center rounded-full border border-[#9CA3AF] dark:border-[#4B5563] text-[10px] text-[#2A2F36] dark:text-[#D1D5DB]">{i + 1}</span>
+              <div className="h-2 rounded-full bg-[#E5E7EB] dark:bg-[#2A2F36]" style={{ width: `${w}%` }}><div className="h-2 rounded-full bg-gradient-to-r from-[#D1D5DB] to-[#4B5563]" style={{ width: `${[100, 65, 30][i]}%` }} /></div>
             </div>
           ))}
         </div>
@@ -75,7 +75,7 @@ function Visual({ kind }: { kind: (typeof cards)[number]['visual'] }) {
       <div className={base}>
         <div className="absolute right-8 top-8">
           {[0, 1, 2].map((i) => (
-            <div key={i} className="absolute h-28 w-20 rounded-xl border border-[#4B5563] bg-gradient-to-b from-[#2A2F36] to-[#0F1115]" style={{ transform: `translate(${i * 14}px, ${i * 10}px) rotate(${i * 4 - 4}deg)` }}>
+            <div key={i} className="absolute h-28 w-20 rounded-xl border border-[#9CA3AF] dark:border-[#4B5563] bg-gradient-to-b from-[#2A2F36] to-[#0F1115]" style={{ transform: `translate(${i * 14}px, ${i * 10}px) rotate(${i * 4 - 4}deg)` }}>
               <div className="mx-3 mt-4 h-1.5 rounded bg-[#9CA3AF]/40" /><div className="mx-3 mt-2 h-1.5 w-10 rounded bg-[#9CA3AF]/25" />
             </div>
           ))}
@@ -88,7 +88,7 @@ function Visual({ kind }: { kind: (typeof cards)[number]['visual'] }) {
       <div className={base}>
         <div className="absolute right-6 top-8 grid grid-cols-3 gap-2">
           {Array.from({ length: 9 }).map((_, i) => (
-            <div key={i} className={`h-10 w-10 rounded-xl border ${i % 3 === 0 ? 'border-[#9CA3AF]/60 bg-[#F3F4F6]/10' : 'border-[#4B5563]/70 bg-[#0F1115]/50'}`} />
+            <div key={i} className={`h-10 w-10 rounded-xl border ${i % 3 === 0 ? 'border-[#9CA3AF]/60 bg-[#0F1115] dark:bg-[#F3F4F6]/10' : 'border-[#9CA3AF] dark:border-[#4B5563]/70 bg-[#0F1115] dark:bg-[#F3F4F6]/50'}`} />
           ))}
         </div>
       </div>
@@ -97,8 +97,8 @@ function Visual({ kind }: { kind: (typeof cards)[number]['visual'] }) {
   return (
     <div className={base}>
       <div className="absolute right-8 top-1/2 h-40 w-40 -translate-y-1/2 rounded-[2rem] border border-[#9CA3AF]/25 bg-[radial-gradient(circle_at_30%_30%,rgba(243,244,246,0.16),transparent_55%),linear-gradient(180deg,#2A2F36,#0F1115)] shadow-[0_0_80px_rgba(243,244,246,0.06)] sm:right-16 sm:h-52 sm:w-52">
-        <div className="absolute inset-5 rounded-[1.4rem] border border-[#4B5563]/80" />
-        <div className="absolute left-1/2 top-1/2 h-10 w-14 -translate-x-1/2 -translate-y-1/2 rounded-lg border border-[#D1D5DB]/50 bg-[#0F1115]" />
+        <div className="absolute inset-5 rounded-[1.4rem] border border-[#9CA3AF] dark:border-[#9CA3AF] dark:border-[#4B5563]/80" />
+        <div className="absolute left-1/2 top-1/2 h-10 w-14 -translate-x-1/2 -translate-y-1/2 rounded-lg border border-[#D1D5DB]/50 bg-[#0F1115] dark:bg-[#F3F4F6]" />
         <div className="absolute left-1/2 top-[calc(50%+18px)] h-4 w-1 -translate-x-1/2 bg-[#D1D5DB]/50" />
       </div>
     </div>
@@ -118,15 +118,15 @@ export function ToolkitShowcase({ onJumpToCategory, onJumpToRoadmaps }: ToolkitS
   };
 
   return (
-    <section id="collections" className="bg-[#0F1115] px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+    <section id="collections" className="bg-[#0F1115] dark:bg-[#F3F4F6] px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
       <div id="categories" className="mx-auto max-w-7xl">
         <Reveal className="max-w-2xl">
-          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#9CA3AF]">Built for developers</p>
-          <h2 className="mt-4 font-display text-3xl font-bold tracking-[-0.035em] text-[#F3F4F6] sm:text-4xl lg:text-5xl">
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#4B5563] dark:text-[#9CA3AF]">Built for developers</p>
+          <h2 className="mt-4 font-display text-3xl font-bold tracking-[-0.035em] text-[#0F1115] dark:text-[#F3F4F6] sm:text-4xl lg:text-5xl">
             A premium workspace for
-            <span className="text-[#9CA3AF]"> developer discovery.</span>
+            <span className="text-[#4B5563] dark:text-[#9CA3AF]"> developer discovery.</span>
           </h2>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-[#9CA3AF]">
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-[#4B5563] dark:text-[#9CA3AF]">
             Curated tools, repositories, learning paths and references — organized in one calm, focused vault.
           </p>
         </Reveal>
@@ -140,19 +140,19 @@ export function ToolkitShowcase({ onJumpToCategory, onJumpToRoadmaps }: ToolkitS
                 <button
                   type="button"
                   onClick={() => handle(card)}
-                  className={`group relative flex min-h-[260px] w-full flex-col overflow-hidden rounded-[28px] border border-[#2A2F36] bg-[linear-gradient(180deg,#1A1E24_0%,#12151A_100%)] p-7 text-left transition duration-300 hover:-translate-y-1 hover:border-[#4B5563] hover:shadow-[0_24px_80px_-30px_rgba(0,0,0,0.8)] ${large ? 'sm:min-h-[320px]' : ''} ${card.visual === 'vault' ? 'sm:min-h-[280px]' : ''}`}
+                  className={`group relative flex min-h-[260px] w-full flex-col overflow-hidden rounded-[28px] border border-[#D1D5DB] dark:border-[#2A2F36] bg-[linear-gradient(180deg,#1A1E24_0%,#12151A_100%)] p-7 text-left transition duration-300 hover:-translate-y-1 hover:border-[#9CA3AF] dark:border-[#4B5563] hover:shadow-[0_24px_80px_-30px_rgba(0,0,0,0.8)] ${large ? 'sm:min-h-[320px]' : ''} ${card.visual === 'vault' ? 'sm:min-h-[280px]' : ''}`}
                 >
                   <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_0%,rgba(243,244,246,0.08),transparent_40%)] opacity-80" />
                   <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#D1D5DB]/20 to-transparent" />
                   <Visual kind={card.visual} />
                   <div className="relative z-10 flex h-full max-w-[320px] flex-col">
-                    <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-[#4B5563] bg-[#0F1115]/60 text-[#F3F4F6]">
+                    <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-[#9CA3AF] dark:border-[#4B5563] bg-[#0F1115] dark:bg-[#F3F4F6]/60 text-[#0F1115] dark:text-[#F3F4F6]">
                       <Icon className="h-5 w-5" />
                     </div>
                     <div className="mt-auto pt-16">
-                      <h3 className="font-display text-2xl font-semibold tracking-tight text-[#F3F4F6]">{card.title}</h3>
-                      <p className="mt-3 text-sm leading-relaxed text-[#9CA3AF]">{card.description}</p>
-                      <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-[#D1D5DB] transition group-hover:text-[#F3F4F6]">
+                      <h3 className="font-display text-2xl font-semibold tracking-tight text-[#0F1115] dark:text-[#F3F4F6]">{card.title}</h3>
+                      <p className="mt-3 text-sm leading-relaxed text-[#4B5563] dark:text-[#9CA3AF]">{card.description}</p>
+                      <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-[#2A2F36] dark:text-[#D1D5DB] transition group-hover:text-[#0F1115] dark:hover:text-[#F3F4F6]">
                         Explore <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                       </span>
                     </div>
