@@ -123,6 +123,8 @@ export interface PublicUser {
   email: string;
   focusRole: string;
   avatarColor: string;
+  avatarUrl?: string;
+  googleLinked: boolean;
   createdAt: string;
 }
 

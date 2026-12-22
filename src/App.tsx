@@ -1,4 +1,4 @@
-import { lazy, MouseEvent, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
+import { lazy, MouseEvent, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { AuthBanner } from './components/AuthBanner';
 import { AuthModal } from './components/AuthModal';
@@ -17,6 +17,8 @@ import { ToolkitShowcase } from './components/ToolkitShowcase';
 import { INITIAL_RESOURCES } from './data/resources';
 import { FREE_PDF_BOOKS } from './data/freePdfBooks';
 import {
+  beginGoogleLinkIntent,
+  cancelGoogleLinkIntent,
   checkAdminAccess,
   clearRemoteSaved,
   fetchPublishedResources,
@@ -45,13 +47,26 @@ import {
   loadTheme,
   loadVaultData,
   loadPendingVaultSync,
+  loadPendingOAuthVault,
+  clearPendingOAuthVault,
   clearPendingVaultSync,
   saveRecentlyViewed,
   savePendingVaultSync,
+  savePendingOAuthVault,
   saveTheme,
   saveVaultData,
 } from './utils/storage';
 import { enforceLoginCooldown } from './utils/security';
+import {
+  clearOAuthCallbackParams,
+  clearOAuthIntent,
+  getOAuthErrorMessage,
+  getOAuthIntent,
+  GOOGLE_OAUTH_SCOPES,
+  oauthCallbackErrorMessage,
+  parseOAuthCallbackError,
+  setOAuthIntent,
+} from './utils/googleAuth';
 
 const AdminPanel = lazy(() =>
   import('./components/AdminPanel').then((module) => ({ default: module.AdminPanel }))
@@ -91,7 +106,9 @@ export function App() {
   const [authModalState, setAuthModalState] = useState<{
     isOpen: boolean;
     mode: 'signin' | 'signup';
+    error?: string;
   }>({ isOpen: false, mode: 'signup' });
+  const oauthCallbackHandledRef = useRef(false);
   const [selectedResource, setSelectedResource] = useState<DevResource | null>(null);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
 
@@ -123,11 +140,35 @@ export function App() {
         return;
       }
       try {
-        const [profile, remoteVault, admin] = await Promise.all([
+        const [profile, loadedVault, admin] = await Promise.all([
           getPublicUser(session),
           getRemoteVault(session.user.id),
           checkAdminAccess(),
         ]);
+        let remoteVault = loadedVault;
+        const oauthIntent = getOAuthIntent();
+        const pendingOAuthVault =
+          oauthIntent === 'signin' || oauthIntent === 'signup' ? loadPendingOAuthVault() : null;
+        if (pendingOAuthVault) {
+          try {
+            remoteVault = await syncRemoteVault(session.user.id, {
+              ...loadedVault,
+              savedIds: [...new Set([...loadedVault.savedIds, ...pendingOAuthVault.savedIds])],
+              completedStages: [
+                ...new Set([...loadedVault.completedStages, ...pendingOAuthVault.completedStages]),
+              ],
+            });
+            clearPendingOAuthVault();
+          } catch (syncError) {
+            const id = `toast_${Date.now()}`;
+            setToasts((previous) => [...previous, {
+              id,
+              title: 'Some guest data is still pending sync',
+              subtitle: syncError instanceof Error ? syncError.message : 'Please retry after signing in.',
+              tone: 'warning',
+            }]);
+          }
+        }
         if (!active) return;
         setCurrentUser(profile);
         setVaultData(remoteVault);
@@ -206,6 +247,45 @@ export function App() {
     },
     []
   );
+
+  useEffect(() => {
+    if (oauthCallbackHandledRef.current) return;
+    oauthCallbackHandledRef.current = true;
+    const callbackError = parseOAuthCallbackError(window.location.search, window.location.hash);
+    if (!callbackError) return;
+    const intent = getOAuthIntent() ?? 'signin';
+    clearOAuthCallbackParams();
+    clearOAuthIntent();
+    if (intent === 'link') {
+      void cancelGoogleLinkIntent();
+      addToast(
+        'Google linking failed',
+        oauthCallbackErrorMessage(callbackError, 'link'),
+        'warning'
+      );
+      return;
+    }
+    clearPendingOAuthVault();
+    setAuthModalState({
+      isOpen: true,
+      mode: intent === 'signup' ? 'signup' : 'signin',
+      error: oauthCallbackErrorMessage(callbackError, intent),
+    });
+  }, [addToast]);
+
+  useEffect(() => {
+    if (!currentUser) return;
+    const intent = getOAuthIntent();
+    if (!intent) return;
+    if (intent === 'link') {
+      if (!currentUser.googleLinked) return;
+      clearOAuthIntent();
+      addToast('Google linked', 'You can now sign in with Google.', 'success');
+      return;
+    }
+    clearOAuthIntent();
+    addToast(`Welcome, ${currentUser.name.split(' ')[0]}`, 'Signed in with Google.');
+  }, [currentUser, addToast]);
 
   // Dark Mode Radial Wipe using View Transitions API when supported
   const handleToggleTheme = (e: MouseEvent<HTMLButtonElement>) => {
@@ -444,6 +524,72 @@ export function App() {
     }
   };
 
+  const handleGoogleAuth = async (mode: 'signin' | 'signup', syncGuest: boolean) => {
+    if (!supabase || !isSupabaseConfigured) {
+      return {
+        ok: false as const,
+        error: 'Supabase is not configured. Add the project URL and publishable key.',
+      };
+    }
+    const cooldown = enforceLoginCooldown();
+    if (cooldown) {
+      return { ok: false as const, error: `Please wait ${cooldown} seconds before trying again.` };
+    }
+    setOAuthIntent(mode);
+    if (mode === 'signup' && syncGuest) savePendingOAuthVault(vaultData);
+    else clearPendingOAuthVault();
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: {
+        redirectTo: window.location.origin,
+        scopes: GOOGLE_OAUTH_SCOPES,
+        queryParams: { prompt: 'select_account' },
+      },
+    });
+    if (error) {
+      clearOAuthIntent();
+      clearPendingOAuthVault();
+      return { ok: false as const, error: getOAuthErrorMessage(error, mode) };
+    }
+    return { ok: true as const };
+  };
+
+  const handleLinkGoogle = async () => {
+    if (!supabase || !isSupabaseConfigured || !currentUser) {
+      addToast('Could not link Google', 'Sign in first, then try linking Google again.', 'warning');
+      return;
+    }
+    if (currentUser.googleLinked) {
+      addToast('Google is already linked', 'You can sign in with Google on your next visit.', 'info');
+      return;
+    }
+    setOAuthIntent('link');
+    try {
+      await beginGoogleLinkIntent();
+    } catch {
+      clearOAuthIntent();
+      addToast(
+        'Could not link Google',
+        'Google linking is not available yet. Apply the latest database migration in Supabase, then try again.',
+        'warning'
+      );
+      return;
+    }
+    const { error } = await supabase.auth.linkIdentity({
+      provider: 'google',
+      options: {
+        redirectTo: window.location.origin,
+        scopes: GOOGLE_OAUTH_SCOPES,
+        queryParams: { prompt: 'select_account' },
+      },
+    });
+    if (error) {
+      clearOAuthIntent();
+      void cancelGoogleLinkIntent();
+      addToast('Could not link Google', getOAuthErrorMessage(error, 'link'), 'warning');
+    }
+  };
+
   const handleSignUp = async (params: {
     name: string;
     email: string;
@@ -494,7 +640,12 @@ export function App() {
   };
 
   const handleSignOut = async () => {
-    if (supabase) await supabase.auth.signOut();
+    if (supabase) {
+      await cancelGoogleLinkIntent();
+      await supabase.auth.signOut();
+    }
+    clearOAuthIntent();
+    clearPendingOAuthVault();
     setCurrentUser(null);
     setIsAdmin(false);
     setVaultData(loadVaultData());
@@ -556,7 +707,7 @@ export function App() {
         onOpenSearch={() => setIsCommandSearchOpen(true)}
         isAdmin={isAdmin}
         onOpenAdmin={() => setIsAdminPanelOpen(true)}
-        onOpenAuth={(mode) => setAuthModalState({ isOpen: true, mode })}
+        onOpenAuth={(mode) => setAuthModalState({ isOpen: true, mode, error: undefined })}
         onSignOut={handleSignOut}
         onQuickCategory={jumpToExplorerCategory}
         onOpenBooks={openBooks}
@@ -581,8 +732,9 @@ export function App() {
           user={currentUser}
           savedCount={vaultData.savedIds.length}
           completedStagesCount={vaultData.completedStages.length}
-          onOpenAuth={(mode) => setAuthModalState({ isOpen: true, mode })}
+          onOpenAuth={(mode) => setAuthModalState({ isOpen: true, mode, error: undefined })}
           onSignOut={handleSignOut}
+          onLinkGoogle={() => void handleLinkGoogle()}
         />
 
         <ResourceExplorer
@@ -633,9 +785,11 @@ export function App() {
       <AuthModal
         isOpen={authModalState.isOpen}
         initialMode={authModalState.mode}
+        initialError={authModalState.error}
         onClose={() => setAuthModalState((prev) => ({ ...prev, isOpen: false }))}
         onSignIn={handleSignIn}
         onSignUp={handleSignUp}
+        onGoogleAuth={handleGoogleAuth}
         onForgotPassword={(email) => {
           setPasswordRecoveryEmail(email);
           setAuthModalState((previous) => ({ ...previous, isOpen: false }));

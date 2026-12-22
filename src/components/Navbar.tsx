@@ -226,16 +226,25 @@ export function Navbar({
           ) : (
             <div className="hidden items-center gap-1.5 sm:flex">
               <div className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-slate-900/10 bg-slate-50/90 py-1 pl-1.5 pr-3 text-xs font-bold text-ink-900 dark:border-white/15 dark:bg-slate-900 dark:text-white">
-                <span
-                  className={`flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-extrabold text-white ${user.avatarColor}`}
-                >
-                  {user.name
-                    .split(' ')
-                    .filter(Boolean)
-                    .slice(0, 2)
-                    .map((p) => p[0]?.toUpperCase() ?? '')
-                    .join('')}
-                </span>
+                {user.avatarUrl ? (
+                  <img
+                    src={user.avatarUrl}
+                    alt=""
+                    referrerPolicy="no-referrer"
+                    className="h-6 w-6 rounded-full object-cover"
+                  />
+                ) : (
+                  <span
+                    className={`flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-extrabold text-white ${user.avatarColor}`}
+                  >
+                    {user.name
+                      .split(' ')
+                      .filter(Boolean)
+                      .slice(0, 2)
+                      .map((p) => p[0]?.toUpperCase() ?? '')
+                      .join('')}
+                  </span>
+                )}
                 <span className="max-w-[90px] truncate">{user.name.split(' ')[0]}</span>
               </div>
               <button

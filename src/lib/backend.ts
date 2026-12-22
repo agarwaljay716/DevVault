@@ -43,30 +43,67 @@ interface BookRow {
   is_published: boolean;
 }
 
-export function toPublicUser(user: User, profile?: {
-  display_name?: string;
-  focus_role?: string;
-  avatar_color?: string;
-} | null): PublicUser {
+interface ProfileRow {
+  display_name?: string | null;
+  focus_role?: string | null;
+  avatar_color?: string | null;
+  avatar_url?: string | null;
+  google_id?: string | null;
+}
+
+function safeAvatarUrl(value: unknown): string | undefined {
+  if (typeof value !== 'string' || !value.startsWith('https://')) return undefined;
+  return value;
+}
+
+export function toPublicUser(user: User, profile?: ProfileRow | null): PublicUser {
   const metadata = user.user_metadata ?? {};
+  const providers = new Set<string>([
+    ...(user.app_metadata?.providers ?? []),
+    ...(user.identities ?? []).map((identity) => identity.provider),
+  ]);
   return {
     id: user.id,
-    name: profile?.display_name || metadata.name || user.email?.split('@')[0] || 'Developer',
+    name:
+      profile?.display_name ||
+      metadata.name ||
+      metadata.full_name ||
+      user.email?.split('@')[0] ||
+      'Developer',
     email: user.email ?? '',
     focusRole: profile?.focus_role || metadata.focus_role || 'Full-Stack Developer',
     avatarColor: profile?.avatar_color || 'bg-vault-blue',
+    avatarUrl: safeAvatarUrl(profile?.avatar_url ?? metadata.avatar_url ?? metadata.picture),
+    googleLinked: providers.has('google') || Boolean(profile?.google_id),
     createdAt: user.created_at,
   };
 }
 
 export async function getPublicUser(session: Session): Promise<PublicUser> {
   if (!supabase) return toPublicUser(session.user);
-  const { data } = await supabase
+  const { data, error } = await supabase
+    .from('profiles')
+    .select('display_name, focus_role, avatar_color, avatar_url, google_id')
+    .eq('id', session.user.id)
+    .maybeSingle();
+  if (!error) return toPublicUser(session.user, data as ProfileRow | null);
+  const { data: legacyProfile } = await supabase
     .from('profiles')
     .select('display_name, focus_role, avatar_color')
     .eq('id', session.user.id)
     .maybeSingle();
-  return toPublicUser(session.user, data);
+  return toPublicUser(session.user, legacyProfile as ProfileRow | null);
+}
+
+export async function beginGoogleLinkIntent(): Promise<void> {
+  if (!supabase) throw new Error('Supabase is not configured.');
+  const { error } = await supabase.rpc('begin_google_link');
+  if (error) throw error;
+}
+
+export async function cancelGoogleLinkIntent(): Promise<void> {
+  if (!supabase) return;
+  await supabase.rpc('cancel_google_link');
 }
 
 export async function getRemoteVault(userId: string): Promise<UserVaultData> {

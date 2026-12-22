@@ -5,6 +5,7 @@ const KEYS = {
   THEME: 'devvault_theme_v1',
   RECENTLY_VIEWED: 'devvault_recent_v1',
   PENDING_SYNC_PREFIX: 'devvault_pending_sync_v1_',
+  PENDING_OAUTH_VAULT: 'devvault_pending_oauth_vault_v1',
 };
 
 function clearLegacyLocalAccounts(): void {
@@ -106,6 +107,22 @@ export function clearPendingVaultSync(email: string): void {
     localStorage.removeItem(
       `${KEYS.PENDING_SYNC_PREFIX}${encodeURIComponent(email.trim().toLowerCase())}`
     );
+  } catch {
+    // Ignore unavailable browser storage.
+  }
+}
+
+export function savePendingOAuthVault(data: UserVaultData): void {
+  writeJson(KEYS.PENDING_OAUTH_VAULT, data);
+}
+
+export function loadPendingOAuthVault(): UserVaultData | null {
+  return readJson<UserVaultData | null>(KEYS.PENDING_OAUTH_VAULT, null);
+}
+
+export function clearPendingOAuthVault(): void {
+  try {
+    localStorage.removeItem(KEYS.PENDING_OAUTH_VAULT);
   } catch {
     // Ignore unavailable browser storage.
   }
