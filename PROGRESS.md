@@ -10,6 +10,9 @@
 
 ## Completed in this pass
 
+- Reference-aligned UI pass (2026-12-23): converted the landing hero to a light-first monochrome composition with dark-theme parity, added an accessible seven-category browse grid directly under the hero, and kept category actions wired to the existing resource explorer.
+- Verification: `npm run build` and `npm test` pass after the UI changes.
+
 - Graphite-inspired premium monochrome UI transformation (hero, navbar, feature/collections grid, 3D hero visual, mobile nav consistency) using palette `#0F1115 #2A2F36 #4B5563 #9CA3AF #D1D5DB #F3F4F6`.
 - Preserved existing Supabase auth, vault sync, admin/resource/book flows, routing, and API routes.
 - Fixed hero headline visibility ("One Vault." white).

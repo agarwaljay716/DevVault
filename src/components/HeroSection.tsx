@@ -31,11 +31,11 @@ export function HeroSection({
   const visualStyle = prefersReducedMotion ? undefined : { y: visualY, opacity: visualOpacity };
 
   return (
-    <section id="top" ref={sectionRef} className="relative overflow-hidden bg-[#0F1115] px-4 pb-10 pt-6 text-[#F3F4F6] sm:px-6 sm:pb-14 sm:pt-10 lg:px-8 lg:pb-16">
+    <section id="top" ref={sectionRef} className="relative overflow-hidden border-b border-[#D5DAE0] bg-[#F2F4F7] px-4 pb-10 pt-8 text-[#11151B] sm:px-6 sm:pb-14 sm:pt-12 lg:px-8 lg:pb-16 dark:border-[#343B45] dark:bg-[#0F1115] dark:text-[#F3F4F6]">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute -left-24 top-0 h-72 w-72 rounded-full bg-white/[0.04] blur-3xl" />
-        <div className="absolute right-0 top-10 h-96 w-96 rounded-full bg-[#D1D5DB]/10 blur-3xl" />
-        <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#4B5563]/60 to-transparent" />
+        <div className="absolute -left-24 top-0 h-72 w-72 rounded-full bg-white/70 blur-3xl dark:bg-white/[0.04]" />
+        <div className="absolute right-0 top-10 h-96 w-96 rounded-full bg-[#D5DAE0]/70 blur-3xl dark:bg-[#D1D5DB]/10" />
+        <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#D5DAE0] to-transparent dark:via-[#4B5563]/60" />
       </div>
 
       <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-12 lg:gap-8">
@@ -45,17 +45,17 @@ export function HeroSection({
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         >
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#4B5563] bg-white/[0.03] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#D1D5DB]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#D1D5DB]" />
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#D5DAE0] bg-white/60 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#555D67] dark:border-[#4B5563] dark:bg-white/[0.03] dark:text-[#D1D5DB]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#555D67] dark:bg-[#D1D5DB]" />
             BUILD · LEARN · SHARE · GROW
           </div>
 
-          <h1 className="mt-6 max-w-3xl text-balance font-display text-4xl font-bold leading-[0.98] tracking-[-0.045em] text-[#F3F4F6] sm:text-5xl lg:text-6xl xl:text-[4.5rem]">
+          <h1 className="mt-6 max-w-3xl text-balance font-display text-4xl font-bold leading-[0.98] tracking-[-0.045em] text-[#11151B] sm:text-5xl lg:text-6xl xl:text-[4.5rem] dark:text-[#F3F4F6]">
             Everything Developers Need.
-            <span className="mt-2 block text-white">One Vault.</span>
+            <span className="mt-2 block text-[#555D67] dark:text-[#B3BAC4]">One Vault.</span>
           </h1>
 
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-[#9CA3AF] sm:text-lg">
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-[#555D67] sm:text-lg dark:text-[#B3BAC4]">
             Discover powerful developer tools, curated repositories, programming courses and essential
             resources. Everything you need to build smarter, learn faster and create more.
           </p>
@@ -65,7 +65,7 @@ export function HeroSection({
               <button
                 type="button"
                 onClick={onExplore}
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#F3F4F6] text-[#0F1115] px-7 py-3 text-sm font-bold text-[#0F1115] transition hover:bg-white"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#202831] px-7 py-3 text-sm font-bold text-white transition hover:bg-[#11151B] dark:bg-[#E8EBEF] dark:text-[#141920] dark:hover:bg-white"
               >
                 Explore Resources
                 <ArrowRight className="h-4 w-4" />
@@ -74,27 +74,27 @@ export function HeroSection({
             <button
               type="button"
               onClick={onDiscoverCollections}
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[#4B5563] bg-transparent px-7 py-3 text-sm font-semibold text-[#F3F4F6] transition hover:border-[#9CA3AF] hover:bg-white/[0.04]"
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[#BFC7D1] bg-white/50 px-7 py-3 text-sm font-semibold text-[#202831] transition hover:border-[#89919B] hover:bg-white dark:border-[#4B5563] dark:bg-transparent dark:text-[#F3F4F6] dark:hover:bg-white/[0.04]"
             >
               <Layers3 className="h-4 w-4 text-[#D1D5DB]" />
               Discover Collections
             </button>
           </div>
 
-          <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-[#2A2F36] pt-6">
+          <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-[#D5DAE0] pt-6 dark:border-[#2A2F36]">
             <div>
-              <p className="font-display text-2xl font-bold text-[#F3F4F6]">{totalResources}+</p>
-              <p className="mt-1 text-xs font-medium uppercase tracking-[0.14em] text-[#9CA3AF]">Curated resources</p>
+              <p className="font-display text-2xl font-bold text-[#11151B] dark:text-[#F3F4F6]">{totalResources}+</p>
+              <p className="mt-1 text-xs font-medium uppercase tracking-[0.14em] text-[#89919B]">Curated resources</p>
             </div>
-            <div className="h-10 w-px bg-[#2A2F36]" aria-hidden="true" />
+            <div className="h-10 w-px bg-[#D5DAE0] dark:bg-[#2A2F36]" aria-hidden="true" />
             <div>
-              <p className="font-display text-2xl font-bold text-[#F3F4F6]">6</p>
-              <p className="mt-1 text-xs font-medium uppercase tracking-[0.14em] text-[#9CA3AF]">Resource collections</p>
+              <p className="font-display text-2xl font-bold text-[#11151B] dark:text-[#F3F4F6]">6</p>
+              <p className="mt-1 text-xs font-medium uppercase tracking-[0.14em] text-[#89919B]">Resource collections</p>
             </div>
-            <div className="h-10 w-px bg-[#2A2F36]" aria-hidden="true" />
+            <div className="h-10 w-px bg-[#D5DAE0] dark:bg-[#2A2F36]" aria-hidden="true" />
             <div>
-              <p className="font-display text-2xl font-bold text-[#F3F4F6]">Free</p>
-              <p className="mt-1 text-xs font-medium uppercase tracking-[0.14em] text-[#9CA3AF]">Open access</p>
+              <p className="font-display text-2xl font-bold text-[#11151B] dark:text-[#F3F4F6]">Free</p>
+              <p className="mt-1 text-xs font-medium uppercase tracking-[0.14em] text-[#89919B]">Open access</p>
             </div>
           </div>
         </motion.div>

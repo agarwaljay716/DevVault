@@ -119,7 +119,7 @@ export function ToolkitShowcase({ onJumpToCategory, onJumpToRoadmaps }: ToolkitS
 
   return (
     <section id="collections" className="bg-[#0F1115] dark:bg-[#F3F4F6] px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-      <div id="categories" className="mx-auto max-w-7xl">
+      <div className="mx-auto max-w-7xl">
         <Reveal className="max-w-2xl">
           <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#4B5563] dark:text-[#9CA3AF]">Built for developers</p>
           <h2 className="mt-4 font-display text-3xl font-bold tracking-[-0.035em] text-[#0F1115] dark:text-[#F3F4F6] sm:text-4xl lg:text-5xl">

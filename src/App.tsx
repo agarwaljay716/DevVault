@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom';
 import { AuthBanner } from './components/AuthBanner';
 import { AuthModal } from './components/AuthModal';
 import { CommandSearchModal } from './components/CommandSearchModal';
+import { CategoryGrid } from './components/CategoryGrid';
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
 import { MobileNav, type MobileSection } from './components/MobileNav';
@@ -724,6 +725,8 @@ export function App() {
             if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
           }}
         />
+
+        <CategoryGrid onSelect={jumpToExplorerCategory} />
 
         <AuthBanner
           user={currentUser}
