@@ -139,9 +139,13 @@ DEVVAULT/
 |-- vercel.json                        Production security headers
 |-- tailwind.config.js                 Tailwind theme and content scanning
 |-- postcss.config.js                  PostCSS/Tailwind processing
-|-- tsconfig*.json                     TypeScript project configuration
+|-- tsconfig.json                      Root TypeScript project references
+|-- tsconfig.app.json                  Application TypeScript configuration
+|-- tsconfig.node.json                 Vite/build tooling TypeScript configuration
 |-- .env.example                       Placeholder public environment variables
 |-- .gitignore                         Ignores env files, build output, and TS caches
+|-- SECURITY_AUDIT.md                  Initial security findings, fixes, and manual actions
+|-- SECURITY_AUDIT_REPORT.md           Current audit report with PASS/manual statuses
 |
 |-- public/
 |   |-- favicon.ico                    Browser favicon
@@ -150,40 +154,75 @@ DEVVAULT/
 |   |-- apple-touch-icon.svg           Vector fallback icon
 |   |-- og-preview.png                 1200x630 social preview image
 |   |-- og-preview.svg                 Vector social preview fallback
-|   |-- books/                         Bundled attribution and PDF assets
-|   `-- *.jpg                          Spatial learning imagery
+|   |-- spatial-roadmaps-3d.jpg        Roadmaps section imagery
+|   |-- spatial-vault-3d.jpg           Vault section imagery
+|   `-- books/
+|       |-- ATTRIBUTION.md             Attribution for bundled PDF books
+|       |-- computer-networking-principles-protocols-practice.pdf
+|       |-- open-data-structures-cpp.pdf
+|       |-- open-data-structures-java.pdf
+|       `-- open-data-structures-python.pdf
 |
 |-- src/
 |   |-- main.tsx                       React entry point
 |   |-- App.tsx                        Application state and feature orchestration
 |   |-- index.css                      Tailwind layers, themes, motion, and surfaces
-|   |-- types/devvault.ts               Shared domain types
-|   |-- data/                          Curated fallback resources, books, and roadmaps
-|   |-- lib/supabase.ts                 Publishable Supabase client with PKCE
-|   |-- lib/backend.ts                  Authenticated reads/writes and public RPC mapping
-|   |-- utils/storage.ts                Safe browser persistence helpers
-|   |-- utils/googleAuth.ts             Google OAuth scopes, intent, and error messages
-|   |-- utils/fuzzySearch.ts            Client-side resource matching
-|   |-- utils/security.ts               URL, text, upload, path, and login safeguards
-|   `-- components/                    Auth, catalog, book, roadmap, admin, and UI components
+|   |-- vite-env.d.ts                  Vite client type declarations
+|   |-- types/
+|   |   `-- devvault.ts                Shared domain types
+|   |-- data/
+|   |   |-- freePdfBooks.ts            Curated free PDF book catalog
+|   |   |-- resources.ts               Curated fallback developer resources
+|   |   `-- roadmaps.ts                Curated learning roadmaps
+|   |-- lib/
+|   |   |-- supabase.ts                Publishable Supabase client with PKCE
+|   |   `-- backend.ts                 Authenticated reads/writes and public RPC mapping
+|   |-- utils/
+|   |   |-- fuzzySearch.ts             Client-side resource matching
+|   |   |-- googleAuth.ts              Google OAuth scopes, intent, and error messages
+|   |   |-- security.ts                URL, text, upload, path, and login safeguards
+|   |   `-- storage.ts                 Safe browser persistence helpers
+|   `-- components/
+|       |-- AdminPanel.tsx             Admin resource management
+|       |-- AuthBanner.tsx             Auth status banner
+|       |-- AuthModal.tsx              Email/password and Google sign-in modal
+|       |-- BooksAdminPanel.tsx        Admin book management
+|       |-- BooksLibrary.tsx           Books and PDF browsing library
+|       |-- CommandSearchModal.tsx     Keyboard command search
+|       |-- Footer.tsx                 Site footer
+|       |-- GoogleIcon.tsx             Google brand icon
+|       |-- HeroSection.tsx            Landing hero section
+|       |-- Navbar.tsx                 Navigation and account controls
+|       |-- OdometerNumber.tsx         Animated stat counter
+|       |-- PasswordRecoveryModal.tsx  Password reset flow
+|       |-- ResourceExplorer.tsx       Searchable/filterable resource catalog
+|       |-- ResourceModal.tsx          Resource details and PDF viewer
+|       |-- RoadmapSection.tsx         Learning roadmap progress UI
+|       |-- SavedDrawer.tsx            Saved resources drawer
+|       |-- ToastStack.tsx             Toast notifications
+|       `-- ToolkitShowcase.tsx        Toolkit showcase section
 |
 |-- supabase/
-|   |-- setup.sql                       Complete fresh-project SQL setup and seed
-|   |-- migrations/                     Versioned schema, RLS, Storage, and hardening SQL
-|   |-- seed.sql                        Catalog seed data
-|   |-- books_seed.sql                  Book seed data
-|   `-- README.md                       Supabase setup notes and administrator guidance
+|   |-- setup.sql                      Complete fresh-project SQL setup and seed
+|   |-- seed.sql                       Catalog seed data
+|   |-- books_seed.sql                 Book seed data
+|   |-- README.md                      Supabase setup notes and administrator guidance
+|   `-- migrations/
+|       |-- 202612180001_devvault_backend.sql
+|       |-- 202612190001_books_library.sql
+|       |-- 202612200001_security_hardening.sql
+|       `-- 202612220001_google_oauth_profiles.sql
 |
 |-- scripts/
-|   |-- create-supabase-setup.mjs       Combines/generates setup SQL
-|   |-- generate-resource-seed.mjs      Generates resource seed data
-|   |-- generate-books-seed.mjs         Generates book seed data
-|   `-- generate-brand-assets.ps1       Rebuilds deterministic ICO/PNG brand assets
+|   |-- create-supabase-setup.mjs      Combines/generates setup SQL
+|   |-- generate-resource-seed.mjs     Generates resource seed data
+|   |-- generate-books-seed.mjs        Generates book seed data
+|   `-- generate-brand-assets.ps1      Rebuilds deterministic ICO/PNG brand assets
 |
-|-- docs/GOOGLE_AUTH_SETUP.md          Beginner-friendly Google OAuth and Vercel setup
-|-- tests/googleAuth.test.mjs          OAuth callback and error-message unit tests
-|-- SECURITY_AUDIT.md                   Initial security findings, fixes, and manual actions
-`-- SECURITY_AUDIT_REPORT.md            Current audit report with PASS/manual statuses
+|-- docs/
+|   `-- GOOGLE_AUTH_SETUP.md           Beginner-friendly Google OAuth and Vercel setup
+`-- tests/
+    `-- googleAuth.test.mjs            OAuth callback and error-message unit tests
 ```
 
 ## Environment variables
