@@ -100,6 +100,7 @@ export function App() {
   const [remoteBooks, setRemoteBooks] = useState<DevResource[]>([]);
   const [remoteBooksLoaded, setRemoteBooksLoaded] = useState(false);
   const [remoteCatalogLoaded, setRemoteCatalogLoaded] = useState(false);
+  const [remoteCatalogPending, setRemoteCatalogPending] = useState(() => Boolean(supabase));
   const [resourceReloadKey, setResourceReloadKey] = useState(0);
   const [authModalState, setAuthModalState] = useState<{
     isOpen: boolean;
@@ -197,17 +198,20 @@ export function App() {
   useEffect(() => {
     if (!supabase) return;
     let active = true;
+    setRemoteCatalogPending(true);
     const timer = window.setTimeout(() => {
       void fetchPublishedResources(searchQuery)
         .then((resources) => {
           if (!active) return;
           setRemoteResources(resources);
           setRemoteCatalogLoaded(true);
+          setRemoteCatalogPending(false);
         })
         .catch(() => {
           if (!active) return;
           setRemoteCatalogLoaded(false);
           setRemoteResources([]);
+          setRemoteCatalogPending(false);
         });
     }, searchQuery.trim() ? 250 : 0);
     return () => {
@@ -648,7 +652,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-[100svh] bg-white text-ink-900 dark:bg-slate-950 dark:text-slate-100">
+    <div className="min-h-[100svh] bg-[#f5f7ff] text-ink-900 dark:bg-[#050814] dark:text-slate-100">
       <Navbar
         user={currentUser}
         theme={theme}
@@ -677,6 +681,7 @@ export function App() {
           savedIds={vaultData.savedIds}
           onToggleSave={handleToggleSave}
           onSelectRoadmap={jumpToRoadmap}
+          onSelectCategory={jumpToExplorerCategory}
         />
 
         <AuthBanner
@@ -688,6 +693,7 @@ export function App() {
         />
 
         <ResourceExplorer
+          isLoading={remoteCatalogPending && remoteResources.length === 0}
           resources={filteredResources}
           recentlyViewed={recentlyViewed}
           activeCategory={activeCategory}

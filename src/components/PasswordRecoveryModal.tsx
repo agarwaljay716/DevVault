@@ -66,7 +66,7 @@ export function PasswordRecoveryModal({
   return (
     <div className="fixed inset-0 z-[70] flex min-h-[100svh] items-center justify-center bg-ink-950/55 p-4 backdrop-blur-md" role="dialog" aria-modal="true" aria-label={title}>
       <button type="button" className="absolute inset-0 h-full w-full cursor-default" onClick={onClose} aria-label="Close password recovery" />
-      <section className="modal-pop relative z-10 w-full max-w-md overflow-hidden rounded-[28px] border border-white/80 bg-white shadow-float dark:border-white/15 dark:bg-slate-900">
+      <section className="modal-pop relative z-10 w-full max-w-md overflow-hidden rounded-[28px] border border-white/80 bg-white shadow-float dark:border-white/10 dark:bg-[#0b1428]">
         <header className="hero-mesh flex items-start justify-between gap-4 border-b border-slate-900/[0.06] px-6 py-5 dark:border-white/10">
           <div>
             <h2 className="text-xl font-extrabold text-ink-950 dark:text-white">{title}</h2>

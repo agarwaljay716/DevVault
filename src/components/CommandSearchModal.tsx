@@ -46,13 +46,13 @@ export function CommandSearchModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex min-h-[100svh] items-start justify-center bg-ink-950/45 p-4 pt-16 backdrop-blur-md sm:pt-24"
+      className="fixed inset-0 z-50 flex min-h-[100svh] items-start justify-center bg-[#03050d]/70 p-4 pt-16 backdrop-blur-md sm:pt-24"
       role="dialog"
       aria-modal="true"
       aria-label="Quick search"
     >
       <div className="absolute inset-0" onClick={onClose} />
-      <div className="modal-pop relative z-10 w-full max-w-2xl overflow-hidden rounded-[28px] border border-white/80 bg-white shadow-float dark:border-white/15 dark:bg-slate-900">
+      <div className="modal-pop relative z-10 w-full max-w-2xl overflow-hidden rounded-[28px] border border-white/80 bg-white shadow-float dark:border-white/10 dark:bg-[#0b1428]">
         {/* Search Header */}
         <div className="flex items-center gap-3 border-b border-slate-200 px-5 py-4 dark:border-white/10">
           <Search className="h-5 w-5 text-vault-blue dark:text-sky-400" />

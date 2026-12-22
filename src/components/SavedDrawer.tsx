@@ -74,7 +74,7 @@ export function SavedDrawer({
       aria-label="Saved resources vault"
     >
       <div className="absolute inset-0" onClick={onClose} />
-      <aside className="relative z-10 flex h-full w-full max-w-md flex-col bg-white shadow-2xl dark:bg-slate-950">
+      <aside className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-slate-200 bg-white shadow-2xl dark:border-white/10 dark:bg-[#070d1e]">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4 dark:border-white/10">
           <div className="flex items-center gap-2.5">

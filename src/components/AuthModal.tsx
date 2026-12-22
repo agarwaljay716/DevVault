@@ -150,7 +150,7 @@ export function AuthModal({
       aria-label={mode === 'signup' ? 'Create DevVault account' : 'Sign in to DevVault'}
     >
       <div className="absolute inset-0" onClick={onClose} />
-      <div className="modal-pop relative z-10 w-full max-w-md overflow-hidden rounded-[28px] border border-white/80 bg-white shadow-float dark:border-white/15 dark:bg-slate-900">
+      <div className="modal-pop relative z-10 w-full max-w-md overflow-hidden rounded-[28px] border border-white/80 bg-white shadow-float dark:border-white/10 dark:bg-[#0b1428]">
         {/* Header */}
         <div className="hero-mesh border-b border-slate-900/[0.06] px-6 py-5 dark:border-white/10">
           <div className="flex items-start justify-between gap-3">

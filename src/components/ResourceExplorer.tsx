@@ -23,8 +23,11 @@ import {
   ResourceCategory,
   SortOption,
 } from '../types/devvault';
+import { TiltCard } from './motion/TiltCard';
+import { Reveal } from './motion/Reveal';
 
 interface ResourceExplorerProps {
+  isLoading?: boolean;
   resources: DevResource[];
   recentlyViewed: DevResource[];
   activeCategory: 'all' | ResourceCategory;
@@ -79,16 +82,58 @@ const QUICK_LANGUAGES: LanguageFilter[] = [
   'Ruby',
 ];
 
-const CATEGORY_LABEL: Record<ResourceCategory, string> = {
-  roadmap: 'Roadmap',
-  'course-docs': 'Course & Docs',
-  handbook: 'Book & Notes',
-  'github-repo': 'GitHub Repo',
-  'dev-tool': 'Dev Tool',
-  dsa: 'DSA & Algorithms',
+const CATEGORY_META: Record<
+  ResourceCategory,
+  { label: string; icon: typeof Compass; accent: string; chip: string; bar: string }
+> = {
+  roadmap: {
+    label: 'Roadmap',
+    icon: Compass,
+    accent: 'text-blue-500 dark:text-blue-300',
+    chip: 'bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-200',
+    bar: 'from-blue-500 to-indigo-500',
+  },
+  'course-docs': {
+    label: 'Course & Docs',
+    icon: BookOpen,
+    accent: 'text-cyan-600 dark:text-cyan-300',
+    chip: 'bg-cyan-50 text-cyan-700 dark:bg-cyan-500/15 dark:text-cyan-200',
+    bar: 'from-cyan-400 to-sky-500',
+  },
+  handbook: {
+    label: 'Book & Notes',
+    icon: BookMarked,
+    accent: 'text-violet-600 dark:text-violet-300',
+    chip: 'bg-violet-50 text-violet-700 dark:bg-violet-500/15 dark:text-violet-200',
+    bar: 'from-violet-500 to-fuchsia-500',
+  },
+  'github-repo': {
+    label: 'GitHub Repo',
+    icon: GitFork,
+    accent: 'text-emerald-600 dark:text-emerald-300',
+    chip: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-200',
+    bar: 'from-emerald-500 to-teal-500',
+  },
+  'dev-tool': {
+    label: 'Dev Tool',
+    icon: Wrench,
+    accent: 'text-amber-600 dark:text-amber-300',
+    chip: 'bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-200',
+    bar: 'from-amber-400 to-orange-500',
+  },
+  dsa: {
+    label: 'DSA & Algorithms',
+    icon: Binary,
+    accent: 'text-rose-600 dark:text-rose-300',
+    chip: 'bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-200',
+    bar: 'from-rose-500 to-pink-500',
+  },
 };
 
+const SKELETON_CARDS = Array.from({ length: 6 });
+
 export function ResourceExplorer({
+  isLoading = false,
   resources,
   recentlyViewed,
   activeCategory,
@@ -125,23 +170,26 @@ export function ResourceExplorer({
     savedOnly;
 
   return (
-    <section id="explorer" className="px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+    <section id="explorer" className="relative px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
       <div className="mx-auto max-w-7xl">
         {/* Section Heading */}
-        <div className="mx-auto max-w-2xl text-center">
-          <h2 className="text-balance text-3xl font-extrabold tracking-[-0.03em] text-ink-950 dark:text-white sm:text-4xl">
-            Discover <span className="text-vault-blue dark:text-sky-400">Curated</span>{' '}
-            Resources
+        <Reveal className="mx-auto max-w-2xl text-center">
+          <div className="inline-flex items-center gap-2 rounded-full border border-vault-blue/15 bg-vault-soft px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-vault-blue dark:border-cyan-300/20 dark:bg-cyan-300/10 dark:text-cyan-200">
+            <Sparkles className="h-3.5 w-3.5" />
+            Resource explorer
+          </div>
+          <h2 className="mt-4 text-balance font-display text-3xl font-bold tracking-[-0.03em] text-ink-950 dark:text-white sm:text-4xl">
+            Discover <span className="text-gradient-blue">curated</span> resources
           </h2>
-          <p className="mt-2.5 text-sm font-medium text-ink-600 dark:text-slate-300 sm:text-base">
+          <p className="mt-3 text-sm font-medium text-ink-600 dark:text-slate-300 sm:text-base">
             Forgiving search across roadmaps, free university courses, handbooks, GitHub
             repositories, and dev tools.
           </p>
-        </div>
+        </Reveal>
 
-        {/* Underline Category Tabs with Masked Scroll Edges */}
-        <div className="mt-8 border-b border-slate-200 dark:border-white/10">
-          <div className="mask-scroll-x -mb-px flex gap-2 overflow-x-auto px-2 sm:justify-center sm:gap-6">
+        {/* Category Pill Tabs */}
+        <div className="mt-8">
+          <div className="mask-scroll-x flex gap-1.5 overflow-x-auto rounded-2xl border border-slate-900/[0.06] bg-white/70 p-1.5 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-white/[0.04] sm:justify-center">
             {CATEGORY_TABS.map((tab) => {
               const isActive = activeCategory === tab.id;
               const Icon = tab.icon;
@@ -150,17 +198,14 @@ export function ResourceExplorer({
                   key={tab.id}
                   type="button"
                   onClick={() => onCategoryChange(tab.id)}
-                  className={`inline-flex shrink-0 items-center gap-2 whitespace-nowrap border-b-2 px-3 py-3.5 text-sm font-semibold transition-all ${
+                  aria-pressed={isActive}
+                  className={`inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl px-3.5 py-2.5 text-xs font-bold transition-all sm:text-sm ${
                     isActive
-                      ? 'border-vault-blue text-ink-950 dark:text-white'
-                      : 'border-transparent text-ink-500 hover:border-slate-300 hover:text-ink-900 dark:text-slate-400 dark:hover:text-white'
+                      ? 'bg-gradient-to-r from-vault-blue to-cyan-500 text-white shadow-pill dark:from-blue-500 dark:to-cyan-400 dark:text-slate-950'
+                      : 'text-ink-600 hover:bg-slate-100 hover:text-ink-950 dark:text-slate-300 dark:hover:bg-white/[0.06] dark:hover:text-white'
                   }`}
                 >
-                  <Icon
-                    className={`h-4 w-4 ${
-                      isActive ? 'text-vault-blue dark:text-sky-400' : 'text-ink-400'
-                    }`}
-                  />
+                  <Icon className="h-4 w-4" />
                   <span>{tab.label}</span>
                 </button>
               );
@@ -169,16 +214,16 @@ export function ResourceExplorer({
         </div>
 
         {/* Filter & Forgiving Search Bar */}
-        <div className="spatial-panel mt-6 rounded-[24px] p-4">
+        <div className="spatial-panel mt-5 rounded-[24px] p-4 sm:p-5">
           <div className="grid gap-3 md:grid-cols-12 md:items-center">
             <div className="relative md:col-span-5">
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" />
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400 dark:text-cyan-300/70" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => onSearchChange(e.target.value)}
                 placeholder="Search (e.g. ts, k8s, handbook, api, rust)..."
-                className="w-full rounded-xl border border-slate-900/10 bg-white py-2.5 pl-10 pr-9 text-sm font-medium text-ink-900 placeholder:text-ink-400 focus:border-vault-blue focus:outline-none dark:border-white/15 dark:bg-slate-900 dark:text-white"
+                className="w-full rounded-xl border border-slate-900/10 bg-white py-2.5 pl-10 pr-9 text-sm font-medium text-ink-900 placeholder:text-ink-400 focus:border-vault-blue focus:outline-none dark:border-white/10 dark:bg-white/[0.05] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-cyan-300/60"
               />
               {searchQuery && (
                 <button
@@ -194,12 +239,12 @@ export function ResourceExplorer({
 
             <div className="md:col-span-3">
               <div className="relative flex items-center">
-                <Filter className="pointer-events-none absolute left-3 h-3.5 w-3.5 text-ink-400" />
+                <Filter className="pointer-events-none absolute left-3 h-3.5 w-3.5 text-ink-400 dark:text-cyan-300/70" />
                 <select
                   value={languageFilter}
                   onChange={(e) => onLanguageChange(e.target.value as LanguageFilter)}
                   aria-label="Filter by language or stack"
-                  className="w-full appearance-none rounded-xl border border-slate-900/10 bg-white py-2.5 pl-8 pr-8 text-sm font-semibold text-ink-700 focus:border-vault-blue focus:outline-none dark:border-white/15 dark:bg-slate-900 dark:text-slate-200"
+                  className="w-full appearance-none rounded-xl border border-slate-900/10 bg-white py-2.5 pl-8 pr-8 text-sm font-semibold text-ink-700 focus:border-vault-blue focus:outline-none dark:border-white/10 dark:bg-slate-900 dark:text-slate-200 dark:focus:border-cyan-300/60"
                 >
                   {LANGUAGES.map((lang) => (
                     <option key={lang} value={lang}>
@@ -215,7 +260,7 @@ export function ResourceExplorer({
                 value={levelFilter}
                 onChange={(e) => onLevelChange(e.target.value as LevelFilter)}
                 aria-label="Filter by difficulty level"
-                className="w-full rounded-xl border border-slate-900/10 bg-white px-3 py-2.5 text-sm font-semibold text-ink-700 focus:border-vault-blue focus:outline-none dark:border-white/15 dark:bg-slate-900 dark:text-slate-200"
+                className="w-full rounded-xl border border-slate-900/10 bg-white px-3 py-2.5 text-sm font-semibold text-ink-700 focus:border-vault-blue focus:outline-none dark:border-white/10 dark:bg-slate-900 dark:text-slate-200 dark:focus:border-cyan-300/60"
               >
                 {LEVELS.map((lvl) => (
                   <option key={lvl} value={lvl}>
@@ -230,7 +275,7 @@ export function ResourceExplorer({
                 value={sortBy}
                 onChange={(e) => onSortChange(e.target.value as SortOption)}
                 aria-label="Sort resources"
-                className="w-full rounded-xl border border-slate-900/10 bg-white px-3 py-2.5 text-sm font-semibold text-ink-700 focus:border-vault-blue focus:outline-none dark:border-white/15 dark:bg-slate-900 dark:text-slate-200"
+                className="w-full rounded-xl border border-slate-900/10 bg-white px-3 py-2.5 text-sm font-semibold text-ink-700 focus:border-vault-blue focus:outline-none dark:border-white/10 dark:bg-slate-900 dark:text-slate-200 dark:focus:border-cyan-300/60"
               >
                 <option value="popular">Featured First</option>
                 <option value="az">Name (A–Z)</option>
@@ -240,18 +285,18 @@ export function ResourceExplorer({
           </div>
 
           {/* Quick Stack Pills + Saved Only Toggle */}
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-slate-900/[0.05] pt-3 dark:border-white/[0.07]">
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={() => onSavedOnlyChange(!savedOnly)}
                 className={`tactile-btn inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold ${
                   savedOnly
-                    ? 'bg-vault-blue text-white shadow-sm'
-                    : 'border border-slate-900/10 bg-white text-ink-700 hover:border-vault-blue/40 dark:border-white/15 dark:bg-slate-900 dark:text-slate-200'
+                    ? 'bg-vault-blue text-white shadow-sm dark:bg-cyan-400 dark:text-slate-950'
+                    : 'border border-slate-900/10 bg-white text-ink-700 hover:border-vault-blue/40 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200'
                 }`}
               >
-                <Bookmark className={`h-3.5 w-3.5 ${savedOnly ? 'fill-white' : ''}`} />
+                <Bookmark className={`h-3.5 w-3.5 ${savedOnly ? 'fill-current' : ''}`} />
                 <span className="tabular-nums">Saved Only ({savedIds.length})</span>
               </button>
 
@@ -259,28 +304,28 @@ export function ResourceExplorer({
                 Languages
               </span>
               {QUICK_LANGUAGES.map((quickLang) => (
-                  <button
-                    key={quickLang}
-                    type="button"
-                    aria-pressed={languageFilter === quickLang}
-                    onClick={() =>
-                      onLanguageChange(languageFilter === quickLang ? 'All' : quickLang)
-                    }
-                    className={`tactile-btn inline-flex whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold ${
-                      languageFilter === quickLang
-                        ? 'bg-ink-950 text-white dark:bg-vault-blue'
-                        : 'border border-slate-900/10 bg-white text-ink-600 hover:bg-slate-100 dark:border-white/15 dark:bg-slate-900 dark:text-slate-300'
-                    }`}
-                  >
-                    {quickLang}
-                  </button>
+                <button
+                  key={quickLang}
+                  type="button"
+                  aria-pressed={languageFilter === quickLang}
+                  onClick={() =>
+                    onLanguageChange(languageFilter === quickLang ? 'All' : quickLang)
+                  }
+                  className={`tactile-btn inline-flex whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold ${
+                    languageFilter === quickLang
+                      ? 'bg-ink-950 text-white dark:bg-cyan-400 dark:text-slate-950'
+                      : 'border border-slate-900/10 bg-white text-ink-600 hover:bg-slate-100 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:bg-white/[0.08]'
+                  }`}
+                >
+                  {quickLang}
+                </button>
               ))}
 
               {hasActiveFilters && (
                 <button
                   type="button"
                   onClick={onResetFilters}
-                  className="inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold text-vault-blue hover:bg-vault-ice dark:text-sky-300 dark:hover:bg-slate-800"
+                  className="inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold text-vault-blue hover:bg-vault-ice dark:text-cyan-300 dark:hover:bg-cyan-300/10"
                 >
                   <RotateCcw className="h-3 w-3" />
                   <span>Reset</span>
@@ -289,7 +334,10 @@ export function ResourceExplorer({
             </div>
 
             <p className="text-xs font-semibold text-ink-500 tabular-nums dark:text-slate-400">
-              Showing <span className="font-bold text-ink-950 dark:text-white">{visibleResources.length}</span>{' '}
+              Showing{' '}
+              <span className="font-bold text-ink-950 dark:text-white">
+                {visibleResources.length}
+              </span>{' '}
               of {resources.length} {resources.length === 1 ? 'resource' : 'resources'}
             </p>
           </div>
@@ -299,7 +347,7 @@ export function ResourceExplorer({
         {recentlyViewed.length > 0 && (
           <div className="mt-5 flex items-center gap-3 overflow-x-auto pb-1">
             <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-bold text-ink-500 dark:text-slate-400">
-              <History className="h-3.5 w-3.5 text-vault-blue" />
+              <History className="h-3.5 w-3.5 text-vault-blue dark:text-cyan-300" />
               <span>Recently viewed:</span>
             </span>
             <div className="mask-scroll-x flex items-center gap-2 overflow-x-auto px-1">
@@ -308,7 +356,7 @@ export function ResourceExplorer({
                   key={item.id}
                   type="button"
                   onClick={() => onSelectResource(item)}
-                  className="tactile-btn shrink-0 whitespace-nowrap rounded-full border border-slate-900/10 bg-white px-3 py-1 text-xs font-semibold text-ink-700 hover:border-vault-blue/40 hover:text-vault-blue dark:border-white/15 dark:bg-slate-900 dark:text-slate-200"
+                  className="tactile-btn shrink-0 whitespace-nowrap rounded-full border border-slate-900/10 bg-white px-3 py-1 text-xs font-semibold text-ink-700 hover:border-vault-blue/40 hover:text-vault-blue dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200 dark:hover:border-cyan-300/40 dark:hover:text-cyan-200"
                 >
                   {item.title}
                 </button>
@@ -317,8 +365,40 @@ export function ResourceExplorer({
           </div>
         )}
 
-        {/* Resource Cards Grid (Spatial 3D Tilt + Concentric Radius) */}
-        {resources.length === 0 ? (
+        {/* Resource Cards */}
+        {isLoading ? (
+          <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3" aria-label="Loading resources" aria-busy="true">
+            {SKELETON_CARDS.map((_, index) => (
+              <div
+                key={index}
+                className="glass-card flex flex-col rounded-[24px] p-5"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="flex gap-2">
+                    <div className="skeleton h-6 w-24 rounded-full" />
+                    <div className="skeleton h-6 w-16 rounded-full" />
+                  </div>
+                  <div className="skeleton h-8 w-8 rounded-full" />
+                </div>
+                <div className="skeleton mt-4 h-5 w-4/5 rounded-lg" />
+                <div className="skeleton mt-2 h-4 w-full rounded-lg" />
+                <div className="skeleton mt-2 h-4 w-2/3 rounded-lg" />
+                <div className="mt-4 flex gap-2">
+                  <div className="skeleton h-6 w-16 rounded-lg" />
+                  <div className="skeleton h-6 w-20 rounded-lg" />
+                  <div className="skeleton h-6 w-14 rounded-lg" />
+                </div>
+                <div className="mt-6 flex items-center justify-between border-t border-slate-900/[0.06] pt-4 dark:border-white/10">
+                  <div className="skeleton h-4 w-28 rounded-lg" />
+                  <div className="flex gap-2">
+                    <div className="skeleton h-7 w-16 rounded-full" />
+                    <div className="skeleton h-7 w-16 rounded-full" />
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : resources.length === 0 ? (
           <div className="spatial-panel mt-8 rounded-[28px] px-6 py-14 text-center">
             <p className="text-base font-bold text-ink-950 dark:text-white">
               No matching resources found
@@ -330,7 +410,7 @@ export function ResourceExplorer({
             <button
               type="button"
               onClick={onResetFilters}
-              className="tactile-btn mt-5 inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-vault-blue px-5 py-2.5 text-sm font-semibold text-white shadow-pill hover:bg-vault-indigo"
+              className="tactile-btn mt-5 inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-vault-blue px-5 py-2.5 text-sm font-semibold text-white shadow-pill hover:bg-vault-indigo dark:bg-cyan-400 dark:text-slate-950"
             >
               <RotateCcw className="h-4 w-4" />
               <span>Reset All Filters</span>
@@ -338,107 +418,115 @@ export function ResourceExplorer({
           </div>
         ) : (
           <div className="spatial-stage mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {visibleResources.map((item) => {
+            {visibleResources.map((item, index) => {
               const isSaved = savedIds.includes(item.id);
+              const meta = CATEGORY_META[item.category];
+              const CategoryIcon = meta.icon;
               return (
-                <article
+                <div
                   key={item.id}
-                  className="spatial-tilt glass-card group flex flex-col justify-between rounded-[24px] p-5"
+                  className="card-enter"
+                  style={{ animationDelay: `${Math.min(index, 8) * 35}ms` }}
                 >
-                  <div>
-                    {/* Top Row: Category Badge + Save Button */}
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span
-                          className={`rounded-full px-2.5 py-1 text-xs font-bold ${item.accentBg} ${item.accentText} dark:bg-vault-blue/20 dark:text-sky-300`}
+                  <TiltCard className="glass-card flex h-full flex-col justify-between overflow-hidden rounded-[24px] p-5">
+                    <span
+                      aria-hidden="true"
+                      className={`absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r ${meta.bar} opacity-80`}
+                    />
+                    <div>
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span
+                            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold ${meta.chip}`}
+                          >
+                            <CategoryIcon className="h-3.5 w-3.5" />
+                            {meta.label}
+                          </span>
+                          <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-ink-700 dark:bg-white/[0.07] dark:text-slate-300">
+                            {item.badge}
+                          </span>
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() => onToggleSave(item.id)}
+                          aria-label={
+                            isSaved ? `Remove ${item.title} from saved` : `Save ${item.title}`
+                          }
+                          className={`tactile-btn inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border ${
+                            isSaved
+                              ? 'border-vault-blue bg-vault-blue text-white shadow-sm dark:border-cyan-400 dark:bg-cyan-400 dark:text-slate-950'
+                              : 'border-slate-900/10 bg-white text-ink-500 hover:border-vault-blue/40 hover:text-vault-blue dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:border-cyan-300/50 dark:hover:text-cyan-200'
+                          }`}
                         >
-                          {CATEGORY_LABEL[item.category]}
-                        </span>
-                        <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-ink-700 dark:bg-slate-800 dark:text-slate-300">
-                          {item.badge}
-                        </span>
+                          <Bookmark className={`h-4 w-4 ${isSaved ? 'fill-current' : ''}`} />
+                        </button>
                       </div>
 
-                      <button
-                        type="button"
-                        onClick={() => onToggleSave(item.id)}
-                        aria-label={isSaved ? `Remove ${item.title} from saved` : `Save ${item.title}`}
-                        className={`tactile-btn inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border ${
-                          isSaved
-                            ? 'border-vault-blue bg-vault-blue text-white shadow-sm'
-                            : 'border-slate-900/10 bg-white text-ink-500 hover:border-vault-blue/40 hover:text-vault-blue dark:border-white/15 dark:bg-slate-800 dark:text-slate-300'
-                        }`}
-                      >
-                        <Bookmark className={`h-4 w-4 ${isSaved ? 'fill-white' : ''}`} />
-                      </button>
-                    </div>
-
-                    {/* Title & Subtitle */}
-                    <h3
-                      onClick={() => onSelectResource(item)}
-                      className="mt-4 cursor-pointer text-base font-bold leading-snug text-ink-950 transition-colors group-hover:text-vault-blue dark:text-white dark:group-hover:text-sky-300"
-                    >
-                      {item.title}
-                    </h3>
-                    <p className="mt-1.5 line-clamp-2 text-sm font-medium leading-relaxed text-ink-600 dark:text-slate-300">
-                      {item.subtitle}
-                    </p>
-
-                    {/* Tags */}
-                    <div className="mt-4 flex flex-wrap gap-1.5">
-                      {item.tags.slice(0, 3).map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-lg bg-slate-50 px-2 py-1 text-xs font-semibold text-ink-600 ring-1 ring-slate-900/[0.06] dark:bg-slate-800/80 dark:text-slate-300 dark:ring-white/10"
-                        >
-                          #{tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Card Footer */}
-                  <div className="mt-5 flex items-center justify-between border-t border-slate-900/[0.06] pt-3.5 dark:border-white/10">
-                    <div className="flex items-center gap-2 text-xs font-semibold text-ink-500 tabular-nums dark:text-slate-400">
-                      <span className="font-bold text-ink-800 dark:text-slate-200">
-                        {item.language}
-                      </span>
-                      <span>•</span>
-                      <span className="font-mono">{item.metric}</span>
-                    </div>
-
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
+                      <h3
                         onClick={() => onSelectResource(item)}
-                        className="whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold text-ink-600 transition-colors hover:bg-slate-100 hover:text-ink-950 dark:text-slate-300 dark:hover:bg-slate-800"
+                        className="mt-4 cursor-pointer text-base font-bold leading-snug text-ink-950 transition-colors group-hover:text-vault-blue dark:text-white dark:group-hover:text-cyan-200"
                       >
-                        Details
-                      </button>
-                      <a
-                        href={item.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() => onVisitResource(item)}
-                        className="tactile-btn inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-vault-blue px-3 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-vault-indigo"
-                      >
-                        <span>Visit</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" />
-                      </a>
+                        {item.title}
+                      </h3>
+                      <p className="mt-1.5 line-clamp-2 text-sm font-medium leading-relaxed text-ink-600 dark:text-slate-300">
+                        {item.subtitle}
+                      </p>
+
+                      <div className="mt-4 flex flex-wrap gap-1.5">
+                        {item.tags.slice(0, 3).map((tag) => (
+                          <span
+                            key={tag}
+                            className="rounded-lg bg-slate-50 px-2 py-1 text-xs font-semibold text-ink-600 ring-1 ring-slate-900/[0.06] dark:bg-white/[0.04] dark:text-slate-300 dark:ring-white/10"
+                          >
+                            #{tag}
+                          </span>
+                        ))}
+                      </div>
                     </div>
-                  </div>
-                </article>
+
+                    <div className="mt-5 flex items-center justify-between border-t border-slate-900/[0.06] pt-3.5 dark:border-white/10">
+                      <div className="flex items-center gap-2 text-xs font-semibold text-ink-500 tabular-nums dark:text-slate-400">
+                        <span className="font-bold text-ink-800 dark:text-slate-200">
+                          {item.language}
+                        </span>
+                        <span>·</span>
+                        <span className="font-mono">{item.metric}</span>
+                      </div>
+
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => onSelectResource(item)}
+                          className="whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold text-ink-600 transition-colors hover:bg-slate-100 hover:text-ink-950 dark:text-slate-300 dark:hover:bg-white/[0.07] dark:hover:text-white"
+                        >
+                          Details
+                        </button>
+                        <a
+                          href={item.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => onVisitResource(item)}
+                          className="tactile-btn inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-vault-blue px-3 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-vault-indigo dark:bg-cyan-400 dark:text-slate-950 dark:hover:bg-cyan-300"
+                        >
+                          <span>Visit</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </a>
+                      </div>
+                    </div>
+                  </TiltCard>
+                </div>
               );
             })}
           </div>
         )}
 
-        {visibleResources.length < resources.length && (
+        {!isLoading && visibleResources.length < resources.length && (
           <div className="mt-8 flex flex-col items-center gap-2">
             <button
               type="button"
               onClick={() => setVisibleCount((count) => count + RESOURCE_PAGE_SIZE)}
-              className="tactile-btn rounded-full border border-vault-blue/20 bg-white px-6 py-3 text-sm font-bold text-vault-blue shadow-sm transition hover:border-vault-blue/50 hover:bg-vault-soft dark:border-sky-400/25 dark:bg-slate-900 dark:text-sky-300 dark:hover:bg-slate-800"
+              className="tactile-btn rounded-full border border-vault-blue/20 bg-white px-6 py-3 text-sm font-bold text-vault-blue shadow-sm transition hover:border-vault-blue/50 hover:bg-vault-soft dark:border-cyan-300/25 dark:bg-white/[0.04] dark:text-cyan-200 dark:hover:bg-cyan-300/10"
             >
               Show more resources
             </button>
@@ -448,7 +536,7 @@ export function ResourceExplorer({
           </div>
         )}
 
-        {/* Sticky Contextual Action Bar when filters or saved view active */}
+        {/* Sticky Contextual Action Bar */}
         {hasActiveFilters && (
           <div className="sticky bottom-4 z-30 mx-auto mt-8 flex w-fit max-w-full items-center gap-2 rounded-full border border-white/80 bg-white/90 px-4 py-2 shadow-float backdrop-blur-xl dark:border-white/15 dark:bg-slate-900/90">
             <span className="whitespace-nowrap text-xs font-bold text-ink-700 tabular-nums dark:text-slate-200">
@@ -458,7 +546,7 @@ export function ResourceExplorer({
             <button
               type="button"
               onClick={onOpenSavedDrawer}
-              className="whitespace-nowrap rounded-full bg-vault-soft px-3 py-1 text-xs font-bold text-vault-blue hover:bg-vault-ice dark:bg-vault-blue/20 dark:text-sky-300"
+              className="whitespace-nowrap rounded-full bg-vault-soft px-3 py-1 text-xs font-bold text-vault-blue hover:bg-vault-ice dark:bg-cyan-300/10 dark:text-cyan-200"
             >
               Open Saved ({savedIds.length})
             </button>

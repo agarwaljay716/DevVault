@@ -17,7 +17,7 @@ export function ToastStack({ toasts, onDismiss }: ToastStackProps) {
       {toasts.map((toast) => (
         <div
           key={toast.id}
-          className="toast-in pointer-events-auto flex items-start justify-between gap-3 rounded-2xl border border-white/80 bg-white/95 p-3.5 shadow-float backdrop-blur-xl dark:border-white/15 dark:bg-slate-900/95"
+          className="toast-in pointer-events-auto flex items-start justify-between gap-3 rounded-2xl border border-white/80 bg-white/95 p-3.5 shadow-float backdrop-blur-xl dark:border-white/10 dark:bg-[#0b1428]/95"
         >
           <div className="flex items-start gap-2.5">
             {toast.tone === 'info' ? (

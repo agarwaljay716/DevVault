@@ -32,7 +32,7 @@ export function ResourceModal({
       aria-label={resource.title}
     >
       <div className="absolute inset-0" onClick={onClose} />
-      <div className="modal-pop relative z-10 max-h-[92svh] w-full max-w-4xl overflow-y-auto rounded-[28px] border border-white/80 bg-white shadow-float dark:border-white/15 dark:bg-slate-900">
+      <div className="modal-pop relative z-10 max-h-[92svh] w-full max-w-4xl overflow-y-auto rounded-[28px] border border-white/80 bg-white shadow-float dark:border-white/10 dark:bg-[#0b1428]">
         {/* Pastel Header Strip */}
         <div className="hero-mesh border-b border-slate-900/[0.06] px-6 py-5 dark:border-white/10">
           <div className="flex items-start justify-between gap-4">
