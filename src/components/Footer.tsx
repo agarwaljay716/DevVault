@@ -17,27 +17,27 @@ const FOOTER_LINKS: { label: string; category: ResourceCategory }[] = [
 
 export function Footer({ savedCount, onJumpCategory, onOpenSaved }: FooterProps) {
   return (
-    <footer className="border-t border-[#D1D5DB] dark:border-[#2A2F36] bg-[#0F1115] dark:bg-[#F3F4F6] px-4 py-12 sm:px-6 lg:px-8">
+    <footer className="border-t border-[#D5DAE0] bg-[#F2F4F7] px-4 py-12 sm:px-6 lg:px-8 dark:border-[#343B45] dark:bg-[#0F1115]">
       <div className="mx-auto max-w-7xl">
         <Reveal>
-          <div className="relative mb-12 flex flex-col items-start justify-between gap-6 overflow-hidden rounded-[28px] border border-[#D1D5DB] dark:border-[#2A2F36] bg-[linear-gradient(180deg,#1A1E24_0%,#12151A_100%)] p-6 sm:flex-row sm:items-center sm:p-10">
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_20%,rgba(243,244,246,0.08),transparent_40%)]" />
+          <div className="relative mb-12 flex flex-col items-start justify-between gap-6 overflow-hidden rounded-[28px] border border-[#D5DAE0] bg-[#FAFBFC] p-6 shadow-[0_18px_50px_-35px_rgba(17,21,27,.35)] sm:flex-row sm:items-center sm:p-10 dark:border-[#343B45] dark:bg-[linear-gradient(180deg,#1A1E24_0%,#12151A_100%)] dark:shadow-none">
+            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_20%,rgba(156,163,175,0.12),transparent_40%)] dark:bg-[radial-gradient(circle_at_15%_20%,rgba(243,244,246,0.08),transparent_40%)]" />
             <div className="relative">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#9CA3AF] dark:border-[#4B5563] bg-[#0F1115] dark:bg-[#F3F4F6]/60 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-[#2A2F36] dark:text-[#D1D5DB]">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#D5DAE0] bg-[#F2F4F7] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-[#555D67] dark:border-[#4B5563] dark:bg-[#F3F4F6]/10 dark:text-[#D1D5DB]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#9CA3AF]" />
                 Free forever
               </span>
-              <h2 className="mt-4 max-w-xl text-balance font-display text-2xl font-bold tracking-tight text-[#0F1115] dark:text-[#F3F4F6] sm:text-3xl">
+              <h2 className="mt-4 max-w-xl text-balance font-display text-2xl font-bold tracking-tight text-[#11151B] dark:text-[#F3F4F6] sm:text-3xl">
                 Build your personal developer vault today
               </h2>
-              <p className="mt-2 max-w-xl text-sm font-medium text-[#4B5563] dark:text-[#9CA3AF]">
+              <p className="mt-2 max-w-xl text-sm font-medium text-[#555D67] dark:text-[#9CA3AF]">
                 Bookmark your go-to documentation and export your curated collection as Markdown or JSON anytime.
               </p>
             </div>
             <button
               type="button"
               onClick={onOpenSaved}
-              className="relative inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-[#0F1115] text-[#F3F4F6] dark:bg-[#F3F4F6] dark:text-[#0F1115] px-5 py-2.5 text-sm font-bold text-[#0F1115] transition hover:bg-[#2A2F36] dark:hover:bg-white"
+              className="relative inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-[#202831] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#11151B] dark:bg-[#F3F4F6] dark:text-[#0F1115] dark:hover:bg-white"
             >
               <Bookmark className="h-4 w-4" />
               <span className="tabular-nums">Saved ({savedCount})</span>

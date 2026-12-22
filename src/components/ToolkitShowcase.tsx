@@ -118,7 +118,7 @@ export function ToolkitShowcase({ onJumpToCategory, onJumpToRoadmaps }: ToolkitS
   };
 
   return (
-    <section id="collections" className="bg-[#0F1115] dark:bg-[#F3F4F6] px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+    <section id="collections" className="border-t border-[#D5DAE0] bg-[#F2F4F7] px-4 py-16 sm:px-6 sm:py-24 lg:px-8 dark:border-[#343B45] dark:bg-[#0F1115]">
       <div className="mx-auto max-w-7xl">
         <Reveal className="max-w-2xl">
           <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#4B5563] dark:text-[#9CA3AF]">Built for developers</p>
@@ -140,10 +140,9 @@ export function ToolkitShowcase({ onJumpToCategory, onJumpToRoadmaps }: ToolkitS
                 <button
                   type="button"
                   onClick={() => handle(card)}
-                  className={`group relative flex min-h-[260px] w-full flex-col overflow-hidden rounded-[28px] border border-[#D1D5DB] dark:border-[#2A2F36] bg-[linear-gradient(180deg,#1A1E24_0%,#12151A_100%)] p-7 text-left transition duration-300 hover:-translate-y-1 hover:border-[#9CA3AF] dark:border-[#4B5563] hover:shadow-[0_24px_80px_-30px_rgba(0,0,0,0.8)] ${large ? 'sm:min-h-[320px]' : ''} ${card.visual === 'vault' ? 'sm:min-h-[280px]' : ''}`}
+                  className={`group relative flex min-h-[260px] w-full flex-col overflow-hidden rounded-[28px] border border-[#D5DAE0] bg-[#FAFBFC] p-7 text-left transition duration-300 hover:-translate-y-1 hover:border-[#89919B] hover:shadow-[0_24px_80px_-30px_rgba(17,21,27,0.22)] dark:border-[#343B45] dark:bg-[linear-gradient(180deg,#1A1E24_0%,#12151A_100%)] dark:hover:border-[#4B5563] dark:hover:shadow-[0_24px_80px_-30px_rgba(0,0,0,0.8)] ${large ? 'sm:min-h-[320px]' : ''} ${card.visual === 'vault' ? 'sm:min-h-[280px]' : ''}`}
                 >
                   <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_0%,rgba(243,244,246,0.08),transparent_40%)] opacity-80" />
-                  <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#D1D5DB]/20 to-transparent" />
                   <Visual kind={card.visual} />
                   <div className="relative z-10 flex h-full max-w-[320px] flex-col">
                     <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-[#9CA3AF] dark:border-[#4B5563] bg-[#0F1115] dark:bg-[#F3F4F6]/60 text-[#0F1115] dark:text-[#F3F4F6]">
