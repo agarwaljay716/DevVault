@@ -17,8 +17,6 @@ import { ToolkitShowcase } from './components/ToolkitShowcase';
 import { INITIAL_RESOURCES } from './data/resources';
 import { FREE_PDF_BOOKS } from './data/freePdfBooks';
 import {
-  beginGoogleLinkIntent,
-  cancelGoogleLinkIntent,
   checkAdminAccess,
   clearRemoteSaved,
   fetchPublishedResources,
@@ -57,12 +55,12 @@ import {
   saveVaultData,
 } from './utils/storage';
 import { enforceLoginCooldown } from './utils/security';
+import { isValidNewPassword, MIN_PASSWORD_LENGTH } from './utils/password';
 import {
   clearOAuthCallbackParams,
   clearOAuthIntent,
   getOAuthErrorMessage,
   getOAuthIntent,
-  GOOGLE_OAUTH_SCOPES,
   oauthCallbackErrorMessage,
   parseOAuthCallbackError,
   setOAuthIntent,
@@ -256,20 +254,11 @@ export function App() {
     const intent = getOAuthIntent() ?? 'signin';
     clearOAuthCallbackParams();
     clearOAuthIntent();
-    if (intent === 'link') {
-      void cancelGoogleLinkIntent();
-      addToast(
-        'Google linking failed',
-        oauthCallbackErrorMessage(callbackError, 'link'),
-        'warning'
-      );
-      return;
-    }
     clearPendingOAuthVault();
     setAuthModalState({
       isOpen: true,
       mode: intent === 'signup' ? 'signup' : 'signin',
-      error: oauthCallbackErrorMessage(callbackError, intent),
+      error: oauthCallbackErrorMessage(callbackError),
     });
   }, [addToast]);
 
@@ -277,12 +266,6 @@ export function App() {
     if (!currentUser) return;
     const intent = getOAuthIntent();
     if (!intent) return;
-    if (intent === 'link') {
-      if (!currentUser.googleLinked) return;
-      clearOAuthIntent();
-      addToast('Google linked', 'You can now sign in with Google.', 'success');
-      return;
-    }
     clearOAuthIntent();
     addToast(`Welcome, ${currentUser.name.split(' ')[0]}`, 'Signed in with Google.');
   }, [currentUser, addToast]);
@@ -542,52 +525,15 @@ export function App() {
       provider: 'google',
       options: {
         redirectTo: window.location.origin,
-        scopes: GOOGLE_OAUTH_SCOPES,
         queryParams: { prompt: 'select_account' },
       },
     });
     if (error) {
       clearOAuthIntent();
       clearPendingOAuthVault();
-      return { ok: false as const, error: getOAuthErrorMessage(error, mode) };
+      return { ok: false as const, error: getOAuthErrorMessage(error) };
     }
     return { ok: true as const };
-  };
-
-  const handleLinkGoogle = async () => {
-    if (!supabase || !isSupabaseConfigured || !currentUser) {
-      addToast('Could not link Google', 'Sign in first, then try linking Google again.', 'warning');
-      return;
-    }
-    if (currentUser.googleLinked) {
-      addToast('Google is already linked', 'You can sign in with Google on your next visit.', 'info');
-      return;
-    }
-    setOAuthIntent('link');
-    try {
-      await beginGoogleLinkIntent();
-    } catch {
-      clearOAuthIntent();
-      addToast(
-        'Could not link Google',
-        'Google linking is not available yet. Apply the latest database migration in Supabase, then try again.',
-        'warning'
-      );
-      return;
-    }
-    const { error } = await supabase.auth.linkIdentity({
-      provider: 'google',
-      options: {
-        redirectTo: window.location.origin,
-        scopes: GOOGLE_OAUTH_SCOPES,
-        queryParams: { prompt: 'select_account' },
-      },
-    });
-    if (error) {
-      clearOAuthIntent();
-      void cancelGoogleLinkIntent();
-      addToast('Could not link Google', getOAuthErrorMessage(error, 'link'), 'warning');
-    }
   };
 
   const handleSignUp = async (params: {
@@ -599,6 +545,9 @@ export function App() {
   }) => {
     if (!supabase || !isSupabaseConfigured) {
       return { ok: false as const, error: 'Supabase is not configured. Add the project URL and publishable key.' };
+    }
+    if (!isValidNewPassword(params.password)) {
+      return { ok: false as const, error: `Use at least ${MIN_PASSWORD_LENGTH} characters for your password.` };
     }
     const normalizedEmail = params.email.trim().toLowerCase();
     if (params.syncGuest) savePendingVaultSync(normalizedEmail, vaultData);
@@ -641,7 +590,6 @@ export function App() {
 
   const handleSignOut = async () => {
     if (supabase) {
-      await cancelGoogleLinkIntent();
       await supabase.auth.signOut();
     }
     clearOAuthIntent();
@@ -663,6 +611,9 @@ export function App() {
 
   const handleUpdatePassword = async (password: string) => {
     if (!supabase) return { ok: false as const, error: 'Supabase is not configured.' };
+    if (!isValidNewPassword(password)) {
+      return { ok: false as const, error: `Use at least ${MIN_PASSWORD_LENGTH} characters for your new password.` };
+    }
     const { error } = await supabase.auth.updateUser({ password });
     if (error) return { ok: false as const, error: error.message };
     setPasswordRecoveryMode(null);
@@ -734,7 +685,6 @@ export function App() {
           completedStagesCount={vaultData.completedStages.length}
           onOpenAuth={(mode) => setAuthModalState({ isOpen: true, mode, error: undefined })}
           onSignOut={handleSignOut}
-          onLinkGoogle={() => void handleLinkGoogle()}
         />
 
         <ResourceExplorer

@@ -1,5 +1,6 @@
 import { FormEvent, useState } from 'react';
 import { KeyRound, Mail, X } from 'lucide-react';
+import { MIN_PASSWORD_LENGTH } from '../utils/password';
 
 type RecoveryMode = 'request' | 'update';
 
@@ -39,8 +40,8 @@ export function PasswordRecoveryModal({
         setSent(true);
         return;
       }
-      if (password.length < 6) {
-        setError('Use at least 6 characters for your new password.');
+      if (password.length < MIN_PASSWORD_LENGTH) {
+        setError(`Use at least ${MIN_PASSWORD_LENGTH} characters for your new password.`);
         return;
       }
       if (password !== confirmPassword) {
@@ -102,12 +103,12 @@ export function PasswordRecoveryModal({
                   New password
                   <span className="relative mt-1.5 block">
                     <KeyRound className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" />
-                    <input type="password" required minLength={6} autoComplete="new-password" value={password} onChange={(event) => setPassword(event.target.value)} placeholder="At least 6 characters" className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-10 pr-3 text-sm font-medium text-ink-900 focus:border-vault-blue focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
+                    <input type="password" required minLength={MIN_PASSWORD_LENGTH} autoComplete="new-password" value={password} onChange={(event) => setPassword(event.target.value)} placeholder={`At least ${MIN_PASSWORD_LENGTH} characters`} className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-10 pr-3 text-sm font-medium text-ink-900 focus:border-vault-blue focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
                   </span>
                 </label>
                 <label className="block text-xs font-semibold text-ink-700 dark:text-slate-200">
                   Confirm new password
-                  <input type="password" required minLength={6} autoComplete="new-password" value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} placeholder="Enter it again" className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm font-medium text-ink-900 focus:border-vault-blue focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
+                  <input type="password" required minLength={MIN_PASSWORD_LENGTH} autoComplete="new-password" value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} placeholder="Enter it again" className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm font-medium text-ink-900 focus:border-vault-blue focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
                 </label>
               </>
             )}

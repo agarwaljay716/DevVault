@@ -3,7 +3,8 @@
 DevVault uses Supabase Auth as the OpenID Connect broker for Google. The browser only
 talks to Supabase; Supabase validates OAuth state, uses PKCE, exchanges the Google code
 server-side, and validates the Google ID token before creating a DevVault session.
-The app requests only `openid`, `email`, and `profile` scopes.
+The app uses Supabase's default Google OIDC scopes; it does not pass explicit scope
+overrides from the browser.
 
 ## 1. Back up the database first
 
@@ -17,16 +18,21 @@ Do this before running any SQL in production.
    create table public.profiles_backup_20261222 as
    select * from public.profiles;
    ```
-4. Review `supabase/migrations/202612220001_google_oauth_profiles.sql`.
+4. Review `supabase/migrations/202612220001_google_oauth_profiles.sql` and
+   `supabase/migrations/202612220002_google_auto_link.sql`.
 
-## 2. Apply the additive migration
+## 2. Apply the additive migrations
 
 1. Open the Supabase **SQL Editor** for your project.
-2. Paste the full contents of `supabase/migrations/202612220001_google_oauth_profiles.sql`.
-3. Click **Run** and confirm it succeeds. The migration is wrapped in a transaction, so
-   an error rolls it back. It adds nullable `avatar_url` and `google_id` columns, protects
-   those columns from browser updates, and adds triggers/RPCs for safe Google linking.
-4. Existing email/password users are unaffected. The migration changes no existing rows.
+2. For an existing project, paste and run `202612220001_google_oauth_profiles.sql` first
+   if it is not already applied, then paste and run `202612220002_google_auto_link.sql`.
+   For a brand-new project, run the generated `supabase/setup.sql` instead.
+3. Click **Run** and confirm it succeeds. Each migration is wrapped in a transaction, so
+   an error rolls it back. The first adds nullable `avatar_url` and `google_id` columns
+   and protects those columns from browser updates. The second updates the Google
+   identity trigger for verified same-email automatic linking, revokes unconfirmed
+   password credentials on Google takeover, and drops the obsolete manual-link RPCs.
+4. Existing confirmed email/password users and their data are unaffected.
 
 Verify with:
 
@@ -42,8 +48,8 @@ from pg_trigger
 where tgname in ('on_auth_user_created_devvault', 'on_auth_identity_google_devvault');
 ```
 
-Do not enable Google in Supabase until this migration is applied. The trigger is what
-prevents a Google sign-in from silently taking over an existing password account.
+Do not enable Google in Supabase until these migrations are applied. The trigger enforces
+verified-email checks, same-email account linking, and mismatch rejection.
 
 ## 3. Google Cloud Console
 
@@ -96,27 +102,27 @@ to be added to Google Cloud Console.
      http://localhost:5173
      http://localhost:5173/**
      ```
-3. Go to **Authentication -> Sign In & Security** (label may appear as **Auth Settings**
-   or **Providers** depending on Dashboard version) and enable **Manual identity linking**
-   / **Allow manual linking**. Save sign-in settings.
-4. Keep **Email** sign-in enabled. Existing password login continues to use the same
-   Supabase Auth identities and sessions.
+3. Supabase Auth automatically links identities with the same verified email address;
+   there is no separate dashboard toggle required for that. Leave **Manual identity
+   linking** disabled unless you need it for another feature; DevVault no longer uses it.
+4. Keep **Email** sign-in enabled and keep **Confirm email** enabled for new password
+   signups. Existing password login continues to use the same Supabase Auth identities
+   and sessions.
 
 ### How account linking works
 
-- New Google user: Supabase creates one auth user. The migration stores the Google
-  `sub` in `profiles.google_id`, plus name and avatar URL.
-- Existing email/password user who clicks **Continue with Google** without signing in:
-  the database trigger blocks automatic linking. The app tells them to sign in with
-  their password first, then choose **Link Google**. No duplicate account is created.
-  (Supabase's hosted automatic linking cannot be disabled globally, so the trigger is
-  the enforcement point.)
-- Existing email/password user who signs in, then clicks **Link Google**: the app calls
-  `begin_google_link()` with their authenticated session, creating a 5-minute intent.
-  Google must report the email as verified. The trigger then links the identity. The
-  authenticated session proves ownership of the existing account. Linking a different
-  verified Google email to the signed-in account is allowed by this flow; the user can
-  still sign in with either method.
+- New Google email: Supabase creates one auth user. The trigger stores the Google `sub`
+  in `profiles.google_id`, plus name and avatar URL.
+- Existing confirmed email/password user who chooses **Continue with Google** with the
+  same verified Google email: Supabase automatically links the Google identity to the
+  existing user, so there is no password-first or Link Google step, no duplicate account,
+  and saved resources/roadmap progress stay on the same user ID.
+- Existing unconfirmed password signup for that email: verified Google sign-in takes over
+  the account. The migration deletes any unconfirmed email identity and clears the
+  password hash, so the unconfirmed password credential no longer grants access.
+- The trigger still requires a verified Google email, requires the Google email to match
+  the DevVault account email, and rejects a different Google account on an already-linked
+  profile.
 
 ### Vercel preview URLs
 
@@ -168,13 +174,17 @@ stay server-side in the Supabase Dashboard.
    `google_id`, `display_name`, `avatar_url`, and the email is in `auth.users`.
 4. Returning Google login: sign out, click **Continue with Google** again, confirm the
    same account/user ID is reused.
-5. Account linking: sign up with email/password, sign out, sign in with password, click
-   **Link Google**, approve with the same verified Google email, then sign out and sign
-   in with Google. Confirm no duplicate user appears.
-6. Cancelled consent: click **Continue with Google**, close/cancel the Google prompt,
+5. Account linking: create a confirmed email/password account with saved resources, sign
+   out, choose **Continue with Google** with the same verified Google email. Confirm you
+   land in the same user ID with the same saved data, no Link Google step appears, and no
+   duplicate user is created. Also confirm a brand-new Google email creates one new user.
+6. Unconfirmed password takeover: create a password signup for a test email without
+   confirming it, then sign in with verified Google for that same email. Confirm Google
+   signs in and that the old password can no longer sign in.
+7. Cancelled consent: click **Continue with Google**, close/cancel the Google prompt,
    and confirm the clear cancelled message appears.
-7. Logout: click Sign Out, confirm guest vault returns and Google session is gone.
-8. Preview test (only if enabled): repeat with a throwaway test account and remember
+8. Logout: click Sign Out, confirm guest vault returns and Google session is gone.
+9. Preview test (only if enabled): repeat with a throwaway test account and remember
    Preview normally shares Production Supabase.
 
 ## 7. Rollback
@@ -184,6 +194,11 @@ stay server-side in the Supabase Dashboard.
   working because the schema changes are additive.
 - Stop new Google logins immediately: disable Google in Supabase **Authentication ->
   Providers -> Google**. Existing email/password auth is unaffected.
+- Partial rollback of only `202612220002_google_auto_link.sql`: re-run
+  `202612220001_google_oauth_profiles.sql` to restore the previous manual-link trigger,
+  RPCs, and intent table. This does not restore password credentials already revoked from
+  unconfirmed accounts; restore the database backup for a full rollback. Also apply
+  `supabase/fixes/202612220001_fix_freertos_link.sql` separately for the catalog link fix.
 - Database rollback only if necessary (back up first, and note this removes stored
   Google profile metadata):
   ```sql

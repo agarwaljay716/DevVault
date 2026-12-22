@@ -1,6 +1,7 @@
 import { FormEvent, useEffect, useState } from 'react';
 import { Check, Eye, EyeOff, Lock, Mail, User, X } from 'lucide-react';
 import { GoogleIcon } from './GoogleIcon';
+import { isValidNewPassword, MIN_PASSWORD_LENGTH } from '../utils/password';
 
 interface AuthModalProps {
   isOpen: boolean;
@@ -64,7 +65,7 @@ export function AuthModal({
   if (!isOpen) return null;
 
   const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
-  const passwordValid = password.length >= 6;
+  const passwordValid = mode === 'signup' ? isValidNewPassword(password) : password.length > 0;
   const nameValid = name.trim().length >= 2;
 
   const handleSubmit = async (e: FormEvent) => {
@@ -72,6 +73,25 @@ export function AuthModal({
     setError('');
     setNotice('');
     setTouched({ name: true, email: true, password: true });
+
+    if (!emailValid) {
+      setError('Enter a valid email address.');
+      return;
+    }
+    if (mode === 'signup') {
+      if (!nameValid) {
+        setError('Enter your full name (at least 2 characters).');
+        return;
+      }
+      if (!isValidNewPassword(password)) {
+        setError(`Use at least ${MIN_PASSWORD_LENGTH} characters for your password.`);
+        return;
+      }
+    } else if (!password) {
+      setError('Enter your password.');
+      return;
+    }
+
     setSubmitting(true);
 
     try {
@@ -208,9 +228,6 @@ export function AuthModal({
             <GoogleIcon />
             <span>Continue with Google</span>
           </button>
-          <p className="text-center text-[11px] font-medium leading-relaxed text-ink-500 dark:text-slate-400">
-            We only request the openid, email and profile scopes.
-          </p>
           <div className="flex items-center gap-3" aria-hidden="true">
             <span className="h-px flex-1 bg-slate-200 dark:bg-slate-700" />
             <span className="text-[11px] font-semibold uppercase tracking-wide text-ink-400 dark:text-slate-400">
@@ -288,7 +305,7 @@ export function AuthModal({
               </label>
               {touched.password && !passwordValid && (
                 <span className="text-xs font-semibold text-rose-600">
-                  Min 6 characters
+                  {mode === 'signup' ? `Min ${MIN_PASSWORD_LENGTH} characters` : 'Required'}
                 </span>
               )}
             </div>
@@ -297,11 +314,11 @@ export function AuthModal({
               <input
                 type={showPassword ? 'text' : 'password'}
                 required
-                minLength={6}
+                minLength={mode === 'signup' ? MIN_PASSWORD_LENGTH : undefined}
                 value={password}
                 onBlur={() => setTouched((t) => ({ ...t, password: true }))}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="At least 6 characters"
+                placeholder={mode === 'signup' ? `At least ${MIN_PASSWORD_LENGTH} characters` : 'Your password'}
                 className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-10 text-sm font-medium text-ink-900 focus:border-vault-blue focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               />
               <button

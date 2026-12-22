@@ -3975,7 +3975,7 @@ export const FREE_PDF_BOOKS: DevResource[] = [
     "id": "res-pdf-5a5d25a050e6",
     "title": "Mastering the FreeRTOS Real Time Kernel - a Hands On Tutorial Guide",
     "subtitle": "Direct PDF - Embedded Systems",
-    "description": "PDF linked by Free Programming Books and served by release-assets.githubusercontent.com. The file is 7.4 MB; visit the source for its terms and current edition.",
+    "description": "Official FreeRTOS Kernel Book (Release v1.1.0) PDF, 7.4 MB, published by FreeRTOS/Amazon Web Services. Visit the official source for its terms and current edition.",
     "category": "handbook",
     "language": "Multi-Language",
     "languages": [
@@ -4013,7 +4013,7 @@ export const FREE_PDF_BOOKS: DevResource[] = [
     ],
     "level": "All Levels",
     "format": "PDF - 7.4 MB",
-    "url": "https://release-assets.githubusercontent.com/github-production-release-asset/696234469/e1e94570-a54f-48ad-bca9-ed5749dd841a?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-19T08%3A11%3A23Z&rscd=attachment%3B+filename%3DMastering-the-FreeRTOS-Real-Time-Kernel.v1.1.0.pdf&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-19T07%3A10%3A31Z&ske=2026-12-19T08%3A11%3A23Z&sks=b&skv=2018-11-09&sig=D6WKteCMEU8rBstCarjxL6pNHmzKKFNV6QHApPs%2Fax4%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzY2NDY4MCwibmJmIjoxNzk3NjY0MzgwLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.PFs1ibb6yUWJO3orY-phyHpXNag3Gm-M88WL-zINpOc&response-content-disposition=attachment%3B%20filename%3DMastering-the-FreeRTOS-Real-Time-Kernel.v1.1.0.pdf&response-content-type=application%2Foctet-stream",
+    "url": "https://github.com/FreeRTOS/FreeRTOS-Kernel-Book/releases/download/V1.1.0/Mastering-the-FreeRTOS-Real-Time-Kernel.v1.1.0.pdf",
     "badge": "PDF BOOK",
     "metric": "7.4 MB PDF",
     "tags": [

@@ -95,17 +95,6 @@ export async function getPublicUser(session: Session): Promise<PublicUser> {
   return toPublicUser(session.user, legacyProfile as ProfileRow | null);
 }
 
-export async function beginGoogleLinkIntent(): Promise<void> {
-  if (!supabase) throw new Error('Supabase is not configured.');
-  const { error } = await supabase.rpc('begin_google_link');
-  if (error) throw error;
-}
-
-export async function cancelGoogleLinkIntent(): Promise<void> {
-  if (!supabase) return;
-  await supabase.rpc('cancel_google_link');
-}
-
 export async function getRemoteVault(userId: string): Promise<UserVaultData> {
   if (!supabase) return { savedIds: [], completedStages: [], activityLog: {} };
   const [saved, progress] = await Promise.all([

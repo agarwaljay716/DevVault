@@ -1,6 +1,4 @@
-export const GOOGLE_OAUTH_SCOPES = 'openid email profile';
-
-export type OAuthIntent = 'signin' | 'signup' | 'link';
+export type OAuthIntent = 'signin' | 'signup';
 
 export interface OAuthCallbackError {
   error?: string;
@@ -29,13 +27,11 @@ export function parseOAuthCallbackError(search: string, hash: string): OAuthCall
 
 export function mapGoogleAuthError(
   errorCode: string | undefined,
-  description: string | undefined,
-  context: OAuthIntent = 'signin'
+  description: string | undefined
 ): string {
   const code = (errorCode ?? '').toLowerCase();
   const details = (description ?? '').toLowerCase();
   const combined = `${code} ${details}`;
-  const isLink = context === 'link';
 
   if (
     code === 'access_denied' ||
@@ -44,15 +40,15 @@ export function mapGoogleAuthError(
     combined.includes('cancelled') ||
     combined.includes('canceled')
   ) {
-    return isLink
-      ? 'Google linking was cancelled. Your DevVault account is unchanged.'
-      : 'Google sign-in was cancelled. You can try again or use email and password.';
+    return 'Google sign-in was cancelled. You can try again or use email and password.';
   }
 
-  if (combined.includes('before linking') || combined.includes('sign in with their password')) {
-    return isLink
-      ? 'Google linking could not be verified. Sign in with your password again and retry “Link Google”.'
-      : 'An account already exists for this email. Sign in with your password first, then choose “Link Google” to connect it.';
+  if (combined.includes('does not match the devvault account email')) {
+    return 'This Google account email does not match the DevVault account email. Use the Google account with the same email or sign in with email and password.';
+  }
+
+  if (combined.includes('different google account')) {
+    return 'This DevVault account is already linked to a different Google account. Sign in with that account or use email and password.';
   }
 
   if (
@@ -63,13 +59,7 @@ export function mapGoogleAuthError(
     combined.includes('already registered') ||
     combined.includes('already linked')
   ) {
-    return isLink
-      ? 'This Google account is already linked to another DevVault account. Sign in with that account instead.'
-      : 'An account already exists for this email. Sign in with your password first, then choose “Link Google” to connect it.';
-  }
-
-  if (code === 'manual_linking_disabled' || combined.includes('manual linking')) {
-    return 'Google account linking is not enabled on the server yet. Enable manual linking in Supabase Auth settings and try again.';
+    return 'This Google account is already linked to another DevVault account. Sign in with that account or use email and password.';
   }
 
   if (
@@ -78,7 +68,7 @@ export function mapGoogleAuthError(
     combined.includes('email must be verified') ||
     combined.includes('verified email')
   ) {
-    return 'Google did not report a verified email for this account, so it cannot be linked. Verify your Google email and try again.';
+    return 'Google did not report a verified email for this account, so sign-in cannot continue. Verify your Google email and try again.';
   }
 
   if (
@@ -100,25 +90,17 @@ export function mapGoogleAuthError(
     return 'Too many attempts. Please wait a moment and try again.';
   }
 
-  if (isLink) {
-    return 'Could not link Google. Make sure the Google email is verified, then try again or continue using email and password.';
-  }
-
-  return 'Google sign-in could not be completed. If you already have a DevVault account with this email, sign in with your password first, then choose “Link Google” to connect it. Otherwise try again.';
+  return 'Google sign-in could not be completed. Please try again or use email and password.';
 }
 
-export function oauthCallbackErrorMessage(
-  callback: OAuthCallbackError,
-  context: OAuthIntent = 'signin'
-): string {
-  return mapGoogleAuthError(callback.errorCode || callback.error, callback.errorDescription, context);
+export function oauthCallbackErrorMessage(callback: OAuthCallbackError): string {
+  return mapGoogleAuthError(callback.errorCode || callback.error, callback.errorDescription);
 }
 
 export function getOAuthErrorMessage(
-  error: { code?: string; message?: string } | null | undefined,
-  context: OAuthIntent = 'signin'
+  error: { code?: string; message?: string } | null | undefined
 ): string {
-  return mapGoogleAuthError(error?.code, error?.message, context);
+  return mapGoogleAuthError(error?.code, error?.message);
 }
 
 export function setOAuthIntent(intent: OAuthIntent): void {
@@ -137,7 +119,7 @@ export function getOAuthIntent(): OAuthIntent | null {
     if (
       !parsed.at ||
       Date.now() - parsed.at > OAUTH_INTENT_TTL_MS ||
-      (parsed.intent !== 'signin' && parsed.intent !== 'signup' && parsed.intent !== 'link')
+      (parsed.intent !== 'signin' && parsed.intent !== 'signup')
     ) {
       sessionStorage.removeItem(OAUTH_INTENT_KEY);
       return null;

@@ -1,15 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  GOOGLE_OAUTH_SCOPES,
   mapGoogleAuthError,
   oauthCallbackErrorMessage,
   parseOAuthCallbackError,
 } from '../src/utils/googleAuth.ts';
-
-test('requests only OpenID Connect profile scopes', () => {
-  assert.equal(GOOGLE_OAUTH_SCOPES, 'openid email profile');
-});
 
 test('parses OAuth errors from the query string', () => {
   const error = parseOAuthCallbackError(
@@ -36,59 +31,54 @@ test('returns null for normal callbacks', () => {
   assert.equal(parseOAuthCallbackError('?code=abc&state=xyz', ''), null);
 });
 
-test('explains cancelled consent for sign-in and linking', () => {
+test('explains cancelled consent', () => {
   assert.match(
-    mapGoogleAuthError('access_denied', 'User denied access', 'signin'),
+    mapGoogleAuthError('access_denied', 'User denied access'),
     /cancelled.*email and password/i
   );
-  assert.match(
-    mapGoogleAuthError('access_denied', '', 'link'),
-    /cancelled.*account is unchanged/i
-  );
 });
 
-test('guides existing email users to password sign-in and linking', () => {
-  const message = mapGoogleAuthError(
-    'user_already_exists',
-    'Existing email accounts must sign in with their password before linking Google',
-    'signin'
-  );
-  assert.match(message, /already exists/i);
-  assert.match(message, /password/i);
-  assert.match(message, /Link Google/i);
+test('handles duplicate Google identity errors without manual linking steps', () => {
+  const message = mapGoogleAuthError('identity_already_exists', 'Identity already exists');
+  assert.match(message, /already linked to another DevVault account/i);
+  assert.doesNotMatch(message, /Link Google/i);
 });
 
-test('explains an expired or missing link intent separately from a duplicate identity', () => {
+test('explains a different Google account on a linked profile', () => {
   const message = mapGoogleAuthError(
     'unexpected_failure',
-    'Existing email accounts must sign in with their password before linking Google',
-    'link'
+    'This DevVault account is already linked to a different Google account'
   );
-  assert.match(message, /could not be verified/i);
-  assert.match(message, /retry/i);
+  assert.match(message, /different Google account/i);
+  assert.doesNotMatch(message, /Link Google/i);
 });
 
-test('handles duplicate Google identity linking errors', () => {
-  const message = mapGoogleAuthError('identity_already_exists', 'Identity already exists', 'link');
-  assert.match(message, /already linked to another DevVault account/i);
+test('explains same-email requirement when Google and DevVault emails differ', () => {
+  const message = mapGoogleAuthError(
+    'unexpected_failure',
+    'Google account email does not match the DevVault account email'
+  );
+  assert.match(message, /same email/i);
+  assert.doesNotMatch(message, /Link Google/i);
 });
 
 test('reports expired state, disabled provider, and unverified email clearly', () => {
-  assert.match(mapGoogleAuthError('bad_oauth_state', '', 'signin'), /expired|could not be verified/i);
-  assert.match(mapGoogleAuthError('provider_disabled', '', 'signin'), /not configured/i);
+  assert.match(mapGoogleAuthError('bad_oauth_state', ''), /expired|could not be verified/i);
+  assert.match(mapGoogleAuthError('provider_disabled', ''), /not configured/i);
   assert.match(
-    mapGoogleAuthError('provider_email_needs_verification', '', 'signin'),
+    mapGoogleAuthError('provider_email_needs_verification', ''),
     /verified email/i
   );
 });
 
-test('maps callback errors with the right context', () => {
-  assert.match(
-    oauthCallbackErrorMessage({ error: 'access_denied' }, 'signup'),
-    /Google sign-in was cancelled/i
-  );
-  assert.match(
-    oauthCallbackErrorMessage({ error: 'access_denied' }, 'link'),
-    /Google linking was cancelled/i
-  );
+test('maps callback errors without mentioning removed link steps', () => {
+  const message = oauthCallbackErrorMessage({ error: 'access_denied' });
+  assert.match(message, /Google sign-in was cancelled/i);
+  assert.doesNotMatch(message, /Link Google/i);
+});
+
+test('fallback message does not mention removed Link Google flow', () => {
+  const message = mapGoogleAuthError('unexpected_failure', 'Something went wrong');
+  assert.match(message, /email and password/i);
+  assert.doesNotMatch(message, /Link Google/i);
 });

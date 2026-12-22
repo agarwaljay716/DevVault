@@ -179,7 +179,8 @@ DEVVAULT/
 |   |   `-- backend.ts                 Authenticated reads/writes and public RPC mapping
 |   |-- utils/
 |   |   |-- fuzzySearch.ts             Client-side resource matching
-|   |   |-- googleAuth.ts              Google OAuth scopes, intent, and error messages
+|   |   |-- googleAuth.ts              Google OAuth intent and error messages
+|   |   |-- password.ts                New-password minimum length validation
 |   |   |-- security.ts                URL, text, upload, path, and login safeguards
 |   |   `-- storage.ts                 Safe browser persistence helpers
 |   `-- components/
@@ -207,11 +208,14 @@ DEVVAULT/
 |   |-- seed.sql                       Catalog seed data
 |   |-- books_seed.sql                 Book seed data
 |   |-- README.md                      Supabase setup notes and administrator guidance
-|   `-- migrations/
-|       |-- 202612180001_devvault_backend.sql
-|       |-- 202612190001_books_library.sql
-|       |-- 202612200001_security_hardening.sql
-|       `-- 202612220001_google_oauth_profiles.sql
+|   |-- migrations/
+|   |   |-- 202612180001_devvault_backend.sql
+|   |   |-- 202612190001_books_library.sql
+|   |   |-- 202612200001_security_hardening.sql
+|   |   |-- 202612220001_google_oauth_profiles.sql
+|   |   `-- 202612220002_google_auto_link.sql
+|   `-- fixes/
+|       `-- 202612220001_fix_freertos_link.sql  Live catalog link repair
 |
 |-- scripts/
 |   |-- create-supabase-setup.mjs      Combines/generates setup SQL
@@ -222,7 +226,9 @@ DEVVAULT/
 |-- docs/
 |   `-- GOOGLE_AUTH_SETUP.md           Beginner-friendly Google OAuth and Vercel setup
 `-- tests/
-    `-- googleAuth.test.mjs            OAuth callback and error-message unit tests
+    |-- googleAuth.test.mjs            OAuth callback and error-message unit tests
+    |-- googleAutoLinkMigration.test.mjs Google trigger migration guard tests
+    `-- password.test.mjs              New-password validation tests
 ```
 
 ## Environment variables
@@ -279,9 +285,11 @@ For an existing project, apply migrations in filename order. The latest migratio
 ```text
 supabase/migrations/202612200001_security_hardening.sql
 supabase/migrations/202612220001_google_oauth_profiles.sql
+supabase/migrations/202612220002_google_auto_link.sql
+supabase/fixes/202612220001_fix_freertos_link.sql
 ```
 
-The first protects ownership/audit fields and narrows public search RPC result fields. The second adds additive Google profile fields and safe account-linking triggers. Review and apply them manually after backing up the database; this repository does not automatically modify production data or database settings. See [`docs/GOOGLE_AUTH_SETUP.md`](docs/GOOGLE_AUTH_SETUP.md) for the Google Cloud Console, Supabase, Vercel Preview, and rollback instructions.
+The security hardening migration protects ownership/audit fields and narrows public search RPC result fields. The Google migrations add profile fields, verified same-email auto-linking, unconfirmed-password revocation, and mismatch rejection. The optional fix file updates the expired FreeRTOS catalog link in an existing live database. Review and apply them manually after backing up the database; this repository does not automatically modify production data or database settings. See [`docs/GOOGLE_AUTH_SETUP.md`](docs/GOOGLE_AUTH_SETUP.md) for the Google Cloud Console, Supabase, Vercel Preview, and rollback instructions.
 
 ### Available commands
 
@@ -289,7 +297,7 @@ The first protects ownership/audit fields and narrows public search RPC result f
 | --- | --- |
 | `npm run dev` | Start the Vite development server. |
 | `npm run build` | Run TypeScript project builds and create the production bundle. |
-| `npm test` | Run Google OAuth error-mapping unit tests with Node's built-in test runner. |
+| `npm test` | Run OAuth, password-validation, and migration guard tests with Node's built-in test runner. |
 | `npm run preview` | Serve the production bundle locally. |
 | `npm audit --omit=dev --audit-level=high` | Check production dependency advisories. |
 | `powershell -ExecutionPolicy Bypass -File .\\scripts\\generate-brand-assets.ps1` | Regenerate deterministic brand PNG/ICO files. |

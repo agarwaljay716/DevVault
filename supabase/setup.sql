@@ -624,6 +624,125 @@ create trigger on_auth_identity_google_devvault
 
 commit;
 
+-- 202612220002_google_auto_link.sql
+-- Allow verified Google sign-in to link automatically to an existing same-email
+-- DevVault account. Replaces the manual link-intent flow from
+-- 202612220001_google_oauth_profiles.sql.
+
+begin;
+
+create or replace function public.handle_google_identity()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  google_sub text;
+  google_email text;
+  google_verified boolean;
+  google_name text;
+  google_avatar text;
+  account_email text;
+  email_account_confirmed boolean;
+  existing_google_id text;
+  existing_identity_sub text;
+begin
+  if new.provider is distinct from 'google' then
+    return new;
+  end if;
+
+  google_sub := nullif(btrim(coalesce(
+    new.provider_id,
+    new.identity_data ->> 'sub',
+    new.identity_data ->> 'provider_id'
+  )), '');
+  if google_sub is null then
+    raise exception 'Google identity is missing a subject identifier' using errcode = '23514';
+  end if;
+
+  google_email := lower(nullif(btrim(coalesce(new.identity_data ->> 'email', '')), ''));
+  google_verified := lower(coalesce(new.identity_data ->> 'email_verified', 'false')) in ('true', 't', '1');
+  google_name := nullif(btrim(coalesce(new.identity_data ->> 'name', new.identity_data ->> 'full_name')), '');
+  google_avatar := nullif(btrim(coalesce(new.identity_data ->> 'avatar_url', new.identity_data ->> 'picture')), '');
+
+  if not google_verified or google_email is null then
+    raise exception 'Google account email must be verified before signing in' using errcode = '23514';
+  end if;
+
+  select lower(nullif(btrim(coalesce(u.email, '')), '')),
+         u.email_confirmed_at is not null
+  into account_email, email_account_confirmed
+  from auth.users u
+  where u.id = new.user_id;
+
+  if account_email is null then
+    raise exception 'DevVault account is missing an email address' using errcode = '23514';
+  end if;
+
+  if google_email <> account_email then
+    raise exception 'Google account email does not match the DevVault account email' using errcode = '23514';
+  end if;
+
+  select p.google_id into existing_google_id
+  from public.profiles p
+  where p.id = new.user_id;
+
+  if existing_google_id is not null and existing_google_id <> google_sub then
+    raise exception 'This DevVault account is already linked to a different Google account'
+      using errcode = '23505';
+  end if;
+
+  select i.provider_id into existing_identity_sub
+  from auth.identities i
+  where i.user_id = new.user_id
+    and i.provider = 'google'
+    and i.id <> new.id
+  limit 1;
+
+  if existing_identity_sub is not null and existing_identity_sub <> google_sub then
+    raise exception 'This DevVault account is already linked to a different Google account'
+      using errcode = '23505';
+  end if;
+
+  -- A verified Google identity proves ownership of the email. If the existing
+  -- account's email was never confirmed, revoke any lingering password credentials
+  -- so an unconfirmed password signup cannot retain access after Google succeeds.
+  if existing_google_id is null and not email_account_confirmed then
+    delete from auth.identities i
+    where i.user_id = new.user_id and i.provider = 'email';
+
+    update auth.users u
+    set encrypted_password = null,
+        email_confirmed_at = coalesce(u.email_confirmed_at, now())
+    where u.id = new.user_id;
+  end if;
+
+  insert into public.profiles (id, display_name, avatar_url, google_id)
+  values (
+    new.user_id,
+    coalesce(google_name, split_part(account_email, '@', 1)),
+    google_avatar,
+    google_sub
+  )
+  on conflict (id) do update
+    set google_id = excluded.google_id,
+        avatar_url = coalesce(public.profiles.avatar_url, excluded.avatar_url),
+        display_name = coalesce(nullif(btrim(public.profiles.display_name), ''), excluded.display_name),
+        updated_at = now()
+    where public.profiles.google_id is null or public.profiles.google_id = excluded.google_id;
+
+  return new;
+end;
+$$;
+revoke all on function public.handle_google_identity() from public, anon, authenticated;
+
+drop function if exists public.cancel_google_link();
+drop function if exists public.begin_google_link();
+drop table if exists private.google_link_intents;
+
+commit;
+
 -- Books & PDFs seed
 -- Generated from src/data/freePdfBooks.ts.
 insert into public.books (id, title, author, description, category_id, cover_image_url, source_url, file_url, file_format, language, difficulty, publisher, licence, file_size, download_allowed, is_featured, is_published, created_by, updated_at)
@@ -692,7 +811,7 @@ values
 ('res-pdf-d38d1531ccf1', 'Let''s Build a Compiler', 'See official source', 'PDF linked by Free Programming Books and served by stack.nl. The file is 1.1 MB; visit the source for its terms and current edition.', 'computer-science-fundamentals', null, 'https://www.stack.nl/~marcov/compiler.pdf', null, 'PDF - 1.1 MB', 'Multi-Language', 'All Levels', 'Free Programming Books', 'See official source', 1153434, false, false, true, null, now()),
 ('res-pdf-4cb3c195e24e', 'Linux® Notes for Professionals', 'See official source', 'PDF linked by GoalKicker and served by downloads.goalkicker.com. The file is 0.8 MB; visit the source for its terms and current edition.', 'computer-science-fundamentals', null, 'https://downloads.goalkicker.com/LinuxBook/LinuxNotesForProfessionals.pdf', 'https://downloads.goalkicker.com/LinuxBook/LinuxNotesForProfessionals.pdf', 'PDF - 0.8 MB', 'Multi-Language', 'All Levels', 'GoalKicker', 'See source licence', 838861, true, false, true, null, now()),
 ('res-pdf-d01e0b603777', 'Mastering Generative AI and Prompt Engineering: A Practical Guide for Data Scientists', 'See official source', 'PDF linked by Free Programming Books and served by datasciencehorizons.com. The file is 1.7 MB; visit the source for its terms and current edition.', 'computer-science-fundamentals', null, 'https://datasciencehorizons.com/pub/Mastering_Generative_AI_Prompt_Engineering_Data_Science_Horizons_v2.pdf', null, 'PDF - 1.7 MB', 'Multi-Language', 'All Levels', 'Free Programming Books', 'See official source', 1782579, false, false, true, null, now()),
-('res-pdf-5a5d25a050e6', 'Mastering the FreeRTOS Real Time Kernel - a Hands On Tutorial Guide', 'See official source', 'PDF linked by Free Programming Books and served by release-assets.githubusercontent.com. The file is 7.4 MB; visit the source for its terms and current edition.', 'computer-science-fundamentals', null, 'https://release-assets.githubusercontent.com/github-production-release-asset/696234469/e1e94570-a54f-48ad-bca9-ed5749dd841a?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-19T08%3A11%3A23Z&rscd=attachment%3B+filename%3DMastering-the-FreeRTOS-Real-Time-Kernel.v1.1.0.pdf&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-19T07%3A10%3A31Z&ske=2026-12-19T08%3A11%3A23Z&sks=b&skv=2018-11-09&sig=D6WKteCMEU8rBstCarjxL6pNHmzKKFNV6QHApPs%2Fax4%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzY2NDY4MCwibmJmIjoxNzk3NjY0MzgwLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.PFs1ibb6yUWJO3orY-phyHpXNag3Gm-M88WL-zINpOc&response-content-disposition=attachment%3B%20filename%3DMastering-the-FreeRTOS-Real-Time-Kernel.v1.1.0.pdf&response-content-type=application%2Foctet-stream', null, 'PDF - 7.4 MB', 'Multi-Language', 'All Levels', 'Free Programming Books', 'See official source', 7759462, false, false, true, null, now()),
+('res-pdf-5a5d25a050e6', 'Mastering the FreeRTOS Real Time Kernel - a Hands On Tutorial Guide', 'See official source', 'Official FreeRTOS Kernel Book (Release v1.1.0) PDF, 7.4 MB, published by FreeRTOS/Amazon Web Services. Visit the official source for its terms and current edition.', 'computer-science-fundamentals', null, 'https://github.com/FreeRTOS/FreeRTOS-Kernel-Book/releases/download/V1.1.0/Mastering-the-FreeRTOS-Real-Time-Kernel.v1.1.0.pdf', null, 'PDF - 7.4 MB', 'Multi-Language', 'All Levels', 'Free Programming Books', 'See official source', 7759462, false, false, true, null, now()),
 ('res-pdf-dde96cd86906', 'Math in Society', 'See official source', 'PDF linked by Open Textbook Library and served by opentextbookstore.com. The file is 8.3 MB; visit the source for its terms and current edition.', 'computer-science-fundamentals', null, 'https://www.opentextbookstore.com/mathinsociety/2.5/MathinSociety.pdf', 'https://www.opentextbookstore.com/mathinsociety/2.5/MathinSociety.pdf', 'PDF - 8.3 MB', 'Multi-Language', 'All Levels', 'Open Textbook Library', 'See source licence', 8703181, true, false, true, null, now()),
 ('res-pdf-5f14f1539e4e', 'Mathematics for Machine Learning', 'See official source', 'PDF linked by Free Programming Books and served by gwthomas.github.io. The file is 0.7 MB; visit the source for its terms and current edition.', 'computer-science-fundamentals', null, 'https://gwthomas.github.io/docs/math4ml.pdf', null, 'PDF - 0.7 MB', 'Multi-Language', 'All Levels', 'Free Programming Books', 'See official source', 734003, false, false, true, null, now()),
 ('res-pdf-979a8a48c890', 'MATLAB® Notes for Professionals', 'See official source', 'PDF linked by GoalKicker and served by downloads.goalkicker.com. The file is 2.8 MB; visit the source for its terms and current edition.', 'computer-science-fundamentals', null, 'https://downloads.goalkicker.com/MATLABBook/MATLABNotesForProfessionals.pdf', 'https://downloads.goalkicker.com/MATLABBook/MATLABNotesForProfessionals.pdf', 'PDF - 2.8 MB', 'Multi-Language', 'All Levels', 'GoalKicker', 'See source licence', 2936013, true, false, true, null, now()),
@@ -1018,7 +1137,7 @@ values
 ('res-pdf-d38d1531ccf1', 'pdf-d38d1531ccf1', 'Let''s Build a Compiler', 'Direct PDF - Compiler Design', 'PDF linked by Free Programming Books and served by stack.nl. The file is 1.1 MB; visit the source for its terms and current edition.', 'handbook', 'Multi-Language', array['JavaScript / TS', 'Python', 'C', 'C++', 'C#', 'Java', 'PHP', 'Ruby', 'Swift', 'Kotlin', 'Dart', 'Go', 'Rust', 'Scala', 'Elixir', 'Haskell', 'Clojure', 'Erlang', 'OCaml', 'F#', 'Julia', 'R', 'MATLAB', 'Lua', 'Perl', 'Zig', 'Fortran', 'Solidity', 'Groovy', 'SQL', 'Bash / Shell']::text[], 'All Levels', 'PDF - 1.1 MB', 'https://www.stack.nl/~marcov/compiler.pdf', 'PDF BOOK', '1.1 MB PDF', array['Books', 'PDF', 'Study Material', 'Free Programming Books']::text[], array['Direct PDF link opens in the in-app viewer when permitted by the source', 'Use the PDF toolbar to download a local copy', 'The file stays hosted by its original source']::text[], false, 'published'),
 ('res-pdf-4cb3c195e24e', 'pdf-4cb3c195e24e', 'Linux® Notes for Professionals', 'Direct PDF - GoalKicker programming notes', 'PDF linked by GoalKicker and served by downloads.goalkicker.com. The file is 0.8 MB; visit the source for its terms and current edition.', 'handbook', 'Multi-Language', array['JavaScript / TS', 'Python', 'C', 'C++', 'C#', 'Java', 'PHP', 'Ruby', 'Swift', 'Kotlin', 'Dart', 'Go', 'Rust', 'Scala', 'Elixir', 'Haskell', 'Clojure', 'Erlang', 'OCaml', 'F#', 'Julia', 'R', 'MATLAB', 'Lua', 'Perl', 'Zig', 'Fortran', 'Solidity', 'Groovy', 'SQL', 'Bash / Shell']::text[], 'All Levels', 'PDF - 0.8 MB', 'https://downloads.goalkicker.com/LinuxBook/LinuxNotesForProfessionals.pdf', 'PDF BOOK', '0.8 MB PDF', array['Books', 'PDF', 'Study Material', 'GoalKicker']::text[], array['Direct PDF link opens in the in-app viewer when permitted by the source', 'Use the PDF toolbar to download a local copy', 'The file stays hosted by its original source']::text[], false, 'published'),
 ('res-pdf-d01e0b603777', 'pdf-d01e0b603777', 'Mastering Generative AI and Prompt Engineering: A Practical Guide for Data Scientists', 'Direct PDF - Artificial Intelligence', 'PDF linked by Free Programming Books and served by datasciencehorizons.com. The file is 1.7 MB; visit the source for its terms and current edition.', 'handbook', 'Multi-Language', array['JavaScript / TS', 'Python', 'C', 'C++', 'C#', 'Java', 'PHP', 'Ruby', 'Swift', 'Kotlin', 'Dart', 'Go', 'Rust', 'Scala', 'Elixir', 'Haskell', 'Clojure', 'Erlang', 'OCaml', 'F#', 'Julia', 'R', 'MATLAB', 'Lua', 'Perl', 'Zig', 'Fortran', 'Solidity', 'Groovy', 'SQL', 'Bash / Shell']::text[], 'All Levels', 'PDF - 1.7 MB', 'https://datasciencehorizons.com/pub/Mastering_Generative_AI_Prompt_Engineering_Data_Science_Horizons_v2.pdf', 'PDF BOOK', '1.7 MB PDF', array['Books', 'PDF', 'Study Material', 'Free Programming Books']::text[], array['Direct PDF link opens in the in-app viewer when permitted by the source', 'Use the PDF toolbar to download a local copy', 'The file stays hosted by its original source']::text[], false, 'published'),
-('res-pdf-5a5d25a050e6', 'pdf-5a5d25a050e6', 'Mastering the FreeRTOS Real Time Kernel - a Hands On Tutorial Guide', 'Direct PDF - Embedded Systems', 'PDF linked by Free Programming Books and served by release-assets.githubusercontent.com. The file is 7.4 MB; visit the source for its terms and current edition.', 'handbook', 'Multi-Language', array['JavaScript / TS', 'Python', 'C', 'C++', 'C#', 'Java', 'PHP', 'Ruby', 'Swift', 'Kotlin', 'Dart', 'Go', 'Rust', 'Scala', 'Elixir', 'Haskell', 'Clojure', 'Erlang', 'OCaml', 'F#', 'Julia', 'R', 'MATLAB', 'Lua', 'Perl', 'Zig', 'Fortran', 'Solidity', 'Groovy', 'SQL', 'Bash / Shell']::text[], 'All Levels', 'PDF - 7.4 MB', 'https://release-assets.githubusercontent.com/github-production-release-asset/696234469/e1e94570-a54f-48ad-bca9-ed5749dd841a?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-19T08%3A11%3A23Z&rscd=attachment%3B+filename%3DMastering-the-FreeRTOS-Real-Time-Kernel.v1.1.0.pdf&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-19T07%3A10%3A31Z&ske=2026-12-19T08%3A11%3A23Z&sks=b&skv=2018-11-09&sig=D6WKteCMEU8rBstCarjxL6pNHmzKKFNV6QHApPs%2Fax4%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzY2NDY4MCwibmJmIjoxNzk3NjY0MzgwLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.PFs1ibb6yUWJO3orY-phyHpXNag3Gm-M88WL-zINpOc&response-content-disposition=attachment%3B%20filename%3DMastering-the-FreeRTOS-Real-Time-Kernel.v1.1.0.pdf&response-content-type=application%2Foctet-stream', 'PDF BOOK', '7.4 MB PDF', array['Books', 'PDF', 'Study Material', 'Free Programming Books']::text[], array['Direct PDF link opens in the in-app viewer when permitted by the source', 'Use the PDF toolbar to download a local copy', 'The file stays hosted by its original source']::text[], false, 'published'),
+('res-pdf-5a5d25a050e6', 'pdf-5a5d25a050e6', 'Mastering the FreeRTOS Real Time Kernel - a Hands On Tutorial Guide', 'Direct PDF - Embedded Systems', 'Official FreeRTOS Kernel Book (Release v1.1.0) PDF, 7.4 MB, published by FreeRTOS/Amazon Web Services. Visit the official source for its terms and current edition.', 'handbook', 'Multi-Language', array['JavaScript / TS', 'Python', 'C', 'C++', 'C#', 'Java', 'PHP', 'Ruby', 'Swift', 'Kotlin', 'Dart', 'Go', 'Rust', 'Scala', 'Elixir', 'Haskell', 'Clojure', 'Erlang', 'OCaml', 'F#', 'Julia', 'R', 'MATLAB', 'Lua', 'Perl', 'Zig', 'Fortran', 'Solidity', 'Groovy', 'SQL', 'Bash / Shell']::text[], 'All Levels', 'PDF - 7.4 MB', 'https://github.com/FreeRTOS/FreeRTOS-Kernel-Book/releases/download/V1.1.0/Mastering-the-FreeRTOS-Real-Time-Kernel.v1.1.0.pdf', 'PDF BOOK', '7.4 MB PDF', array['Books', 'PDF', 'Study Material', 'Free Programming Books']::text[], array['Direct PDF link opens in the in-app viewer when permitted by the source', 'Use the PDF toolbar to download a local copy', 'The file stays hosted by its original source']::text[], false, 'published'),
 ('res-pdf-dde96cd86906', 'pdf-dde96cd86906', 'Math in Society', 'Direct PDF - Mathematics', 'PDF linked by Open Textbook Library and served by opentextbookstore.com. The file is 8.3 MB; visit the source for its terms and current edition.', 'handbook', 'Multi-Language', array['JavaScript / TS', 'Python', 'C', 'C++', 'C#', 'Java', 'PHP', 'Ruby', 'Swift', 'Kotlin', 'Dart', 'Go', 'Rust', 'Scala', 'Elixir', 'Haskell', 'Clojure', 'Erlang', 'OCaml', 'F#', 'Julia', 'R', 'MATLAB', 'Lua', 'Perl', 'Zig', 'Fortran', 'Solidity', 'Groovy', 'SQL', 'Bash / Shell']::text[], 'All Levels', 'PDF - 8.3 MB', 'https://www.opentextbookstore.com/mathinsociety/2.5/MathinSociety.pdf', 'PDF BOOK', '8.3 MB PDF', array['Books', 'PDF', 'Study Material', 'Open Textbook Library']::text[], array['Direct PDF link opens in the in-app viewer when permitted by the source', 'Use the PDF toolbar to download a local copy', 'The file stays hosted by its original source']::text[], false, 'published'),
 ('res-pdf-5f14f1539e4e', 'pdf-5f14f1539e4e', 'Mathematics for Machine Learning', 'Direct PDF - Machine Learning', 'PDF linked by Free Programming Books and served by gwthomas.github.io. The file is 0.7 MB; visit the source for its terms and current edition.', 'handbook', 'Multi-Language', array['JavaScript / TS', 'Python', 'C', 'C++', 'C#', 'Java', 'PHP', 'Ruby', 'Swift', 'Kotlin', 'Dart', 'Go', 'Rust', 'Scala', 'Elixir', 'Haskell', 'Clojure', 'Erlang', 'OCaml', 'F#', 'Julia', 'R', 'MATLAB', 'Lua', 'Perl', 'Zig', 'Fortran', 'Solidity', 'Groovy', 'SQL', 'Bash / Shell']::text[], 'All Levels', 'PDF - 0.7 MB', 'https://gwthomas.github.io/docs/math4ml.pdf', 'PDF BOOK', '0.7 MB PDF', array['Books', 'PDF', 'Study Material', 'Free Programming Books']::text[], array['Direct PDF link opens in the in-app viewer when permitted by the source', 'Use the PDF toolbar to download a local copy', 'The file stays hosted by its original source']::text[], false, 'published'),
 ('res-pdf-979a8a48c890', 'pdf-979a8a48c890', 'MATLAB® Notes for Professionals', 'Direct PDF - GoalKicker programming notes', 'PDF linked by GoalKicker and served by downloads.goalkicker.com. The file is 2.8 MB; visit the source for its terms and current edition.', 'handbook', 'Multi-Language', array['JavaScript / TS', 'Python', 'C', 'C++', 'C#', 'Java', 'PHP', 'Ruby', 'Swift', 'Kotlin', 'Dart', 'Go', 'Rust', 'Scala', 'Elixir', 'Haskell', 'Clojure', 'Erlang', 'OCaml', 'F#', 'Julia', 'R', 'MATLAB', 'Lua', 'Perl', 'Zig', 'Fortran', 'Solidity', 'Groovy', 'SQL', 'Bash / Shell']::text[], 'All Levels', 'PDF - 2.8 MB', 'https://downloads.goalkicker.com/MATLABBook/MATLABNotesForProfessionals.pdf', 'PDF BOOK', '2.8 MB PDF', array['Books', 'PDF', 'Study Material', 'GoalKicker']::text[], array['Direct PDF link opens in the in-app viewer when permitted by the source', 'Use the PDF toolbar to download a local copy', 'The file stays hosted by its original source']::text[], false, 'published'),
