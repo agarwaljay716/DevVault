@@ -31,19 +31,19 @@
     --overlay: rgba(15,17,21,0.55);
   }
   .dark {
-    --bg: #0F1115;
-    --bg-secondary: #191D23;
-    --surface: #20252D;
-    --surface-2: #292F38;
-    --surface-elevated: #292F38;
-    --text: #F3F4F6;
-    --text-secondary: #B3BAC4;
-    --text-muted: #9CA3AF;
-    --border: #343B45;
-    --border-strong: #4F5865;
-    --primary: #E8EBEF;
-    --primary-fg: #141920;
-    --focus: #D1D5DB;
+    --bg: #191C22;
+    --bg-secondary: #1C2128;
+    --surface: #1F252C;
+    --surface-2: #252C35;
+    --surface-elevated: #252C35;
+    --text: #F2F3F5;
+    --text-secondary: #E5E8EC;
+    --text-muted: #A0A7B1;
+    --border: #32383F;
+    --border-strong: #454D58;
+    --primary: #E5E8EC;
+    --primary-fg: #191C22;
+    --focus: #AAB4C2;
     --overlay: rgba(0,0,0,0.65);
   }
   html {
@@ -58,9 +58,7 @@
     transition: background-color 220ms ease, color 220ms ease;
   }
   .dark body {
-    background-image:
-      radial-gradient(ellipse 85% 45% at 50% -8%, rgba(209, 213, 219, 0.06), transparent 62%),
-      radial-gradient(circle at 100% 12%, rgba(156, 163, 175, 0.06), transparent 34%);
+    background-image: none;
     background-attachment: fixed;
   }
   ::selection { background-color: rgba(156, 163, 175, 0.35); color: inherit; }
@@ -236,12 +234,37 @@
     inset 0 1px 0 rgba(255, 255, 255, 1);
 }
 .dark .glass-card {
-  background: #20252D;
-  border: 1px solid rgba(156, 163, 175, 0.14);
+  background: var(--surface);
+  border: 1px solid var(--border);
   box-shadow:
     0 18px 44px -20px rgba(0, 0, 0, 0.7),
     inset 0 1px 0 rgba(255, 255, 255, 0.07);
 }
+
+/* Compatibility mapping for older dark utility classes. New components should
+   use the variables above; this keeps existing routes visually consistent. */
+.dark [class*="dark:bg-[#0F1115]"],
+.dark [class*="dark:bg-[#171A1F]"] { background-color: var(--bg) !important; }
+.dark [class*="dark:bg-[#191D23]"] { background-color: var(--bg-secondary) !important; }
+.dark [class*="dark:bg-[#20252D]"] { background-color: var(--surface) !important; }
+.dark [class*="dark:bg-[#292F38]"],
+.dark [class*="dark:bg-[#2A2F36]"] { background-color: var(--surface-2) !important; }
+.dark [class*="dark:bg-[#F3F4F6]"],
+.dark [class*="dark:bg-[#E8EBEF]"] { background-color: var(--primary) !important; }
+.dark [class*="dark:border-[#343B45]"],
+.dark [class*="dark:border-[#2A2F36]"] { border-color: var(--border) !important; }
+.dark [class*="dark:border-[#4F5865]"],
+.dark [class*="dark:border-[#9CA3AF]"] { border-color: var(--border-strong) !important; }
+.dark [class*="dark:text-[#F3F4F6]"],
+.dark [class*="dark:text-white"] { color: var(--text) !important; }
+.dark [class*="dark:text-[#0F1115]"],
+.dark [class*="dark:text-[#141920]"] { color: var(--primary-fg) !important; }
+.dark [class*="dark:text-[#D1D5DB]"],
+.dark [class*="dark:text-[#B3BAC4]"] { color: var(--text-muted) !important; }
+.dark [class*="dark:text-[#9CA3AF]"],
+.dark [class*="dark:text-slate-400"] { color: var(--text-muted) !important; }
+.dark input::placeholder,
+.dark textarea::placeholder { color: #7F8792 !important; }
 
 /* ---------- Interaction primitives ---------- */
 .spatial-stage {
