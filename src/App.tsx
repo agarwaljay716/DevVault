@@ -18,6 +18,7 @@ import { ToastStack } from './components/ToastStack';
 import { ToolkitShowcase } from './components/ToolkitShowcase';
 import { INITIAL_RESOURCES } from './data/resources';
 import { FREE_PDF_BOOKS } from './data/freePdfBooks';
+import { OPEN_PDF_BOOKS } from './data/openPdfBooks';
 import {
   checkAdminAccess,
   clearRemoteSaved,
@@ -760,7 +761,7 @@ export function App() {
           onResetFilters={handleResetFilters}
         />
 
-        <BooksLibrary books={remoteBooksLoaded ? remoteBooks : FREE_PDF_BOOKS} onVisit={handleOpenResourceDetails} />
+        <BooksLibrary books={remoteBooksLoaded ? remoteBooks : [...FREE_PDF_BOOKS, ...OPEN_PDF_BOOKS]} onVisit={handleOpenResourceDetails} />
 
         <RoadmapSection
           selectedRoadmapId={selectedRoadmapId}

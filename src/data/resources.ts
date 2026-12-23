@@ -1,5 +1,6 @@
 ﻿import { DevResource, LANGUAGE_OPTIONS, LanguageFilter, LevelFilter, ResourceCategory } from '../types/devvault';
 import { FREE_PDF_BOOKS } from './freePdfBooks';
+import { OPEN_PDF_BOOKS } from './openPdfBooks';
 
 const DSA_LANGUAGES = LANGUAGE_OPTIONS.filter(
   (language) => !['DevOps', 'AI / ML', 'UI / CSS', 'Multi-Language'].includes(language)
@@ -261,6 +262,24 @@ const ADDITIONAL_RESOURCES: DevResource[] = [
   createAdditionalResource('roadmap-blockchain', 'Blockchain Developer Roadmap', 'An overview of cryptography, distributed ledgers, smart contracts, and blockchain application development.', 'roadmap', 'Solidity', 'https://roadmap.sh/blockchain', 'Interactive Roadmap', 'Intermediate', ['Blockchain', 'Web3']),
   createAdditionalResource('roadmap-prompt-engineering', 'Prompt Engineering Roadmap', 'A learning map for language model fundamentals, prompting patterns, evaluation, and responsible use.', 'roadmap', 'AI / ML', 'https://roadmap.sh/prompt-engineering', 'Interactive Roadmap', 'Beginner', ['AI', 'LLM']),
   createAdditionalResource('roadmap-technical-writer', 'Technical Writer Roadmap', 'A guide to technical communication, documentation systems, API writing, and content operations.', 'roadmap', 'Multi-Language', 'https://roadmap.sh/technical-writer', 'Interactive Roadmap', 'Beginner', ['Documentation', 'Career']),
+  // Web development and embedded / IoT additions
+  createAdditionalResource('mdn-web-curriculum', 'MDN Learn Web Development Curriculum', 'A structured curriculum for semantic HTML, CSS layout, JavaScript, accessibility, browser APIs, and publishing accessible web apps.', 'course-docs', 'UI / CSS', 'https://developer.mozilla.org/en-US/docs/Learn_web_development', 'Learning Curriculum', 'Beginner', ['Web Development', 'MDN', 'Accessibility']),
+  createAdditionalResource('webdev-learn', 'web.dev Learn Web Development', 'Google Chrome’s practical courses cover HTML, CSS, JavaScript, responsive design, performance, accessibility, and privacy.', 'course-docs', 'UI / CSS', 'https://web.dev/learn', 'Learning Courses', 'Beginner', ['Web Development', 'HTML', 'CSS']),
+  createAdditionalResource('web-platform-tests', 'Web Platform Tests', 'The cross-browser test suite used by web platform implementers to improve compatibility across browsers.', 'github-repo', 'UI / CSS', 'https://github.com/web-platform-tests/wpt', 'GitHub Repository', 'Advanced', ['Web Development', 'Browser Compatibility', 'Testing']),
+  createAdditionalResource('vite-guide', 'Vite Documentation', 'Fast, modern frontend tooling with guides for vanilla projects, React, Vue, plugins, production builds, and deployment.', 'dev-tool', 'JavaScript / TS', 'https://vite.dev/guide/', 'Official Documentation', 'Beginner', ['Web Development', 'Build Tools']),
+  createAdditionalResource('playwright-docs', 'Playwright Browser Automation', 'Cross-browser end-to-end testing and automation for Chromium, Firefox, and WebKit with reliable web-first assertions.', 'dev-tool', 'JavaScript / TS', 'https://playwright.dev/docs/intro', 'Official Documentation', 'Intermediate', ['Web Development', 'Testing', 'Automation']),
+  createAdditionalResource('arduino-learn', 'Arduino Learn', 'Official tutorials and documentation for boards, sensors, communication protocols, libraries, and connected projects.', 'course-docs', 'C++', 'https://docs.arduino.cc/learn/', 'Official Learning Hub', 'Beginner', ['IoT', 'Embedded', 'Arduino']),
+  createAdditionalResource('esp-idf-programming-guide', 'ESP-IDF Programming Guide', 'Espressif’s production framework for ESP32 development, including peripherals, networking, security, build tools, and RTOS APIs.', 'dev-tool', 'C', 'https://docs.espressif.com/projects/esp-idf/en/latest/esp32/', 'Official Documentation', 'Intermediate', ['IoT', 'Embedded', 'ESP32']),
+  createAdditionalResource('zephyr-getting-started', 'Zephyr RTOS Documentation', 'An open-source real-time operating system with guides for boards, device drivers, kernels, networking, and embedded applications.', 'dev-tool', 'C', 'https://docs.zephyrproject.org/latest/develop/getting_started/index.html', 'Official Documentation', 'Intermediate', ['IoT', 'Embedded', 'RTOS']),
+  createAdditionalResource('freertos-kernel', 'FreeRTOS Kernel Documentation', 'Learn the portable real-time kernel used across microcontrollers, with task, queue, synchronization, and memory APIs.', 'dev-tool', 'C', 'https://www.freertos.org/Documentation/02-Kernel', 'Official Documentation', 'Intermediate', ['IoT', 'Embedded', 'RTOS']),
+  createAdditionalResource('raspberry-pi-pico-sdk', 'Raspberry Pi Pico SDK', 'Official C/C++ SDK documentation for RP2040 and RP2350 microcontrollers, including hardware APIs, examples, and build setup.', 'dev-tool', 'C', 'https://datasheets.raspberrypi.com/pico/getting-started-with-pico.pdf', 'PDF Guide', 'Intermediate', ['IoT', 'Embedded', 'Raspberry Pi']),
+  createAdditionalResource('platformio-docs', 'PlatformIO Documentation', 'A cross-platform embedded development environment for boards, frameworks, libraries, debugging, and reproducible builds.', 'dev-tool', 'C++', 'https://docs.platformio.org/en/latest/', 'Official Documentation', 'Beginner', ['IoT', 'Embedded', 'Tooling']),
+  createAdditionalResource('micropython-docs', 'MicroPython Documentation', 'Python for microcontrollers with official language, hardware, networking, and board-specific documentation.', 'course-docs', 'Python', 'https://docs.micropython.org/en/latest/', 'Official Documentation', 'Beginner', ['IoT', 'Embedded', 'Python']),
+  createAdditionalResource('embedded-artistry-beginners', 'Embedded Artistry Beginner Resources', 'A curated starting point for embedded software, C/C++, systems thinking, debugging, and engineering practices.', 'course-docs', 'C', 'https://embeddedartistry.com/beginners/', 'Learning Guide', 'Beginner', ['IoT', 'Embedded', 'Systems']),
+  createAdditionalResource('embedded-systems-playlist', 'Learn Embedded Systems YouTube Channel', 'Hands-on videos covering microcontrollers, Raspberry Pi Pico, debugging, sensors, and embedded prototyping.', 'course-docs', 'C', 'https://www.youtube.com/channel/UCFJibhZ9FOjbsZIr6AxR0AQ', 'YouTube Channel', 'Beginner', ['IoT', 'Embedded', 'Video']),
+  createAdditionalResource('iot-playlist', 'Internet of Things Fundamentals Playlist', 'A lecture playlist introducing IoT architectures, connected devices, communication protocols, and practical use cases.', 'course-docs', 'Multi-Language', 'https://www.youtube.com/playlist?list=PL3uLubnzL2Tm5PAw88N1jR9MLTJpuPEnX', 'YouTube Playlist', 'Beginner', ['IoT', 'Video', 'Networking']),
+  createAdditionalResource('embedded-systems-playlist-2', 'Embedded Systems Lecture Playlist', 'A lecture series covering embedded concepts, microcontrollers, peripherals, and real-time software foundations.', 'course-docs', 'C', 'https://www.youtube.com/playlist?list=PL3uLubnzL2TIbWVJhkHJW_sGdtyeKVL9T', 'YouTube Playlist', 'Beginner', ['Embedded', 'Video', 'Microcontrollers']),
+  createAdditionalResource('making-embedded-systems', 'Making Embedded Systems', 'An openly available companion resource for embedded software architecture, debugging, testing, and maintainable firmware.', 'handbook', 'C', 'https://embeddedartistry.com/fieldatlas/making-embedded-systems/', 'Online Book', 'Intermediate', ['IoT', 'Embedded', 'Firmware']),
 ];
 
 export const INITIAL_RESOURCES: DevResource[] = [
@@ -1797,5 +1816,6 @@ export const INITIAL_RESOURCES: DevResource[] = [
   ...DSA_RESOURCES,
   ...ADDITIONAL_RESOURCES,
   ...FREE_PDF_BOOKS,
+  ...OPEN_PDF_BOOKS,
 ];
 

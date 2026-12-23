@@ -6,6 +6,7 @@ import {
   Binary,
   Bookmark,
   Compass,
+  Cpu,
   Filter,
   GitFork,
   History,
@@ -51,7 +52,8 @@ interface ResourceExplorerProps {
 }
 
 const CATEGORY_TABS: {
-  id: 'all' | ResourceCategory;
+  id: 'all' | ResourceCategory | 'web-domain' | 'iot-domain';
+  query?: string;
   label: string;
   icon: typeof Compass;
 }[] = [
@@ -62,6 +64,8 @@ const CATEGORY_TABS: {
   { id: 'github-repo', label: 'GitHub Repos', icon: GitFork },
   { id: 'dev-tool', label: 'Dev Tools', icon: Wrench },
   { id: 'dsa', label: 'DSA & Algorithms', icon: Binary },
+  { id: 'web-domain', label: 'Web Development', icon: ArrowUpRight, query: 'Web Development' },
+  { id: 'iot-domain', label: 'IoT & Embedded', icon: Cpu, query: 'IoT' },
 ];
 
 const LANGUAGES: LanguageFilter[] = ['All', ...LANGUAGE_OPTIONS];
@@ -191,13 +195,20 @@ export function ResourceExplorer({
         <div className="mt-8">
           <div className="mask-scroll-x flex gap-1.5 overflow-x-auto rounded-2xl border border-slate-900/[0.06] bg-white/70 p-1.5 shadow-sm backdrop-blur-md dark:border-[#0F1115]/10 dark:border-white/10 dark:bg-[#0F1115]/[0.03] dark:bg-white/[0.04] sm:justify-center">
             {CATEGORY_TABS.map((tab) => {
-              const isActive = activeCategory === tab.id;
+              const isActive = tab.query ? searchQuery.toLowerCase().includes(tab.query.toLowerCase()) : activeCategory === tab.id;
               const Icon = tab.icon;
               return (
                 <button
                   key={tab.id}
                   type="button"
-                  onClick={() => onCategoryChange(tab.id)}
+                  onClick={() => {
+                    if (tab.query) {
+                      onCategoryChange('all');
+                      onSearchChange(tab.query);
+                    } else {
+                      onCategoryChange(tab.id as 'all' | ResourceCategory);
+                    }
+                  }}
                   aria-pressed={isActive}
                   className={`inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl px-3.5 py-2.5 text-xs font-bold transition-all sm:text-sm ${
                     isActive
@@ -452,7 +463,7 @@ export function ResourceExplorer({
                           className={`tactile-btn inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border ${
                             isSaved
                               ? 'border-[#9CA3AF] dark:border-[#4B5563] bg-[#0F1115] dark:bg-[#F3F4F6] text-white shadow-sm dark:border-[#D1D5DB] dark:bg-[#F3F4F6] dark:text-[#0F1115]'
-                              : 'border-slate-900/10 bg-white text-ink-500 hover:border-[#9CA3AF] dark:border-[#4B5563]/40 hover:text-[#2A2F36] dark:border-[#0F1115]/10 dark:border-white/10 dark:bg-[#0F1115]/[0.03] dark:bg-white/[0.04] dark:text-slate-300 dark:hover:border-[#9CA3AF]/50 dark:hover:text-[#0F1115] dark:hover:text-[#F3F4F6]'
+                              : 'border-[#D5DAE0] bg-[#F2F4F7] text-[#89919B] hover:border-[#89919B] hover:text-[#555D67] dark:border-[#343B45] dark:bg-[#292F38] dark:text-[#B3BAC4] dark:hover:border-[#89919B] dark:hover:text-[#F3F4F6]'
                           }`}
                         >
                           <Bookmark className={`h-4 w-4 ${isSaved ? 'fill-current' : ''}`} />
@@ -534,7 +545,7 @@ export function ResourceExplorer({
 
         {/* Sticky Contextual Action Bar */}
         {hasActiveFilters && (
-          <div className="sticky bottom-4 z-30 mx-auto mt-8 flex w-fit max-w-full items-center gap-2 rounded-full border border-white/80 bg-white/90 px-4 py-2 shadow-float backdrop-blur-xl dark:border-white/15 dark:bg-slate-900/90">
+          <div className="sticky bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-30 mx-auto mt-8 flex w-fit max-w-[calc(100vw-2rem)] items-center gap-2 rounded-full border border-[#D5DAE0] bg-[#FAFBFC]/95 px-4 py-2 shadow-float backdrop-blur-xl dark:border-[#343B45] dark:bg-[#191D23]/95 md:bottom-4">
             <span className="whitespace-nowrap text-xs font-bold text-ink-700 tabular-nums dark:text-slate-200">
               {resources.length} matches
             </span>

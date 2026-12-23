@@ -17,7 +17,7 @@ const FOOTER_LINKS: { label: string; category: ResourceCategory }[] = [
 
 export function Footer({ savedCount, onJumpCategory, onOpenSaved }: FooterProps) {
   return (
-    <footer className="border-t border-[#D5DAE0] bg-[#F2F4F7] px-4 py-12 sm:px-6 lg:px-8 dark:border-[#343B45] dark:bg-[#0F1115]">
+    <footer className="border-t border-[#D5DAE0] bg-[#F2F4F7] px-4 pb-28 pt-12 sm:px-6 sm:pb-12 lg:px-8 dark:border-[#343B45] dark:bg-[#0F1115]">
       <div className="mx-auto max-w-7xl">
         <Reveal>
           <div className="relative mb-12 flex flex-col items-start justify-between gap-6 overflow-hidden rounded-[28px] border border-[#D5DAE0] bg-[#FAFBFC] p-6 shadow-[0_18px_50px_-35px_rgba(17,21,27,.35)] sm:flex-row sm:items-center sm:p-10 dark:border-[#343B45] dark:bg-[linear-gradient(180deg,#1A1E24_0%,#12151A_100%)] dark:shadow-none">

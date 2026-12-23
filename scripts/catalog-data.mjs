@@ -45,10 +45,14 @@ function loadTsModule(relativePath, stubs = {}) {
 }
 
 export function loadCatalogData() {
-  const books = loadTsModule('src/data/freePdfBooks.ts', { devvault: typeStub }).FREE_PDF_BOOKS;
+  const books = [
+    ...loadTsModule('src/data/freePdfBooks.ts', { devvault: typeStub }).FREE_PDF_BOOKS,
+    ...loadTsModule('src/data/openPdfBooks.ts', { devvault: typeStub }).OPEN_PDF_BOOKS,
+  ];
   const resources = loadTsModule('src/data/resources.ts', {
     devvault: typeStub,
     freePdfBooks: { FREE_PDF_BOOKS: books },
+    openPdfBooks: { OPEN_PDF_BOOKS: books.filter((book) => book.id.startsWith('open-pdf-')) },
   }).INITIAL_RESOURCES;
   const roadmaps = loadTsModule('src/data/roadmaps.ts', { devvault: typeStub }).ROADMAPS;
   return { resources, books, roadmaps };
