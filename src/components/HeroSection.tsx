@@ -154,7 +154,7 @@ export function HeroSection({
               key={item.id}
               type="button"
               onClick={onExplore}
-              className="vault-featured-card group rounded-2xl border border-[#D5DAE0] bg-white/70 p-4 text-left transition hover:border-[#89919B] hover:bg-white dark:border-[#32383F] dark:bg-[#1F252C] dark:hover:border-[#454D58] dark:hover:bg-[#252C35]"
+              className="vault-featured-card group rounded-2xl border border-[#32383F] bg-[#1F252C] p-4 text-left transition hover:border-[#454D58] hover:bg-[#252C35]"
             >
               <div className="flex items-center justify-between gap-3">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D5DAE0] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#555D67] dark:border-[#4B5563] dark:text-[#D1D5DB]">
