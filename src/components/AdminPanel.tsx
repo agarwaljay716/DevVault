@@ -77,6 +77,7 @@ interface AdminPanelProps {
 export function AdminPanel({ onClose, onChanged }: AdminPanelProps) {
   const [resources, setResources] = useState<ResourceRecord[]>([]);
   const [resourceQuery, setResourceQuery] = useState('');
+  const [resourceLevel, setResourceLevel] = useState<LevelFilter>('All Levels');
   const [visibleCount, setVisibleCount] = useState(RESOURCE_PAGE_SIZE);
   const [form, setForm] = useState(EMPTY_FORM);
   const [file, setFile] = useState<File | null>(null);
@@ -110,8 +111,10 @@ export function AdminPanel({ onClose, onChanged }: AdminPanelProps) {
   }, []);
 
   const normalizedQuery = resourceQuery.trim().toLowerCase();
-  const filteredResources = normalizedQuery
-    ? resources.filter((resource) => [
+  const filteredResources = resources.filter((resource) => {
+      if (resourceLevel !== 'All Levels' && resource.level !== resourceLevel) return false;
+      if (!normalizedQuery) return true;
+      return [
         resource.title,
         resource.subtitle,
         resource.description,
@@ -120,8 +123,8 @@ export function AdminPanel({ onClose, onChanged }: AdminPanelProps) {
         resource.format,
         resource.status,
         ...(resource.tags ?? []),
-      ].some((value) => value?.toLowerCase().includes(normalizedQuery)))
-    : resources;
+      ].some((value) => value?.toLowerCase().includes(normalizedQuery));
+    });
   const visibleResources = filteredResources.slice(0, visibleCount);
 
   const beginEdit = (resource: ResourceRecord) => {
@@ -308,6 +311,17 @@ export function AdminPanel({ onClose, onChanged }: AdminPanelProps) {
                 className="min-w-0 flex-1 bg-transparent py-2.5 text-sm text-ink-900 outline-none placeholder:text-ink-400 dark:text-[#F3F4F6]"
               />
             </label>
+            <select
+              value={resourceLevel}
+              onChange={(event) => {
+                setResourceLevel(event.target.value as LevelFilter);
+                setVisibleCount(RESOURCE_PAGE_SIZE);
+              }}
+              aria-label="Filter admin resources by difficulty"
+              className="mb-3 w-full rounded-xl border border-[#D1D5DB] bg-white px-3 py-2.5 text-sm font-semibold text-[#0F1115] dark:border-white/10 dark:bg-[#171A1F] dark:text-[#F3F4F6]"
+            >
+              {LEVELS.map((level) => <option key={level}>{level}</option>)}
+            </select>
             {loading ? <p className="text-sm text-[#4B5563] dark:text-[#9CA3AF]">Loading resourcesâ€¦</p> : (
               <div className="space-y-2">
                 {visibleResources.map((resource) => (

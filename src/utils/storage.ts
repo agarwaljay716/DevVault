@@ -1,4 +1,4 @@
-import { UserVaultData } from '../types/devvault';
+import { SkillLevel, UserVaultData } from '../types/devvault';
 
 const KEYS = {
   GUEST_DATA: 'devvault_guest_data_v1',
@@ -6,6 +6,7 @@ const KEYS = {
   RECENTLY_VIEWED: 'devvault_recent_v1',
   PENDING_SYNC_PREFIX: 'devvault_pending_sync_v1_',
   PENDING_OAUTH_VAULT: 'devvault_pending_oauth_vault_v1',
+  SKILL_LEVEL: 'devvault_skill_level_v1',
 };
 
 function clearLegacyLocalAccounts(): void {
@@ -60,6 +61,17 @@ export function loadTheme(): 'light' | 'dark' | 'system' {
 
 export function saveTheme(theme: 'light' | 'dark' | 'system'): void {
   writeJson(KEYS.THEME, theme);
+}
+
+export function loadSkillLevel(): SkillLevel {
+  const saved = readJson<string>(KEYS.SKILL_LEVEL, 'Not sure yet');
+  return saved === 'Beginner' || saved === 'Intermediate' || saved === 'Advanced'
+    ? saved
+    : 'Not sure yet';
+}
+
+export function saveSkillLevel(level: SkillLevel): void {
+  writeJson(KEYS.SKILL_LEVEL, level);
 }
 
 export function loadRecentlyViewed(): string[] {

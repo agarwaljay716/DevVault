@@ -26,6 +26,7 @@ import {
   fetchPublishedBooks,
   getPublicUser,
   getRemoteVault,
+  updateSkillLevel,
   setRemoteSaved,
   setRemoteStage,
   syncRemoteVault,
@@ -35,6 +36,7 @@ import {
   DevResource,
   LanguageFilter,
   LevelFilter,
+  SkillLevel,
   PublicUser,
   ResourceCategory,
   SortOption,
@@ -56,6 +58,8 @@ import {
   savePendingVaultSync,
   savePendingOAuthVault,
   saveTheme,
+  loadSkillLevel,
+  saveSkillLevel,
   saveVaultData,
 } from './utils/storage';
 import { enforceLoginCooldown } from './utils/security';
@@ -85,6 +89,7 @@ export function App() {
   const [theme, setTheme] = useState<ThemeMode>(() => loadTheme());
   const [resolvedTheme, setResolvedTheme] = useState<ResolvedTheme>(() => resolveTheme(loadTheme()));
   const [currentUser, setCurrentUser] = useState<PublicUser | null>(null);
+  const [skillLevel, setSkillLevel] = useState<SkillLevel>(() => loadSkillLevel());
   const [vaultData, setVaultData] = useState<UserVaultData>(() => loadVaultData());
   const [recentlyViewedIds, setRecentlyViewedIds] = useState<string[]>(() =>
     loadRecentlyViewed()
@@ -156,6 +161,7 @@ export function App() {
         if (!active) return;
         setCurrentUser(null);
         setIsAdmin(false);
+        setSkillLevel(loadSkillLevel());
         setVaultData(loadVaultData());
         return;
       }
@@ -190,6 +196,7 @@ export function App() {
         }
         if (!active) return;
         setCurrentUser(profile);
+        setSkillLevel(profile.skillLevel);
         setVaultData(remoteVault);
         setIsAdmin(admin);
       } catch {
@@ -291,6 +298,20 @@ export function App() {
     []
   );
 
+  const handleSkillLevelChange = useCallback((nextLevel: SkillLevel) => {
+    const previousLevel = skillLevel;
+    setSkillLevel(nextLevel);
+    saveSkillLevel(nextLevel);
+    if (!currentUser) return;
+    setCurrentUser((previous) => previous ? { ...previous, skillLevel: nextLevel } : previous);
+    void updateSkillLevel(currentUser.id, nextLevel).catch(() => {
+      setSkillLevel(previousLevel);
+      setCurrentUser((previous) => previous ? { ...previous, skillLevel: previousLevel } : previous);
+      saveSkillLevel(previousLevel);
+      addToast('Skill level was not saved', 'Please try again.', 'warning');
+    });
+  }, [addToast, currentUser, skillLevel]);
+
   useEffect(() => {
     if (oauthCallbackHandledRef.current) return;
     oauthCallbackHandledRef.current = true;
@@ -378,7 +399,13 @@ export function App() {
     } else if (sortBy === 'newest') {
       sorted.sort((a, b) => Number(Boolean(b.isCustom)) - Number(Boolean(a.isCustom)));
     } else {
-      sorted.sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
+      sorted.sort((a, b) => {
+        const preferred = skillLevel !== 'Not sure yet';
+        const levelWeight = preferred
+          ? Number(b.level === skillLevel) - Number(a.level === skillLevel)
+          : 0;
+        return levelWeight || Number(Boolean(b.featured)) - Number(Boolean(a.featured));
+      });
     }
     return sorted;
   }, [
@@ -390,6 +417,7 @@ export function App() {
     vaultData.savedIds,
     searchQuery,
     sortBy,
+    skillLevel,
   ]);
 
   const savedResources = useMemo(
@@ -735,6 +763,8 @@ export function App() {
           completedStagesCount={vaultData.completedStages.length}
           onOpenAuth={(mode) => setAuthModalState({ isOpen: true, mode, error: undefined })}
           onSignOut={handleSignOut}
+          skillLevel={skillLevel}
+          onSkillLevelChange={handleSkillLevelChange}
         />
 
         <ResourceExplorer

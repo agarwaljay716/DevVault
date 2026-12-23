@@ -7,6 +7,7 @@
 - `migrations/202612200001_security_hardening.sql`: Security-hardening triggers and narrowed public search RPC results.
 - `migrations/202612220001_google_oauth_profiles.sql`: Additive Google OAuth profile fields (`avatar_url`, `google_id`), verified-email checks, and the original trigger setup for existing email/password users.
 - `migrations/202612220002_google_auto_link.sql`: Automatic verified same-email Google linking, unconfirmed password credential revocation, mismatch rejection, and removal of the obsolete manual-link RPCs/table.
+- `migrations/202612230002_skill_level_preferences.sql`: Adds the optional learner skill-level preference (`Beginner`, `Intermediate`, `Advanced`, or `Not sure yet`) with a database constraint and user-safe update grant.
 - `fixes/202612220001_fix_freertos_link.sql`: Optional live-database update replacing the expired FreeRTOS release-asset URL in existing `books`/`resources` rows.
 - `seed.sql`: the 317 currently curated frontend resources, including more than 100 direct PDF links.
 - `books_seed.sql`: 105 direct PDF book records with publisher/source links and download permissions.

@@ -1,6 +1,7 @@
 ﻿import { LogIn, LogOut, ShieldCheck, UserPlus } from 'lucide-react';
 import { PublicUser } from '../types/devvault';
 import { GoogleIcon } from './GoogleIcon';
+import { SkillLevelPicker } from './SkillLevelPicker';
 
 interface AuthBannerProps {
   user: PublicUser | null;
@@ -8,6 +9,8 @@ interface AuthBannerProps {
   completedStagesCount: number;
   onOpenAuth: (mode: 'signin' | 'signup') => void;
   onSignOut: () => void;
+  skillLevel: PublicUser['skillLevel'];
+  onSkillLevelChange: (level: PublicUser['skillLevel']) => void;
 }
 
 function getInitials(name: string): string {
@@ -25,6 +28,8 @@ export function AuthBanner({
   completedStagesCount,
   onOpenAuth,
   onSignOut,
+  skillLevel,
+  onSkillLevelChange,
 }: AuthBannerProps) {
   return (
     <section aria-label="Account and progress sync" className="px-4 py-3 sm:px-6 lg:px-8">
@@ -50,7 +55,9 @@ export function AuthBanner({
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2.5 sm:shrink-0">
+              <div className="flex flex-col gap-3 sm:min-w-[230px] sm:shrink-0">
+                <SkillLevelPicker value={skillLevel} onChange={onSkillLevelChange} />
+                <div className="flex flex-wrap items-center gap-2.5">
                 <button
                   type="button"
                   onClick={() => onOpenAuth('signin')}
@@ -67,6 +74,7 @@ export function AuthBanner({
                   <UserPlus className="h-4 w-4" />
                   <span>Create Free Account</span>
                 </button>
+                </div>
               </div>
             </div>
           </div>
@@ -102,7 +110,8 @@ export function AuthBanner({
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex flex-wrap items-center justify-end gap-3">
+              <SkillLevelPicker value={skillLevel} onChange={onSkillLevelChange} />
               {user.googleLinked && (
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0F1115] text-[#F3F4F6] dark:bg-[#F3F4F6] dark:text-[#0F1115] px-3 py-1.5 text-xs font-semibold text-[#2A2F36] ring-1 ring-[#D1D5DB] dark:bg-[#E5E7EB] dark:bg-[#2A2F36]/40 dark:text-[#2A2F36] dark:text-[#D1D5DB] dark:ring-[#9CA3AF]/30">
                   <GoogleIcon className="h-3.5 w-3.5" />

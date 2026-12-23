@@ -10,7 +10,8 @@ DEVVAULT is a monochrome developer resource hub for tools, repositories, courses
 
 ## Features
 
-- Resource explorer with forgiving search, category/domain filters, language and level filters, sorting, saved-only mode, recent views, details, and external links.
+- Resource explorer with forgiving search, category/domain filters, language and difficulty filters, sorting, saved-only mode, recent views, details, and external links.
+- Skill-level discovery system with Beginner, Intermediate, Advanced, and All Levels badges/filters, an optional persistent learner preference, and preference-aware recommendations.
 - Web Development and IoT & Embedded Systems domains alongside roadmaps, courses/docs, books, repositories, dev tools, and DSA.
 - Books library with searchable metadata, category filters, online reading, permitted downloads, and PDF details.
 - 500 generated external open-PDF records sourced from the [Ebook Foundation free programming books index](https://github.com/EbookFoundation/free-programming-books). DevVault links to original sources and does not re-host those PDFs.

@@ -10,6 +10,8 @@
 
 ## Completed in this pass
 
+- Skill-level system (2026-12-23): added visible difficulty badges and quick filters across resources and books, a persistent optional learner preference for signed-in users, guest fallback storage, recommendation-first ordering, and admin difficulty filtering. Added `supabase/migrations/202612230002_skill_level_preferences.sql`.
+
 - Reference-aligned UI pass (2026-12-23): converted the landing hero to a light-first monochrome composition with dark-theme parity, added an accessible seven-category browse grid directly under the hero, and kept category actions wired to the existing resource explorer.
 - Verification: `npm run build` and `npm test` pass after the UI changes.
 
@@ -22,6 +24,7 @@
 ## Existing implemented capabilities (code-verified)
 
 - Resource explorer: search, category/language/level/sort/saved-only filters, pagination/show more, details modal, external links.
+- Skill levels: consistent Beginner/Intermediate/Advanced/All Levels labels, combined discovery filters, optional current-level preference, and preference-aware featured ordering.
 - Books/PDFs: browse/filter/book details, read/download when source permits.
 - Personal vault: save/remove, guest local persistence, authenticated Supabase sync, recent views, JSON/Markdown export.
 - Roadmaps: stage completion/progress persistence and sequential completion guard.

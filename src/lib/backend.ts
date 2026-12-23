@@ -1,5 +1,5 @@
 ﻿import { Session, User } from '@supabase/supabase-js';
-import { DevResource, PublicUser, UserVaultData } from '../types/devvault';
+import { DevResource, PublicUser, SkillLevel, UserVaultData } from '../types/devvault';
 import { RESOURCE_BUCKET, supabase } from './supabase';
 
 interface ResourceRow {
@@ -97,6 +97,7 @@ interface ProfileRow {
   avatar_color?: string | null;
   avatar_url?: string | null;
   google_id?: string | null;
+  skill_level?: SkillLevel | null;
 }
 
 function safeAvatarUrl(value: unknown): string | undefined {
@@ -123,6 +124,7 @@ export function toPublicUser(user: User, profile?: ProfileRow | null): PublicUse
     avatarColor: profile?.avatar_color || 'bg-[#0F1115]',
     avatarUrl: safeAvatarUrl(profile?.avatar_url ?? metadata.avatar_url ?? metadata.picture),
     googleLinked: providers.has('google') || Boolean(profile?.google_id),
+    skillLevel: profile?.skill_level ?? 'Not sure yet',
     createdAt: user.created_at,
   };
 }
@@ -131,7 +133,7 @@ export async function getPublicUser(session: Session): Promise<PublicUser> {
   if (!supabase) return toPublicUser(session.user);
   const { data, error } = await supabase
     .from('profiles')
-    .select('display_name, focus_role, avatar_color, avatar_url, google_id')
+    .select('display_name, focus_role, avatar_color, avatar_url, google_id, skill_level')
     .eq('id', session.user.id)
     .maybeSingle();
   if (!error) return toPublicUser(session.user, data as ProfileRow | null);
@@ -141,6 +143,15 @@ export async function getPublicUser(session: Session): Promise<PublicUser> {
     .eq('id', session.user.id)
     .maybeSingle();
   return toPublicUser(session.user, legacyProfile as ProfileRow | null);
+}
+
+export async function updateSkillLevel(userId: string, skillLevel: SkillLevel): Promise<void> {
+  if (!supabase) return;
+  const { error } = await supabase
+    .from('profiles')
+    .update({ skill_level: skillLevel })
+    .eq('id', userId);
+  if (error) throw error;
 }
 
 export async function getRemoteVault(userId: string): Promise<UserVaultData> {

@@ -62,6 +62,8 @@ export type LevelFilter =
   | 'Intermediate'
   | 'Advanced';
 
+export type SkillLevel = 'Beginner' | 'Intermediate' | 'Advanced' | 'Not sure yet';
+
 export type SortOption = 'popular' | 'az' | 'newest';
 
 export interface DevResource {
@@ -128,6 +130,7 @@ export interface PublicUser {
   avatarColor: string;
   avatarUrl?: string;
   googleLinked: boolean;
+  skillLevel: SkillLevel;
   createdAt: string;
 }
 
