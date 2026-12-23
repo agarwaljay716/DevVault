@@ -52,7 +52,7 @@ export function CommandSearchModal({
       aria-label="Quick search"
     >
       <div className="absolute inset-0" onClick={onClose} />
-      <div className="modal-pop relative z-10 w-full max-w-2xl overflow-hidden rounded-[28px] border border-[#D1D5DB] dark:border-[#2A2F36] bg-[#12151A] shadow-[0_30px_100px_-35px_rgba(0,0,0,0.9)]">
+      <div className="command-search-modal modal-pop relative z-10 w-full max-w-2xl overflow-hidden rounded-[28px] border shadow-[0_30px_100px_-35px_rgba(0,0,0,0.9)]">
         {/* Search Header */}
         <div className="flex items-center gap-3 border-b border-slate-200 px-5 py-4 dark:border-[#0F1115]/10 dark:border-white/10">
           <Search className="h-5 w-5 text-[#2A2F36] dark:text-[#2A2F36] dark:text-[#D1D5DB]" />
@@ -90,7 +90,7 @@ export function CommandSearchModal({
                       onSelectRoadmap(rm.id);
                       onClose();
                     }}
-                    className="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left transition-colors hover:bg-[#0F1115] dark:bg-[#F3F4F6] dark:hover:bg-slate-800"
+                    className="command-roadmap-result flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left transition-colors"
                   >
                     <div className="flex items-center gap-2.5">
                       <Compass className="h-4 w-4 text-[#2A2F36] dark:text-[#2A2F36] dark:text-[#D1D5DB]" />
@@ -127,7 +127,7 @@ export function CommandSearchModal({
                   return (
                     <div
                       key={item.id}
-                      className="flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/80"
+                      className="command-resource-result flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 transition-colors"
                     >
                       <button
                         type="button"

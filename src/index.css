@@ -286,6 +286,27 @@
   color: var(--primary-fg) !important;
   border-color: var(--text) !important;
 }
+
+.command-search-modal {
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+}
+.command-search-modal input { color: var(--text) !important; }
+.command-search-modal input::placeholder { color: var(--text-muted) !important; }
+.command-roadmap-result,
+.command-resource-result {
+  background: var(--surface) !important;
+  color: var(--text) !important;
+}
+.command-roadmap-result:hover,
+.command-resource-result:hover {
+  background: var(--surface-elevated) !important;
+}
+.command-roadmap-result p:first-of-type,
+.command-resource-result p:first-of-type { color: var(--text) !important; }
+.command-roadmap-result p:last-of-type,
+.command-resource-result p:last-of-type { color: var(--text-muted) !important; }
 .dark [class*="dark:bg-[#292F38]"],
 .dark [class*="dark:bg-[#2A2F36]"] { background-color: var(--surface-2) !important; }
 .dark [class*="dark:bg-[#F3F4F6]"],
