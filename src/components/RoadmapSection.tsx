@@ -40,7 +40,7 @@ export function RoadmapSection({
         {/* Header */}
         <Reveal className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#9CA3AF] dark:border-[#4B5563]/15 bg-[#0F1115] text-[#F3F4F6] dark:bg-[#F3F4F6] dark:text-[#0F1115] px-3 py-1 text-xs font-bold text-[#2A2F36] dark:border-[#9CA3AF]/20 dark:bg-[#D1D5DB]/10 dark:text-[#F3F4F6]">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#9CA3AF] bg-[#202831] px-3 py-1 text-xs font-bold text-white dark:border-[#4F5865] dark:bg-[#E8EBEF] dark:text-[#141920]">
               <Compass className="h-3.5 w-3.5" />
               <span>Interactive learning paths</span>
             </div>
@@ -94,7 +94,7 @@ export function RoadmapSection({
                 }}
               />
               <div className="relative flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#9CA3AF]/30 bg-[#0F1115] dark:bg-[#F3F4F6]/60 px-2.5 py-1 text-[11px] font-bold text-[#0F1115] dark:text-[#F3F4F6] backdrop-blur">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#4F5865] bg-[#202831] px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur dark:border-[#BFC7D1] dark:bg-[#E8EBEF] dark:text-[#141920]">
                   <Route className="h-3 w-3" />
                   Learning path
                 </span>
@@ -156,7 +156,7 @@ export function RoadmapSection({
                   <h3 className="font-display text-xl font-bold text-ink-950 dark:text-white sm:text-2xl">
                     {activeRoadmap.name} Roadmap
                   </h3>
-                  <span className="rounded-full bg-[#0F1115] text-[#F3F4F6] dark:bg-[#F3F4F6] dark:text-[#0F1115] px-2.5 py-0.5 text-xs font-bold text-[#2A2F36] dark:bg-[#D1D5DB]/10 dark:text-[#F3F4F6]">
+                  <span className="rounded-full bg-[#202831] px-2.5 py-0.5 text-xs font-bold text-white dark:bg-[#E8EBEF] dark:text-[#141920]">
                     {activeRoadmap.levelRange}
                   </span>
                 </div>
