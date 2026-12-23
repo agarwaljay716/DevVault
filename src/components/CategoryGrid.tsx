@@ -28,7 +28,7 @@ export function CategoryGrid({ onSelect }: CategoryGridProps) {
         </div>
         <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7">
           {categories.map(({ title, description, category, icon: Icon }) => (
-            <button key={title} type="button" onClick={() => onSelect(category)} className="group min-h-[154px] rounded-2xl border border-[#D5DAE0] bg-[#FAFBFC] p-5 text-left transition hover:-translate-y-1 hover:border-[#89919B] hover:shadow-[0_16px_35px_-24px_rgba(17,21,27,.45)] dark:border-[#343B45] dark:bg-[#20252D] dark:hover:border-[#89919B]">
+            <button key={title} type="button" onClick={() => onSelect(category)} className="group min-h-[154px] rounded-2xl border border-[#D5DAE0] bg-[#FAFBFC] p-5 text-left transition hover:-translate-y-1 hover:border-[#89919B] hover:shadow-[0_16px_35px_-24px_rgba(17,21,27,.45)] dark:border-[#343B45] dark:bg-[#191D23] dark:hover:border-[#89919B]">
               <Icon className="h-6 w-6 text-[#555D67] dark:text-[#B3BAC4]" strokeWidth={1.7} />
               <h3 className="mt-7 text-sm font-bold text-[#11151B] dark:text-[#F3F4F6]">{title}</h3>
               <p className="mt-1 text-xs text-[#89919B]">{description}</p>

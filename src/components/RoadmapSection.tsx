@@ -35,7 +35,7 @@ export function RoadmapSection({
   );
 
   return (
-    <section id="roadmaps" className="px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+    <section id="roadmaps" className="bg-transparent px-4 py-14 sm:px-6 sm:py-20 lg:px-8 dark:bg-[#191D23]">
       <div className="mx-auto max-w-7xl">
         {/* Header */}
         <Reveal className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">

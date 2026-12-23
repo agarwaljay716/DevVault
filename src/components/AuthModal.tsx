@@ -1,5 +1,5 @@
 ﻿import { FormEvent, useEffect, useState } from 'react';
-import { ArrowRight, Check, Eye, EyeOff, Lock, Mail, User, X } from 'lucide-react';
+import { ArrowRight, Check, Eye, EyeOff, Github, Lock, Mail, User, X } from 'lucide-react';
 import { GoogleIcon } from './GoogleIcon';
 import { isValidNewPassword, MIN_PASSWORD_LENGTH } from '../utils/password';
 
@@ -24,7 +24,7 @@ interface AuthModalProps {
 const FOCUS_ROLES = ['Frontend / React', 'Full-Stack Developer', 'Python & AI Builder', 'Backend / Go & Rust', 'DevOps & Cloud'];
 
 export function AuthModal({
-  isOpen, initialMode, initialError, onClose, onSignIn, onSignUp, onGoogleAuth, onForgotPassword,
+  isOpen, initialMode, initialError, onClose, onSignIn, onSignUp, onGoogleAuth, onGitHubAuth, onForgotPassword,
 }: AuthModalProps) {
   const [mode, setMode] = useState<'signin' | 'signup'>(initialMode);
   const [name, setName] = useState('');
@@ -88,6 +88,17 @@ export function AuthModal({
       if (!res.ok) setError(res.error);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Google sign-in failed. Please try again.');
+    } finally { setSubmitting(false); }
+  };
+
+  const handleGitHubAuth = async () => {
+    if (!onGitHubAuth) return;
+    setError(''); setNotice(''); setSubmitting(true);
+    try {
+      const res = await onGitHubAuth(mode, mode === 'signup' && syncGuest);
+      if (!res.ok) setError(res.error);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'GitHub sign-in failed. Please try again.');
     } finally { setSubmitting(false); }
   };
 
@@ -192,6 +203,13 @@ export function AuthModal({
               <GoogleIcon />
               <span>Continue with Google</span>
             </button>
+
+            {onGitHubAuth && (
+              <button type="button" onClick={handleGitHubAuth} disabled={submitting} className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-full border border-[#D5DAE0] bg-white px-4 py-3 text-sm font-semibold text-[#11151B] transition hover:bg-[#F2F4F7] disabled:cursor-wait disabled:opacity-60 dark:border-[#343B45] dark:bg-[#20252D] dark:text-[#F3F4F6] dark:hover:bg-[#292F38]">
+                <Github className="h-5 w-5" aria-hidden="true" />
+                <span>Continue with GitHub</span>
+              </button>
+            )}
 
             <p className="pt-1 text-center text-sm text-[#555D67] dark:text-[#B3BAC4]">
               {mode === 'signup' ? (

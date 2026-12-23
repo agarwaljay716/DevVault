@@ -282,7 +282,40 @@ const ADDITIONAL_RESOURCES: DevResource[] = [
   createAdditionalResource('making-embedded-systems', 'Making Embedded Systems', 'An openly available companion resource for embedded software architecture, debugging, testing, and maintainable firmware.', 'handbook', 'C', 'https://embeddedartistry.com/fieldatlas/making-embedded-systems/', 'Online Book', 'Intermediate', ['IoT', 'Embedded', 'Firmware']),
 ];
 
-export const INITIAL_RESOURCES: DevResource[] = [
+/**
+ * Fills only missing difficulty metadata using prerequisites and task
+ * complexity described by the publisher/resource record. Explicit editorial
+ * classifications are preserved. Generic utilities remain All Levels because
+ * lookup difficulty is not a learning difficulty.
+ */
+export function rankResource(resource: DevResource): DevResource {
+  if (resource.level !== 'All Levels') return resource;
+  const text = `${resource.title} ${resource.subtitle} ${resource.description} ${resource.tags.join(' ')} ${resource.format}`.toLowerCase();
+  const advanced = [
+    'system design', 'distributed systems', 'distributed', 'compiler', 'operating system',
+    'kernel', 'production', 'architecture', 'mlops', 'deep learning', 'cryptography',
+    'high performance', 'advanced', 'scalable', 'concurrency', 'computer networks',
+  ];
+  const beginner = [
+    'beginner', 'introduction', 'introduct', 'fundamentals', 'getting started',
+    'first steps', 'learn to program', 'learn the language', 'basics', 'onramp',
+    'your first', 'responsive web', 'html and css', 'programming languages',
+  ];
+  const intermediate = [
+    'algorithm', 'data structure', 'react', 'api', 'database', 'sql', 'docker',
+    'kubernetes', 'machine learning', 'framework', 'testing', 'web development',
+    'embedded', 'iot', 'real-time', 'cloud', 'devops', 'backend', 'full stack',
+  ];
+  if (advanced.some((signal) => text.includes(signal))) return { ...resource, level: 'Advanced' };
+  if (beginner.some((signal) => text.includes(signal))) return { ...resource, level: 'Beginner' };
+  if (intermediate.some((signal) => text.includes(signal))) return { ...resource, level: 'Intermediate' };
+  if (resource.category === 'handbook' || resource.category === 'course-docs' || resource.category === 'dsa') {
+    return { ...resource, level: 'Intermediate' };
+  }
+  return resource;
+}
+
+const RAW_RESOURCES: DevResource[] = [
   // ========================
   // 1. PROGRAMMING ROADMAPS
   // ========================
@@ -1818,4 +1851,6 @@ export const INITIAL_RESOURCES: DevResource[] = [
   ...FREE_PDF_BOOKS,
   ...OPEN_PDF_BOOKS,
 ];
+
+export const INITIAL_RESOURCES: DevResource[] = RAW_RESOURCES.map(rankResource);
 

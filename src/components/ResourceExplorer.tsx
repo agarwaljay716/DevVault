@@ -16,6 +16,7 @@ import {
   Wrench,
   X,
 } from 'lucide-react';
+import { Fragment } from 'react';
 import {
   DevResource,
   LANGUAGE_OPTIONS,
@@ -166,6 +167,17 @@ export function ResourceExplorer({
   }, [activeCategory, searchQuery, languageFilter, levelFilter, sortBy, savedOnly]);
 
   const visibleResources = resources.slice(0, visibleCount);
+  const sectionedResources = [...visibleResources].sort((a, b) => {
+    const order: Record<LevelFilter, number> = {
+      Beginner: 0,
+      Intermediate: 1,
+      Advanced: 2,
+      'All Levels': 3,
+    };
+    return order[a.level] - order[b.level]
+      || Number(Boolean(b.featured)) - Number(Boolean(a.featured))
+      || a.title.localeCompare(b.title);
+  });
   const hasActiveFilters =
     activeCategory !== 'all' ||
     searchQuery.trim() !== '' ||
@@ -174,7 +186,7 @@ export function ResourceExplorer({
     savedOnly;
 
   return (
-    <section id="explorer" className="relative px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+    <section id="explorer" className="relative bg-transparent px-4 py-14 sm:px-6 sm:py-20 lg:px-8 dark:bg-[#191D23]">
       <div className="mx-auto max-w-7xl">
         {/* Section Heading */}
         <Reveal className="mx-auto max-w-2xl text-center">
@@ -448,16 +460,32 @@ export function ResourceExplorer({
           </div>
         ) : (
           <div className="spatial-stage mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {visibleResources.map((item, index) => {
+            {sectionedResources.map((item, index) => {
               const isSaved = savedIds.includes(item.id);
               const meta = CATEGORY_META[item.category];
               const CategoryIcon = meta.icon;
+              const showLevelHeading = sectionedResources[index - 1]?.level !== item.level;
               return (
-                <div
-                  key={item.id}
-                  className="card-enter"
-                  style={{ animationDelay: `${Math.min(index, 8) * 35}ms` }}
-                >
+                <Fragment key={item.id}>
+                  {showLevelHeading && (
+                    <div className="col-span-full flex items-end justify-between border-b border-slate-900/[0.08] pb-2 pt-3 dark:border-white/10">
+                      <div>
+                        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-ink-500 dark:text-slate-400">
+                          Learning level
+                        </p>
+                        <h3 className="mt-1 text-xl font-extrabold text-ink-950 dark:text-white">
+                          {item.level === 'All Levels' ? 'All-level resources' : `${item.level} resources`}
+                        </h3>
+                      </div>
+                      <span className="text-xs font-semibold text-ink-500 dark:text-slate-400">
+                        {sectionedResources.filter((resource) => resource.level === item.level).length} items
+                      </span>
+                    </div>
+                  )}
+                  <div
+                    className="card-enter"
+                    style={{ animationDelay: `${Math.min(index, 8) * 35}ms` }}
+                  >
                   <TiltCard className="glass-card flex h-full flex-col justify-between overflow-hidden rounded-[24px] p-5">
                     <div>
                       <div className="flex items-start justify-between gap-3">
@@ -544,7 +572,8 @@ export function ResourceExplorer({
                       </div>
                     </div>
                   </TiltCard>
-                </div>
+                  </div>
+                </Fragment>
               );
             })}
           </div>
