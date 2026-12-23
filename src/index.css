@@ -275,6 +275,17 @@
 .vault-featured-card p:first-of-type { color: #F2F3F5 !important; }
 .vault-featured-card p:last-of-type { color: #A0A7B1 !important; }
 .vault-featured-card span { color: #B8C0CB !important; }
+
+.theme-control {
+  background: var(--primary) !important;
+  color: var(--primary-fg) !important;
+  border: 1px solid var(--primary) !important;
+}
+.theme-control:hover {
+  background: var(--text) !important;
+  color: var(--primary-fg) !important;
+  border-color: var(--text) !important;
+}
 .dark [class*="dark:bg-[#292F38]"],
 .dark [class*="dark:bg-[#2A2F36]"] { background-color: var(--surface-2) !important; }
 .dark [class*="dark:bg-[#F3F4F6]"],
