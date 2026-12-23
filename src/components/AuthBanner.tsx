@@ -1,4 +1,4 @@
-﻿import { LogIn, LogOut, ShieldCheck, UserPlus } from 'lucide-react';
+import { LogIn, LogOut, ShieldCheck, UserPlus } from 'lucide-react';
 import { PublicUser } from '../types/devvault';
 import { GoogleIcon } from './GoogleIcon';
 import { SkillLevelPicker } from './SkillLevelPicker';
@@ -105,7 +105,7 @@ export function AuthBanner({
                   </span>
                 </div>
                 <p className="truncate text-xs font-medium text-ink-600 tabular-nums dark:text-slate-300">
-                  {user.email} â€¢ {savedCount} saved â€¢ {completedStagesCount} roadmap stages done
+                  {user.email} • {savedCount} saved • {completedStagesCount} roadmap stages done
                 </p>
               </div>
             </div>

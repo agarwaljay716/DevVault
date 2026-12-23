@@ -1,4 +1,4 @@
-﻿import { Session, User } from '@supabase/supabase-js';
+import { Session, User } from '@supabase/supabase-js';
 import { DevResource, PublicUser, SkillLevel, UserVaultData } from '../types/devvault';
 import { RESOURCE_BUCKET, supabase } from './supabase';
 
@@ -300,7 +300,7 @@ export async function fetchPublishedBooks(searchText = ''): Promise<DevResource[
   return (data as BookRow[]).map((book) => ({
     id: book.id,
     title: book.title,
-    subtitle: `${book.author} Â· ${book.publisher}`,
+    subtitle: `${book.author} · ${book.publisher}`,
     description: book.description,
     category: 'handbook',
     language: book.language as DevResource['language'],

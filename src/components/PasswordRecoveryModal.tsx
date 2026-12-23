@@ -1,4 +1,4 @@
-﻿import { FormEvent, useState } from 'react';
+import { FormEvent, useState } from 'react';
 import { KeyRound, Mail, X } from 'lucide-react';
 import { MIN_PASSWORD_LENGTH } from '../utils/password';
 
@@ -72,7 +72,7 @@ export function PasswordRecoveryModal({
             <h2 className="text-xl font-extrabold text-ink-950 dark:text-white">{title}</h2>
             <p className="mt-1 text-sm text-ink-600 dark:text-slate-300">
               {mode === 'request'
-                ? 'Weâ€™ll email you a secure link to set a new password.'
+                ? 'We’ll email you a secure link to set a new password.'
                 : 'Your recovery link is verified. Set a new password for your account.'}
             </p>
           </div>
@@ -113,7 +113,7 @@ export function PasswordRecoveryModal({
               </>
             )}
             <button disabled={submitting} type="submit" className="min-h-11 w-full rounded-full bg-[#202831] py-3 text-sm font-bold text-white shadow-none hover:bg-[#11151B] dark:bg-[#E8EBEF] dark:text-[#141920] dark:hover:bg-white disabled:cursor-wait disabled:opacity-60">
-              {submitting ? 'Please waitâ€¦' : mode === 'request' ? 'Send reset link' : 'Save new password'}
+              {submitting ? 'Please wait…' : mode === 'request' ? 'Send reset link' : 'Save new password'}
             </button>
           </form>
         )}

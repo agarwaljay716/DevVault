@@ -294,6 +294,7 @@
 }
 .command-search-modal input { color: var(--text) !important; }
 .command-search-modal input::placeholder { color: var(--text-muted) !important; }
+.command-search-results { max-height: min(65svh, calc(100svh - 8rem)); scrollbar-gutter: stable; }
 .command-roadmap-result,
 .command-resource-result {
   background: var(--surface) !important;

@@ -1,4 +1,4 @@
-﻿import { useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { ArrowUpRight, Bookmark, Compass, Search, X } from 'lucide-react';
 import { ROADMAPS } from '../data/roadmaps';
 import { DevResource } from '../types/devvault';
@@ -46,15 +46,15 @@ export function CommandSearchModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex min-h-[100svh] items-start justify-center bg-[#03050d]/70 p-4 pt-16 backdrop-blur-md sm:pt-24"
+      className="fixed inset-0 z-50 flex min-h-[100svh] items-start justify-center overflow-x-hidden bg-[#03050d]/70 p-2 pt-[max(1rem,env(safe-area-inset-top))] backdrop-blur-md sm:p-4 sm:pt-24"
       role="dialog"
       aria-modal="true"
       aria-label="Quick search"
     >
       <div className="absolute inset-0" onClick={onClose} />
-      <div className="command-search-modal modal-pop relative z-10 w-full max-w-2xl overflow-hidden rounded-[28px] border shadow-[0_30px_100px_-35px_rgba(0,0,0,0.9)]">
+      <div className="command-search-modal modal-pop relative z-10 box-border min-w-0 w-full max-w-2xl max-h-[calc(100svh-2rem)] overflow-hidden rounded-[28px] border shadow-[0_30px_100px_-35px_rgba(0,0,0,0.9)] sm:max-h-[calc(100svh-8rem)]">
         {/* Search Header */}
-        <div className="flex items-center gap-3 border-b border-slate-200 px-5 py-4 dark:border-[#0F1115]/10 dark:border-white/10">
+        <div className="flex min-w-0 items-center gap-2 border-b border-slate-200 px-3 py-3 dark:border-[#0F1115]/10 dark:border-white/10 sm:gap-3 sm:px-5 sm:py-4">
           <Search className="h-5 w-5 text-[#2A2F36] dark:text-[#2A2F36] dark:text-[#D1D5DB]" />
           <input
             type="text"
@@ -62,7 +62,7 @@ export function CommandSearchModal({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Forgiving search: ts, k8s, handbook, regex, rust..."
-            className="w-full bg-transparent text-sm font-medium text-ink-950 placeholder:text-ink-400 focus:outline-none dark:text-white sm:text-base"
+            className="min-w-0 flex-1 bg-transparent text-sm font-medium text-ink-950 placeholder:text-ink-400 focus:outline-none dark:text-white sm:text-base"
           />
           <button
             type="button"
@@ -75,7 +75,7 @@ export function CommandSearchModal({
         </div>
 
         {/* Results */}
-        <div className="max-h-[65svh] overflow-y-auto p-4">
+        <div className="command-search-results min-w-0 overflow-y-auto overflow-x-hidden p-3 sm:p-4">
           {matchedRoadmaps.length > 0 && (
             <div className="mb-4">
               <p className="px-2 text-xs font-bold uppercase tracking-wider text-ink-400">
@@ -90,11 +90,11 @@ export function CommandSearchModal({
                       onSelectRoadmap(rm.id);
                       onClose();
                     }}
-                    className="command-roadmap-result flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left transition-colors"
+                    className="command-roadmap-result flex min-w-0 w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left transition-colors"
                   >
-                    <div className="flex items-center gap-2.5">
+                    <div className="flex min-w-0 items-center gap-2.5">
                       <Compass className="h-4 w-4 text-[#2A2F36] dark:text-[#2A2F36] dark:text-[#D1D5DB]" />
-                      <div>
+                      <div className="min-w-0">
                         <p className="text-sm font-bold text-ink-950 dark:text-white">
                           {rm.name}
                         </p>
@@ -103,7 +103,7 @@ export function CommandSearchModal({
                         </p>
                       </div>
                     </div>
-                    <span className="whitespace-nowrap text-xs font-semibold text-[#2A2F36] dark:text-[#2A2F36] dark:text-[#D1D5DB]">
+                    <span className="shrink-0 whitespace-nowrap text-xs font-semibold text-[#2A2F36] dark:text-[#2A2F36] dark:text-[#D1D5DB]">
                       View track
                     </span>
                   </button>
@@ -127,7 +127,7 @@ export function CommandSearchModal({
                   return (
                     <div
                       key={item.id}
-                      className="command-resource-result flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 transition-colors"
+                      className="command-resource-result flex min-w-0 items-center justify-between gap-2 rounded-xl px-3 py-2.5 transition-colors sm:gap-3"
                     >
                       <button
                         type="button"
@@ -141,7 +141,7 @@ export function CommandSearchModal({
                           {item.title}
                         </p>
                         <p className="truncate text-xs font-medium text-ink-500 dark:text-slate-400">
-                          {item.language} â€¢ {item.subtitle}
+                          {item.language} • {item.subtitle}
                         </p>
                       </button>
 

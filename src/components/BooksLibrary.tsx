@@ -1,4 +1,4 @@
-﻿import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   BookOpen,
   Download,
@@ -78,7 +78,7 @@ export function BooksLibrary({ books, onVisit }: BooksLibraryProps) {
   const rankedBooks = useMemo(() => books.map(rankResource), [books]);
 
   const formats = useMemo(
-    () => ['All Formats', ...Array.from(new Set(rankedBooks.map((book) => book.format.split(' Â· ')[0])))],
+    () => ['All Formats', ...Array.from(new Set(rankedBooks.map((book) => book.format.split(' · ')[0])))],
     [rankedBooks]
   );
 
@@ -286,15 +286,15 @@ export function BooksLibrary({ books, onVisit }: BooksLibraryProps) {
                         {book.title}
                       </h3>
                       <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-ink-600 dark:text-slate-300">
-                        Author: {book.author ?? 'See official source'} Â· {book.subtitle}
+                        Author: {book.author ?? 'See official source'} · {book.subtitle}
                       </p>
                       <div className="mt-3 flex flex-wrap items-center gap-1.5 text-[11px] font-semibold text-ink-500 dark:text-slate-400">
                         <span className="rounded-full border border-slate-900/10 bg-slate-100 px-2 py-1 font-bold text-ink-700 dark:border-white/10 dark:bg-white/[0.08] dark:text-slate-200">
                           {book.level}
                         </span>
-                        <span>Â·</span>
+                        <span>·</span>
                         <span>{book.language}</span>
-                        <span>Â·</span>
+                        <span>·</span>
                         <span>{book.format}</span>
                       </div>
                     </div>
@@ -395,7 +395,7 @@ export function BooksLibrary({ books, onVisit }: BooksLibraryProps) {
                   <h4 className="font-bold dark:text-white">Table of contents</h4>
                   <ul className="mt-2 grid gap-1 text-sm text-ink-600 dark:text-slate-300 sm:grid-cols-2">
                     {selected.tableOfContents.map((item) => (
-                      <li key={item}>â€¢ {item}</li>
+                      <li key={item}>• {item}</li>
                     ))}
                   </ul>
                 </div>

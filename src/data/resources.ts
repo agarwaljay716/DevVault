@@ -1,4 +1,4 @@
-﻿import { DevResource, LANGUAGE_OPTIONS, LanguageFilter, LevelFilter, ResourceCategory } from '../types/devvault';
+import { DevResource, LANGUAGE_OPTIONS, LanguageFilter, LevelFilter, ResourceCategory } from '../types/devvault';
 import { FREE_PDF_BOOKS } from './freePdfBooks';
 import { OPEN_PDF_BOOKS } from './openPdfBooks';
 
@@ -42,7 +42,7 @@ function createDsaResource(
 const DSA_RESOURCES: DevResource[] = [
   createDsaResource('mit-6006', 'MIT OpenCourseWare: Introduction to Algorithms', 'University course with lecture videos and material on data structures, graph algorithms, dynamic programming, and complexity.', 'https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/lecture-videos/', 'Free University Course', ['MIT', 'Lectures']),
   createDsaResource('opendsa', 'OpenDSA Interactive Textbooks', 'Free interactive textbooks combine explanations, algorithm visualizations, and exercises for data structures and algorithms.', 'https://opendsa.org/home/books', 'Interactive Textbook', ['Visualizations', 'Exercises']),
-  createDsaResource('princeton-algs4', 'Princeton Algorithms, 4th Edition', 'Lecture material, programming assignments, code, and references accompanying Princetonâ€™s Algorithms course.', 'https://algs4.cs.princeton.edu/home/', 'Course & Reference', ['Princeton', 'Java']),
+  createDsaResource('princeton-algs4', 'Princeton Algorithms, 4th Edition', 'Lecture material, programming assignments, code, and references accompanying Princeton’s Algorithms course.', 'https://algs4.cs.princeton.edu/home/', 'Course & Reference', ['Princeton', 'Java']),
   createDsaResource('cp-algorithms', 'CP-Algorithms', 'Detailed reference articles on graph algorithms, data structures, strings, algebra, and competitive programming techniques.', 'https://cp-algorithms.com/', 'Reference & Notes', ['Competitive Programming']),
   createDsaResource('visualgo', 'VisuAlgo', 'Interactive visualizations help explain sorting, trees, graphs, and other core algorithms step by step.', 'https://visualgo.net/en', 'Algorithm Visualizer', ['Visualizations']),
   createDsaResource('algorithm-visualizer', 'Algorithm Visualizer', 'Explore and create animations of algorithms, from sorting and searching to graph traversal.', 'https://algorithm-visualizer.org/', 'Algorithm Visualizer', ['Visualizations', 'Open Source']),
@@ -94,28 +94,28 @@ function createLanguageCourse(
 
 const EXPANDED_LANGUAGE_RESOURCES: DevResource[] = [
   createLanguageCourse('exercism', 'Exercism: Practice 80+ Languages', 'Learn by solving practical exercises with automated feedback and optional mentoring across a wide range of programming languages.', 'Multi-Language', 'https://exercism.org/tracks', 'Practice & Mentoring', 'All Levels'),
-  createLanguageCourse('c', 'Harvard CS50x: C Foundations', 'Start with C, memory, algorithms, and computer science fundamentals in Harvardâ€™s free introductory course.', 'C', 'https://cs50.harvard.edu/x/'),
+  createLanguageCourse('c', 'Harvard CS50x: C Foundations', 'Start with C, memory, algorithms, and computer science fundamentals in Harvard’s free introductory course.', 'C', 'https://cs50.harvard.edu/x/'),
   createLanguageCourse('cpp', 'LearnCpp.com', 'A free, detailed course that teaches modern C++ from first programs through compilation, debugging, and advanced language topics.', 'C++', 'https://www.learncpp.com/', 'Free Course', 'All Levels'),
   createLanguageCourse('csharp', 'C# for Beginners: Microsoft Learn', 'Interactive lessons introduce C# syntax, types, control flow, collections, and pattern matching.', 'C#', 'https://learn.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/tutorials/'),
   createLanguageCourse('java', 'Dev.java: Learn Java', 'Official Java tutorials covering first programs, language basics, object-oriented programming, collections, and the JDK.', 'Java', 'https://dev.java/learn/', 'Official Tutorials'),
   createLanguageCourse('php', 'PHP Manual: Getting Started', 'A practical introduction to PHP with first-page, forms, and next-step tutorials from the official manual.', 'PHP', 'https://www.php.net/manual/en/getting-started.php', 'Official Tutorial'),
-  createLanguageCourse('ruby', 'Ruby: Learn to Program', 'The Ruby communityâ€™s learning page links beginner guides, a browser-based first look, and the short Ruby in Twenty Minutes tutorial.', 'Ruby', 'https://www.ruby-lang.org/en/documentation/', 'Official Learning Guide'),
+  createLanguageCourse('ruby', 'Ruby: Learn to Program', 'The Ruby community’s learning page links beginner guides, a browser-based first look, and the short Ruby in Twenty Minutes tutorial.', 'Ruby', 'https://www.ruby-lang.org/en/documentation/', 'Official Learning Guide'),
   createLanguageCourse('swift', 'Swift.org: Getting Started', 'Begin with A Swift Tour, then follow project tutorials for command-line tools, libraries, web services, and Apple platforms.', 'Swift', 'https://www.swift.org/getting-started/', 'Official Learning Path'),
   createLanguageCourse('kotlin', 'Kotlin: Beginner Tour', 'Learn Kotlin fundamentals in the browser with guided lessons and exercises, then explore Android and multiplatform development.', 'Kotlin', 'https://kotlinlang.org/docs/kotlin-tour-welcome.html', 'Interactive Tutorial'),
   createLanguageCourse('dart', 'Dart: Learn the Language', 'The official Dart tutorial teaches the language by building an interactive command-line app, with an optional Flutter pathway.', 'Dart', 'https://dart.dev/learn', 'Official Interactive Course'),
   createLanguageCourse('scala', 'Scala 3 Book', 'A free, official introduction to Scala 3, from basic syntax and expressions to collections, object-oriented, and functional programming.', 'Scala', 'https://docs.scala-lang.org/scala3/book/introduction.html', 'Free Online Book'),
   createLanguageCourse('elixir', 'Elixir: Getting Started', 'The official guide introduces Elixir syntax, data types, pattern matching, modules, and the interactive shell.', 'Elixir', 'https://elixir-lang.org/getting-started/introduction.html', 'Official Tutorial'),
-  createLanguageCourse('haskell', 'Haskell.org: Learning Resources', 'A curated directory of free Haskell books, tutorials, and university courses, including the University of Pennsylvaniaâ€™s CIS 194.', 'Haskell', 'https://www.haskell.org/documentation/', 'Courses & Tutorials', 'All Levels'),
+  createLanguageCourse('haskell', 'Haskell.org: Learning Resources', 'A curated directory of free Haskell books, tutorials, and university courses, including the University of Pennsylvania’s CIS 194.', 'Haskell', 'https://www.haskell.org/documentation/', 'Courses & Tutorials', 'All Levels'),
   createLanguageCourse('clojure', 'Clojure: Learn the Language', 'An official, exercise-based guide to Clojure syntax, functions, collections, flow control, and namespaces.', 'Clojure', 'https://clojure.org/guides/learn/clojure', 'Official Tutorial'),
   createLanguageCourse('erlang', 'Erlang: Getting Started', 'The Erlang/OTP guide walks through the language and runtime foundations used for concurrent, fault-tolerant systems.', 'Erlang', 'https://www.erlang.org/docs/25/getting_started/users_guide.html', 'Official Tutorial', 'Intermediate'),
   createLanguageCourse('ocaml', 'A Tour of OCaml', 'Explore OCaml values, expressions, lists, functions, and pattern matching through examples in the official documentation.', 'OCaml', 'https://ocaml.org/docs/tour-of-ocaml', 'Official Tutorial'),
   createLanguageCourse('fsharp', 'F# Tutorials: Microsoft Learn', 'Learn F# through guided tutorials on the language, functional programming, data, and .NET application development.', 'F#', 'https://learn.microsoft.com/en-us/dotnet/fsharp/tour'),
-  createLanguageCourse('julia', 'Julia: Learn and Teach', 'The Julia projectâ€™s learning hub links free beginner courses, tutorials, and material for scientific and high-performance computing.', 'Julia', 'https://julialang.org/learning/', 'Courses & Tutorials', 'All Levels'),
+  createLanguageCourse('julia', 'Julia: Learn and Teach', 'The Julia project’s learning hub links free beginner courses, tutorials, and material for scientific and high-performance computing.', 'Julia', 'https://julialang.org/learning/', 'Courses & Tutorials', 'All Levels'),
   createLanguageCourse('r', 'swirl: Interactive R Programming', 'Learn R by completing interactive lessons in the R console, including a beginner course on programming fundamentals.', 'R', 'https://swirlstats.com/scn/rprog.html', 'Interactive Course'),
-  createLanguageCourse('matlab', 'MATLAB Onramp', 'MathWorksâ€™ self-paced interactive course introduces MATLAB syntax, variables, plots, and basic data analysis.', 'MATLAB', 'https://matlabacademy.mathworks.com/details/matlab-onramp/gettingstarted', 'Interactive Course'),
-  createLanguageCourse('lua', 'Programming in Lua', 'An online edition of the first edition of the book by Luaâ€™s chief architect, with a detailed introduction and practical examples.', 'Lua', 'https://www.lua.org/pil/contents.html', 'Free Online Book', 'Intermediate'),
+  createLanguageCourse('matlab', 'MATLAB Onramp', 'MathWorks’ self-paced interactive course introduces MATLAB syntax, variables, plots, and basic data analysis.', 'MATLAB', 'https://matlabacademy.mathworks.com/details/matlab-onramp/gettingstarted', 'Interactive Course'),
+  createLanguageCourse('lua', 'Programming in Lua', 'An online edition of the first edition of the book by Lua’s chief architect, with a detailed introduction and practical examples.', 'Lua', 'https://www.lua.org/pil/contents.html', 'Free Online Book', 'Intermediate'),
   createLanguageCourse('perl', 'Perl: perlintro', 'A concise introduction to Perl syntax, data types, control structures, regular expressions, and modules.', 'Perl', 'https://perldoc.perl.org/perlintro', 'Official Tutorial'),
-  createLanguageCourse('zig', 'Zig: Learn and Get Started', 'The Zig projectâ€™s learning hub links getting-started guides, language references, and hands-on exercises.', 'Zig', 'https://ziglang.org/learn/', 'Official Learning Guide', 'Intermediate'),
+  createLanguageCourse('zig', 'Zig: Learn and Get Started', 'The Zig project’s learning hub links getting-started guides, language references, and hands-on exercises.', 'Zig', 'https://ziglang.org/learn/', 'Official Learning Guide', 'Intermediate'),
   createLanguageCourse('fortran', 'Fortran-lang: Learn Fortran', 'Community-maintained learning material includes a quickstart, environment setup, and an in-browser playground.', 'Fortran', 'https://fortran-lang.org/learn/', 'Tutorial & Playground'),
   createLanguageCourse('solidity', 'Solidity: Official Documentation', 'Learn smart-contract development from the Solidity language documentation, including Solidity by Example and the language guide.', 'Solidity', 'https://docs.soliditylang.org/en/latest/', 'Official Documentation', 'Intermediate'),
   createLanguageCourse('groovy', 'Apache Groovy: Documentation', 'The official Groovy documentation introduces the language, its syntax, and how it works with the Java platform.', 'Groovy', 'https://groovy-lang.org/documentation.html', 'Official Documentation'),
@@ -174,11 +174,11 @@ function createAdditionalResource(
 // Additional courses, roadmaps, and openly available books from their publishers.
 const ADDITIONAL_RESOURCES: DevResource[] = [
   // Open books and study material
-  createAdditionalResource('openstax-intro-cs', 'Introduction to Computer Science â€” OpenStax', 'A broad introduction to computational thinking, algorithms, software, data, and responsible computing.', 'handbook', 'Multi-Language', 'https://openstax.org/books/introduction-computer-science/pages/preface', 'Open Textbook', 'Beginner', ['Computer Science', 'OpenStax']),
-  createAdditionalResource('openstax-python', 'Introduction to Python Programming â€” OpenStax', 'A complete introductory Python textbook covering expressions, control flow, functions, collections, and classes.', 'handbook', 'Python', 'https://openstax.org/books/introduction-python-programming/pages/preface', 'Open Textbook', 'Beginner', ['Python', 'OpenStax']),
-  createAdditionalResource('openstax-data-science', 'Principles of Data Science â€” OpenStax', 'An applied introduction to data science concepts, workflows, and responsible analysis.', 'handbook', 'AI / ML', 'https://openstax.org/details/books/principles-data-science', 'Open Textbook', 'Beginner', ['Data Science', 'OpenStax']),
-  createAdditionalResource('openstax-information-systems', 'Foundations of Information Systems â€” OpenStax', 'A textbook on information systems, databases, networks, cloud computing, and digital organizations.', 'handbook', 'DevOps', 'https://openstax.org/books/foundations-information-systems/pages/preface', 'Open Textbook', 'Beginner', ['Information Systems', 'OpenStax']),
-  createAdditionalResource('openstax-workplace-skills', 'Workplace Software and Skills â€” OpenStax', 'Practical study material for workplace software, data, collaboration, and digital skills.', 'handbook', 'Multi-Language', 'https://openstax.org/details/books/workplace-software-and-skills', 'Open Textbook', 'Beginner', ['Study Material', 'OpenStax']),
+  createAdditionalResource('openstax-intro-cs', 'Introduction to Computer Science — OpenStax', 'A broad introduction to computational thinking, algorithms, software, data, and responsible computing.', 'handbook', 'Multi-Language', 'https://openstax.org/books/introduction-computer-science/pages/preface', 'Open Textbook', 'Beginner', ['Computer Science', 'OpenStax']),
+  createAdditionalResource('openstax-python', 'Introduction to Python Programming — OpenStax', 'A complete introductory Python textbook covering expressions, control flow, functions, collections, and classes.', 'handbook', 'Python', 'https://openstax.org/books/introduction-python-programming/pages/preface', 'Open Textbook', 'Beginner', ['Python', 'OpenStax']),
+  createAdditionalResource('openstax-data-science', 'Principles of Data Science — OpenStax', 'An applied introduction to data science concepts, workflows, and responsible analysis.', 'handbook', 'AI / ML', 'https://openstax.org/details/books/principles-data-science', 'Open Textbook', 'Beginner', ['Data Science', 'OpenStax']),
+  createAdditionalResource('openstax-information-systems', 'Foundations of Information Systems — OpenStax', 'A textbook on information systems, databases, networks, cloud computing, and digital organizations.', 'handbook', 'DevOps', 'https://openstax.org/books/foundations-information-systems/pages/preface', 'Open Textbook', 'Beginner', ['Information Systems', 'OpenStax']),
+  createAdditionalResource('openstax-workplace-skills', 'Workplace Software and Skills — OpenStax', 'Practical study material for workplace software, data, collaboration, and digital skills.', 'handbook', 'Multi-Language', 'https://openstax.org/details/books/workplace-software-and-skills', 'Open Textbook', 'Beginner', ['Study Material', 'OpenStax']),
   createAdditionalResource('think-python', 'Think Python, 2nd Edition', 'A hands-on introduction to programming with Python, designed for readers with no prior experience.', 'handbook', 'Python', 'https://greenteapress.com/thinkpython2/thinkpython2.pdf', 'PDF Book', 'Beginner', ['Python', 'PDF', 'Green Tea Press']),
   createAdditionalResource('think-java', 'Think Java, 2nd Edition', 'An introduction to computational thinking and Java programming with exercises and worked examples.', 'handbook', 'Java', 'https://greenteapress.com/thinkjava7/thinkjava.pdf', 'PDF Book', 'Beginner', ['Java', 'PDF', 'Green Tea Press']),
   createAdditionalResource('think-cpp', 'How to Think Like a Computer Scientist: C++', 'A free introduction to C++ programming and core computer science concepts.', 'handbook', 'C++', 'https://greenteapress.com/thinkcpp/thinkcpp.pdf', 'PDF Book', 'Beginner', ['C++', 'PDF', 'Green Tea Press']),
@@ -189,10 +189,10 @@ const ADDITIONAL_RESOURCES: DevResource[] = [
   createAdditionalResource('think-python-3', 'Think Python, 3rd Edition', 'A modern, beginner-friendly guide to Python programming and problem solving.', 'handbook', 'Python', 'https://allendowney.github.io/ThinkPython/', 'Online Book', 'Beginner', ['Python', 'Open Text']),
   createAdditionalResource('python-everybody', 'Python for Everybody', 'Free course notes and a textbook for learning Python, data structures, and web data.', 'handbook', 'Python', 'https://www.py4e.com/book', 'Online Book', 'Beginner', ['Python', 'Study Material']),
   createAdditionalResource('open-data-structures', 'Open Data Structures', 'Open textbooks explain data structures, implementation, and analysis using Java, C++, and pseudocode.', 'handbook', 'Multi-Language', 'https://opendatastructures.org/', 'Open Textbook', 'Intermediate', ['Data Structures', 'Algorithms']),
-  createAdditionalResource('open-data-structures-java-local', 'Open Data Structures â€” Java Edition (Local PDF)', 'A locally bundled copy of Pat Morinâ€™s open data structures textbook in Java, available for in-app reading and offline download.', 'handbook', 'Java', '/books/open-data-structures-java.pdf', 'PDF Book Â· CC BY', 'Intermediate', ['Data Structures', 'Algorithms', 'PDF', 'Local Book']),
-  createAdditionalResource('open-data-structures-cpp-local', 'Open Data Structures â€” C++ Edition (Local PDF)', 'A locally bundled copy of Pat Morinâ€™s open data structures textbook in C++, available for in-app reading and offline download.', 'handbook', 'C++', '/books/open-data-structures-cpp.pdf', 'PDF Book Â· CC BY', 'Intermediate', ['Data Structures', 'Algorithms', 'PDF', 'Local Book']),
-  createAdditionalResource('open-data-structures-python-local', 'Open Data Structures â€” Python Edition (Local PDF)', 'A locally bundled copy of Pat Morinâ€™s open data structures textbook in Python, available for in-app reading and offline download.', 'handbook', 'Python', '/books/open-data-structures-python.pdf', 'PDF Book Â· CC BY', 'Intermediate', ['Data Structures', 'Algorithms', 'PDF', 'Local Book']),
-  createAdditionalResource('computer-networking-local', 'Computer Networking: Principles, Protocols and Practice (Local PDF)', 'A locally bundled open textbook on network architecture and Internet protocols, available for in-app reading and offline download.', 'handbook', 'Multi-Language', '/books/computer-networking-principles-protocols-practice.pdf', 'PDF Book Â· CC BY', 'Intermediate', ['Networking', 'Protocols', 'PDF', 'Local Book']),
+  createAdditionalResource('open-data-structures-java-local', 'Open Data Structures — Java Edition (Local PDF)', 'A locally bundled copy of Pat Morin’s open data structures textbook in Java, available for in-app reading and offline download.', 'handbook', 'Java', '/books/open-data-structures-java.pdf', 'PDF Book · CC BY', 'Intermediate', ['Data Structures', 'Algorithms', 'PDF', 'Local Book']),
+  createAdditionalResource('open-data-structures-cpp-local', 'Open Data Structures — C++ Edition (Local PDF)', 'A locally bundled copy of Pat Morin’s open data structures textbook in C++, available for in-app reading and offline download.', 'handbook', 'C++', '/books/open-data-structures-cpp.pdf', 'PDF Book · CC BY', 'Intermediate', ['Data Structures', 'Algorithms', 'PDF', 'Local Book']),
+  createAdditionalResource('open-data-structures-python-local', 'Open Data Structures — Python Edition (Local PDF)', 'A locally bundled copy of Pat Morin’s open data structures textbook in Python, available for in-app reading and offline download.', 'handbook', 'Python', '/books/open-data-structures-python.pdf', 'PDF Book · CC BY', 'Intermediate', ['Data Structures', 'Algorithms', 'PDF', 'Local Book']),
+  createAdditionalResource('computer-networking-local', 'Computer Networking: Principles, Protocols and Practice (Local PDF)', 'A locally bundled open textbook on network architecture and Internet protocols, available for in-app reading and offline download.', 'handbook', 'Multi-Language', '/books/computer-networking-principles-protocols-practice.pdf', 'PDF Book · CC BY', 'Intermediate', ['Networking', 'Protocols', 'PDF', 'Local Book']),
   createAdditionalResource('openstax-sicp', 'Structure and Interpretation of Computer Programs', 'The classic MIT text on abstraction, interpreters, functional programming, and computational processes.', 'handbook', 'Multi-Language', 'https://sicp.sourceacademy.org/', 'Online Book', 'Advanced', ['MIT', 'Functional Programming']),
   createAdditionalResource('eloquent-javascript', 'Eloquent JavaScript, 4th Edition', 'A free JavaScript book covering language fundamentals, browser programming, and Node.js.', 'handbook', 'JavaScript / TS', 'https://eloquentjavascript.net/', 'Online Book', 'Beginner', ['JavaScript', 'Web']),
   createAdditionalResource('javascript-info', 'The Modern JavaScript Tutorial', 'A detailed guide from language basics through browser APIs, network requests, and advanced topics.', 'handbook', 'JavaScript / TS', 'https://javascript.info/', 'Online Reference', 'All Levels', ['JavaScript', 'Reference']),
@@ -321,7 +321,7 @@ const RAW_RESOURCES: DevResource[] = [
   // ========================
   {
     id: 'res-roadmap-sh',
-    title: 'roadmap.sh â€” Developer Roadmaps',
+    title: 'roadmap.sh — Developer Roadmaps',
     subtitle: 'Community-driven role & skill roadmaps for modern engineers.',
     description:
       'Interactive visual roadmaps covering Frontend, Backend, Full Stack, DevOps, AI Engineer, TypeScript, Python, Rust, and System Design with curated study guides.',
@@ -331,7 +331,7 @@ const RAW_RESOURCES: DevResource[] = [
     format: 'Interactive Map',
     url: 'https://roadmap.sh',
     badge: 'ESSENTIAL',
-    metric: '305k+ â˜…',
+    metric: '305k+ ★',
     tags: ['Roadmaps', 'Career', 'Architecture', 'Checklists'],
     highlights: [
       'Role-based & skill-based visual learning graphs',
@@ -344,7 +344,7 @@ const RAW_RESOURCES: DevResource[] = [
   },
   {
     id: 'res-ossu-cs',
-    title: 'OSSU â€” Open Source Society Computer Science',
+    title: 'OSSU — Open Source Society Computer Science',
     subtitle: 'Complete free 4-year computer science curriculum using top MOOCs.',
     description:
       'A structured path to a complete university-level computer science education using freely available courses from MIT, Stanford, Princeton, and Harvard.',
@@ -354,7 +354,7 @@ const RAW_RESOURCES: DevResource[] = [
     format: 'CS Curriculum',
     url: 'https://github.com/ossu/computer-science',
     badge: 'DEGREE PATH',
-    metric: '175k+ â˜…',
+    metric: '175k+ ★',
     tags: ['Computer Science', 'Algorithms', 'Math', 'Systems'],
     highlights: [
       'Follows ACM/IEEE CS curricular guidelines',
@@ -399,7 +399,7 @@ const RAW_RESOURCES: DevResource[] = [
     format: 'Learning Track',
     url: 'https://www.typescriptlang.org/docs/handbook/intro.html',
     badge: 'FREE',
-    metric: '4 Stages â€¢ 35h',
+    metric: '4 Stages • 35h',
     tags: ['TypeScript', 'Generics', 'Type Safety', 'React'],
     highlights: [
       'Interactive TypeScript Playground challenges',
@@ -422,7 +422,7 @@ const RAW_RESOURCES: DevResource[] = [
     format: 'Learning Track',
     url: 'https://huggingface.co/learn',
     badge: 'POPULAR',
-    metric: '4 Stages â€¢ 52h',
+    metric: '4 Stages • 52h',
     tags: ['Python', 'FastAPI', 'PyTorch', 'LLM'],
     highlights: [
       'Clean virtual environments with uv & Ruff',
@@ -444,7 +444,7 @@ const RAW_RESOURCES: DevResource[] = [
     format: 'Learning Track',
     url: 'https://doc.rust-lang.org/book/',
     badge: 'DEEP DIVE',
-    metric: '4 Stages â€¢ 48h',
+    metric: '4 Stages • 48h',
     tags: ['Rust', 'Systems', 'Tokio', 'WebAssembly'],
     highlights: [
       'Ownership & borrow checker mental models',
@@ -466,7 +466,7 @@ const RAW_RESOURCES: DevResource[] = [
     format: 'Learning Track',
     url: 'https://go.dev/learn/',
     badge: 'FREE',
-    metric: '4 Stages â€¢ 36h',
+    metric: '4 Stages • 36h',
     tags: ['Golang', 'Concurrency', 'gRPC', 'Cloud'],
     highlights: [
       'Goroutines, channels, and race-detector workflows',
@@ -488,7 +488,7 @@ const RAW_RESOURCES: DevResource[] = [
     format: 'Learning Track',
     url: 'https://kubernetes.io/docs/tutorials/',
     badge: 'CLOUD',
-    metric: '4 Stages â€¢ 44h',
+    metric: '4 Stages • 44h',
     tags: ['Docker', 'Kubernetes', 'Terraform', 'CI/CD'],
     highlights: [
       'Container networking, volumes & security hardening',
@@ -500,7 +500,7 @@ const RAW_RESOURCES: DevResource[] = [
   },
   {
     id: 'res-ai-roadmap-am',
-    title: 'AMAI â€” AI & ML Roadmap (i.am.ai)',
+    title: 'AMAI — AI & ML Roadmap (i.am.ai)',
     subtitle: 'Visual map covering ML math, deep learning, MLOps & transformers.',
     description:
       'Step-by-step interactive roadmap linking linear algebra, statistics, scikit-learn, PyTorch, NLP, and MLOps deployment.',
@@ -510,7 +510,7 @@ const RAW_RESOURCES: DevResource[] = [
     format: 'Visual Map',
     url: 'https://github.com/AMAI-GmbH/AI-Expert-Roadmap',
     badge: 'OPEN SOURCE',
-    metric: '30k+ â˜…',
+    metric: '30k+ ★',
     tags: ['AI', 'Machine Learning', 'MLOps', 'Math'],
     highlights: [
       'Clear prerequisite dependency tree',
@@ -597,7 +597,7 @@ const RAW_RESOURCES: DevResource[] = [
     title: 'Harvard CS50x Computer Science',
     subtitle: 'Foundational CS course covering C, Python, SQL, and algorithms.',
     description:
-      'World-renowned introduction to computer science and the art of programming â€” building intuition from memory pointers up to full web applications.',
+      'World-renowned introduction to computer science and the art of programming — building intuition from memory pointers up to full web applications.',
     category: 'course-docs',
     language: 'Python',
     level: 'Beginner',
@@ -619,7 +619,7 @@ const RAW_RESOURCES: DevResource[] = [
     title: 'MIT Missing Semester of CS Education',
     subtitle: 'Master the shell, Vim, Git, debugging, tmux & command-line tools.',
     description:
-      'Practical MIT lecture series teaching the everyday engineering tools university classes skip â€” bash scripting, profiling, dotfiles, and security hygiene.',
+      'Practical MIT lecture series teaching the everyday engineering tools university classes skip — bash scripting, profiling, dotfiles, and security hygiene.',
     category: 'course-docs',
     language: 'DevOps',
     level: 'Beginner',
@@ -729,7 +729,7 @@ const RAW_RESOURCES: DevResource[] = [
     title: 'Go by Example',
     subtitle: 'Hands-on annotated Go programs covering core syntax to concurrency.',
     description:
-      'Concise, runnable examples of every major Go language feature â€” slices, maps, interfaces, worker pools, rate limiting, JSON parsing, and HTTP servers.',
+      'Concise, runnable examples of every major Go language feature — slices, maps, interfaces, worker pools, rate limiting, JSON parsing, and HTTP servers.',
     category: 'course-docs',
     language: 'Go',
     level: 'Beginner',
@@ -739,7 +739,7 @@ const RAW_RESOURCES: DevResource[] = [
     metric: '80+ Examples',
     tags: ['Go', 'Concurrency', 'Snippets'],
     highlights: [
-      'Zero fluff â€” annotated code first',
+      'Zero fluff — annotated code first',
       'Run snippets directly in Go Playground',
       'Ideal bookmark for daily Go development',
     ],
@@ -751,14 +751,14 @@ const RAW_RESOURCES: DevResource[] = [
     title: 'FastAPI Official Tutorial',
     subtitle: 'Build modern, typed Python REST APIs with automatic OpenAPI docs.',
     description:
-      'One of the clearest technical documentations ever written â€” teaching Pydantic validation, async endpoints, OAuth2 JWT auth, and dependency injection.',
+      'One of the clearest technical documentations ever written — teaching Pydantic validation, async endpoints, OAuth2 JWT auth, and dependency injection.',
     category: 'course-docs',
     language: 'Python',
     level: 'Beginner',
     format: 'Official Docs',
     url: 'https://fastapi.tiangolo.com/tutorial/',
     badge: 'OFFICIAL',
-    metric: '78k+ â˜…',
+    metric: '78k+ ★',
     tags: ['Python', 'FastAPI', 'REST', 'Pydantic'],
     highlights: [
       'Copy-ready type-annotated code blocks',
@@ -792,7 +792,7 @@ const RAW_RESOURCES: DevResource[] = [
   },
   {
     id: 'res-sqlbolt',
-    title: 'SQLBolt â€” Interactive SQL Lessons',
+    title: 'SQLBolt — Interactive SQL Lessons',
     subtitle: 'Learn SQL queries, joins, aggregations & schemas in your browser.',
     description:
       'Concise interactive lessons with an embedded SQL database where you write real SELECT, JOIN, GROUP BY, and DDL queries with immediate validation.',
@@ -814,7 +814,7 @@ const RAW_RESOURCES: DevResource[] = [
   },
   {
     id: 'res-nand2tetris',
-    title: 'Nand2Tetris â€” From Gates to OS',
+    title: 'Nand2Tetris — From Gates to OS',
     subtitle: 'Build a working modern computer from NAND gates up to Tetris.',
     description:
       'Iconic course bridging hardware and software: build logic gates, an ALU, CPU, assembler, VM translator, compiler, and simple operating system.',
@@ -885,7 +885,7 @@ const RAW_RESOURCES: DevResource[] = [
   },
   {
     id: 'res-js-info',
-    title: 'JavaScript.info â€” Modern JS Tutorial',
+    title: 'JavaScript.info — Modern JS Tutorial',
     subtitle: 'Deep, crystal-clear handbook from JS basics to browser internals.',
     description:
       'Exhaustive open-source JavaScript handbook explaining closures, prototypes, event loop microtasks, promises, DOM events, and binary data.',
@@ -895,7 +895,7 @@ const RAW_RESOURCES: DevResource[] = [
     format: 'Online Book',
     url: 'https://javascript.info',
     badge: 'HANDBOOK',
-    metric: '3 Parts â€¢ 100+ Ch',
+    metric: '3 Parts • 100+ Ch',
     tags: ['JavaScript', 'DOM', 'Async', 'Handbook'],
     highlights: [
       'Interactive tasks with solutions after every section',
@@ -908,17 +908,17 @@ const RAW_RESOURCES: DevResource[] = [
   },
   {
     id: 'res-ydkjsy',
-    title: 'You Donâ€™t Know JS Yet (2nd Ed.)',
-    subtitle: 'Kyle Simpsonâ€™s deep-dive book series on JS scope, closures & types.',
+    title: 'You Don’t Know JS Yet (2nd Ed.)',
+    subtitle: 'Kyle Simpson’s deep-dive book series on JS scope, closures & types.',
     description:
-      'Read the entire 2nd edition series free on GitHub â€” uncovering how JavaScript engines truly execute scope chains, coercion, `this`, and objects.',
+      'Read the entire 2nd edition series free on GitHub — uncovering how JavaScript engines truly execute scope chains, coercion, `this`, and objects.',
     category: 'handbook',
     language: 'JavaScript / TS',
     level: 'Intermediate',
     format: 'GitHub Book',
     url: 'https://github.com/getify/You-Dont-Know-JS',
     badge: 'FREE BOOK',
-    metric: '180k+ â˜…',
+    metric: '180k+ ★',
     tags: ['JavaScript', 'Closures', 'Engine', 'Books'],
     highlights: [
       'Free to read directly in Markdown on GitHub',
@@ -930,7 +930,7 @@ const RAW_RESOURCES: DevResource[] = [
   },
   {
     id: 'res-patterns-dev',
-    title: 'Patterns.dev â€” Web Design Patterns',
+    title: 'Patterns.dev — Web Design Patterns',
     subtitle: 'Free book on React, rendering, and performance architecture patterns.',
     description:
       'Illustrated engineering handbook explaining Singleton, Proxy, Observer, Islands Architecture, Streaming SSR, and React Server Component patterns.',
@@ -953,9 +953,9 @@ const RAW_RESOURCES: DevResource[] = [
   {
     id: 'res-crafting-interpreters',
     title: 'Crafting Interpreters',
-    subtitle: 'Robert Nystromâ€™s beloved free book on building a language & VM.',
+    subtitle: 'Robert Nystrom’s beloved free book on building a language & VM.',
     description:
-      'Write two full interpreters from scratch â€” a tree-walk interpreter in Java and a bytecode virtual machine in C â€” with gorgeous hand-drawn diagrams.',
+      'Write two full interpreters from scratch — a tree-walk interpreter in Java and a bytecode virtual machine in C — with gorgeous hand-drawn diagrams.',
     category: 'handbook',
     language: 'Multi-Language',
     level: 'Advanced',
@@ -977,7 +977,7 @@ const RAW_RESOURCES: DevResource[] = [
     title: 'Operating Systems: Three Easy Pieces',
     subtitle: 'The gold-standard free textbook on Virtualization, Concurrency & Persistence.',
     description:
-      'University of Wisconsinâ€™s acclaimed OS book available as free PDF chapters â€” covering processes, scheduling, locks, semaphores, paging, and file systems.',
+      'University of Wisconsin’s acclaimed OS book available as free PDF chapters — covering processes, scheduling, locks, semaphores, paging, and file systems.',
     category: 'handbook',
     language: 'Multi-Language',
     level: 'Intermediate',
@@ -999,7 +999,7 @@ const RAW_RESOURCES: DevResource[] = [
     title: 'Pro Git (2nd Edition)',
     subtitle: 'The official free comprehensive handbook for Git internals & workflows.',
     description:
-      'Go beyond `git add/commit` â€” master rebasing, interactive bisect, reflog recovery, submodules, Git hooks, and how Git stores objects under `.git`.',
+      'Go beyond `git add/commit` — master rebasing, interactive bisect, reflog recovery, submodules, Git hooks, and how Git stores objects under `.git`.',
     category: 'handbook',
     language: 'DevOps',
     level: 'All Levels',
@@ -1018,7 +1018,7 @@ const RAW_RESOURCES: DevResource[] = [
   },
   {
     id: 'res-refactoring-guru',
-    title: 'Refactoring.Guru â€” Design Patterns',
+    title: 'Refactoring.Guru — Design Patterns',
     subtitle: 'Visual catalog of all 22 GoF design patterns & refactoring techniques.',
     description:
       'Learn Factory, Strategy, Adapter, Decorator, and Observer patterns with real-world analogies and clean code examples in TypeScript, Python, Go, Java, and Rust.',
@@ -1043,7 +1043,7 @@ const RAW_RESOURCES: DevResource[] = [
     title: 'Eloquent JavaScript (4th Edition)',
     subtitle: 'Modern introduction to programming, functional JS & Node.js.',
     description:
-      'Marijn Haverbekeâ€™s classic free book updated for modern ES syntax, featuring an in-browser code sandbox for every chapter and hands-on game/pixel projects.',
+      'Marijn Haverbeke’s classic free book updated for modern ES syntax, featuring an in-browser code sandbox for every chapter and hands-on game/pixel projects.',
     category: 'handbook',
     language: 'JavaScript / TS',
     level: 'Beginner',
@@ -1087,7 +1087,7 @@ const RAW_RESOURCES: DevResource[] = [
     title: 'Google Site Reliability Engineering (SRE)',
     subtitle: 'Free online books on running reliable large-scale production systems.',
     description:
-      'Read Googleâ€™s three official SRE handbooks free online â€” covering SLIs/SLOs, error budgets, incident command, load shedding, and distributed consensus.',
+      'Read Google’s three official SRE handbooks free online — covering SLIs/SLOs, error budgets, incident command, load shedding, and distributed consensus.',
     category: 'handbook',
     language: 'DevOps',
     level: 'Advanced',
@@ -1106,7 +1106,7 @@ const RAW_RESOURCES: DevResource[] = [
   },
   {
     id: 'res-beej-net',
-    title: 'Beejâ€™s Guide to Network Programming',
+    title: 'Beej’s Guide to Network Programming',
     subtitle: 'Friendly, battle-tested handbook for sockets, TCP/UDP & IPv6.',
     description:
       'Beloved systems programming notes explaining sockets, `select`/`poll`, non-blocking I/O, and client-server protocols from first principles.',
@@ -1128,8 +1128,8 @@ const RAW_RESOURCES: DevResource[] = [
   },
   {
     id: 'res-sicp',
-    title: 'SICP â€” Structure & Interpretation of Programs',
-    subtitle: 'MITâ€™s legendary computer science book on abstraction & recursion.',
+    title: 'SICP — Structure & Interpretation of Programs',
+    subtitle: 'MIT’s legendary computer science book on abstraction & recursion.',
     description:
       'Explore computational thinking, higher-order abstractions, streams, and metacircular evaluators in an interactive web edition.',
     category: 'handbook',
@@ -1160,7 +1160,7 @@ const RAW_RESOURCES: DevResource[] = [
     format: 'Study Notes',
     url: 'https://github.com/keyvanakbary/learning-notes/blob/master/books/designing-data-intensive-applications.md',
     badge: 'NOTES',
-    metric: '12k+ â˜…',
+    metric: '12k+ ★',
     tags: ['Databases', 'Distributed', 'Notes', 'Architecture'],
     highlights: [
       'Concise chapter-by-chapter architectural summaries',
@@ -1179,14 +1179,14 @@ const RAW_RESOURCES: DevResource[] = [
     title: 'codecrafters-io/build-your-own-x',
     subtitle: 'Learn how technologies work by rebuilding Git, Docker, Redis & compilers.',
     description:
-      'Master systems architecture by recreating iconic tools from scratch in your favorite language â€” including databases, shells, neural networks, and HTTP servers.',
+      'Master systems architecture by recreating iconic tools from scratch in your favorite language — including databases, shells, neural networks, and HTTP servers.',
     category: 'github-repo',
     language: 'Multi-Language',
     level: 'Intermediate',
     format: 'GitHub Repo',
     url: 'https://github.com/codecrafters-io/build-your-own-x',
     badge: 'OPEN SOURCE',
-    metric: '320k+ â˜…',
+    metric: '320k+ ★',
     tags: ['Systems', 'Compilers', 'Databases', 'Tutorials'],
     highlights: [
       '20+ technology categories to build from scratch',
@@ -1209,7 +1209,7 @@ const RAW_RESOURCES: DevResource[] = [
     format: 'GitHub Repo',
     url: 'https://github.com/EbookFoundation/free-programming-books',
     badge: 'OPEN SOURCE',
-    metric: '340k+ â˜…',
+    metric: '340k+ ★',
     tags: ['Books', 'Reference', 'CS', 'Free'],
     highlights: [
       'Organized by programming language & topic',
@@ -1231,7 +1231,7 @@ const RAW_RESOURCES: DevResource[] = [
     format: 'GitHub Repo',
     url: 'https://github.com/donnemartin/system-design-primer',
     badge: 'POPULAR',
-    metric: '280k+ â˜…',
+    metric: '280k+ ★',
     tags: ['System Design', 'Distributed', 'Architecture', 'Interviews'],
     highlights: [
       'Anki flashcard deck included for retention',
@@ -1254,7 +1254,7 @@ const RAW_RESOURCES: DevResource[] = [
     format: 'GitHub Repo',
     url: 'https://github.com/public-apis/public-apis',
     badge: 'HANDY',
-    metric: '318k+ â˜…',
+    metric: '318k+ ★',
     tags: ['APIs', 'REST', 'Side Projects', 'JSON'],
     highlights: [
       'Clear Auth, HTTPS, and CORS columns',
@@ -1276,7 +1276,7 @@ const RAW_RESOURCES: DevResource[] = [
     format: 'GitHub Repo',
     url: 'https://github.com/practical-tutorials/project-based-learning',
     badge: 'PROJECTS',
-    metric: '210k+ â˜…',
+    metric: '210k+ ★',
     tags: ['Projects', 'Portfolio', 'Tutorials'],
     highlights: [
       'Organized cleanly by target language',
@@ -1299,7 +1299,7 @@ const RAW_RESOURCES: DevResource[] = [
     format: 'GitHub Repo',
     url: 'https://github.com/jwasham/coding-interview-university',
     badge: 'CAREER',
-    metric: '308k+ â˜…',
+    metric: '308k+ ★',
     tags: ['DSA', 'Algorithms', 'Study Plan', 'Interviews'],
     highlights: [
       'Includes video links & flashcards per topic',
@@ -1314,14 +1314,14 @@ const RAW_RESOURCES: DevResource[] = [
     title: 'shadcn-ui/ui',
     subtitle: 'Accessible, copy-pasteable React components built on Radix & Tailwind.',
     description:
-      'Own every componentâ€™s source code directly in your repository with crisp keyboard accessibility and clean Tailwind styling.',
+      'Own every component’s source code directly in your repository with crisp keyboard accessibility and clean Tailwind styling.',
     category: 'github-repo',
     language: 'UI / CSS',
     level: 'Intermediate',
     format: 'GitHub Repo',
     url: 'https://github.com/shadcn-ui/ui',
     badge: 'UI KIT',
-    metric: '76k+ â˜…',
+    metric: '76k+ ★',
     tags: ['React', 'Tailwind', 'Accessibility', 'Components'],
     highlights: [
       'Full source ownership inside your repo',
@@ -1336,7 +1336,7 @@ const RAW_RESOURCES: DevResource[] = [
     title: 'yangshun/tech-interview-handbook',
     subtitle: 'Curated algorithm patterns, resume templates & behavioral prep.',
     description:
-      'Focused preparation guide created by former Meta staff engineers â€” skip grinding 1,000 random problems and master high-leverage DSA patterns instead.',
+      'Focused preparation guide created by former Meta staff engineers — skip grinding 1,000 random problems and master high-leverage DSA patterns instead.',
     category: 'dsa',
     language: 'Python',
     languages: DSA_LANGUAGES,
@@ -1344,7 +1344,7 @@ const RAW_RESOURCES: DevResource[] = [
     format: 'GitHub Repo',
     url: 'https://github.com/yangshun/tech-interview-handbook',
     badge: 'CAREER',
-    metric: '120k+ â˜…',
+    metric: '120k+ ★',
     tags: ['DSA', 'Interviews', 'Blind 75', 'Career'],
     highlights: [
       'Grind 75 customizable study schedule',
@@ -1366,7 +1366,7 @@ const RAW_RESOURCES: DevResource[] = [
     format: 'GitHub Repo',
     url: 'https://github.com/awesome-selfhosted/awesome-selfhosted',
     badge: 'DEVOPS',
-    metric: '205k+ â˜…',
+    metric: '205k+ ★',
     tags: ['Self-Hosted', 'Docker', 'Privacy', 'Linux'],
     highlights: [
       'Tagged by language & license type',
@@ -1388,7 +1388,7 @@ const RAW_RESOURCES: DevResource[] = [
     format: 'GitHub Repo',
     url: 'https://github.com/goldbergyoni/nodebestpractices',
     badge: 'BEST PRACTICES',
-    metric: '100k+ â˜…',
+    metric: '100k+ ★',
     tags: ['Node.js', 'Backend', 'Security', 'Testing'],
     highlights: [
       'Code examples showing Anti-Pattern vs Best Practice',
@@ -1401,7 +1401,7 @@ const RAW_RESOURCES: DevResource[] = [
   {
     id: 'res-clean-code-js',
     title: 'ryanmcdermott/clean-code-javascript',
-    subtitle: 'Robert C. Martinâ€™s Clean Code principles adapted for JavaScript.',
+    subtitle: 'Robert C. Martin’s Clean Code principles adapted for JavaScript.',
     description:
       'Practical side-by-side examples showing how to write readable, modular, testable functions, classes, and async code in modern JS.',
     category: 'github-repo',
@@ -1410,7 +1410,7 @@ const RAW_RESOURCES: DevResource[] = [
     format: 'GitHub Repo',
     url: 'https://github.com/ryanmcdermott/clean-code-javascript',
     badge: 'CLEAN CODE',
-    metric: '92k+ â˜…',
+    metric: '92k+ ★',
     tags: ['Clean Code', 'SOLID', 'JavaScript'],
     highlights: [
       'Concise Bad vs Good code comparisons',
@@ -1432,7 +1432,7 @@ const RAW_RESOURCES: DevResource[] = [
     format: 'CS Papers',
     url: 'https://github.com/papers-we-love/papers-we-love',
     badge: 'RESEARCH',
-    metric: '88k+ â˜…',
+    metric: '88k+ ★',
     tags: ['Papers', 'Distributed', 'CS', 'Research'],
     highlights: [
       'PDFs & talks for iconic systems papers',
@@ -1454,7 +1454,7 @@ const RAW_RESOURCES: DevResource[] = [
     format: 'GitHub Repo',
     url: 'https://github.com/Shubhamsaboo/awesome-llm-apps',
     badge: 'AI / AGENTS',
-    metric: '25k+ â˜…',
+    metric: '25k+ ★',
     tags: ['LLM', 'RAG', 'Agents', 'Python'],
     highlights: [
       'Includes local open-source model examples',
@@ -1476,7 +1476,7 @@ const RAW_RESOURCES: DevResource[] = [
     format: 'Exercises Repo',
     url: 'https://github.com/bregman-arie/devops-exercises',
     badge: 'EXERCISES',
-    metric: '70k+ â˜…',
+    metric: '70k+ ★',
     tags: ['DevOps', 'Linux', 'Kubernetes', 'SRE'],
     highlights: [
       'Real debugging scenarios & command answers',
@@ -1498,7 +1498,7 @@ const RAW_RESOURCES: DevResource[] = [
     format: 'Reading List',
     url: 'https://github.com/mtdvio/every-programmer-should-know',
     badge: 'CURATED',
-    metric: '82k+ â˜…',
+    metric: '82k+ ★',
     tags: ['Fundamentals', 'Engineering', 'Articles'],
     highlights: [
       'Short articles that prevent costly bugs',
@@ -1520,7 +1520,7 @@ const RAW_RESOURCES: DevResource[] = [
     format: 'Snippets Repo',
     url: 'https://github.com/Chalarangelo/30-seconds-of-code',
     badge: 'SNIPPETS',
-    metric: '122k+ â˜…',
+    metric: '122k+ ★',
     tags: ['Snippets', 'JavaScript', 'CSS', 'Helpers'],
     highlights: [
       'Every snippet includes complexity & examples',
@@ -1539,14 +1539,14 @@ const RAW_RESOURCES: DevResource[] = [
     title: 'Hoppscotch',
     subtitle: 'Lightweight, open-source API development ecosystem in your browser.',
     description:
-      'Blazing-fast alternative to bloated API clients â€” test REST, GraphQL, WebSockets, SSE, and gRPC endpoints with team workspaces and environment variables.',
+      'Blazing-fast alternative to bloated API clients — test REST, GraphQL, WebSockets, SSE, and gRPC endpoints with team workspaces and environment variables.',
     category: 'dev-tool',
     language: 'Multi-Language',
     level: 'All Levels',
     format: 'Web & Desktop',
     url: 'https://hoppscotch.io',
     badge: 'OPEN SOURCE',
-    metric: '66k+ â˜…',
+    metric: '66k+ ★',
     tags: ['API Client', 'REST', 'GraphQL', 'WebSocket'],
     highlights: [
       'Instant browser launch with zero account required',
@@ -1569,11 +1569,11 @@ const RAW_RESOURCES: DevResource[] = [
     format: 'Web App',
     url: 'https://excalidraw.com',
     badge: 'ESSENTIAL',
-    metric: '88k+ â˜…',
+    metric: '88k+ ★',
     tags: ['Diagrams', 'Architecture', 'Whiteboard', 'SVG'],
     highlights: [
       'Built-in AWS, K8s & DevOps icon libraries',
-      'Zero sign-up needed â€” works offline as PWA',
+      'Zero sign-up needed — works offline as PWA',
       'Mermaid-to-Excalidraw diagram import',
     ],
     featured: true,
@@ -1637,7 +1637,7 @@ const RAW_RESOURCES: DevResource[] = [
     format: 'Desktop & CLI',
     url: 'https://www.usebruno.com',
     badge: 'GIT-NATIVE',
-    metric: '30k+ â˜…',
+    metric: '30k+ ★',
     tags: ['API', 'Git', 'Offline', 'Testing'],
     highlights: [
       'Zero cloud lock-in or mandatory sign-in',
@@ -1662,7 +1662,7 @@ const RAW_RESOURCES: DevResource[] = [
     metric: '300+ Ops',
     tags: ['JWT', 'Hashing', 'Base64', 'Security'],
     highlights: [
-      '100% local browser execution â€” safe for tokens',
+      '100% local browser execution — safe for tokens',
       'Drag-and-drop recipe pipeline',
       'Auto-detects nested encodings ("Magic")',
     ],
@@ -1681,7 +1681,7 @@ const RAW_RESOURCES: DevResource[] = [
     format: 'Visualizer',
     url: 'https://jsoncrack.com',
     badge: 'OPEN SOURCE',
-    metric: '35k+ â˜…',
+    metric: '35k+ ★',
     tags: ['JSON', 'YAML', 'Visualization', 'APIs'],
     highlights: [
       'Supports JSON, YAML, TOML, XML & CSV',
@@ -1725,7 +1725,7 @@ const RAW_RESOURCES: DevResource[] = [
     format: 'Testing Framework',
     url: 'https://playwright.dev',
     badge: 'TESTING',
-    metric: '68k+ â˜…',
+    metric: '68k+ ★',
     tags: ['E2E Testing', 'Automation', 'CI/CD'],
     highlights: [
       'Time-travel Trace Viewer for debugging flaky CI runs',
@@ -1747,7 +1747,7 @@ const RAW_RESOURCES: DevResource[] = [
     format: 'BaaS / Self-Host',
     url: 'https://supabase.com',
     badge: 'OPEN SOURCE',
-    metric: '74k+ â˜…',
+    metric: '74k+ ★',
     tags: ['Postgres', 'Auth', 'Database', 'pgvector'],
     highlights: [
       'Generous free tier + full local Docker CLI',
@@ -1813,7 +1813,7 @@ const RAW_RESOURCES: DevResource[] = [
     format: 'Web Editor',
     url: 'https://mermaid.live',
     badge: 'DIAGRAMS',
-    metric: '74k+ â˜…',
+    metric: '74k+ ★',
     tags: ['Markdown', 'Diagrams', 'Docs', 'RFC'],
     highlights: [
       'Flowcharts, sequence, Gantt, class & ER diagrams',

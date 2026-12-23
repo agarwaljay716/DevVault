@@ -1,4 +1,4 @@
-﻿import { FormEvent, useEffect, useState } from 'react';
+import { FormEvent, useEffect, useState } from 'react';
 import { Check, FileUp, Pencil, Plus, Search, Trash2, X } from 'lucide-react';
 import { LANGUAGE_OPTIONS, LevelFilter, ResourceCategory } from '../types/devvault';
 import { RESOURCE_BUCKET, supabase } from '../lib/supabase';
@@ -265,7 +265,7 @@ export function AdminPanel({ onClose, onChanged }: AdminPanelProps) {
 
   const deleteResource = async (resource: ResourceRecord) => {
     if (!supabase) return;
-    if (!window.confirm(`Delete â€œ${resource.title}â€ permanently?`)) return;
+    if (!window.confirm(`Delete “${resource.title}” permanently?`)) return;
     const { error: deleteError } = await supabase.from('resources').delete().eq('id', resource.id);
     if (deleteError) {
       setError(deleteError.message);
@@ -306,7 +306,7 @@ export function AdminPanel({ onClose, onChanged }: AdminPanelProps) {
                   setResourceQuery(event.target.value);
                   setVisibleCount(RESOURCE_PAGE_SIZE);
                 }}
-                placeholder="Search resources by name, category, tagâ€¦"
+                placeholder="Search resources by name, category, tag…"
                 aria-label="Search admin resources"
                 className="min-w-0 flex-1 bg-transparent py-2.5 text-sm text-ink-900 outline-none placeholder:text-ink-400 dark:text-[#F3F4F6]"
               />
@@ -322,13 +322,13 @@ export function AdminPanel({ onClose, onChanged }: AdminPanelProps) {
             >
               {LEVELS.map((level) => <option key={level}>{level}</option>)}
             </select>
-            {loading ? <p className="text-sm text-[#4B5563] dark:text-[#9CA3AF]">Loading resourcesâ€¦</p> : (
+            {loading ? <p className="text-sm text-[#4B5563] dark:text-[#9CA3AF]">Loading resources…</p> : (
               <div className="space-y-2">
                 {visibleResources.map((resource) => (
                   <article key={resource.id} className="flex items-center justify-between gap-3 rounded-2xl border border-[#D1D5DB] dark:border-[#2A2F36] p-3 dark:border-[#0F1115]/10 dark:border-white/10">
                     <div className="min-w-0">
                       <p className="truncate text-sm font-bold text-[#0F1115] dark:text-[#F3F4F6]">{resource.title}</p>
-                      <p className="mt-0.5 text-xs text-[#4B5563] dark:text-[#9CA3AF]">{resource.category} Â· {resource.status}</p>
+                      <p className="mt-0.5 text-xs text-[#4B5563] dark:text-[#9CA3AF]">{resource.category} · {resource.status}</p>
                     </div>
                     <div className="flex shrink-0 items-center gap-1">
                       <button type="button" onClick={() => void setStatus(resource, resource.status === 'published' ? 'draft' : 'published')} title={resource.status === 'published' ? 'Unpublish' : 'Publish'} className="rounded-lg p-2 text-[#2A2F36] hover:bg-[#0F1115] dark:bg-[#F3F4F6] dark:text-[#2A2F36] dark:text-[#D1D5DB] dark:hover:bg-[#E5E7EB] dark:bg-[#2A2F36]/40">{resource.status === 'published' ? <Check className="h-4 w-4" /> : <span className="text-xs font-bold">Publish</span>}</button>
@@ -338,7 +338,7 @@ export function AdminPanel({ onClose, onChanged }: AdminPanelProps) {
                   </article>
                 ))}
                 {!resources.length && <p className="rounded-xl bg-[#0F1115] dark:bg-[#F3F4F6] p-4 text-sm text-[#4B5563] dark:text-[#9CA3AF] dark:bg-slate-800">No database resources yet.</p>}
-                {resources.length > 0 && filteredResources.length === 0 && <p className="rounded-xl bg-[#0F1115] dark:bg-[#F3F4F6] p-4 text-sm text-[#4B5563] dark:text-[#9CA3AF] dark:bg-slate-800">No resources match â€œ{resourceQuery}â€.</p>}
+                {resources.length > 0 && filteredResources.length === 0 && <p className="rounded-xl bg-[#0F1115] dark:bg-[#F3F4F6] p-4 text-sm text-[#4B5563] dark:text-[#9CA3AF] dark:bg-slate-800">No resources match “{resourceQuery}”.</p>}
                 {filteredResources.length > visibleResources.length && (
                   <div className="pt-2 text-center">
                     <p className="mb-2 text-xs text-[#4B5563] dark:text-[#9CA3AF]">
@@ -392,7 +392,7 @@ export function AdminPanel({ onClose, onChanged }: AdminPanelProps) {
             <label className="flex items-center gap-2 text-sm font-semibold text-ink-700 dark:text-[#2A2F36] dark:text-[#D1D5DB]"><input type="checkbox" checked={form.featured} onChange={(e) => setForm({ ...form, featured: e.target.checked })} />Feature on homepage</label>
             <div className="grid grid-cols-2 gap-2">
               <select value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value as ResourceRecord['status'] })} className="rounded-xl border border-[#D1D5DB] dark:border-[#2A2F36] bg-white dark:bg-[#171A1F] px-3 py-2 text-sm text-[#0F1115] dark:text-[#F3F4F6]  dark:text-[#F3F4F6]"><option value="draft">Draft</option><option value="published">Published</option><option value="archived">Archived</option></select>
-              <button disabled={saving} type="submit" className="rounded-xl bg-[#0F1115] dark:bg-[#F3F4F6] px-4 py-2 text-sm font-bold text-white disabled:opacity-60">{saving ? 'Savingâ€¦' : form.id ? 'Save changes' : 'Save resource'}</button>
+              <button disabled={saving} type="submit" className="rounded-xl bg-[#0F1115] dark:bg-[#F3F4F6] px-4 py-2 text-sm font-bold text-white disabled:opacity-60">{saving ? 'Saving…' : form.id ? 'Save changes' : 'Save resource'}</button>
             </div>
           </form>
         </div>}

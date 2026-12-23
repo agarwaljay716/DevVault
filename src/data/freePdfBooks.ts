@@ -1,4 +1,4 @@
-﻿// 105 direct PDF links checked for PDF content type and a file size of at most 20 MiB.
+// 105 direct PDF links checked for PDF content type and a file size of at most 20 MiB.
 // Files remain hosted by their original publishers and authors.
 import { DevResource } from '../types/devvault';
 
@@ -625,7 +625,7 @@ export const FREE_PDF_BOOKS: DevResource[] = [
   },
   {
     "id": "res-pdf-16d80c70e03c",
-    "title": "AndroidÂ® Notes for Professionals",
+    "title": "Android® Notes for Professionals",
     "subtitle": "Direct PDF - GoalKicker programming notes",
     "description": "PDF linked by GoalKicker and served by downloads.goalkicker.com. The file is 11.9 MB; visit the source for its terms and current edition.",
     "category": "handbook",
@@ -2299,7 +2299,7 @@ export const FREE_PDF_BOOKS: DevResource[] = [
   },
   {
     "id": "res-pdf-45478a0bad8f",
-    "title": "ExcelÂ® VBA Notes for Professionals",
+    "title": "Excel® VBA Notes for Professionals",
     "subtitle": "Direct PDF - GoalKicker programming notes",
     "description": "PDF linked by GoalKicker and served by downloads.goalkicker.com. The file is 2.5 MB; visit the source for its terms and current edition.",
     "category": "handbook",
@@ -2609,7 +2609,7 @@ export const FREE_PDF_BOOKS: DevResource[] = [
   },
   {
     "id": "res-pdf-2681bb570033",
-    "title": "GitÂ® Notes for Professionals",
+    "title": "Git® Notes for Professionals",
     "subtitle": "Direct PDF - GoalKicker programming notes",
     "description": "PDF linked by GoalKicker and served by downloads.goalkicker.com. The file is 2.5 MB; visit the source for its terms and current edition.",
     "category": "handbook",
@@ -3291,7 +3291,7 @@ export const FREE_PDF_BOOKS: DevResource[] = [
   },
   {
     "id": "res-pdf-2f8331cea2aa",
-    "title": "iOSÂ® Notes for Professionals",
+    "title": "iOS® Notes for Professionals",
     "subtitle": "Direct PDF - GoalKicker programming notes",
     "description": "PDF linked by GoalKicker and served by downloads.goalkicker.com. The file is 14.2 MB; visit the source for its terms and current edition.",
     "category": "handbook",
@@ -3415,7 +3415,7 @@ export const FREE_PDF_BOOKS: DevResource[] = [
   },
   {
     "id": "res-pdf-d7a5aea566ca",
-    "title": "JavaÂ® Notes for Professionals",
+    "title": "Java® Notes for Professionals",
     "subtitle": "Direct PDF - GoalKicker programming notes",
     "description": "PDF linked by GoalKicker and served by downloads.goalkicker.com. The file is 7.0 MB; visit the source for its terms and current edition.",
     "category": "handbook",
@@ -3477,7 +3477,7 @@ export const FREE_PDF_BOOKS: DevResource[] = [
   },
   {
     "id": "res-pdf-faedc8111dd7",
-    "title": "JavaScriptÂ® Notes for Professionals",
+    "title": "JavaScript® Notes for Professionals",
     "subtitle": "Direct PDF - GoalKicker programming notes",
     "description": "PDF linked by GoalKicker and served by downloads.goalkicker.com. The file is 4.1 MB; visit the source for its terms and current edition.",
     "category": "handbook",
@@ -3539,7 +3539,7 @@ export const FREE_PDF_BOOKS: DevResource[] = [
   },
   {
     "id": "res-pdf-edb1e04b0604",
-    "title": "jQueryÂ® Notes for Professionals",
+    "title": "jQuery® Notes for Professionals",
     "subtitle": "Direct PDF - GoalKicker programming notes",
     "description": "PDF linked by GoalKicker and served by downloads.goalkicker.com. The file is 0.9 MB; visit the source for its terms and current edition.",
     "category": "handbook",
@@ -3601,7 +3601,7 @@ export const FREE_PDF_BOOKS: DevResource[] = [
   },
   {
     "id": "res-pdf-709fbf945656",
-    "title": "KotlinÂ® Notes for Professionals",
+    "title": "Kotlin® Notes for Professionals",
     "subtitle": "Direct PDF - GoalKicker programming notes",
     "description": "PDF linked by GoalKicker and served by downloads.goalkicker.com. The file is 1.0 MB; visit the source for its terms and current edition.",
     "category": "handbook",
@@ -3849,7 +3849,7 @@ export const FREE_PDF_BOOKS: DevResource[] = [
   },
   {
     "id": "res-pdf-4cb3c195e24e",
-    "title": "LinuxÂ® Notes for Professionals",
+    "title": "Linux® Notes for Professionals",
     "subtitle": "Direct PDF - GoalKicker programming notes",
     "description": "PDF linked by GoalKicker and served by downloads.goalkicker.com. The file is 0.8 MB; visit the source for its terms and current edition.",
     "category": "handbook",
@@ -4159,7 +4159,7 @@ export const FREE_PDF_BOOKS: DevResource[] = [
   },
   {
     "id": "res-pdf-979a8a48c890",
-    "title": "MATLABÂ® Notes for Professionals",
+    "title": "MATLAB® Notes for Professionals",
     "subtitle": "Direct PDF - GoalKicker programming notes",
     "description": "PDF linked by GoalKicker and served by downloads.goalkicker.com. The file is 2.8 MB; visit the source for its terms and current edition.",
     "category": "handbook",
@@ -4345,7 +4345,7 @@ export const FREE_PDF_BOOKS: DevResource[] = [
   },
   {
     "id": "res-pdf-46b1c25662df",
-    "title": "MicrosoftÂ® SQL ServerÂ® Notes for Professionals",
+    "title": "Microsoft® SQL Server® Notes for Professionals",
     "subtitle": "Direct PDF - GoalKicker programming notes",
     "description": "PDF linked by GoalKicker and served by downloads.goalkicker.com. The file is 2.6 MB; visit the source for its terms and current edition.",
     "category": "handbook",
@@ -4407,7 +4407,7 @@ export const FREE_PDF_BOOKS: DevResource[] = [
   },
   {
     "id": "res-pdf-dd4bae97a59e",
-    "title": "MongoDBÂ® Notes for Professionals",
+    "title": "MongoDB® Notes for Professionals",
     "subtitle": "Direct PDF - GoalKicker programming notes",
     "description": "PDF linked by GoalKicker and served by downloads.goalkicker.com. The file is 0.9 MB; visit the source for its terms and current edition.",
     "category": "handbook",
@@ -4469,7 +4469,7 @@ export const FREE_PDF_BOOKS: DevResource[] = [
   },
   {
     "id": "res-pdf-3caa6ca737d7",
-    "title": "MySQLÂ® Notes for Professionals",
+    "title": "MySQL® Notes for Professionals",
     "subtitle": "Direct PDF - GoalKicker programming notes",
     "description": "PDF linked by GoalKicker and served by downloads.goalkicker.com. The file is 1.9 MB; visit the source for its terms and current edition.",
     "category": "handbook",
@@ -4531,7 +4531,7 @@ export const FREE_PDF_BOOKS: DevResource[] = [
   },
   {
     "id": "res-pdf-80046320bbfc",
-    "title": "Node.JSÂ® Notes for Professionals",
+    "title": "Node.JS® Notes for Professionals",
     "subtitle": "Direct PDF - GoalKicker programming notes",
     "description": "PDF linked by GoalKicker and served by downloads.goalkicker.com. The file is 2.8 MB; visit the source for its terms and current edition.",
     "category": "handbook",
@@ -4655,7 +4655,7 @@ export const FREE_PDF_BOOKS: DevResource[] = [
   },
   {
     "id": "res-pdf-c52c78589e0a",
-    "title": "Objective-CÂ® Notes for Professionals",
+    "title": "Objective-C® Notes for Professionals",
     "subtitle": "Direct PDF - GoalKicker programming notes",
     "description": "PDF linked by GoalKicker and served by downloads.goalkicker.com. The file is 1.3 MB; visit the source for its terms and current edition.",
     "category": "handbook",
@@ -4717,7 +4717,7 @@ export const FREE_PDF_BOOKS: DevResource[] = [
   },
   {
     "id": "res-pdf-2957d5ece561",
-    "title": "OracleÂ® Database Notes for Professionals",
+    "title": "Oracle® Database Notes for Professionals",
     "subtitle": "Direct PDF - GoalKicker programming notes",
     "description": "PDF linked by GoalKicker and served by downloads.goalkicker.com. The file is 1.2 MB; visit the source for its terms and current edition.",
     "category": "handbook",
@@ -4903,7 +4903,7 @@ export const FREE_PDF_BOOKS: DevResource[] = [
   },
   {
     "id": "res-pdf-f25e40e4bc16",
-    "title": "PerlÂ® Notes for Professionals",
+    "title": "Perl® Notes for Professionals",
     "subtitle": "Direct PDF - GoalKicker programming notes",
     "description": "PDF linked by GoalKicker and served by downloads.goalkicker.com. The file is 1.2 MB; visit the source for its terms and current edition.",
     "category": "handbook",
@@ -5027,7 +5027,7 @@ export const FREE_PDF_BOOKS: DevResource[] = [
   },
   {
     "id": "res-pdf-4b78d4f88a13",
-    "title": "PostgreSQLÂ® Notes for Professionals",
+    "title": "PostgreSQL® Notes for Professionals",
     "subtitle": "Direct PDF - GoalKicker programming notes",
     "description": "PDF linked by GoalKicker and served by downloads.goalkicker.com. The file is 0.9 MB; visit the source for its terms and current edition.",
     "category": "handbook",
@@ -5089,7 +5089,7 @@ export const FREE_PDF_BOOKS: DevResource[] = [
   },
   {
     "id": "res-pdf-ebe28626ef3c",
-    "title": "PowerShellÂ® Notes for Professionals",
+    "title": "PowerShell® Notes for Professionals",
     "subtitle": "Direct PDF - GoalKicker programming notes",
     "description": "PDF linked by GoalKicker and served by downloads.goalkicker.com. The file is 1.7 MB; visit the source for its terms and current edition.",
     "category": "handbook",
@@ -5399,7 +5399,7 @@ export const FREE_PDF_BOOKS: DevResource[] = [
   },
   {
     "id": "res-pdf-159d6c7de708",
-    "title": "PythonÂ® Notes for Professionals",
+    "title": "Python® Notes for Professionals",
     "subtitle": "Direct PDF - GoalKicker programming notes",
     "description": "PDF linked by GoalKicker and served by downloads.goalkicker.com. The file is 6.1 MB; visit the source for its terms and current edition.",
     "category": "handbook",
@@ -5647,7 +5647,7 @@ export const FREE_PDF_BOOKS: DevResource[] = [
   },
   {
     "id": "res-pdf-fd73b7dbbd2c",
-    "title": "Ruby on RailsÂ® Notes for Professionals",
+    "title": "Ruby on Rails® Notes for Professionals",
     "subtitle": "Direct PDF - GoalKicker programming notes",
     "description": "PDF linked by GoalKicker and served by downloads.goalkicker.com. The file is 2.1 MB; visit the source for its terms and current edition.",
     "category": "handbook",
@@ -5709,7 +5709,7 @@ export const FREE_PDF_BOOKS: DevResource[] = [
   },
   {
     "id": "res-pdf-3d6f70d5efc4",
-    "title": "RubyÂ® Notes for Professionals",
+    "title": "Ruby® Notes for Professionals",
     "subtitle": "Direct PDF - GoalKicker programming notes",
     "description": "PDF linked by GoalKicker and served by downloads.goalkicker.com. The file is 1.9 MB; visit the source for its terms and current edition.",
     "category": "handbook",
@@ -5771,7 +5771,7 @@ export const FREE_PDF_BOOKS: DevResource[] = [
   },
   {
     "id": "res-pdf-6ee37b464764",
-    "title": "SpringÂ® Framework Notes for Professionals",
+    "title": "Spring® Framework Notes for Professionals",
     "subtitle": "Direct PDF - GoalKicker programming notes",
     "description": "PDF linked by GoalKicker and served by downloads.goalkicker.com. The file is 0.8 MB; visit the source for its terms and current edition.",
     "category": "handbook",
@@ -5957,7 +5957,7 @@ export const FREE_PDF_BOOKS: DevResource[] = [
   },
   {
     "id": "res-pdf-3a9a5df1da5d",
-    "title": "Swiftâ„¢ Notes for Professionals",
+    "title": "Swift™ Notes for Professionals",
     "subtitle": "Direct PDF - GoalKicker programming notes",
     "description": "PDF linked by GoalKicker and served by downloads.goalkicker.com. The file is 2.7 MB; visit the source for its terms and current edition.",
     "category": "handbook",
@@ -6329,7 +6329,7 @@ export const FREE_PDF_BOOKS: DevResource[] = [
   },
   {
     "id": "res-pdf-9e9d5a03b7a9",
-    "title": "Visual BasicÂ® .NET Notes for Professionals",
+    "title": "Visual Basic® .NET Notes for Professionals",
     "subtitle": "Direct PDF - GoalKicker programming notes",
     "description": "PDF linked by GoalKicker and served by downloads.goalkicker.com. The file is 2.2 MB; visit the source for its terms and current edition.",
     "category": "handbook",

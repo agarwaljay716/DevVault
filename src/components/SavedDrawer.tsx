@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import { ArrowUpRight, Bookmark, Check, Copy, Download, Trash2, X } from 'lucide-react';
 import { DevResource } from '../types/devvault';
 
@@ -39,7 +39,7 @@ export function SavedDrawer({
       '# My DevVault Bookmarks',
       '',
       ...savedResources.map(
-        (r) => `- [${r.title}](${r.url}) â€” *${r.language}* (${r.subtitle})`
+        (r) => `- [${r.title}](${r.url}) — *${r.language}* (${r.subtitle})`
       ),
     ].join('\n');
 

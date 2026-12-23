@@ -1,10 +1,10 @@
-﻿import type { Metadata, Viewport } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { headers } from 'next/headers';
 import type { ReactNode } from 'react';
 import '../index.css';
 
 const siteUrl = 'https://dev-vault-black-five.vercel.app/';
-const title = 'DEVVAULT â€” Everything Developers Need. One Vault.';
+const title = 'DEVVAULT – Everything Developers Need. One Vault.';
 const description =
   'DEVVAULT is your developer resource hub. Discover programming tools, GitHub repositories, courses, books, PDFs, tutorials, and essential resources to accelerate your development journey.';
 
@@ -67,6 +67,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   return (
     <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <head>
+        <meta charSet="utf-8" />
         <script
           nonce={nonce}
           dangerouslySetInnerHTML={{

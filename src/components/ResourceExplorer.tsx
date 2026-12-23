@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ArrowUpRight,
   BookMarked,
@@ -301,7 +301,7 @@ export function ResourceExplorer({
                 className="w-full rounded-xl border border-slate-900/10 bg-white px-3 py-2.5 text-sm font-semibold text-ink-700 focus:border-[#9CA3AF] dark:border-[#4B5563] focus:outline-none dark:border-[#0F1115]/10 dark:border-white/10 dark:bg-slate-900 dark:text-slate-200 dark:focus:border-[#9CA3AF]"
               >
                 <option value="popular">Featured First</option>
-                <option value="az">Name (Aâ€“Z)</option>
+                <option value="az">Name (A“Z)</option>
                 <option value="newest">Custom Added</option>
               </select>
             </div>
@@ -547,7 +547,7 @@ export function ResourceExplorer({
                         <span className="font-bold text-ink-800 dark:text-slate-200">
                           {item.language}
                         </span>
-                        <span>Â·</span>
+                        <span>·</span>
                         <span className="font-mono">{item.metric}</span>
                       </div>
 
