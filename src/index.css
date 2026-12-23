@@ -532,6 +532,12 @@
   );
 }
 
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar { display: none; }
+
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -652,4 +658,23 @@
 @media (max-width: 640px) {
   .text-balance { text-wrap: pretty; }
   .page-container { width: min(100% - 24px, 1152px); }
+}
+
+/* Filled actions always invert against the active theme. The selector covers
+   existing filled-action utilities without changing text-only navigation. */
+button[class*="bg-[#0F1115]"],
+a[class*="bg-[#0F1115]"],
+button[class*="bg-ink-950"],
+a[class*="bg-ink-950"] {
+  background-color: var(--primary) !important;
+  color: var(--primary-fg) !important;
+  border-color: var(--primary) !important;
+}
+
+button[class*="bg-[#0F1115]"]:hover,
+a[class*="bg-[#0F1115]"]:hover,
+button[class*="bg-ink-950"]:hover,
+a[class*="bg-ink-950"]:hover {
+  background-color: var(--text) !important;
+  color: var(--primary-fg) !important;
 }

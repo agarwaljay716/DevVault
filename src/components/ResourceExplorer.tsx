@@ -193,7 +193,7 @@ export function ResourceExplorer({
 
         {/* Category Pill Tabs */}
         <div className="mt-8">
-          <div className="mask-scroll-x flex gap-1.5 overflow-x-auto rounded-2xl border border-slate-900/[0.06] bg-white/70 p-1.5 shadow-sm backdrop-blur-md dark:border-[#0F1115]/10 dark:border-white/10 dark:bg-[#0F1115]/[0.03] dark:bg-white/[0.04] sm:justify-center">
+          <div className="scrollbar-none flex justify-start gap-1.5 overflow-x-auto rounded-2xl border border-slate-900/[0.06] bg-white/70 p-1.5 shadow-sm backdrop-blur-md dark:border-[#0F1115]/10 dark:border-white/10 dark:bg-[#0F1115]/[0.03] dark:bg-white/[0.04]">
             {CATEGORY_TABS.map((tab) => {
               const isActive = tab.query ? searchQuery.toLowerCase().includes(tab.query.toLowerCase()) : activeCategory === tab.id;
               const Icon = tab.icon;

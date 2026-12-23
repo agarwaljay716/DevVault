@@ -25,7 +25,7 @@ const cards: Array<{
 ];
 
 function Visual({ kind }: { kind: (typeof cards)[number]['visual'] }) {
-  const base = 'absolute inset-0';
+  const base = 'pointer-events-none absolute inset-0 z-0';
   if (kind === 'tools') {
     return (
       <div className={base}>
@@ -145,10 +145,10 @@ export function ToolkitShowcase({ onJumpToCategory, onJumpToRoadmaps }: ToolkitS
                   <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_0%,rgba(243,244,246,0.08),transparent_40%)] opacity-80" />
                   <Visual kind={card.visual} />
                   <div className="relative z-10 flex h-full max-w-[320px] flex-col">
-                    <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-[#9CA3AF] dark:border-[#4B5563] bg-[#0F1115] dark:bg-[#F3F4F6]/60 text-[#0F1115] dark:text-[#F3F4F6]">
+                    <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-[#9CA3AF] bg-[#202831] text-[#F3F4F6] dark:border-[#4B5563] dark:bg-[#F3F4F6]/60 dark:text-[#0F1115]">
                       <Icon className="h-5 w-5" />
                     </div>
-                    <div className="mt-auto pt-16">
+                    <div className="mt-auto pt-28">
                       <h3 className="font-display text-2xl font-semibold tracking-tight text-[#0F1115] dark:text-[#F3F4F6]">{card.title}</h3>
                       <p className="mt-3 text-sm leading-relaxed text-[#4B5563] dark:text-[#9CA3AF]">{card.description}</p>
                       <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-[#2A2F36] dark:text-[#D1D5DB] transition group-hover:text-[#0F1115] dark:hover:text-[#F3F4F6]">
