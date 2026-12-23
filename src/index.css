@@ -248,6 +248,21 @@
 .dark [class*="dark:bg-[#191D23]"] { background-color: var(--bg-secondary) !important; }
 .dark [class*="dark:bg-[#20252D]"] { background-color: var(--surface) !important; }
 .dark [class*="dark:bg-[#1F252C]"] { background-color: var(--surface) !important; }
+.vault-discovery-card {
+  color: #11151B;
+}
+.dark .vault-discovery-card {
+  background: #1F252C !important;
+  border-color: #32383F !important;
+  color: #F2F3F5 !important;
+}
+.dark .vault-discovery-card:hover {
+  background: #252C35 !important;
+  border-color: #454D58 !important;
+}
+.dark .vault-discovery-card h3 { color: #F2F3F5 !important; }
+.dark .vault-discovery-card p { color: #A0A7B1 !important; }
+.dark .vault-discovery-card > div > div > span { color: #B8C0CB !important; }
 .dark [class*="dark:bg-[#292F38]"],
 .dark [class*="dark:bg-[#2A2F36]"] { background-color: var(--surface-2) !important; }
 .dark [class*="dark:bg-[#F3F4F6]"],
