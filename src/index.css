@@ -747,3 +747,25 @@ a[class*="bg-[#202831]"]:hover {
   background-color: var(--text) !important;
   color: var(--primary-fg) !important;
 }
+
+/* Explicit toggle states prevent legacy utility combinations from producing
+   invisible labels in language, level, category, and roadmap pills. */
+button[aria-pressed="true"] {
+  background-color: var(--primary) !important;
+  color: var(--primary-fg) !important;
+  border-color: var(--primary) !important;
+}
+button[aria-pressed="true"]:hover {
+  background-color: var(--text) !important;
+  color: var(--primary-fg) !important;
+}
+.dark button[aria-pressed="false"] {
+  background-color: var(--surface-2) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+.dark button[aria-pressed="false"]:hover {
+  background-color: var(--surface-elevated) !important;
+  color: var(--text) !important;
+  border-color: var(--border-strong) !important;
+}
