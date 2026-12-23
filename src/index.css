@@ -678,3 +678,10 @@ a[class*="bg-ink-950"]:hover {
   background-color: var(--text) !important;
   color: var(--primary-fg) !important;
 }
+
+/* Prevent legacy dark-mode white surfaces from inheriting white foregrounds. */
+.dark [class*="dark:bg-[#F3F4F6]"],
+.dark [class*="dark:bg-[#E5E7EB]"] {
+  background-color: var(--primary) !important;
+  color: var(--primary-fg) !important;
+}
