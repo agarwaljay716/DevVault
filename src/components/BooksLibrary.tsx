@@ -7,7 +7,9 @@ import {
   Search,
   X,
 } from 'lucide-react';
+import { Fragment } from 'react';
 import { DevResource } from '../types/devvault';
+import { rankResource } from '../data/resources';
 import { TiltCard } from './motion/TiltCard';
 import { Reveal } from './motion/Reveal';
 
@@ -73,15 +75,16 @@ export function BooksLibrary({ books, onVisit }: BooksLibraryProps) {
   const [sort, setSort] = useState<'recent' | 'az' | 'featured'>('featured');
   const [selected, setSelected] = useState<DevResource | null>(null);
   const [visibleCount, setVisibleCount] = useState(12);
+  const rankedBooks = useMemo(() => books.map(rankResource), [books]);
 
   const formats = useMemo(
-    () => ['All Formats', ...Array.from(new Set(books.map((book) => book.format.split(' Â· ')[0])))],
-    [books]
+    () => ['All Formats', ...Array.from(new Set(rankedBooks.map((book) => book.format.split(' Â· ')[0])))],
+    [rankedBooks]
   );
 
   const filtered = useMemo(() => {
     const normalized = query.trim().toLowerCase();
-    const matching = books.filter((book) => {
+    const matching = rankedBooks.filter((book) => {
       const matchesQuery =
         !normalized ||
         `${book.title} ${book.author ?? ''} ${book.subtitle} ${book.description} ${book.tags.join(' ')}`
@@ -99,10 +102,21 @@ export function BooksLibrary({ books, onVisit }: BooksLibraryProps) {
           ? Number(Boolean(b.featured)) - Number(Boolean(a.featured)) || a.title.localeCompare(b.title)
           : b.id.localeCompare(a.id)
     );
-  }, [books, category, format, level, query, sort]);
+  }, [rankedBooks, category, format, level, query, sort]);
 
   useEffect(() => setVisibleCount(12), [category, format, level, query, sort]);
   const visible = filtered.slice(0, visibleCount);
+  const sectionedBooks = [...visible].sort((a, b) => {
+    const order: Record<DevResource['level'], number> = {
+      Beginner: 0,
+      Intermediate: 1,
+      Advanced: 2,
+      'All Levels': 3,
+    };
+    return order[a.level] - order[b.level]
+      || Number(Boolean(b.featured)) - Number(Boolean(a.featured))
+      || a.title.localeCompare(b.title);
+  });
 
   const selectClass =
     'rounded-xl border border-slate-900/10 bg-white px-3 py-2.5 text-sm font-medium text-ink-700 focus:border-[#9CA3AF] dark:border-[#4B5563] focus:outline-none dark:border-[#0F1115]/10 dark:border-white/10 dark:bg-slate-900 dark:text-slate-200 dark:focus:border-[#9CA3AF]';
@@ -110,7 +124,7 @@ export function BooksLibrary({ books, onVisit }: BooksLibraryProps) {
   return (
     <section
       id="books"
-      className="relative border-y border-slate-900/[0.06] bg-white/50 px-4 py-16 dark:border-white/[0.08] dark:bg-white/[0.015] sm:px-6 lg:px-8"
+      className="relative border-y border-slate-900/[0.06] bg-white/50 px-4 py-16 dark:border-white/[0.08] dark:bg-[#191D23] sm:px-6 lg:px-8"
     >
       <div className="mx-auto max-w-7xl">
         <Reveal className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
@@ -217,12 +231,26 @@ export function BooksLibrary({ books, onVisit }: BooksLibraryProps) {
 
         {visible.length ? (
           <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {visible.map((book, index) => {
+            {sectionedBooks.map((book, index) => {
               const downloadable = book.downloadable === true;
               const cover = COVER_GRADIENTS[index % COVER_GRADIENTS.length];
+              const showLevelHeading = sectionedBooks[index - 1]?.level !== book.level;
               return (
-                <TiltCard
-                  key={book.id}
+                <Fragment key={book.id}>
+                  {showLevelHeading && (
+                    <div className="col-span-full flex items-end justify-between border-b border-slate-900/[0.08] pb-2 pt-3 dark:border-white/10">
+                      <div>
+                        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-ink-500 dark:text-slate-400">Learning level</p>
+                        <h3 className="mt-1 text-xl font-extrabold text-ink-950 dark:text-white">
+                          {book.level === 'All Levels' ? 'All-level books' : `${book.level} books`}
+                        </h3>
+                      </div>
+                      <span className="text-xs font-semibold text-ink-500 dark:text-slate-400">
+                        {sectionedBooks.filter((item) => item.level === book.level).length} items
+                      </span>
+                    </div>
+                  )}
+                  <TiltCard
                   intensity={4}
                   className="glass-card min-h-[330px] flex-col overflow-hidden rounded-2xl"
                 >
@@ -235,7 +263,7 @@ export function BooksLibrary({ books, onVisit }: BooksLibraryProps) {
                       className={`relative flex h-36 items-end overflow-hidden bg-gradient-to-br ${cover} p-4 text-white`}
                     >
                       {book.coverImageUrl ? (
-                        <img
+                        <img decoding="async"
                           src={book.coverImageUrl}
                           alt=""
                           loading="lazy"
@@ -291,7 +319,8 @@ export function BooksLibrary({ books, onVisit }: BooksLibraryProps) {
                       </a>
                     )}
                   </div>
-                </TiltCard>
+                  </TiltCard>
+                </Fragment>
               );
             })}
           </div>
@@ -398,6 +427,7 @@ export function BooksLibrary({ books, onVisit }: BooksLibraryProps) {
     </section>
   );
 }
+
 
 
 

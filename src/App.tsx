@@ -1,22 +1,24 @@
 ﻿import { lazy, MouseEvent, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { AuthBanner } from './components/AuthBanner';
-import { AuthModal } from './components/AuthModal';
-import { CommandSearchModal } from './components/CommandSearchModal';
-import { CategoryGrid } from './components/CategoryGrid';
-import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
 import { MobileNav, type MobileSection } from './components/MobileNav';
 import { Navbar } from './components/Navbar';
-import { PasswordRecoveryModal } from './components/PasswordRecoveryModal';
-import { ResourceExplorer } from './components/ResourceExplorer';
-import { ResourceModal } from './components/ResourceModal';
-import { BooksLibrary } from './components/BooksLibrary';
-import { RoadmapSection } from './components/RoadmapSection';
-import { SavedDrawer } from './components/SavedDrawer';
 import { ToastStack } from './components/ToastStack';
-import { ToolkitShowcase } from './components/ToolkitShowcase';
+
+const CategoryGrid = lazy(() => import('./components/CategoryGrid').then((m) => ({ default: m.CategoryGrid })));
+const ResourceExplorer = lazy(() => import('./components/ResourceExplorer').then((m) => ({ default: m.ResourceExplorer })));
+const BooksLibrary = lazy(() => import('./components/BooksLibrary').then((m) => ({ default: m.BooksLibrary })));
+const RoadmapSection = lazy(() => import('./components/RoadmapSection').then((m) => ({ default: m.RoadmapSection })));
+const ToolkitShowcase = lazy(() => import('./components/ToolkitShowcase').then((m) => ({ default: m.ToolkitShowcase })));
+const Footer = lazy(() => import('./components/Footer').then((m) => ({ default: m.Footer })));
+const ResourceModal = lazy(() => import('./components/ResourceModal').then((m) => ({ default: m.ResourceModal })));
+const AuthModal = lazy(() => import('./components/AuthModal').then((m) => ({ default: m.AuthModal })));
+const CommandSearchModal = lazy(() => import('./components/CommandSearchModal').then((m) => ({ default: m.CommandSearchModal })));
+const PasswordRecoveryModal = lazy(() => import('./components/PasswordRecoveryModal').then((m) => ({ default: m.PasswordRecoveryModal })));
+const SavedDrawer = lazy(() => import('./components/SavedDrawer').then((m) => ({ default: m.SavedDrawer })));
 import { INITIAL_RESOURCES } from './data/resources';
+import { rankResource } from './data/resources';
 import { FREE_PDF_BOOKS } from './data/freePdfBooks';
 import { OPEN_PDF_BOOKS } from './data/openPdfBooks';
 import {
@@ -378,7 +380,10 @@ export function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  const allResources = remoteCatalogLoaded ? remoteResources : INITIAL_RESOURCES;
+  const allResources = useMemo(
+    () => (remoteCatalogLoaded ? remoteResources : INITIAL_RESOURCES).map(rankResource),
+    [remoteCatalogLoaded, remoteResources]
+  );
 
   const filteredResources = useMemo(() => {
     const matches = allResources.filter((item) => {
@@ -755,7 +760,9 @@ export function App() {
           }}
         />
 
-        <CategoryGrid onSelect={jumpToExplorerCategory} />
+        <Suspense fallback={<div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8"><div className="h-40 animate-pulse rounded-3xl bg-[#E9EDF1] dark:bg-[#191D23]" /></div>}>
+          <CategoryGrid onSelect={jumpToExplorerCategory} />
+        </Suspense>
 
         <AuthBanner
           user={currentUser}
