@@ -688,7 +688,9 @@
 button[class*="bg-[#0F1115]"],
 a[class*="bg-[#0F1115]"],
 button[class*="bg-ink-950"],
-a[class*="bg-ink-950"] {
+a[class*="bg-ink-950"],
+button[class*="bg-[#202831]"],
+a[class*="bg-[#202831]"] {
   background-color: var(--primary) !important;
   color: var(--primary-fg) !important;
   border-color: var(--primary) !important;
@@ -697,7 +699,9 @@ a[class*="bg-ink-950"] {
 button[class*="bg-[#0F1115]"]:hover,
 a[class*="bg-[#0F1115]"]:hover,
 button[class*="bg-ink-950"]:hover,
-a[class*="bg-ink-950"]:hover {
+a[class*="bg-ink-950"]:hover,
+button[class*="bg-[#202831]"]:hover,
+a[class*="bg-[#202831]"]:hover {
   background-color: var(--text) !important;
   color: var(--primary-fg) !important;
 }
@@ -706,5 +710,40 @@ a[class*="bg-ink-950"]:hover {
 .dark [class*="dark:bg-[#F3F4F6]"],
 .dark [class*="dark:bg-[#E5E7EB]"] {
   background-color: var(--primary) !important;
+  color: var(--primary-fg) !important;
+}
+
+/* Filled controls use one high-contrast treatment in dark mode: graphite-white
+   surface with graphite text. Text-only navigation is intentionally excluded. */
+.dark button[class*="bg-[#0F1115]"],
+.dark a[class*="bg-[#0F1115]"],
+.dark button[class*="bg-ink-950"],
+.dark a[class*="bg-ink-950"],
+.dark button[class*="bg-[#202831]"],
+.dark a[class*="bg-[#202831]"],
+.dark button[class*="bg-white"],
+.dark a[class*="bg-white"],
+.dark button[class*="dark:bg-[#2A2F36]"],
+.dark a[class*="dark:bg-[#2A2F36]"],
+.dark button[class*="dark:bg-[#292F38]"],
+.dark a[class*="dark:bg-[#292F38]"] {
+  background-color: var(--primary) !important;
+  color: var(--primary-fg) !important;
+  border-color: var(--primary) !important;
+}
+
+.dark button[class*="bg-[#0F1115]"]:hover,
+.dark a[class*="bg-[#0F1115]"]:hover,
+.dark button[class*="bg-ink-950"]:hover,
+.dark a[class*="bg-ink-950"]:hover,
+.dark button[class*="bg-[#202831]"]:hover,
+.dark a[class*="bg-[#202831]"]:hover,
+.dark button[class*="bg-white"]:hover,
+.dark a[class*="bg-white"]:hover,
+.dark button[class*="dark:bg-[#2A2F36]"]:hover,
+.dark a[class*="dark:bg-[#2A2F36]"]:hover,
+.dark button[class*="dark:bg-[#292F38]"]:hover,
+.dark a[class*="dark:bg-[#292F38]"]:hover {
+  background-color: var(--text) !important;
   color: var(--primary-fg) !important;
 }
