@@ -59,7 +59,7 @@ function Visual({ kind }: { kind: (typeof cards)[number]['visual'] }) {
   if (kind === 'learn') {
     return (
       <div className={base}>
-        <div className="absolute left-6 right-6 top-10 space-y-3">
+        <div className="absolute left-6 right-6 top-4 space-y-2.5 opacity-90">
           {[72, 100, 58].map((w, i) => (
             <div key={i} className="flex items-center gap-3">
               <span className="flex h-7 w-7 items-center justify-center rounded-full border border-[#9CA3AF] dark:border-[#4B5563] text-[10px] text-[#2A2F36] dark:text-[#D1D5DB]">{i + 1}</span>
