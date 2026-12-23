@@ -21,6 +21,7 @@ const BOOK_CATEGORIES = [
   'Interview Preparation',
 ] as const;
 type BookCategory = typeof BOOK_CATEGORIES[number];
+const BOOK_LEVELS = ['All Levels', 'Beginner', 'Intermediate', 'Advanced'] as const;
 
 const categoryFor = (book: DevResource): BookCategory => {
   const haystack = `${book.title} ${book.subtitle} ${book.description} ${book.tags.join(' ')}`.toLowerCase();
@@ -166,7 +167,7 @@ export function BooksLibrary({ books, onVisit }: BooksLibraryProps) {
             className={selectClass}
             aria-label="Filter books by difficulty"
           >
-            {['All Levels', 'Beginner', 'Intermediate', 'Advanced'].map((item) => (
+            {BOOK_LEVELS.map((item) => (
               <option key={item}>{item}</option>
             ))}
           </select>
@@ -193,6 +194,25 @@ export function BooksLibrary({ books, onVisit }: BooksLibraryProps) {
               <option value="az">Alphabetical</option>
             </select>
           </label>
+        </div>
+
+        <div className="mt-3 flex flex-wrap items-center gap-2" aria-label="Filter books by level">
+          <span className="px-1 text-[11px] font-bold uppercase tracking-wide text-ink-400">Level</span>
+          {BOOK_LEVELS.map((item) => (
+            <button
+              key={item}
+              type="button"
+              aria-pressed={level === item}
+              onClick={() => setLevel(item)}
+              className={`tactile-btn rounded-full px-3 py-1.5 text-xs font-semibold ${
+                level === item
+                  ? 'bg-ink-950 text-white dark:bg-[#F3F4F6] dark:text-[#0F1115]'
+                  : 'border border-slate-900/10 bg-white text-ink-600 hover:bg-slate-100 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:bg-white/[0.08]'
+              }`}
+            >
+              {item}
+            </button>
+          ))}
         </div>
 
         {visible.length ? (
@@ -240,8 +260,10 @@ export function BooksLibrary({ books, onVisit }: BooksLibraryProps) {
                       <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-ink-600 dark:text-slate-300">
                         Author: {book.author ?? 'See official source'} Â· {book.subtitle}
                       </p>
-                      <div className="mt-3 flex flex-wrap gap-1.5 text-[11px] font-semibold text-ink-500 dark:text-slate-400">
-                        <span>{book.level}</span>
+                      <div className="mt-3 flex flex-wrap items-center gap-1.5 text-[11px] font-semibold text-ink-500 dark:text-slate-400">
+                        <span className="rounded-full border border-slate-900/10 bg-slate-100 px-2 py-1 font-bold text-ink-700 dark:border-white/10 dark:bg-white/[0.08] dark:text-slate-200">
+                          {book.level}
+                        </span>
                         <span>Â·</span>
                         <span>{book.language}</span>
                         <span>Â·</span>

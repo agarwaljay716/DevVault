@@ -33,7 +33,7 @@ export function AuthBanner({
           <div className="spatial-panel rounded-[28px] p-5 sm:p-7">
             <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
               <div className="flex items-start gap-4">
-                <span className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#0F1115] dark:bg-[#F3F4F6]/10 text-[#2A2F36] ring-1 ring-[#4B5563]/20 sm:flex">
+                <span className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#202831] text-[#F3F4F6] ring-1 ring-[#4B5563]/20 dark:bg-[#E8EBEF] dark:text-[#141920] sm:flex">
                   <ShieldCheck className="h-6 w-6" />
                 </span>
                 <div>

@@ -332,6 +332,25 @@ export function ResourceExplorer({
                 </button>
               ))}
 
+              <span className="px-1 text-[11px] font-bold uppercase tracking-wide text-ink-400">
+                Level
+              </span>
+              {LEVELS.map((level) => (
+                <button
+                  key={level}
+                  type="button"
+                  aria-pressed={levelFilter === level}
+                  onClick={() => onLevelChange(levelFilter === level && level !== 'All Levels' ? 'All Levels' : level)}
+                  className={`tactile-btn inline-flex whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold ${
+                    levelFilter === level
+                      ? 'bg-ink-950 text-white dark:bg-[#F3F4F6] dark:text-[#0F1115]'
+                      : 'border border-slate-900/10 bg-white text-ink-600 hover:bg-slate-100 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:bg-white/[0.08]'
+                  }`}
+                >
+                  {level}
+                </button>
+              ))}
+
               {hasActiveFilters && (
                 <button
                   type="button"
@@ -481,6 +500,9 @@ export function ResourceExplorer({
                       </p>
 
                       <div className="mt-4 flex flex-wrap gap-1.5">
+                        <span className="rounded-lg border border-slate-900/10 bg-slate-100 px-2 py-1 text-xs font-bold text-ink-700 dark:border-white/10 dark:bg-white/[0.08] dark:text-slate-200">
+                          {item.level}
+                        </span>
                         {item.tags.slice(0, 3).map((tag) => (
                           <span
                             key={tag}
