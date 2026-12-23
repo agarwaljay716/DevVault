@@ -303,7 +303,7 @@ export function BooksLibrary({ books, onVisit }: BooksLibraryProps) {
           aria-label={selected.title}
         >
           <div className="absolute inset-0" onClick={() => setSelected(null)} />
-          <div className="modal-pop relative z-10 max-h-[92svh] w-full max-w-4xl overflow-y-auto rounded-3xl border border-[#D1D5DB] dark:border-[#2A2F36] bg-[#12151A] shadow-[0_30px_100px_-35px_rgba(0,0,0,0.9)]">
+          <div className="modal-pop relative z-10 max-h-[92svh] w-full max-w-4xl overflow-y-auto rounded-3xl border border-[#D5DAE0] bg-[#FAFBFC] shadow-[0_30px_100px_-35px_rgba(17,21,27,.3)] dark:border-[#343B45] dark:bg-[#171A1F] dark:shadow-[0_30px_100px_-35px_rgba(0,0,0,.9)]">
             <button
               type="button"
               onClick={() => setSelected(null)}

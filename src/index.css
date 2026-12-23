@@ -4,6 +4,17 @@
 
 @layer base {
   :root {
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-10: 40px;
+    --space-12: 48px;
+    --space-16: 64px;
+    --space-20: 80px;
     --bg: #F2F4F7;
     --bg-secondary: #E9EDF1;
     --surface: #FAFBFC;
@@ -55,6 +66,8 @@
   ::selection { background-color: rgba(156, 163, 175, 0.35); color: inherit; }
   :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
   input, select, textarea { color: inherit; background-color: transparent; }
+  button, input, select, textarea { font: inherit; }
+  button:disabled, input:disabled, select:disabled, textarea:disabled { cursor: not-allowed; }
   input::placeholder, textarea::placeholder { color: #6B7280; opacity: 1; }
   .dark input::placeholder, .dark textarea::placeholder { color: #9CA3AF; }
 
@@ -572,6 +585,25 @@
 
 
 @layer components {
+  .page-container {
+    width: min(100% - 32px, 1152px);
+    margin-inline: auto;
+  }
+  .section-heading {
+    max-width: 720px;
+  }
+  .control-height {
+    min-height: 44px;
+  }
+  .surface-border {
+    border: 1px solid var(--border);
+  }
+  .mobile-safe-bottom {
+    padding-bottom: calc(80px + env(safe-area-inset-bottom));
+  }
+  @media (min-width: 768px) {
+    .mobile-safe-bottom { padding-bottom: 0; }
+  }
   .input-shell {
     @apply w-full rounded-xl border border-[#D1D5DB] bg-white px-4 py-2.5 text-sm text-[#0F1115] placeholder:text-[#6B7280] focus:border-[#4B5563] focus:outline-none focus:ring-2 focus:ring-[#4B5563]/10;
   }
@@ -615,4 +647,9 @@
     background-color: #0F1115;
     background-image: radial-gradient(ellipse 65% 45% at 85% 10%, rgba(209, 213, 219, 0.05), transparent 60%);
   }
+}
+
+@media (max-width: 640px) {
+  .text-balance { text-wrap: pretty; }
+  .page-container { width: min(100% - 24px, 1152px); }
 }

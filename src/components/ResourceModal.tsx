@@ -32,9 +32,9 @@ export function ResourceModal({
       aria-label={resource.title}
     >
       <div className="absolute inset-0" onClick={onClose} />
-      <div className="modal-pop relative z-10 max-h-[92svh] w-full max-w-4xl overflow-y-auto rounded-[28px] border border-[#D1D5DB] dark:border-[#2A2F36] bg-[#12151A] shadow-[0_30px_100px_-35px_rgba(0,0,0,0.9)]">
+      <div className="modal-pop relative z-10 max-h-[92svh] w-full max-w-4xl overflow-y-auto rounded-[28px] border border-[#D5DAE0] bg-[#FAFBFC] shadow-[0_30px_100px_-35px_rgba(17,21,27,.3)] dark:border-[#343B45] dark:bg-[#171A1F] dark:shadow-[0_30px_100px_-35px_rgba(0,0,0,.9)]">
         {/* Pastel Header Strip */}
-        <div className="border-b border-[#D1D5DB] dark:border-[#2A2F36] bg-[linear-gradient(180deg,#1C2027_0%,#12151A_100%)] px-6 py-5">
+        <div className="border-b border-[#D5DAE0] bg-[linear-gradient(180deg,#F8FAFC_0%,#E9EDF1_100%)] px-6 py-5 dark:border-[#343B45] dark:bg-[linear-gradient(180deg,#1C2027_0%,#12151A_100%)]">
           <div className="flex items-start justify-between gap-4">
             <div>
               <div className="flex flex-wrap items-center gap-2">
@@ -57,7 +57,7 @@ export function ResourceModal({
             <button
               type="button"
               onClick={onClose}
-              className="tactile-btn inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/90 text-ink-600 shadow-sm hover:text-ink-950 dark:bg-[#E5E7EB] dark:bg-[#2A2F36] dark:text-[#F3F4F6]"
+              className="tactile-btn inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#D5DAE0] bg-white text-[#555D67] shadow-sm hover:text-[#11151B] dark:border-[#343B45] dark:bg-[#292F38] dark:text-[#B3BAC4] dark:hover:text-[#F3F4F6]"
               aria-label="Close details"
             >
               <X className="h-4 w-4" />

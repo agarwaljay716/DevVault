@@ -66,7 +66,7 @@ export function PasswordRecoveryModal({
   return (
     <div className="fixed inset-0 z-[70] flex min-h-[100svh] items-center justify-center bg-ink-950/55 p-4 backdrop-blur-md" role="dialog" aria-modal="true" aria-label={title}>
       <button type="button" className="absolute inset-0 h-full w-full cursor-default" onClick={onClose} aria-label="Close password recovery" />
-      <section className="modal-pop relative z-10 w-full max-w-md overflow-hidden rounded-[28px] border border-[#D1D5DB] dark:border-[#2A2F36] bg-[#12151A] shadow-[0_30px_100px_-35px_rgba(0,0,0,0.9)]">
+      <section className="modal-pop relative z-10 w-full max-w-md overflow-hidden rounded-[28px] border border-[#D5DAE0] bg-[#FAFBFC] shadow-[0_30px_100px_-35px_rgba(17,21,27,.28)] dark:border-[#343B45] dark:bg-[#171A1F] dark:shadow-[0_30px_100px_-35px_rgba(0,0,0,.9)]">
         <header className="hero-mesh flex items-start justify-between gap-4 border-b border-slate-900/[0.06] px-6 py-5 dark:border-[#0F1115]/10 dark:border-white/10">
           <div>
             <h2 className="text-xl font-extrabold text-ink-950 dark:text-white">{title}</h2>
@@ -76,12 +76,12 @@ export function PasswordRecoveryModal({
                 : 'Your recovery link is verified. Set a new password for your account.'}
             </p>
           </div>
-          <button type="button" onClick={onClose} aria-label="Close" className="rounded-full bg-white/90 p-2 text-ink-600 shadow-sm dark:bg-[#E5E7EB] dark:bg-[#2A2F36] dark:text-[#2A2F36] dark:text-[#D1D5DB]"><X className="h-4 w-4" /></button>
+          <button type="button" onClick={onClose} aria-label="Close" className="rounded-full border border-[#D5DAE0] bg-white p-2 text-[#555D67] shadow-sm dark:border-[#343B45] dark:bg-[#20252D] dark:text-[#B3BAC4]"><X className="h-4 w-4" /></button>
         </header>
 
         {sent ? (
           <div className="space-y-4 p-6">
-            <p role="status" className="rounded-2xl border border-[#D1D5DB] bg-[#0F1115] dark:bg-[#F3F4F6] p-4 text-sm font-semibold text-[#2A2F36] dark:border-[#9CA3AF]/30 dark:bg-[#E5E7EB] dark:bg-[#2A2F36]/30 dark:text-[#2A2F36] dark:text-[#D1D5DB]">
+            <p role="status" className="rounded-2xl border border-[#D5DAE0] bg-[#F2F4F7] p-4 text-sm font-semibold text-[#555D67] dark:border-[#4F5865] dark:bg-[#20252D] dark:text-[#B3BAC4]">
               If an account exists for that email, a password reset link has been sent. Check your inbox and spam folder.
             </p>
             <button type="button" onClick={onClose} className="w-full rounded-full bg-[#0F1115] dark:bg-[#F3F4F6] py-3 text-sm font-bold text-white">Done</button>
@@ -112,7 +112,7 @@ export function PasswordRecoveryModal({
                 </label>
               </>
             )}
-            <button disabled={submitting} type="submit" className="w-full rounded-full bg-[#0F1115] dark:bg-[#F3F4F6] py-3 text-sm font-bold text-white shadow-none hover:bg-[#E5E7EB] dark:bg-[#2A2F36] disabled:cursor-wait disabled:opacity-60">
+            <button disabled={submitting} type="submit" className="min-h-11 w-full rounded-full bg-[#202831] py-3 text-sm font-bold text-white shadow-none hover:bg-[#11151B] dark:bg-[#E8EBEF] dark:text-[#141920] dark:hover:bg-white disabled:cursor-wait disabled:opacity-60">
               {submitting ? 'Please waitâ€¦' : mode === 'request' ? 'Send reset link' : 'Save new password'}
             </button>
           </form>
