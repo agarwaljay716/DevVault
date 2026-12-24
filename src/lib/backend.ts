@@ -359,13 +359,27 @@ export async function getBookProgress(userId: string): Promise<Record<string, Bo
   return Object.fromEntries((data ?? []).map((row) => [row.book_id as string, row.status as BookReadingStatus]));
 }
 
-export async function setBookProgress(userId: string, bookId: string, status: BookReadingStatus): Promise<void> {
+export async function setBookProgress(_userId: string, bookId: string, status: BookReadingStatus): Promise<void> {
   if (!supabase) throw new Error('Supabase is not configured.');
+  const targetBookId = bookId.trim();
+  if (!targetBookId) throw new Error('A book ID is required.');
+  const { data: sessionData } = await supabase.auth.getSession();
+  const userIdFromSession = sessionData.session?.user.id;
+  if (!userIdFromSession) throw new Error('Your session has expired. Please sign in again.');
+
   const { error } = await supabase.from('user_book_progress').upsert(
-    { user_id: userId, book_id: bookId, status, updated_at: new Date().toISOString() },
+    { user_id: userIdFromSession, book_id: targetBookId, status, updated_at: new Date().toISOString() },
     { onConflict: 'user_id,book_id' }
   );
-  if (error) throw normalizeSupabaseError(error, 'Could not save book progress.');
+  if (error) {
+    if (isMissingDbObject(error)) {
+      throw new Error('Book progress is not available yet. Apply the latest Supabase migrations (including 202612240001_phase1_learning_progress.sql) in Supabase SQL Editor, then reload the schema/API.');
+    }
+    if (/JWT|session|Authentication required/i.test((error as { message?: string }).message ?? '')) {
+      throw new Error('Your session has expired. Please sign in again.');
+    }
+    throw normalizeSupabaseError(error, 'Could not save book progress.');
+  }
 }
 
 export async function getRoadmapTopicProgress(userId: string): Promise<Record<string, string[]>> {
