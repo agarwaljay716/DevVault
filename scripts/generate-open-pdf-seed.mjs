@@ -8,6 +8,20 @@ const start = eq >= 0 ? eq + 2 : src.indexOf('[');
 const end = src.lastIndexOf(']');
 const books = JSON.parse(src.slice(start, end + 1));
 
+const validBooks = [];
+const skipped = [];
+for (const b of books) {
+  const title = String(b.title || '').trim();
+  if (title.length < 2 || title.length > 180) {
+    skipped.push({ id: b.id, title: b.title, length: title.length, url: b.url || null, reason: title.length < 2 ? 'title too short (<2 after trim)' : 'title too long (>180 after trim)' });
+    continue;
+  }
+  validBooks.push(b);
+}
+if (skipped.length) {
+  console.warn('Skipped invalid OPEN_PDF_BOOKS records:', JSON.stringify(skipped, null, 2));
+}
+
 function esc(v) {
   if (v === null || v === undefined) return 'null';
   return `'${String(v).replace(/'/g, "''")}'`;
@@ -26,6 +40,12 @@ const lines = [];
 lines.push(`-- Sync local OPEN_PDF_BOOKS catalog into unified resources/book_details.`);
 lines.push(`-- Safe to run multiple times (ON CONFLICT DO NOTHING).`);
 lines.push(`-- Source: src/data/openPdfBooks.ts (Ebook Foundation free programming books index links).`);
+if (skipped.length) {
+  lines.push(`-- Skipped ${skipped.length} record(s) with invalid title metadata (not inserted):`);
+  for (const item of skipped) {
+    lines.push(`--   - ${item.id}: title=${JSON.stringify(item.title)} (${item.reason}) url=${item.url || 'n/a'}`);
+  }
+}
 lines.push(`begin;`);
 lines.push('');
 lines.push(`insert into public.book_categories (id, name, sort_order) values`);
@@ -38,7 +58,7 @@ lines.push('  level, difficulty, format, format_label, url, badge, metric, tags,
 lines.push('  author, stars, last_updated, is_featured, status');
 lines.push(') values');
 
-const resourceRows = books.map((b) => {
+const resourceRows = validBooks.map((b) => {
   const slug = b.id;
   const url = b.url || null;
   const author = b.author || null;
@@ -52,7 +72,7 @@ lines.push('  id, category_id, cover_image_url, source_url, file_url, file_forma
 lines.push('  publisher, licence, file_size, download_allowed, table_of_contents,');
 lines.push('  created_by, updated_at');
 lines.push(') values');
-const detailRows = books.map((b) => {
+const detailRows = validBooks.map((b) => {
   const source = b.url || 'https://ebookfoundation.github.io/free-programming-books/';
   return `(${esc(b.id)}, 'open-programming-books', null, ${esc(source)}, null, ${esc(b.format || 'Open PDF • External source')}, ${esc(b.author || 'External source')}, 'See original source licence', null, false, array[]::text[], null, now())`;
 });
@@ -64,4 +84,4 @@ lines.push("notify pgrst, 'reload schema';");
 lines.push('');
 
 fs.writeFileSync(path.join(root, 'supabase/migrations/202612250004_sync_open_pdf_books.sql'), lines.join('\n'));
-console.log('rows', books.length);
+console.log('rows', validBooks.length, 'skipped', skipped.length);
