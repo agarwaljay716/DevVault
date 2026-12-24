@@ -2,6 +2,38 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Admin surfaces intentionally invert with the theme: dark text on light panels,
+   light text on dark panels. This also normalizes legacy nested admin forms. */
+.admin-panel form {
+  background-color: #f1f5f9 !important;
+  color: #0f1115;
+}
+
+.dark .admin-panel form {
+  background-color: #1e293b !important;
+  color: #f3f4f6;
+}
+
+.admin-panel button[class*="bg-[#0F1115]"] {
+  background-color: #0f1115 !important;
+  color: #ffffff !important;
+}
+
+.dark .admin-panel button[class*="dark:bg-[#F3F4F6]"] {
+  background-color: #f3f4f6 !important;
+  color: #0f1115 !important;
+}
+
+.admin-panel p[class*="bg-[#0F1115]"] {
+  background-color: #f1f5f9 !important;
+  color: #4b5563 !important;
+}
+
+.dark .admin-panel p[class*="bg-[#0F1115]"] {
+  background-color: #1e293b !important;
+  color: #d1d5db !important;
+}
+
 @layer base {
   :root {
     --space-1: 4px;
