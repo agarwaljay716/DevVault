@@ -1,4 +1,4 @@
-import { DevResource } from '../types/devvault';
+import { DevResource } from '@/types/devvault';
 
 // Snapshot generated from the Ebook Foundation free programming books index.
 // These records link to external PDFs; DevVault does not re-host or redistribute them.

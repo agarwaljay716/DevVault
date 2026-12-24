@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { headers } from 'next/headers';
 import type { ReactNode } from 'react';
-import '../index.css';
+import '@/styles/index.css';
 
 const siteUrl = 'https://dev-vault-black-five.vercel.app/';
 const title = 'DEVVAULT – Everything Developers Need. One Vault.';

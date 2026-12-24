@@ -1,6 +1,6 @@
 ﻿import { ArrowUpRight, BookOpen, Boxes, FolderLock, GitFork, LibraryBig, Wrench } from 'lucide-react';
-import { Reveal } from './motion/Reveal';
-import { ResourceCategory } from '../types/devvault';
+import { Reveal } from '@/components/motion/Reveal';
+import { ResourceCategory } from '@/types/devvault';
 
 interface ToolkitShowcaseProps {
   onJumpToCategory: (cat: ResourceCategory) => void;

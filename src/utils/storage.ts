@@ -1,4 +1,4 @@
-import { SkillLevel, UserVaultData } from '../types/devvault';
+import { SkillLevel, UserVaultData } from '@/types/devvault';
 
 const KEYS = {
   GUEST_DATA: 'devvault_guest_data_v1',

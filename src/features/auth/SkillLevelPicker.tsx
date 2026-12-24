@@ -1,4 +1,4 @@
-import { SkillLevel } from '../types/devvault';
+import { SkillLevel } from '@/types/devvault';
 
 const LEVEL_OPTIONS: SkillLevel[] = ['Beginner', 'Intermediate', 'Advanced', 'Not sure yet'];
 

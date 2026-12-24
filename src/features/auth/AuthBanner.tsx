@@ -1,7 +1,7 @@
 import { LogIn, LogOut, ShieldCheck, UserPlus } from 'lucide-react';
-import { PublicUser } from '../types/devvault';
-import { GoogleIcon } from './GoogleIcon';
-import { SkillLevelPicker } from './SkillLevelPicker';
+import { PublicUser } from '@/types/devvault';
+import { GoogleIcon } from '@/features/auth/GoogleIcon';
+import { SkillLevelPicker } from '@/features/auth/SkillLevelPicker';
 
 interface AuthBannerProps {
   user: PublicUser | null;

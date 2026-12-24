@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
 import { ArrowUpRight, Bookmark, Compass, Search, X } from 'lucide-react';
-import { ROADMAPS } from '../data/roadmaps';
-import { DevResource } from '../types/devvault';
-import { matchesForgivingQuery } from '../utils/fuzzySearch';
+import { ROADMAPS } from '@/data/roadmaps';
+import { DevResource } from '@/types/devvault';
+import { matchesForgivingQuery } from '@/utils/fuzzySearch';
 
 interface CommandSearchModalProps {
   isOpen: boolean;

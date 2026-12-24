@@ -1,26 +1,26 @@
 ﻿import { lazy, MouseEvent, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
-import { AuthBanner } from './components/AuthBanner';
-import { HeroSection } from './components/HeroSection';
-import { MobileNav, type MobileSection } from './components/MobileNav';
-import { Navbar } from './components/Navbar';
-import { ToastStack } from './components/ToastStack';
+import { AuthBanner } from '@/features/auth/AuthBanner';
+import { HeroSection } from '@/components/layout/HeroSection';
+import { MobileNav, type MobileSection } from '@/components/layout/MobileNav';
+import { Navbar } from '@/components/layout/Navbar';
+import { ToastStack } from '@/components/common/ToastStack';
 
-const CategoryGrid = lazy(() => import('./components/CategoryGrid').then((m) => ({ default: m.CategoryGrid })));
-const ResourceExplorer = lazy(() => import('./components/ResourceExplorer').then((m) => ({ default: m.ResourceExplorer })));
-const BooksLibrary = lazy(() => import('./components/BooksLibrary').then((m) => ({ default: m.BooksLibrary })));
-const RoadmapSection = lazy(() => import('./components/RoadmapSection').then((m) => ({ default: m.RoadmapSection })));
-const ToolkitShowcase = lazy(() => import('./components/ToolkitShowcase').then((m) => ({ default: m.ToolkitShowcase })));
-const Footer = lazy(() => import('./components/Footer').then((m) => ({ default: m.Footer })));
-const ResourceModal = lazy(() => import('./components/ResourceModal').then((m) => ({ default: m.ResourceModal })));
-const AuthModal = lazy(() => import('./components/AuthModal').then((m) => ({ default: m.AuthModal })));
-const CommandSearchModal = lazy(() => import('./components/CommandSearchModal').then((m) => ({ default: m.CommandSearchModal })));
-const PasswordRecoveryModal = lazy(() => import('./components/PasswordRecoveryModal').then((m) => ({ default: m.PasswordRecoveryModal })));
-const SavedDrawer = lazy(() => import('./components/SavedDrawer').then((m) => ({ default: m.SavedDrawer })));
-import { INITIAL_RESOURCES } from './data/resources';
-import { rankResource } from './data/resources';
-import { FREE_PDF_BOOKS } from './data/freePdfBooks';
-import { OPEN_PDF_BOOKS } from './data/openPdfBooks';
+const CategoryGrid = lazy(() => import('@/features/resources/CategoryGrid').then((m) => ({ default: m.CategoryGrid })));
+const ResourceExplorer = lazy(() => import('@/features/resources/ResourceExplorer').then((m) => ({ default: m.ResourceExplorer })));
+const BooksLibrary = lazy(() => import('@/features/books/BooksLibrary').then((m) => ({ default: m.BooksLibrary })));
+const RoadmapSection = lazy(() => import('@/features/roadmaps/RoadmapSection').then((m) => ({ default: m.RoadmapSection })));
+const ToolkitShowcase = lazy(() => import('@/features/resources/ToolkitShowcase').then((m) => ({ default: m.ToolkitShowcase })));
+const Footer = lazy(() => import('@/components/layout/Footer').then((m) => ({ default: m.Footer })));
+const ResourceModal = lazy(() => import('@/features/resources/ResourceModal').then((m) => ({ default: m.ResourceModal })));
+const AuthModal = lazy(() => import('@/features/auth/AuthModal').then((m) => ({ default: m.AuthModal })));
+const CommandSearchModal = lazy(() => import('@/components/common/CommandSearchModal').then((m) => ({ default: m.CommandSearchModal })));
+const PasswordRecoveryModal = lazy(() => import('@/features/auth/PasswordRecoveryModal').then((m) => ({ default: m.PasswordRecoveryModal })));
+const SavedDrawer = lazy(() => import('@/components/common/SavedDrawer').then((m) => ({ default: m.SavedDrawer })));
+import { INITIAL_RESOURCES } from '@/data/resources';
+import { rankResource } from '@/data/resources';
+import { FREE_PDF_BOOKS } from '@/data/freePdfBooks';
+import { OPEN_PDF_BOOKS } from '@/data/openPdfBooks';
 import {
   checkAdminAccess,
   clearRemoteSaved,
@@ -37,8 +37,8 @@ import {
   setBookProgress,
   setRoadmapTopicProgress as persistRoadmapTopicProgress,
   syncRemoteVault,
-} from './lib/backend';
-import { isSupabaseConfigured, supabase } from './lib/supabase';
+} from '@/lib/backend';
+import { isSupabaseConfigured, supabase } from '@/lib/supabase';
 import {
   DevResource,
   LanguageFilter,
@@ -52,8 +52,8 @@ import {
   ToastItem,
   UserVaultData,
   BookReadingStatus,
-} from './types/devvault';
-import { matchesForgivingQuery } from './utils/fuzzySearch';
+} from '@/types/devvault';
+import { matchesForgivingQuery } from '@/utils/fuzzySearch';
 import {
   loadRecentlyViewed,
   loadTheme,
@@ -69,10 +69,10 @@ import {
   loadSkillLevel,
   saveSkillLevel,
   saveVaultData,
-} from './utils/storage';
-import { enforceLoginCooldown } from './utils/security';
-import { isValidNewPassword, MIN_PASSWORD_LENGTH } from './utils/password';
-import { canCompleteStage, mergeVaultData } from './utils/vault';
+} from '@/utils/storage';
+import { enforceLoginCooldown } from '@/utils/security';
+import { isValidNewPassword, MIN_PASSWORD_LENGTH } from '@/utils/password';
+import { canCompleteStage, mergeVaultData } from '@/utils/vault';
 import {
   clearOAuthCallbackParams,
   clearOAuthIntent,
@@ -81,10 +81,10 @@ import {
   oauthCallbackErrorMessage,
   parseOAuthCallbackError,
   setOAuthIntent,
-} from './utils/googleAuth';
+} from '@/utils/googleAuth';
 
 const AdminPanel = lazy(() =>
-  import('./components/AdminPanel').then((module) => ({ default: module.AdminPanel }))
+  import('@/features/admin/AdminPanel').then((module) => ({ default: module.AdminPanel }))
 );
 
 function resolveTheme(mode: ThemeMode): ResolvedTheme {

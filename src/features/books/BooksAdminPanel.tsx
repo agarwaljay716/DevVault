@@ -1,7 +1,7 @@
 import { ChangeEvent, FormEvent, useEffect, useState } from 'react';
 import { BookOpen, FileUp, Pencil, Plus, Trash2 } from 'lucide-react';
-import { supabase } from '../lib/supabase';
-import { createSafeStoragePath, normalizeText, safeExternalUrl, validateUpload } from '../utils/security';
+import { supabase } from '@/lib/supabase';
+import { createSafeStoragePath, normalizeText, safeExternalUrl, validateUpload } from '@/utils/security';
 
 type BookRow = {
   id: string;

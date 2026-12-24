@@ -9,10 +9,10 @@ import {
   X,
 } from 'lucide-react';
 import { Fragment } from 'react';
-import { BookReadingStatus, DevResource } from '../types/devvault';
-import { rankResource } from '../data/resources';
-import { TiltCard } from './motion/TiltCard';
-import { Reveal } from './motion/Reveal';
+import { BookReadingStatus, DevResource } from '@/types/devvault';
+import { rankResource } from '@/data/resources';
+import { TiltCard } from '@/components/motion/TiltCard';
+import { Reveal } from '@/components/motion/Reveal';
 
 const BOOK_CATEGORIES = [
   'All Categories', 'C Programming', 'C++', 'Java', 'Python', 'JavaScript',

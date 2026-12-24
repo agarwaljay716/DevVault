@@ -1,7 +1,7 @@
 import { MouseEvent, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
 import { Bookmark, LogOut, Menu, Monitor, Moon, Search, ShieldCheck, Sun, X } from 'lucide-react';
-import { PublicUser, ResolvedTheme, ThemeMode } from '../types/devvault';
+import { PublicUser, ResolvedTheme, ThemeMode } from '@/types/devvault';
 
 interface NavbarProps {
   user: PublicUser | null;

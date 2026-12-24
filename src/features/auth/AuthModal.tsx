@@ -1,7 +1,7 @@
 ﻿import { FormEvent, useEffect, useState } from 'react';
 import { ArrowRight, Check, Eye, EyeOff, Github, Lock, Mail, User, X } from 'lucide-react';
-import { GoogleIcon } from './GoogleIcon';
-import { isValidNewPassword, MIN_PASSWORD_LENGTH } from '../utils/password';
+import { GoogleIcon } from '@/features/auth/GoogleIcon';
+import { isValidNewPassword, MIN_PASSWORD_LENGTH } from '@/utils/password';
 
 interface AuthModalProps {
   isOpen: boolean;

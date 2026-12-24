@@ -1,5 +1,5 @@
 import { ArrowUpRight, BrainCircuit, BookOpen, Boxes, Cpu, Github, Wrench } from 'lucide-react';
-import { ResourceCategory } from '../types/devvault';
+import { ResourceCategory } from '@/types/devvault';
 
 interface CategoryGridProps {
   onSelect: (category: ResourceCategory) => void;

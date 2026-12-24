@@ -1,5 +1,5 @@
-import { ROADMAPS } from '../data/roadmaps';
-import { UserVaultData } from '../types/devvault';
+import { ROADMAPS } from '@/data/roadmaps';
+import { UserVaultData } from '@/types/devvault';
 
 export function mergeVaultData(...values: UserVaultData[]): UserVaultData {
   const activityLog: Record<string, number> = {};

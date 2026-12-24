@@ -1,6 +1,6 @@
-import { DevResource, LANGUAGE_OPTIONS, LanguageFilter, LevelFilter, ResourceCategory } from '../types/devvault';
-import { FREE_PDF_BOOKS } from './freePdfBooks';
-import { OPEN_PDF_BOOKS } from './openPdfBooks';
+import { DevResource, LANGUAGE_OPTIONS, LanguageFilter, LevelFilter, ResourceCategory } from '@/types/devvault';
+import { FREE_PDF_BOOKS } from '@/data/freePdfBooks';
+import { OPEN_PDF_BOOKS } from '@/data/openPdfBooks';
 
 const DSA_LANGUAGES = LANGUAGE_OPTIONS.filter(
   (language) => !['DevOps', 'AI / ML', 'UI / CSS', 'Multi-Language'].includes(language)

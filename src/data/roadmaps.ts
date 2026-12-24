@@ -1,4 +1,4 @@
-import { LanguageRoadmap } from '../types/devvault';
+import { LanguageRoadmap } from '@/types/devvault';
 
 export const ROADMAPS: LanguageRoadmap[] = [
   {

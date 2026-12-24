@@ -1,6 +1,6 @@
 import { Session, User } from '@supabase/supabase-js';
-import { BookReadingStatus, DevResource, PublicUser, SkillLevel, UserVaultData } from '../types/devvault';
-import { RESOURCE_BUCKET, supabase } from './supabase';
+import { BookReadingStatus, DevResource, PublicUser, SkillLevel, UserVaultData } from '@/types/devvault';
+import { RESOURCE_BUCKET, supabase } from '@/lib/supabase';
 
 interface ResourceRow {
   id: string;

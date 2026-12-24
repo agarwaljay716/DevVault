@@ -1,8 +1,8 @@
 ﻿import { ArrowUpRight, CheckCircle2, Clock, Compass, Route } from 'lucide-react';
-import { ROADMAPS } from '../data/roadmaps';
-import { OdometerNumber } from './OdometerNumber';
-import { Reveal } from './motion/Reveal';
-import { TiltCard } from './motion/TiltCard';
+import { ROADMAPS } from '@/data/roadmaps';
+import { OdometerNumber } from '@/components/common/OdometerNumber';
+import { Reveal } from '@/components/motion/Reveal';
+import { TiltCard } from '@/components/motion/TiltCard';
 
 interface RoadmapSectionProps {
   selectedRoadmapId: string;

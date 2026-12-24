@@ -1,9 +1,9 @@
 import { FormEvent, useEffect, useState } from 'react';
 import { Check, FileUp, Pencil, Plus, Search, Trash2, X } from 'lucide-react';
-import { LANGUAGE_OPTIONS, LevelFilter, ResourceCategory } from '../types/devvault';
-import { RESOURCE_BUCKET, supabase } from '../lib/supabase';
-import { BooksAdminPanel } from './BooksAdminPanel';
-import { createSafeStoragePath, normalizeText, safeExternalUrl, validateUpload } from '../utils/security';
+import { LANGUAGE_OPTIONS, LevelFilter, ResourceCategory } from '@/types/devvault';
+import { RESOURCE_BUCKET, supabase } from '@/lib/supabase';
+import { BooksAdminPanel } from '@/features/books/BooksAdminPanel';
+import { createSafeStoragePath, normalizeText, safeExternalUrl, validateUpload } from '@/utils/security';
 
 type ResourceRecord = {
   id: string;

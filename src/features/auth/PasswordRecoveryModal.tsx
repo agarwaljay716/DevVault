@@ -1,6 +1,6 @@
 import { FormEvent, useState } from 'react';
 import { KeyRound, Mail, X } from 'lucide-react';
-import { MIN_PASSWORD_LENGTH } from '../utils/password';
+import { MIN_PASSWORD_LENGTH } from '@/utils/password';
 
 type RecoveryMode = 'request' | 'update';
 

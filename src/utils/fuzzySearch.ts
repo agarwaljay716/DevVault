@@ -1,4 +1,4 @@
-import { DevResource } from '../types/devvault';
+import { DevResource } from '@/types/devvault';
 
 const SYNONYMS: Record<string, string[]> = {
   js: ['javascript', 'ecmascript', 'es6'],

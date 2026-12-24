@@ -18,7 +18,7 @@ No Supabase service-role key is used in the frontend. The only browser credentia
 
 ## Apply the database setup
 
-The project API was reachable during inspection, but `public.resources` returned HTTP 404, so the required schema is not present yet. The browser publishable key cannot create tables, RLS policies, or Storage policies. Run the SQL once using your authenticated Supabase Dashboard:
+The browser publishable key cannot create tables, RLS policies, or Storage policies. Apply the SQL using your authenticated Supabase Dashboard, or apply the files in `migrations/` in filename order. See [`docs/database/DATABASE_MIGRATIONS.md`](../docs/database/DATABASE_MIGRATIONS.md) for the full migration set:
 
 1. Open the [DevVault SQL Editor](https://supabase.com/dashboard/project/rubcclppfsqmxcdbcurv/sql/new).
 2. Open `supabase/setup.sql` in this project, copy its full contents, paste them into a new SQL query, and click **Run**.
@@ -26,7 +26,7 @@ The project API was reachable during inspection, but `public.resources` returned
 
 ## First administrator login
 
-1. In Supabase **Authentication → URL Configuration**, add the current local development origin (for example, `http://localhost:5173/**`) to **Redirect URLs**. The app uses its current origin for email confirmation.
+1. In Supabase **Authentication → URL Configuration**, add the current local development origin (for example, `http://localhost:3000/**`) to **Redirect URLs**. The app uses its current origin for email confirmation.
 2. Start the frontend and create an account with `agarwaljay716@gmail.com`.
 3. Confirm the email, then sign in. The database checks that this authenticated account has a confirmed email matching the private allowlist before granting admin policies.
 4. The **Admin** control appears in the navbar. It can add/edit/delete resources, publish or unpublish them, and upload PDFs, Markdown/text, images, or ZIP files up to 20 MB. External URLs are also supported.
@@ -35,11 +35,11 @@ Admin status is determined in PostgreSQL and enforced by RLS. Hiding the admin U
 
 ## Google OAuth
 
-Google Sign-In uses Supabase Auth as the OIDC broker. Back up the database before applying the latest migration, then follow [`docs/GOOGLE_AUTH_SETUP.md`](../docs/GOOGLE_AUTH_SETUP.md) for Google Cloud Console, Supabase redirect URLs, automatic same-email linking, Vercel Preview warnings, and rollback. Google Client ID/Secret belong only in the Supabase Dashboard, never in `.env` files or any `VITE_*` variable.
+Google Sign-In uses Supabase Auth as the OIDC broker. Back up the database before applying the latest migration, then follow [`docs/GOOGLE_AUTH_SETUP.md`](../docs/GOOGLE_AUTH_SETUP.md) for Google Cloud Console, Supabase redirect URLs, automatic same-email linking, Vercel Preview warnings, and rollback. Google Client ID/Secret belong only in the Supabase Dashboard, never in `.env` files or any `NEXT_PUBLIC_*` variable.
 
 ## Local environment
 
-`.env.local` is already populated for the provided project and excluded by `.gitignore`. `.env.example` documents the variable names without credentials. Never add a service-role/secret key to any `VITE_*` variable.
+`.env.local` is excluded by `.gitignore`; create it from `.env.example` and populate `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` for your project. Never add a service-role/secret key to any `NEXT_PUBLIC_*` variable.
 
 ## Regenerate the catalog seed
 

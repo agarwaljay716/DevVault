@@ -24,9 +24,9 @@ import {
   LevelFilter,
   ResourceCategory,
   SortOption,
-} from '../types/devvault';
-import { TiltCard } from './motion/TiltCard';
-import { Reveal } from './motion/Reveal';
+} from '@/types/devvault';
+import { TiltCard } from '@/components/motion/TiltCard';
+import { Reveal } from '@/components/motion/Reveal';
 
 interface ResourceExplorerProps {
   isLoading?: boolean;

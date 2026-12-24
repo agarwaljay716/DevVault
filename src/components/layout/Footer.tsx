@@ -1,6 +1,6 @@
 ﻿import { ArrowRight, Bookmark } from 'lucide-react';
-import { ResourceCategory } from '../types/devvault';
-import { Reveal } from './motion/Reveal';
+import { ResourceCategory } from '@/types/devvault';
+import { Reveal } from '@/components/motion/Reveal';
 
 interface FooterProps {
   savedCount: number;

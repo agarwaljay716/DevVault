@@ -1,13 +1,13 @@
 ﻿import { Suspense, lazy, useRef } from 'react';
 import { ArrowRight, Compass, Layers3, Search } from 'lucide-react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { DevResource } from '../types/devvault';
-import { HeroFallback } from './three/HeroFallback';
-import { Magnetic } from './motion/Magnetic';
-import { Reveal } from './motion/Reveal';
-import { useCanRender3D } from '../hooks/useCanRender3D';
+import { DevResource } from '@/types/devvault';
+import { HeroFallback } from '@/components/three/HeroFallback';
+import { Magnetic } from '@/components/motion/Magnetic';
+import { Reveal } from '@/components/motion/Reveal';
+import { useCanRender3D } from '@/hooks/useCanRender3D';
 
-const VaultScene = lazy(() => import('./three/VaultScene'));
+const VaultScene = lazy(() => import('@/components/three/VaultScene'));
 
 interface HeroSectionProps {
   totalResources: number;

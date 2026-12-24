@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ArrowUpRight, Bookmark, Check, Copy, Download, Trash2, X } from 'lucide-react';
-import { DevResource } from '../types/devvault';
+import { DevResource } from '@/types/devvault';
 
 interface SavedDrawerProps {
   isOpen: boolean;

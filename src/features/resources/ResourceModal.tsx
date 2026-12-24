@@ -1,6 +1,6 @@
 ﻿import { ArrowUpRight, Bookmark, CheckCircle2, Download, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { DevResource } from '../types/devvault';
+import { DevResource } from '@/types/devvault';
 
 interface ResourceModalProps {
   resource: DevResource | null;

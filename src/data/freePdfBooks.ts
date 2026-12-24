@@ -1,6 +1,6 @@
 // 105 direct PDF links checked for PDF content type and a file size of at most 20 MiB.
 // Files remain hosted by their original publishers and authors.
-import { DevResource } from '../types/devvault';
+import { DevResource } from '@/types/devvault';
 
 export const FREE_PDF_BOOKS: DevResource[] = [
   {
