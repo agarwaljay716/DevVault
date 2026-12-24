@@ -20,6 +20,15 @@ DEVVAULT is a monochrome developer resource hub for tools, repositories, courses
 - Email/password authentication, password recovery, Google OAuth, guest-to-account sync, and admin-only catalog management.
 - Responsive desktop/mobile layouts, light/dark/system themes, keyboard focus states, and reduced-motion support.
 
+## Phase 2 features
+
+- **Personal Developer Dashboard** (`/dashboard`): authenticated, real-user view of profile, learning progress, saved resources/books, recently viewed items, and activity stats.
+- **Collections** (`/collections`): private user collections for organizing resources and books (create/edit/delete, add/remove items, search/sort, duplicate prevention).
+- **Project Hub** (`/projects`): curated project blueprints with category/difficulty/technology filters, bookmarks, detailed implementation guidance, related DEVVAULT resources/books, and verified GitHub links only when available.
+- **Admin project management**: admin-only project/category/technology CRUD and publish controls via protected API + RLS.
+
+See `docs/PHASE_2_AUDIT.md`, `docs/PHASE_2_IMPLEMENTATION.md`, `docs/DATABASE_SCHEMA.md`, and `docs/SECURITY.md`.
+
 ## Technology stack
 
 | Layer | Technology |
@@ -182,6 +191,26 @@ node scripts/create-supabase-setup.mjs
 - Do not commit `.env.local`, service-role keys, build artifacts, or `node_modules/`.
 - Do not modify or delete existing Supabase migrations; add a new timestamped migration instead.
 - Run `npm test`, `npm run build`, and `git diff --check` before opening a pull request.
+
+## Phase 2 features
+
+Phase 2 extends DEVVAULT into a personal learning workspace:
+
+- **Personal Developer Dashboard** (`/dashboard`) — real user stats, learning progress, saved resources/books, recent views, collections, and saved projects.
+- **Collections** (`/collections`) — private user-owned collections for organizing resources and books (create/edit/delete, add/remove items, search/sort, duplicate prevention).
+- **Project Hub** (`/projects`) — curated project blueprints with search/filter/sort, detail pages (objectives, prerequisites, features, roadmap steps, milestones, outcomes, related resources/books), bookmarking, and admin-only management.
+
+Phase 2 docs:
+- [`docs/PHASE_2_AUDIT.md`](docs/PHASE_2_AUDIT.md)
+- [`docs/PHASE_2_IMPLEMENTATION.md`](docs/PHASE_2_IMPLEMENTATION.md)
+- [`docs/DATABASE_SCHEMA.md`](docs/DATABASE_SCHEMA.md)
+- [`docs/SECURITY.md`](docs/SECURITY.md)
+- [`docs/PHASE_2_PROGRESS.md`](docs/PHASE_2_PROGRESS.md)
+
+Phase 2 migrations (additive):
+- `supabase/migrations/202612250001_phase2_collections.sql`
+- `supabase/migrations/202612250002_phase2_projects.sql`
+- `supabase/projects_seed.sql`
 
 ## Verification
 

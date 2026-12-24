@@ -39,6 +39,7 @@ import {
   syncRemoteVault,
 } from '@/lib/backend';
 import { isSupabaseConfigured, supabase } from '@/lib/supabase';
+import { recordRecentView } from '@/lib/phase2-data';
 import {
   DevResource,
   LanguageFilter,
@@ -505,10 +506,12 @@ export function App() {
   const handleOpenResourceDetails = (resource: DevResource) => {
     trackRecentView(resource);
     setSelectedResource(resource);
+    void recordRecentView(resource.category === 'handbook' ? 'BOOK' : 'RESOURCE', resource.id);
   };
 
   const handleVisitResource = (resource: DevResource) => {
     trackRecentView(resource);
+    void recordRecentView(resource.category === 'handbook' ? 'BOOK' : 'RESOURCE', resource.id);
   };
 
   const handleToggleSave = (id: string) => {
@@ -817,7 +820,7 @@ export function App() {
             if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
             return;
           }
-          const el = document.getElementById('collections');
+          const el = document.getElementById('showcase');
           if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }}
       />
@@ -831,7 +834,7 @@ export function App() {
             if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
           }}
           onDiscoverCollections={() => {
-            const el = document.getElementById('collections');
+            const el = document.getElementById('showcase');
             if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
           }}
         />

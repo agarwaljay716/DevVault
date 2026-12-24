@@ -1,6 +1,7 @@
 import { MouseEvent, useState } from 'react';
+import Link from 'next/link';
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
-import { Bookmark, LogOut, Menu, Monitor, Moon, Search, ShieldCheck, Sun, X } from 'lucide-react';
+import { Bookmark, FolderHeart, LayoutDashboard, LogOut, Menu, Monitor, Moon, Search, ShieldCheck, Sun, X } from 'lucide-react';
 import { PublicUser, ResolvedTheme, ThemeMode } from '@/types/devvault';
 
 interface NavbarProps {
@@ -56,11 +57,13 @@ export function Navbar({
           <span className="font-display text-[1.05rem] font-semibold tracking-[0.08em]">DEVVAULT</span>
         </button>
 
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-6 lg:gap-8 md:flex" aria-label="Primary">
           <button type="button" onClick={() => go('home')} className={linkClass}>Home</button>
           <button type="button" onClick={() => go('explorer')} className={linkClass}>Explore</button>
           <button type="button" onClick={() => go('categories')} className={linkClass}>Categories</button>
-          <button type="button" onClick={() => go('collections')} className={linkClass}>Collections</button>
+          {user && <Link href="/dashboard" className={linkClass}>Dashboard</Link>}
+          <Link href="/collections" className={linkClass}>Collections</Link>
+          <Link href="/projects" className={linkClass}>Projects</Link>
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-3">
@@ -119,9 +122,20 @@ export function Navbar({
         {mobileOpen && (
           <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }} className="overflow-hidden border-t border-[#D1D5DB] bg-[#F3F4F6] dark:border-[#2A2F36] dark:bg-[#0F1115] md:hidden">
             <div className="flex flex-col gap-1 px-4 py-4">
-              {(['home', 'explorer', 'categories', 'collections'] as const).map((item) => (
+              {(['home', 'explorer', 'categories'] as const).map((item) => (
                 <button key={item} type="button" onClick={() => go(item)} className="rounded-xl px-3 py-3 text-left text-[15px] font-medium capitalize text-[#2A2F36] transition hover:bg-white dark:text-[#D1D5DB] dark:hover:bg-white/[0.04] dark:hover:text-[#F3F4F6]">{item}</button>
               ))}
+              {user && (
+                <Link href="/dashboard" onClick={() => setMobileOpen(false)} className="inline-flex items-center gap-2 rounded-xl px-3 py-3 text-[15px] font-medium text-[#2A2F36] transition hover:bg-white dark:text-[#D1D5DB] dark:hover:bg-white/[0.04] dark:hover:text-[#F3F4F6]">
+                  <LayoutDashboard className="h-4 w-4" /> Dashboard
+                </Link>
+              )}
+              <Link href="/collections" onClick={() => setMobileOpen(false)} className="inline-flex items-center gap-2 rounded-xl px-3 py-3 text-[15px] font-medium text-[#2A2F36] transition hover:bg-white dark:text-[#D1D5DB] dark:hover:bg-white/[0.04] dark:hover:text-[#F3F4F6]">
+                <FolderHeart className="h-4 w-4" /> Collections
+              </Link>
+              <Link href="/projects" onClick={() => setMobileOpen(false)} className="rounded-xl px-3 py-3 text-[15px] font-medium text-[#2A2F36] transition hover:bg-white dark:text-[#D1D5DB] dark:hover:bg-white/[0.04] dark:hover:text-[#F3F4F6]">
+                Projects
+              </Link>
               <div className="my-2 h-px bg-[#D1D5DB] dark:bg-[#2A2F36]" />
               <button type="button" onClick={() => { setMobileOpen(false); onToggleTheme({} as MouseEvent<HTMLButtonElement>); }} className="rounded-xl px-3 py-3 text-left text-[15px] font-medium text-[#2A2F36] hover:bg-white dark:text-[#D1D5DB] dark:hover:bg-white/[0.04]">Theme: {themeLabel}</button>
               <button type="button" onClick={() => { setMobileOpen(false); onOpenSaved(); }} className="rounded-xl px-3 py-3 text-left text-[15px] font-medium text-[#2A2F36] hover:bg-white dark:text-[#D1D5DB] dark:hover:bg-white/[0.04]">Saved ({savedCount})</button>

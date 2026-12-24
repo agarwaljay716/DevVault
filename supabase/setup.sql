@@ -1844,6 +1844,483 @@ grant update (display_name, focus_role, avatar_color, skill_level) on public.pro
 
 commit;
 
+-- 202612240001_phase1_learning_progress.sql
+-- Phase 1 follow-up: per-book reading status and per-topic roadmap progress.
+-- Additive only: existing bookmarks, stage progress, and content are preserved.
+begin;
+
+create table if not exists public.user_book_progress (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  book_id text not null references public.resources(id) on delete cascade,
+  status text not null default 'NOT_STARTED'
+    check (status in ('NOT_STARTED', 'CURRENTLY_READING', 'COMPLETED')),
+  updated_at timestamptz not null default now(),
+  primary key (user_id, book_id)
+);
+create index if not exists user_book_progress_user_status_idx
+  on public.user_book_progress (user_id, status);
+
+alter table public.user_book_progress enable row level security;
+grant select, insert, update, delete on public.user_book_progress to authenticated;
+drop policy if exists "Users manage own book progress" on public.user_book_progress;
+create policy "Users manage own book progress" on public.user_book_progress
+  for all to authenticated
+  using (user_id = (select auth.uid()))
+  with check (user_id = (select auth.uid()));
+
+create table if not exists public.user_roadmap_topic_progress (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  stage_id text not null references public.roadmap_stages(id) on delete cascade,
+  topic text not null check (char_length(btrim(topic)) between 1 and 500),
+  completed_at timestamptz not null default now(),
+  primary key (user_id, stage_id, topic)
+);
+create index if not exists user_roadmap_topic_progress_user_idx
+  on public.user_roadmap_topic_progress (user_id, stage_id);
+
+alter table public.user_roadmap_topic_progress enable row level security;
+grant select, insert, delete on public.user_roadmap_topic_progress to authenticated;
+drop policy if exists "Users manage own roadmap topic progress" on public.user_roadmap_topic_progress;
+create policy "Users manage own roadmap topic progress" on public.user_roadmap_topic_progress
+  for all to authenticated
+  using (user_id = (select auth.uid()))
+  with check (user_id = (select auth.uid()));
+
+create or replace function public.set_roadmap_topic_progress(
+  target_stage_id text, target_topic text, completed boolean
+)
+returns void language plpgsql security definer set search_path = '' as $$
+begin
+  if (select auth.uid()) is null then raise exception 'Authentication required'; end if;
+  if not exists (select 1 from public.roadmap_stages where id = target_stage_id) then
+    raise exception 'Unknown roadmap stage';
+  end if;
+  if completed then
+    insert into public.user_roadmap_topic_progress(user_id, stage_id, topic)
+    values ((select auth.uid()), target_stage_id, btrim(target_topic))
+    on conflict (user_id, stage_id, topic) do nothing;
+  else
+    delete from public.user_roadmap_topic_progress
+    where user_id = (select auth.uid()) and stage_id = target_stage_id and topic = btrim(target_topic);
+  end if;
+end;
+$$;
+revoke all on function public.set_roadmap_topic_progress(text, text, boolean) from public, anon;
+grant execute on function public.set_roadmap_topic_progress(text, text, boolean) to authenticated;
+
+commit;
+
+-- 202612250001_phase2_collections.sql
+-- Phase 2: user-owned collections and collection items.
+-- Additive only: preserves all existing Phase 1 tables, data, and policies.
+-- Books are unified with resources in Phase 1 (public.resources with type = 'BOOK'),
+-- so both RESOURCE and BOOK collection items reference public.resources(id).
+begin;
+
+create table if not exists public.collections (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  name text not null check (char_length(btrim(name)) between 1 and 80),
+  description text not null default '' check (char_length(description) <= 500),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  constraint collections_owner_name_unique unique (user_id, lower(btrim(name)))
+);
+create index if not exists collections_user_updated_idx
+  on public.collections (user_id, updated_at desc);
+
+drop trigger if exists collections_updated_at on public.collections;
+create trigger collections_updated_at before update on public.collections
+for each row execute function public.touch_updated_at();
+
+create table if not exists public.collection_items (
+  collection_id uuid not null references public.collections(id) on delete cascade,
+  item_type text not null check (item_type in ('RESOURCE', 'BOOK')),
+  item_id text not null references public.resources(id) on delete cascade,
+  created_at timestamptz not null default now(),
+  primary key (collection_id, item_type, item_id)
+);
+create index if not exists collection_items_collection_idx
+  on public.collection_items (collection_id, created_at desc);
+create index if not exists collection_items_item_idx
+  on public.collection_items (item_type, item_id);
+
+-- Defense in depth: even if a caller bypasses RLS, an item can only be added to
+-- the caller's own collection, must reference a published catalog row, and the
+-- declared item_type must agree with the underlying resource type.
+create or replace function public.validate_collection_item()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  collection_owner uuid;
+  target_type text;
+  target_status text;
+begin
+  select c.user_id into collection_owner
+  from public.collections c
+  where c.id = new.collection_id;
+
+  if collection_owner is null or collection_owner <> (select auth.uid()) then
+    raise exception 'Collection not found or not owned by the current user';
+  end if;
+
+  select r.type::text, r.status into target_type, target_status
+  from public.resources r
+  where r.id = new.item_id;
+
+  if target_status is distinct from 'published' then
+    raise exception 'Only published resources can be added to collections';
+  end if;
+
+  if new.item_type = 'BOOK' and target_type <> 'BOOK' then
+    raise exception 'BOOK items must reference a book resource';
+  end if;
+  if new.item_type = 'RESOURCE' and target_type = 'BOOK' then
+    raise exception 'RESOURCE items must reference a non-book resource';
+  end if;
+
+  return new;
+end;
+$$;
+revoke all on function public.validate_collection_item() from public, anon, authenticated;
+
+drop trigger if exists collection_items_validate on public.collection_items;
+create trigger collection_items_validate
+before insert or update of collection_id, item_type, item_id on public.collection_items
+for each row execute function public.validate_collection_item();
+
+alter table public.collections enable row level security;
+alter table public.collection_items enable row level security;
+
+grant select, insert, update, delete on public.collections to authenticated;
+grant select, insert, delete on public.collection_items to authenticated;
+
+drop policy if exists "Users manage own collections" on public.collections;
+create policy "Users manage own collections" on public.collections
+  for all to authenticated
+  using ((select auth.uid()) = user_id)
+  with check ((select auth.uid()) = user_id);
+
+drop policy if exists "Users read own collection items" on public.collection_items;
+create policy "Users read own collection items" on public.collection_items
+  for select to authenticated
+  using (
+    exists (
+      select 1 from public.collections c
+      where c.id = collection_id and c.user_id = (select auth.uid())
+    )
+  );
+
+drop policy if exists "Users add own collection items" on public.collection_items;
+create policy "Users add own collection items" on public.collection_items
+  for insert to authenticated
+  with check (
+    exists (
+      select 1 from public.collections c
+      where c.id = collection_id and c.user_id = (select auth.uid())
+    )
+    and exists (
+      select 1 from public.resources r
+      where r.id = item_id and r.status = 'published'
+    )
+  );
+
+drop policy if exists "Users remove own collection items" on public.collection_items;
+create policy "Users remove own collection items" on public.collection_items
+  for delete to authenticated
+  using (
+    exists (
+      select 1 from public.collections c
+      where c.id = collection_id and c.user_id = (select auth.uid())
+    )
+  );
+
+commit;
+
+-- 202612250002_phase2_projects.sql
+-- Phase 2: Project Hub catalog, admin-managed metadata, project bookmarks,
+-- and durable per-user recent views for the personal dashboard.
+-- Additive only: preserves all existing Phase 1 tables, data, and policies.
+begin;
+
+-- ---------------------------------------------------------------------------
+-- Admin-managed project categories and technologies
+-- ---------------------------------------------------------------------------
+create table if not exists public.project_categories (
+  slug text primary key check (slug ~ '^[a-z0-9]+([a-z0-9-]*[a-z0-9])?$'),
+  name text not null check (char_length(btrim(name)) between 2 and 80),
+  description text not null default '' check (char_length(description) <= 500),
+  sort_order integer not null default 0,
+  is_active boolean not null default true,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create index if not exists project_categories_active_idx
+  on public.project_categories (sort_order, name) where is_active;
+drop trigger if exists project_categories_updated_at on public.project_categories;
+create trigger project_categories_updated_at before update on public.project_categories
+for each row execute function public.touch_updated_at();
+
+create table if not exists public.project_technologies (
+  slug text primary key check (slug ~ '^[a-z0-9+#.]+([a-z0-9+#.-]*[a-z0-9+#.])?$'),
+  name text not null check (char_length(btrim(name)) between 1 and 60),
+  sort_order integer not null default 0,
+  is_active boolean not null default true,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create index if not exists project_technologies_active_idx
+  on public.project_technologies (sort_order, name) where is_active;
+drop trigger if exists project_technologies_updated_at on public.project_technologies;
+create trigger project_technologies_updated_at before update on public.project_technologies
+for each row execute function public.touch_updated_at();
+
+alter table public.project_categories enable row level security;
+alter table public.project_technologies enable row level security;
+
+grant select on public.project_categories, public.project_technologies to anon, authenticated;
+grant insert, update, delete on public.project_categories, public.project_technologies to authenticated;
+
+drop policy if exists "Project categories are public" on public.project_categories;
+create policy "Project categories are public" on public.project_categories
+  for select to anon, authenticated
+  using (is_active or (select private.is_admin()));
+drop policy if exists "Admins manage project categories" on public.project_categories;
+create policy "Admins manage project categories" on public.project_categories
+  for all to authenticated
+  using ((select private.is_admin()))
+  with check ((select private.is_admin()));
+
+drop policy if exists "Project technologies are public" on public.project_technologies;
+create policy "Project technologies are public" on public.project_technologies
+  for select to anon, authenticated
+  using (is_active or (select private.is_admin()));
+drop policy if exists "Admins manage project technologies" on public.project_technologies;
+create policy "Admins manage project technologies" on public.project_technologies
+  for all to authenticated
+  using ((select private.is_admin()))
+  with check ((select private.is_admin()));
+
+-- ---------------------------------------------------------------------------
+-- Published platform-wide project catalog
+-- ---------------------------------------------------------------------------
+create table if not exists public.projects (
+  id text primary key check (id ~ '^proj-[a-z0-9]+(-[a-z0-9]+)*$'),
+  slug text not null unique check (slug ~ '^[a-z0-9]+([a-z0-9-]*[a-z0-9])?$'),
+  title text not null check (char_length(btrim(title)) between 3 and 180),
+  short_description text not null check (char_length(btrim(short_description)) between 10 and 400),
+  problem_statement text not null default '',
+  objectives text[] not null default '{}',
+  difficulty public.difficulty_level not null,
+  category_slug text not null references public.project_categories(slug),
+  required_skills text[] not null default '{}',
+  technology_slugs text[] not null default '{}',
+  prerequisites text[] not null default '{}',
+  core_features text[] not null default '{}',
+  advanced_features text[] not null default '{}',
+  implementation_steps jsonb not null default '[]'::jsonb
+    check (jsonb_typeof(implementation_steps) = 'array'),
+  milestones jsonb not null default '[]'::jsonb
+    check (jsonb_typeof(milestones) = 'array'),
+  learning_outcomes text[] not null default '{}',
+  related_resource_ids text[] not null default '{}',
+  related_book_ids text[] not null default '{}',
+  -- Null unless a real, verified public GitHub repository exists for this project.
+  github_url text check (
+    github_url is null
+    or github_url ~ '^https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/?$'
+  ),
+  is_published boolean not null default false,
+  created_by uuid references auth.users(id) on delete set null,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create index if not exists projects_published_category_idx
+  on public.projects (category_slug, difficulty, updated_at desc) where is_published;
+create index if not exists projects_published_difficulty_idx
+  on public.projects (difficulty) where is_published;
+create index if not exists projects_technology_slugs_idx
+  on public.projects using gin (technology_slugs);
+create index if not exists projects_title_trgm_idx
+  on public.projects using gin (title extensions.gin_trgm_ops);
+create index if not exists projects_search_idx
+  on public.projects using gin (
+    to_tsvector('english'::regconfig, coalesce(title, '') || ' ' || coalesce(short_description, '') || ' ' || coalesce(problem_statement, ''))
+  );
+drop trigger if exists projects_updated_at on public.projects;
+create trigger projects_updated_at before update on public.projects
+for each row execute function public.touch_updated_at();
+
+-- Server-side metadata validation: technologies must exist, and related catalog
+-- references must be published (and of the right kind for related_book_ids).
+create or replace function public.validate_project_references()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+declare
+  tech text;
+  related text;
+begin
+  foreach tech in array new.technology_slugs loop
+    if not exists (select 1 from public.project_technologies t where t.slug = tech) then
+      raise exception 'Unknown project technology: %', tech;
+    end if;
+  end loop;
+
+  foreach related in array new.related_resource_ids loop
+    if not exists (
+      select 1 from public.resources r
+      where r.id = related and r.status = 'published' and r.type <> 'BOOK'
+    ) then
+      raise exception 'Unknown or unpublished related resource: %', related;
+    end if;
+  end loop;
+
+  foreach related in array new.related_book_ids loop
+    if not exists (
+      select 1 from public.resources r
+      where r.id = related and r.status = 'published' and r.type = 'BOOK'
+    ) then
+      raise exception 'Unknown or unpublished related book: %', related;
+    end if;
+  end loop;
+
+  return new;
+end;
+$$;
+revoke all on function public.validate_project_references() from public, anon, authenticated;
+drop trigger if exists projects_validate_references on public.projects;
+create trigger projects_validate_references
+before insert or update of technology_slugs, related_resource_ids, related_book_ids on public.projects
+for each row execute function public.validate_project_references();
+
+alter table public.projects enable row level security;
+grant select on public.projects to anon, authenticated;
+grant insert, update, delete on public.projects to authenticated;
+
+drop policy if exists "Published projects are readable" on public.projects;
+create policy "Published projects are readable" on public.projects
+  for select to anon, authenticated
+  using (is_published or (select private.is_admin()));
+drop policy if exists "Admins create projects" on public.projects;
+create policy "Admins create projects" on public.projects
+  for insert to authenticated
+  with check ((select private.is_admin()) and created_by = (select auth.uid()));
+drop policy if exists "Admins update projects" on public.projects;
+create policy "Admins update projects" on public.projects
+  for update to authenticated
+  using ((select private.is_admin()))
+  with check ((select private.is_admin()));
+drop policy if exists "Admins delete projects" on public.projects;
+create policy "Admins delete projects" on public.projects
+  for delete to authenticated
+  using ((select private.is_admin()));
+
+-- ---------------------------------------------------------------------------
+-- User-specific project bookmarks
+-- ---------------------------------------------------------------------------
+create table if not exists public.project_bookmarks (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  project_id text not null references public.projects(id) on delete cascade,
+  created_at timestamptz not null default now(),
+  primary key (user_id, project_id)
+);
+create index if not exists project_bookmarks_user_created_idx
+  on public.project_bookmarks (user_id, created_at desc);
+
+alter table public.project_bookmarks enable row level security;
+grant select, insert, delete on public.project_bookmarks to authenticated;
+
+drop policy if exists "Users manage own project bookmarks" on public.project_bookmarks;
+create policy "Users manage own project bookmarks" on public.project_bookmarks
+  for all to authenticated
+  using ((select auth.uid()) = user_id)
+  with check (
+    (select auth.uid()) = user_id
+    and exists (
+      select 1 from public.projects p
+      where p.id = project_id and p.is_published
+    )
+  );
+
+-- ---------------------------------------------------------------------------
+-- Durable per-user recent views (resources, books, and projects)
+-- ---------------------------------------------------------------------------
+create table if not exists public.user_recent_views (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  item_type text not null check (item_type in ('RESOURCE', 'BOOK', 'PROJECT')),
+  item_id text not null,
+  viewed_at timestamptz not null default now(),
+  primary key (user_id, item_type, item_id)
+);
+create index if not exists user_recent_views_user_viewed_idx
+  on public.user_recent_views (user_id, viewed_at desc);
+
+alter table public.user_recent_views enable row level security;
+grant select, insert, update, delete on public.user_recent_views to authenticated;
+
+drop policy if exists "Users manage own recent views" on public.user_recent_views;
+create policy "Users manage own recent views" on public.user_recent_views
+  for all to authenticated
+  using ((select auth.uid()) = user_id)
+  with check ((select auth.uid()) = user_id);
+
+-- Single-call upsert that validates the viewed item exists and is visible.
+create or replace function public.record_recent_view(target_type text, target_id text)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  viewer uuid := (select auth.uid());
+  normalized_type text := upper(btrim(coalesce(target_type, '')));
+  normalized_id text := btrim(coalesce(target_id, ''));
+  visible boolean := false;
+begin
+  if viewer is null then
+    raise exception 'Authentication required';
+  end if;
+  if normalized_type not in ('RESOURCE', 'BOOK', 'PROJECT') or normalized_id = '' then
+    raise exception 'Invalid recent view';
+  end if;
+
+  if normalized_type = 'RESOURCE' then
+    select exists (
+      select 1 from public.resources r
+      where r.id = normalized_id and r.status = 'published' and r.type <> 'BOOK'
+    ) into visible;
+  elsif normalized_type = 'BOOK' then
+    select exists (
+      select 1 from public.resources r
+      where r.id = normalized_id and r.status = 'published' and r.type = 'BOOK'
+    ) into visible;
+  else
+    select exists (
+      select 1 from public.projects p
+      where p.id = normalized_id and p.is_published
+    ) into visible;
+  end if;
+
+  if not visible then
+    raise exception 'Item not found or not visible';
+  end if;
+
+  insert into public.user_recent_views (user_id, item_type, item_id, viewed_at)
+  values (viewer, normalized_type, normalized_id, now())
+  on conflict (user_id, item_type, item_id)
+  do update set viewed_at = now();
+end;
+$$;
+revoke all on function public.record_recent_view(text, text) from public, anon;
+grant execute on function public.record_recent_view(text, text) to authenticated;
+
+commit;
+
 -- Unified resource catalog seed
 -- Generated from src/data/resources.ts + freePdfBooks.ts. Re-run with: node scripts/generate-resource-seed.mjs
 -- 305 canonical resources, 12 duplicate-ID aliases.
@@ -2421,3 +2898,79 @@ values
 ('dsa-5', 'res-dsa-cses', 'CSES Problem Set', 'Practice Platform', 'https://cses.fi/problemset/', 2),
 ('dsa-5', 'res-dsa-the-algorithms', 'TheAlgorithms', 'Multi-Language Repository', 'https://github.com/TheAlgorithms', 3)
 on conflict (stage_id, url) do nothing;
+
+-- Project catalog seed
+-- Phase 2 curated project catalog seed.
+-- Additive only: uses ON CONFLICT DO NOTHING and never modifies existing rows.
+-- GitHub links are intentionally NULL unless a verified repository exists.
+
+insert into public.project_categories (slug, name, description, sort_order) values
+  ('web-development', 'Web Development', 'Responsive sites, APIs, and full-stack web applications.', 1),
+  ('app-development', 'App Development', 'Cross-platform and mobile-first applications.', 2),
+  ('artificial-intelligence', 'Artificial Intelligence', 'LLM applications, agents, and retrieval systems.', 3),
+  ('machine-learning', 'Machine Learning', 'Predictive modeling, evaluation, and recommender systems.', 4),
+  ('data-science', 'Data Science', 'Exploratory analysis, visualization, and data storytelling.', 5),
+  ('cybersecurity', 'Cybersecurity', 'Defensive tooling, auditing, and secure engineering.', 6),
+  ('software-development', 'Software Development', 'Architecture, testing, tooling, and maintainable code.', 7),
+  ('cloud-computing', 'Cloud Computing', 'Containers, CI/CD, infrastructure, and reliability.', 8),
+  ('game-development', 'Game Development', 'Interactive games, physics, and real-time graphics.', 9),
+  ('open-source', 'Open Source', 'Community tooling and contribution workflows.', 10),
+  ('computer-vision', 'Computer Vision', 'Image and video understanding pipelines.', 11),
+  ('automation', 'Automation', 'Scripts and workflows that remove repetitive work.', 12)
+on conflict (slug) do nothing;
+
+insert into public.project_technologies (slug, name, sort_order) values
+  ('typescript', 'TypeScript', 1),
+  ('react', 'React', 2),
+  ('nextjs', 'Next.js', 3),
+  ('nodejs', 'Node.js', 4),
+  ('postgresql', 'PostgreSQL', 5),
+  ('supabase', 'Supabase', 6),
+  ('tailwindcss', 'Tailwind CSS', 7),
+  ('python', 'Python', 8),
+  ('fastapi', 'FastAPI', 9),
+  ('pandas', 'pandas', 10),
+  ('scikit-learn', 'scikit-learn', 11),
+  ('pytorch', 'PyTorch', 12),
+  ('opencv', 'OpenCV', 13),
+  ('docker', 'Docker', 14),
+  ('kubernetes', 'Kubernetes', 15),
+  ('terraform', 'Terraform', 16),
+  ('aws', 'AWS', 17),
+  ('linux', 'Linux', 18),
+  ('bash', 'Bash', 19),
+  ('flutter', 'Flutter', 20),
+  ('react-native', 'React Native', 21),
+  ('threejs', 'Three.js', 22),
+  ('git', 'Git', 23),
+  ('github-actions', 'GitHub Actions', 24),
+  ('playwright', 'Playwright', 25),
+  ('redis', 'Redis', 26),
+  ('nginx', 'NGINX', 27)
+on conflict (slug) do nothing;
+
+insert into public.projects (
+  id, slug, title, short_description, problem_statement, objectives, difficulty,
+  category_slug, required_skills, technology_slugs, prerequisites, core_features,
+  advanced_features, implementation_steps, milestones, learning_outcomes,
+  related_resource_ids, related_book_ids, github_url, is_published
+) values
+  ('proj-dev-resource-dashboard', 'dev-resource-dashboard', 'Personal Developer Resource Dashboard', 'Build a responsive dashboard that organizes bookmarks, reading status, and learning progress in one place.', 'Developers collect links across browser bookmarks, notes, and repositories, making it hard to see what they have saved or finished.', array['Model bookmarks and progress with clear relational tables', 'Build a responsive dashboard with real user-specific data', 'Implement accessible empty, loading, and error states']::text[], 'BEGINNER', 'web-development', array['HTML semantics', 'CSS layout', 'TypeScript basics', 'REST APIs']::text[], array['typescript', 'react', 'postgresql', 'supabase', 'tailwindcss']::text[], array['Basic JavaScript and Git', 'A local Node.js environment']::text[], array['Save and remove resource links', 'Filter by category and status', 'Show real bookmark and completion counts', 'Sign-in required for private data']::text[], array['Full-text search with ranking', 'Keyboard shortcuts and command palette', 'Export to JSON or Markdown']::text[], '[{"title":"Design the data model","description":"Define users, resources, and saved_items tables with unique constraints.","topics":["Primary keys","Foreign keys","Indexes"]},{"title":"Build the API and access rules","description":"Expose authenticated CRUD endpoints and enforce owner-only access.","topics":["Session auth","Row-level security","Input validation"]},{"title":"Create the dashboard UI","description":"Compose stat cards, saved lists, and responsive navigation.","topics":["Grid layout","Skeletons","Empty states"]},{"title":"Test and deploy","description":"Verify authorization boundaries and production build before deployment.","topics":["Build check","Auth tests","Deployment"]}]'::jsonb, '[{"title":"Schema ready","outcome":"Tables and constraints migrate cleanly."},{"title":"Private CRUD","outcome":"Signed-in users manage only their own items."},{"title":"Dashboard shipped","outcome":"Responsive UI reflects live data."}]'::jsonb, array['Relational data modeling', 'Authenticated full-stack development', 'Accessible dashboard design']::text[], array['res-mdn', 'res-react-docs', 'res-supabase']::text[], array['res-pdf-cfba270aa76e']::text[], null, true),
+  ('proj-markdown-knowledge-base', 'markdown-knowledge-base', 'Searchable Markdown Knowledge Base', 'Create a personal wiki that stores Markdown notes, tags them, and supports fast full-text search.', 'Plain note folders quickly become unsearchable and lack structured tagging or clean reading views.', array['Parse and render Markdown safely', 'Index note content for full-text search', 'Support tagging, pagination, and editing history']::text[], 'INTERMEDIATE', 'web-development', array['React', 'PostgreSQL search', 'Markdown sanitization', 'API design']::text[], array['typescript', 'nextjs', 'postgresql', 'supabase', 'tailwindcss']::text[], array['Experience with a React framework', 'Comfort with SQL queries']::text[], array['Create, edit, and delete notes', 'Render Markdown with sanitized HTML', 'Search by title, body, and tags', 'Paginate results']::text[], array['Version snapshots per note', 'Backlinks between notes', 'Offline draft autosave']::text[], '[{"title":"Define note schema","description":"Store title, body, tags, and timestamps with owner keys.","topics":["Normalization","Tag arrays","GIN indexes"]},{"title":"Implement safe rendering","description":"Sanitize Markdown output and prevent script injection.","topics":["Markdown AST","Sanitizers","CSP"]},{"title":"Add search and filters","description":"Use database full-text search with tag filtering.","topics":["tsvector","Ranking","Pagination"]},{"title":"Polish the editor","description":"Add autosave, previews, and keyboard shortcuts.","topics":["Debouncing","Optimistic UI","Accessibility"]}]'::jsonb, '[{"title":"Editor works","outcome":"Notes save and render safely."},{"title":"Search works","outcome":"Results rank by relevance with filters."},{"title":"Hardened","outcome":"Owner-only access and sanitization tested."}]'::jsonb, array['Safe Markdown pipelines', 'Database search indexes', 'Editor UX patterns']::text[], array['res-fullstack-open', 'res-mdn', 'res-extra-postgres-book']::text[], array['res-pdf-2681bb570033']::text[], null, true),
+  ('proj-offline-expense-tracker', 'offline-expense-tracker', 'Offline-First Expense Tracker', 'Build a mobile-friendly expense logger that works offline and syncs when connectivity returns.', 'Expense apps often fail on unreliable connections and lose entries when a network request drops.', array['Design a local-first data store', 'Implement optimistic writes and sync conflict handling', 'Provide clear monthly summaries']::text[], 'BEGINNER', 'app-development', array['Mobile UI basics', 'Local storage', 'Async state management']::text[], array['react-native', 'typescript', 'postgresql', 'supabase']::text[], array['Basic TypeScript', 'Familiarity with component state']::text[], array['Add and edit expenses with category and amount', 'View totals by month and category', 'Persist entries offline', 'Sync to a signed-in account']::text[], array['Receipt image attachments', 'Recurring expense reminders', 'CSV export']::text[], '[{"title":"Model expenses","description":"Define amount, currency, category, date, and sync status fields.","topics":["Local schema","Validation","Dates"]},{"title":"Build local-first writes","description":"Queue mutations locally and replay them on reconnect.","topics":["Optimistic UI","Retry queue","Idempotency"]},{"title":"Add summaries","description":"Aggregate by month and category with charts or bars.","topics":["Grouping","Accessible charts"]},{"title":"Verify edge cases","description":"Test airplane mode, duplicate submissions, and empty states.","topics":["Offline QA","Conflict handling"]}]'::jsonb, '[{"title":"Offline logging","outcome":"Entries survive reloads without network."},{"title":"Sync","outcome":"Queued writes reconcile after reconnect."},{"title":"Reports","outcome":"Monthly totals match stored data."}]'::jsonb, array['Offline-first architecture', 'Mobile form design', 'Sync reliability']::text[], array['res-react-docs', 'res-extra-the-odin-project']::text[], array['res-pdf-cfba270aa76e']::text[], null, true),
+  ('proj-focus-habits-app', 'focus-habits-app', 'Focus & Habit Studio', 'Design a cross-platform habit tracker with focus sessions, streaks, and local notifications.', 'Habit apps can feel punishing when a day is missed and rarely connect focus sessions with long-term consistency.', array['Model flexible habit schedules', 'Implement streak recovery without fabricated data', 'Schedule accessible local notifications']::text[], 'INTERMEDIATE', 'app-development', array['React Native or Flutter', 'Date arithmetic', 'Local notifications']::text[], array['flutter', 'react-native', 'typescript', 'supabase']::text[], array['Mobile SDK setup', 'State management fundamentals']::text[], array['Create daily and weekly habits', 'Log completions with timestamps', 'Show real streaks and completion rates', 'Start a timed focus session']::text[], array['Calendar heatmap', 'Gentle streak repair rules', 'Cloud backup and sync']::text[], '[{"title":"Design the schedule model","description":"Represent weekdays, intervals, and completion logs separately.","topics":["Recurrence","Time zones","Normalization"]},{"title":"Implement tracking UI","description":"Build one-tap logging with undo and clear feedback.","topics":["Gestures","Undo","Accessibility"]},{"title":"Add notifications","description":"Schedule local reminders and handle permission states.","topics":["Permissions","Local scheduling"]},{"title":"Validate analytics","description":"Compute streaks from real completion rows only.","topics":["Aggregation","Unit tests"]}]'::jsonb, '[{"title":"Habit CRUD","outcome":"Schedules and logs persist."},{"title":"Reminders","outcome":"Notifications respect user permissions."},{"title":"Insights","outcome":"Stats derive strictly from logged completions."}]'::jsonb, array['Recurrence modeling', 'Mobile notification handling', 'Data-accurate analytics']::text[], array['res-odin-project', 'res-mdn']::text[], array['res-pdf-90419e01f3cc']::text[], null, true),
+  ('proj-llm-study-assistant', 'llm-study-assistant', 'Grounded LLM Study Assistant', 'Build a question-answering assistant that cites passages from your own notes instead of inventing answers.', 'General chatbots hallucinate when asked about personal notes and cannot show where an answer came from.', array['Chunk and embed user-owned notes', 'Retrieve relevant passages before generation', 'Display citations and refuse unsupported answers']::text[], 'INTERMEDIATE', 'artificial-intelligence', array['Python', 'Embeddings', 'Prompt engineering', 'Evaluation']::text[], array['python', 'fastapi', 'postgresql', 'supabase', 'pytorch']::text[], array['Python fundamentals', 'Basic HTTP APIs']::text[], array['Upload plain-text or Markdown notes', 'Split notes into overlapping chunks', 'Retrieve top passages by similarity', 'Answer with source snippets']::text[], array['Hybrid keyword plus vector search', 'Answer faithfulness scoring', 'Streaming responses with cancellation']::text[], '[{"title":"Prepare documents","description":"Normalize text and create retrievable chunks with offsets.","topics":["Chunking","Metadata","Cleaning"]},{"title":"Build retrieval","description":"Embed chunks and rank them for each question.","topics":["Embeddings","Cosine similarity","Indexes"]},{"title":"Ground generation","description":"Constrain the prompt to retrieved passages and cite sources.","topics":["Grounding","Refusal behavior","Citations"]},{"title":"Evaluate quality","description":"Create a small test set for faithfulness and retrieval recall.","topics":["Test sets","Metrics","Regression checks"]}]'::jsonb, '[{"title":"Ingestion","outcome":"Notes become searchable chunks."},{"title":"Cited answers","outcome":"Responses include verifiable source passages."},{"title":"Evaluation","outcome":"Unsupported-answer rate is measured."}]'::jsonb, array['Retrieval-augmented generation', 'Grounding and citation discipline', 'LLM evaluation']::text[], array['res-hf-llm', 'res-fastapi-docs', 'res-awesome-llm-apps']::text[], array['res-pdf-430bc3252b7e']::text[], null, true),
+  ('proj-grounded-pr-review-agent', 'grounded-pr-review-agent', 'Grounded Pull Request Review Agent', 'Create a review assistant that flags concrete code issues with file and line evidence.', 'Automated review bots often produce vague or false-positive comments that slow down engineering teams.', array['Analyze diffs and relevant repository context', 'Require file-line evidence for every finding', 'Measure precision against human review labels']::text[], 'ADVANCED', 'artificial-intelligence', array['Python', 'Git internals', 'Static analysis', 'Evaluation design']::text[], array['python', 'fastapi', 'github-actions', 'postgresql']::text[], array['LLM application experience', 'Understanding of CI pipelines']::text[], array['Inspect changed files and tests', 'Classify findings by severity', 'Attach exact diff context to each comment', 'Avoid speculative style advice']::text[], array['Repository-specific rule memory', 'Multi-file dependency analysis', 'Human feedback loop for false positives']::text[], '[{"title":"Extract diff context","description":"Parse patches and gather only relevant surrounding code.","topics":["Diff parsing","Token budgets"]},{"title":"Design structured findings","description":"Enforce file, line, severity, and evidence fields.","topics":["Schema validation","Grounding"]},{"title":"Integrate with CI","description":"Post findings on pull requests with rate limits.","topics":["Webhooks","Idempotency","Permissions"]},{"title":"Evaluate precision","description":"Compare against reviewed historical pull requests.","topics":["Labeled datasets","False-positive analysis"]}]'::jsonb, '[{"title":"Diff analyzer","outcome":"Context extraction is deterministic."},{"title":"Structured review","outcome":"Every finding includes evidence."},{"title":"CI integration","outcome":"Runs safely with least-privilege tokens."}]'::jsonb, array['Agent reliability', 'Code-review automation', 'Evaluation rigor']::text[], array['res-hf-llm', 'res-pro-git', 'res-extra-mit-software-construction']::text[], array['res-pdf-00439f9c28ad']::text[], null, true),
+  ('proj-churn-prediction', 'churn-prediction', 'Explainable Customer Churn Prediction', 'Train, evaluate, and explain a tabular classification model on a public churn dataset.', 'A high accuracy score alone does not tell a business which factors drive churn or whether a model is fair and calibrated.', array['Build a leak-free preprocessing pipeline', 'Compare baseline and tree-based models', 'Explain predictions with feature attributions']::text[], 'INTERMEDIATE', 'machine-learning', array['Python', 'pandas', 'scikit-learn', 'Model evaluation']::text[], array['python', 'pandas', 'scikit-learn', 'fastapi']::text[], array['Statistics basics', 'Python data handling']::text[], array['Load and profile a public tabular dataset', 'Split before imputation to avoid leakage', 'Compare at least two model families', 'Report precision, recall, ROC-AUC, and calibration']::text[], array['SHAP feature explanations', 'Threshold tuning for business cost', 'Model drift monitoring']::text[], '[{"title":"Explore the data","description":"Inspect missing values, class balance, and suspicious leakage columns.","topics":["EDA","Class imbalance","Leakage"]},{"title":"Build pipelines","description":"Combine encoding, scaling, and imputation inside cross-validation.","topics":["ColumnTransformer","Cross-validation"]},{"title":"Evaluate honestly","description":"Measure multiple metrics and calibration on a held-out split.","topics":["Confusion matrix","ROC-AUC","Brier score"]},{"title":"Explain and serve","description":"Add local feature attributions and a minimal inference endpoint.","topics":["Explainability","Inference API"]}]'::jsonb, '[{"title":"Clean baseline","outcome":"Leak-free pipeline with baseline score."},{"title":"Model comparison","outcome":"Metrics documented for each candidate."},{"title":"Explanations","outcome":"Per-prediction drivers available."}]'::jsonb, array['Leak-free ML pipelines', 'Evaluation beyond accuracy', 'Interpretable model reporting']::text[], array['res-extra-kaggle-learn', 'res-extra-google-machine-learning-crash-course', 'res-extra-roadmap-ai-data']::text[], array['res-pdf-430bc3252b7e', 'res-pdf-ba23441cc4ee']::text[], null, true),
+  ('proj-learning-recommender', 'learning-recommender', 'Content-Based Learning Resource Recommender', 'Recommend learning resources from tags, difficulty, and learner progress without fabricating popularity signals.', 'Learners need relevant next steps based on topics and skill level, not generic popularity rankings.', array['Build representations from real catalog metadata', 'Rank candidates with transparent scoring', 'Evaluate usefulness with offline behavioral splits']::text[], 'ADVANCED', 'machine-learning', array['Python', 'Feature engineering', 'Ranking metrics', 'MLOps basics']::text[], array['python', 'pandas', 'scikit-learn', 'fastapi', 'postgresql']::text[], array['Intermediate Python', 'Familiarity with vector similarity']::text[], array['Ingest catalog titles, tags, and difficulty', 'Compute similarity between items and learner profile', 'Respect completed items and skill preference', 'Expose why each item was recommended']::text[], array['Sequential path constraints', 'A/B test instrumentation', 'Cold-start onboarding questionnaire']::text[], '[{"title":"Model the catalog","description":"Normalize tags and encode difficulty consistently.","topics":["Feature extraction","Normalization"]},{"title":"Score candidates","description":"Combine tag similarity and level fit with transparent weights.","topics":["Cosine similarity","Ranking"]},{"title":"Validate offline","description":"Split interactions chronologically and measure recall@k.","topics":["Temporal splits","Recall@k","NDCG"]},{"title":"Serve explanations","description":"Return matched topics alongside each recommendation.","topics":["Explainable ranking","API design"]}]'::jsonb, '[{"title":"Catalog vectors","outcome":"Every resource has reproducible features."},{"title":"Ranking service","outcome":"Recommendations include reasons."},{"title":"Offline evaluation","outcome":"Ranking quality measured on held-out history."}]'::jsonb, array['Recommender system design', 'Offline ranking evaluation', 'Transparent ML product decisions']::text[], array['res-extra-think-stats', 'res-extra-roadmap-ai-data', 'res-system-design-primer']::text[], array['res-pdf-c43f38c92597']::text[], null, true),
+  ('proj-public-data-explorer', 'public-data-explorer', 'Public Dataset Explorer', 'Turn an open CSV dataset into a clean, interactive analysis dashboard with reproducible charts.', 'One-off notebooks are hard to share and often hide data-cleaning decisions from readers.', array['Document every cleaning step', 'Build filters and aggregations over a public dataset', 'Present accessible charts with clear captions']::text[], 'BEGINNER', 'data-science', array['Python or TypeScript', 'Data cleaning', 'Chart accessibility']::text[], array['python', 'pandas', 'react', 'typescript']::text[], array['Basic programming', 'Spreadsheet literacy']::text[], array['Load a verified public CSV', 'Profile missing values and outliers', 'Provide category, date, and numeric filters', 'Show summary tables and annotated charts']::text[], array['Reproducible data pipeline with versioned snapshots', 'Downloadable filtered CSV', 'Unit tests for aggregation logic']::text[], '[{"title":"Pick and document a dataset","description":"Record source, license, columns, and known caveats.","topics":["Data provenance","Licensing"]},{"title":"Clean reproducibly","description":"Write a script that produces the analysis table from raw data.","topics":["Types","Missing values","Outliers"]},{"title":"Build the explorer","description":"Add filters, sorting, and accessible visualizations.","topics":["Aggregation","Chart captions","Responsive layout"]},{"title":"Publish findings","description":"Summarize honest limitations next to the charts.","topics":["Communication","Bias caveats"]}]'::jsonb, '[{"title":"Reproducible dataset","outcome":"Raw to clean transform is scripted."},{"title":"Interactive filters","outcome":"Charts update from real records."},{"title":"Documented caveats","outcome":"Limitations visible to readers."}]'::jsonb, array['Reproducible EDA', 'Data storytelling', 'Accessible visualizations']::text[], array['res-extra-openstax-data-science', 'res-extra-freecodecamp-data-analysis', 'res-extra-kaggle-learn']::text[], array['res-pdf-ba23441cc4ee']::text[], null, true),
+  ('proj-security-headers-auditor', 'security-headers-auditor', 'Website Security Headers Auditor', 'Build a CLI that checks HTTP security headers and TLS configuration for a site you own or are authorized to test.', 'Security headers are easy to misconfigure and regressions are rarely noticed during routine deployments.', array['Inspect key response headers', 'Explain each finding in plain language', 'Produce machine-readable reports for CI']::text[], 'BEGINNER', 'cybersecurity', array['HTTP basics', 'Python or Node.js', 'CLI design']::text[], array['python', 'fastapi', 'github-actions']::text[], array['Command-line comfort', 'Basic HTTP knowledge']::text[], array['Fetch a target URL safely with a timeout', 'Check CSP, HSTS, X-Content-Type-Options, Referrer-Policy, and frame protections', 'Grade findings with actionable explanations', 'Export JSON and Markdown reports']::text[], array['CI gate with configurable baseline', 'Multiple URL batch checks', 'Historical diff of header changes']::text[], '[{"title":"Learn the headers","description":"Research each header and common safe configurations.","topics":["CSP","HSTS","Frame options"]},{"title":"Implement the scanner","description":"Write a bounded HTTP client with clear timeouts and redirects.","topics":["HTTP client","Timeouts","Error handling"]},{"title":"Write the reporter","description":"Return both human-readable and JSON output.","topics":["CLI flags","Exit codes","Reports"]},{"title":"Add CI usage","description":"Run checks against authorized staging URLs on deploy.","topics":["GitHub Actions","Baselines"]}]'::jsonb, '[{"title":"Scanner","outcome":"Headers parsed with bounded timeouts."},{"title":"Report","outcome":"Findings include remediation guidance."},{"title":"CI gate","outcome":"Regressions fail the pipeline."}]'::jsonb, array['HTTP security fundamentals', 'Defensive CLI tooling', 'Automated security checks']::text[], array['res-extra-roadmap-cybersecurity', 'res-extra-harvard-cs50-cybersecurity', 'res-mdn']::text[], array['res-pdf-ed7983546e1f']::text[], null, true),
+  ('proj-password-hygiene-cli', 'password-hygiene-cli', 'Local Password Hygiene Toolkit', 'Create a local-only CLI that audits password strength and checks k-anonymity breach endpoints without sending passwords.', 'People reuse weak passwords and are often unsure how to check exposure without leaking credentials to a third party.', array['Implement offline strength estimation', 'Use k-anonymity range queries responsibly', 'Never log or persist raw secrets']::text[], 'INTERMEDIATE', 'cybersecurity', array['Python', 'Cryptographic hashing', 'Secure CLI practices']::text[], array['python', 'bash', 'github-actions']::text[], array['Understanding of hashing', 'CLI development experience']::text[], array['Estimate entropy and detect common patterns offline', 'Query only a hash prefix for breach checks', 'Report matches without storing input', 'Provide clear remediation advice']::text[], array['Passphrase generator with diceware wordlists', 'Local encrypted audit history of hashes only', 'Automated unit tests for secret handling']::text[], '[{"title":"Design threat model","description":"Document what leaves the machine and what never does.","topics":["Threat modeling","Secret handling"]},{"title":"Implement offline checks","description":"Score length, variety, and known weak patterns.","topics":["Entropy","Wordlists"]},{"title":"Add k-anonymity check","description":"Send only the first five hash characters over HTTPS.","topics":["SHA-1","Range queries","Rate limits"]},{"title":"Harden the CLI","description":"Avoid shell history, logging, and core dumps of secrets.","topics":["Secure input","Tests"]}]'::jsonb, '[{"title":"Offline scoring","outcome":"No network required for basic checks."},{"title":"Private breach check","outcome":"Only a hash prefix is transmitted."},{"title":"Security review","outcome":"No secrets appear in logs or tests."}]'::jsonb, array['Applied cryptography', 'Privacy-preserving API design', 'Secure CLI engineering']::text[], array['res-extra-roadmap-cybersecurity', 'res-extra-harvard-cs50-cybersecurity', 'res-cyberchef']::text[], array['res-pdf-a35097ae56e0']::text[], null, true),
+  ('proj-accessible-design-system', 'accessible-design-system', 'Accessible Component Library & Docs', 'Build a small, documented design system with keyboard-safe components and visual regression checks.', 'Duplicated ad-hoc components drift in styling and frequently break keyboard or screen-reader behavior.', array['Create consistent design tokens', 'Implement accessible primitives', 'Document usage with live examples and tests']::text[], 'INTERMEDIATE', 'software-development', array['React', 'TypeScript', 'WCAG basics', 'Component testing']::text[], array['typescript', 'react', 'tailwindcss', 'playwright']::text[], array['React and TypeScript experience', 'Basic CSS custom properties']::text[], array['Define color, spacing, and typography tokens', 'Build Button, Input, Dialog, and Select primitives', 'Support light and dark themes', 'Add keyboard and focus-visible behavior']::text[], array['Automated accessibility checks in CI', 'Visual regression snapshots', 'Tree-shakeable package build']::text[], '[{"title":"Define tokens","description":"Map semantic color and spacing variables for both themes.","topics":["Design tokens","Contrast"]},{"title":"Build primitives","description":"Implement focus management, ARIA attributes, and composition.","topics":["ARIA","Focus traps","Controlled state"]},{"title":"Write docs","description":"Show do and do-not examples for each component.","topics":["Documentation","Usage guidelines"]},{"title":"Automate checks","description":"Add keyboard interaction and accessibility tests.","topics":["Playwright","axe checks","CI"]}]'::jsonb, '[{"title":"Token layer","outcome":"Themes share one semantic contract."},{"title":"Core primitives","outcome":"Keyboard and screen-reader behavior verified."},{"title":"CI checks","outcome":"Regressions caught automatically."}]'::jsonb, array['Design-system architecture', 'Accessibility engineering', 'Component testing']::text[], array['res-extra-web-accessibility-book', 'res-patterns-dev', 'res-tailwind-docs']::text[], array['res-pdf-ea50c56f7145']::text[], null, true),
+  ('proj-container-blue-green-deploy', 'container-blue-green-deploy', 'Blue/Green Container Deployment Pipeline', 'Design a zero-downtime deployment pipeline with health checks, migrations, and a tested rollback path.', 'Naive deployments replace running containers before readiness is verified, causing outages and unsafe schema changes.', array['Build immutable container images', 'Route traffic only after health checks pass', 'Separate expand-and-contract migrations from releases', 'Practice rollback in a staging environment']::text[], 'ADVANCED', 'cloud-computing', array['Docker', 'Linux networking', 'CI/CD', 'Observability']::text[], array['docker', 'kubernetes', 'terraform', 'aws', 'github-actions', 'nginx']::text[], array['Container fundamentals', 'Basic cloud networking']::text[], array['Build pinned, reproducible images', 'Deploy a green stack alongside blue', 'Run readiness and smoke checks', 'Switch traffic atomically and retain blue for rollback']::text[], array['Canary percentage rollout', 'Automated rollback on error-rate spikes', 'Infrastructure drift detection']::text[], '[{"title":"Containerize the app","description":"Use multi-stage builds, non-root users, and pinned dependencies.","topics":["Dockerfile","Layers","Secrets"]},{"title":"Provision infrastructure","description":"Describe networking and compute declaratively with Terraform.","topics":["IaC","State","Least privilege"]},{"title":"Implement deployment","description":"Deploy green, probe health, then switch the router.","topics":["Health checks","Routing","Rollback"]},{"title":"Rehearse failure","description":"Simulate a bad release and verify rollback time.","topics":["Chaos drills","Alerts","Runbooks"]}]'::jsonb, '[{"title":"Reproducible image","outcome":"Identical digest deploys across environments."},{"title":"Zero-downtime switch","outcome":"Traffic moves only after green is healthy."},{"title":"Rollback drill","outcome":"Recovery steps are documented and tested."}]'::jsonb, array['Production deployment design', 'Safe database evolution', 'Incident readiness']::text[], array['res-extra-roadmap-devops', 'res-extra-roadmap-kubernetes', 'res-devops-exercises']::text[], array['res-pdf-2681bb570033']::text[], null, true),
+  ('proj-browser-2d-platformer', 'browser-2d-platformer', 'Browser 2D Platformer', 'Build a small platformer with fixed-timestep physics, collision detection, and level progression.', 'Frame-rate dependent movement and messy collision handling make browser games feel broken across devices.', array['Implement a fixed-timestep game loop', 'Handle tile collisions deterministically', 'Add levels, checkpoints, and accessible controls']::text[], 'BEGINNER', 'game-development', array['JavaScript or TypeScript', 'Canvas 2D', 'Basic physics']::text[], array['typescript', 'threejs', 'playwright']::text[], array['Basic JavaScript', 'Comfort with arrays and coordinates']::text[], array['Render a tile-based level on Canvas', 'Move with acceleration, gravity, and jumping', 'Resolve solid-tile collisions', 'Track coins, lives, and level completion']::text[], array['Variable jump height and coyote time', 'Moving platforms', 'Level editor with JSON export']::text[], '[{"title":"Create the game loop","description":"Separate fixed updates from rendering with a clamped delta.","topics":["requestAnimationFrame","Fixed timestep"]},{"title":"Implement tile physics","description":"Resolve horizontal and vertical collisions independently.","topics":["AABB","Swept checks","Axis separation"]},{"title":"Author levels","description":"Load maps from simple JSON grids with checkpoints.","topics":["Tilemaps","Serialization"]},{"title":"Polish controls","description":"Add keyboard, touch controls, and pause/resume.","topics":["Input mapping","Accessibility"]}]'::jsonb, '[{"title":"Stable loop","outcome":"Motion is consistent across refresh rates."},{"title":"Collision","outcome":"Player cannot tunnel through tiles."},{"title":"Playable levels","outcome":"Win and restart states work."}]'::jsonb, array['Real-time game loops', 'Collision detection', 'Input handling']::text[], array['res-js-info', 'res-build-your-own-x', 'res-mdn']::text[], array['res-pdf-1f727423cd01']::text[], null, true),
+  ('proj-open-source-issue-triage', 'open-source-issue-triage', 'Open Source Good-First-Issue Finder', 'Create a small tool that filters open issues by labels, language, and freshness to help new contributors get started.', 'New contributors waste time scanning inactive repos or issues that require deep domain knowledge.', array['Consume a public API respectfully with caching', 'Filter issues by real metadata', 'Contribute a clean, documented tool others can extend']::text[], 'BEGINNER', 'open-source', array['Git and GitHub basics', 'API calls', 'TypeScript']::text[], array['typescript', 'nodejs', 'postgresql']::text[], array['GitHub account', 'Basic HTTP and JSON']::text[], array['Fetch issues with beginner-friendly labels', 'Filter by language and last activity', 'Sort by recency and comment count', 'Save favorite repositories locally']::text[], array['Rate-limit-aware background refresh', 'Export a curated weekly digest', 'Repository health indicators']::text[], '[{"title":"Study the API","description":"Review authentication, rate limits, and issue search fields.","topics":["REST API","Rate limits"]},{"title":"Build the fetch layer","description":"Cache responses and handle quota errors gracefully.","topics":["Caching","Error states"]},{"title":"Create the UI","description":"Present filters and issue cards with clear metadata.","topics":["Filtering","Responsive cards"]},{"title":"Open-source it","description":"Add README, license, contributing guide, and tests.","topics":["Documentation","Community"]}]'::jsonb, '[{"title":"API client","outcome":"Respects rate limits and caches results."},{"title":"Filters","outcome":"Results match selected labels and languages."},{"title":"Public repo","outcome":"Contribution docs and tests included."}]'::jsonb, array['Public API integration', 'Open-source collaboration', 'Rate-limit engineering']::text[], array['res-pro-git', 'res-public-apis', 'res-extra-roadmap-frontend']::text[], array['res-pdf-2681bb570033']::text[], null, true),
+  ('proj-realtime-object-detection', 'realtime-object-detection', 'Real-Time Webcam Object Detection', 'Run an on-device object detection model on webcam frames with latency and accuracy measurements.', 'Sending video streams to a remote service raises privacy concerns and adds unpredictable latency.', array['Preprocess frames efficiently', 'Run inference locally with measurable latency', 'Display overlays with clear confidence labels']::text[], 'ADVANCED', 'computer-vision', array['Python', 'OpenCV', 'Model optimization', 'Performance profiling']::text[], array['python', 'opencv', 'pytorch', 'fastapi']::text[], array['Intermediate Python', 'Basic linear algebra']::text[], array['Capture frames from a camera or video file', 'Resize and normalize inputs consistently', 'Run a pre-trained detector locally', 'Draw bounding boxes and class labels']::text[], array['Model quantization for CPU inference', 'Frame skipping and backpressure handling', 'FPS and latency dashboard']::text[], '[{"title":"Set up capture","description":"Read frames with bounded queues and clean shutdown.","topics":["OpenCV","Backpressure"]},{"title":"Integrate a model","description":"Load a documented pre-trained detector and map outputs.","topics":["Inference","Post-processing","NMS"]},{"title":"Optimize","description":"Profile preprocessing and inference separately.","topics":["Quantization","Batching","Profiling"]},{"title":"Display and measure","description":"Render overlays and report real frame timings.","topics":["Overlay drawing","Metrics"]}]'::jsonb, '[{"title":"Detection works","outcome":"Bounding boxes align with objects."},{"title":"Latency budget","outcome":"Frame time measured and documented."},{"title":"Privacy preserved","outcome":"No video leaves the device."}]'::jsonb, array['Computer-vision pipelines', 'Model optimization', 'Real-time performance engineering']::text[], array['res-extra-pytorch-learning', 'res-fastai', 'res-extra-roadmap-mlops']::text[], array['res-pdf-430bc3252b7e']::text[], null, true),
+  ('proj-dev-environment-bootstrap', 'dev-environment-bootstrap', 'Idempotent Dev Environment Bootstrap', 'Write a safe dotfiles and bootstrap script that sets up a fresh developer machine repeatably.', 'Manual machine setup is slow, undocumented, and produces subtle differences between teammates and CI.', array['Make every step idempotent', 'Avoid overwriting existing user files', 'Document prerequisites and rollback']::text[], 'BEGINNER', 'automation', array['Bash', 'Linux basics', 'Git']::text[], array['bash', 'linux', 'git', 'github-actions']::text[], array['A Unix-like shell', 'Basic Git usage']::text[], array['Install pinned base tools', 'Link dotfiles without clobbering existing files', 'Verify installed tool versions', 'Print an actionable setup summary']::text[], array['Dry-run mode', 'OS-specific package managers', 'Encrypted secret templates']::text[], '[{"title":"Inventory your tools","description":"List packages, versions, and config files needed.","topics":["Dependencies","Version pinning"]},{"title":"Write idempotent installers","description":"Check before installing or linking anything.","topics":["Bash conditionals","Safe symlinks","Backups"]},{"title":"Add verification","description":"Assert that every required command is available.","topics":["Smoke checks","Exit codes"]},{"title":"Test on a clean environment","description":"Use a container or fresh VM to validate end to end.","topics":["Containers","Documentation"]}]'::jsonb, '[{"title":"Dry run","outcome":"Planned changes listed without modifying files."},{"title":"Fresh setup","outcome":"Clean machine reaches working state."},{"title":"Repeat run","outcome":"Second run makes no destructive changes."}]'::jsonb, array['Idempotent scripting', 'Developer ergonomics', 'Safe file operations']::text[], array['res-extra-linux-command-line', 'res-missing-semester', 'res-extra-roadmap-devops']::text[], array['res-pdf-de86186890d2']::text[], null, true),
+  ('proj-encrypted-backup-orchestrator', 'encrypted-backup-orchestrator', 'Scheduled Encrypted Backup Orchestrator', 'Automate encrypted backups with retention rules, integrity checks, and restore drills.', 'Backups that are never tested or encrypted are a false sense of security.', array['Encrypt backups before leaving the host', 'Verify integrity with checksums', 'Automate pruning and scheduled restore tests']::text[], 'INTERMEDIATE', 'automation', array['Bash or Python', 'Encryption basics', 'Cron or systemd timers']::text[], array['bash', 'python', 'linux', 'github-actions']::text[], array['File permissions knowledge', 'Basic cryptography concepts']::text[], array['Archive selected directories with predictable names', 'Encrypt with a documented key management approach', 'Write and verify checksums', 'Rotate backups by retention policy']::text[], array['Incremental snapshots', 'Off-site object storage sync', 'Automated monthly restore verification']::text[], '[{"title":"Define backup policy","description":"Document scope, frequency, retention, and key custody.","topics":["Policy","Key management"]},{"title":"Build the archive step","description":"Create consistent snapshots and verify file lists.","topics":["Archiving","Exclusions"]},{"title":"Encrypt and checksum","description":"Encrypt output and store a separate integrity manifest.","topics":["Encryption","Checksums"]},{"title":"Test restores","description":"Schedule a restore into a temp directory and compare files.","topics":["Restore drills","Alerting"]}]'::jsonb, '[{"title":"Encrypted archive","outcome":"Ciphertext and checksum produced."},{"title":"Retention","outcome":"Old backups pruned safely."},{"title":"Restore verified","outcome":"Restored files match the source snapshot."}]'::jsonb, array['Reliable automation', 'Backup security', 'Disaster-recovery discipline']::text[], array['res-extra-linux-command-line', 'res-extra-roadmap-devops', 'res-devops-exercises']::text[], array['res-pdf-de86186890d2']::text[], null, true)
+on conflict (id) do nothing;

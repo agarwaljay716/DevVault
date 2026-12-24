@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { getCachedResource } from '@/lib/public-content';
+import { RecordRecentView } from '@/components/common/RecordRecentView';
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -16,6 +17,7 @@ export default async function ResourcePage({ params }: Props) {
   if (!resource) notFound();
   return (
     <main className="min-h-screen bg-[#F2F4F7] px-4 py-8 text-[#11151B] dark:bg-[#0F1115] dark:text-[#F3F4F6] sm:px-6 sm:py-10 lg:px-8">
+      <RecordRecentView itemType={resource.category === 'handbook' ? 'BOOK' : 'RESOURCE'} itemId={resource.id} />
       <div className="mx-auto max-w-4xl">
         <Link href="/#explorer" className="inline-flex items-center gap-2 text-sm font-medium text-[#4B5563] dark:text-[#9CA3AF] transition hover:text-[#0F1115] dark:hover:text-[#F3F4F6]">
           <ArrowLeft className="h-4 w-4" /> Back to DevVault
