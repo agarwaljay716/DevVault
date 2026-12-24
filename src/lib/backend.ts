@@ -1,5 +1,5 @@
 import { Session, User } from '@supabase/supabase-js';
-import { DevResource, PublicUser, SkillLevel, UserVaultData } from '../types/devvault';
+import { BookReadingStatus, DevResource, PublicUser, SkillLevel, UserVaultData } from '../types/devvault';
 import { RESOURCE_BUCKET, supabase } from './supabase';
 
 interface ResourceRow {
@@ -323,6 +323,47 @@ export async function fetchPublishedBooks(searchText = ''): Promise<DevResource[
     accentBg: 'bg-[#F3F4F6]',
     accentText: 'text-[#2A2F36]',
   } satisfies DevResource));
+}
+
+export async function getBookProgress(userId: string): Promise<Record<string, BookReadingStatus>> {
+  if (!supabase) return {};
+  const { data, error } = await supabase.from('user_book_progress').select('book_id,status').eq('user_id', userId);
+  if (error) {
+    if (error.code === '42P01' || error.code === 'PGRST205') return {};
+    throw error;
+  }
+  return Object.fromEntries((data ?? []).map((row) => [row.book_id as string, row.status as BookReadingStatus]));
+}
+
+export async function setBookProgress(userId: string, bookId: string, status: BookReadingStatus): Promise<void> {
+  if (!supabase) throw new Error('Supabase is not configured.');
+  const { error } = await supabase.from('user_book_progress').upsert(
+    { user_id: userId, book_id: bookId, status, updated_at: new Date().toISOString() },
+    { onConflict: 'user_id,book_id' }
+  );
+  if (error) throw error;
+}
+
+export async function getRoadmapTopicProgress(userId: string): Promise<Record<string, string[]>> {
+  if (!supabase) return {};
+  const { data, error } = await supabase.from('user_roadmap_topic_progress').select('stage_id,topic').eq('user_id', userId);
+  if (error) {
+    if (error.code === '42P01' || error.code === 'PGRST205') return {};
+    throw error;
+  }
+  return (data ?? []).reduce<Record<string, string[]>>((result, row) => {
+    const stage = row.stage_id as string;
+    (result[stage] ??= []).push(row.topic as string);
+    return result;
+  }, {});
+}
+
+export async function setRoadmapTopicProgress(stageId: string, topic: string, completed: boolean): Promise<void> {
+  if (!supabase) throw new Error('Supabase is not configured.');
+  const { error } = await supabase.rpc('set_roadmap_topic_progress', {
+    target_stage_id: stageId, target_topic: topic, completed,
+  });
+  if (error) throw error;
 }
 
 export async function checkAdminAccess(): Promise<boolean> {

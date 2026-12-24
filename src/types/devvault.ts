@@ -65,6 +65,7 @@ export type LevelFilter =
 export type SkillLevel = 'Beginner' | 'Intermediate' | 'Advanced' | 'Not sure yet';
 
 export type SortOption = 'popular' | 'az' | 'newest';
+export type BookReadingStatus = 'NOT_STARTED' | 'CURRENTLY_READING' | 'COMPLETED';
 
 export interface DevResource {
   id: string;

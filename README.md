@@ -13,9 +13,9 @@ DEVVAULT is a monochrome developer resource hub for tools, repositories, courses
 - Resource explorer with forgiving search, category/domain filters, language and difficulty filters, sorting, saved-only mode, recent views, details, and external links.
 - Skill-level discovery system with Beginner, Intermediate, Advanced, and All Levels badges/filters, an optional persistent learner preference, and preference-aware recommendations.
 - Web Development and IoT & Embedded Systems domains alongside roadmaps, courses/docs, books, repositories, dev tools, and DSA.
-- Books library with searchable metadata, category filters, online reading, permitted downloads, and PDF details.
+- Books library with title/author/topic search, category and difficulty filters, bookmarks, a bookmarked-only view, reading status persistence, online reading, permitted downloads, and PDF details.
 - 500 generated external open-PDF records sourced from the [Ebook Foundation free programming books index](https://github.com/EbookFoundation/free-programming-books). DevVault links to original sources and does not re-host those PDFs.
-- Interactive learning roadmaps with sequential milestone completion and persisted progress.
+- Interactive learning roadmaps with ordered stages, per-topic completion, accurate topic-based progress, recommended links, and authenticated persistence.
 - Personal vault with guest persistence, authenticated Supabase sync, export, and recent resources.
 - Email/password authentication, password recovery, Google OAuth, guest-to-account sync, and admin-only catalog management.
 - Responsive desktop/mobile layouts, light/dark/system themes, keyboard focus states, and reduced-motion support.
@@ -149,6 +149,7 @@ Never put a service-role key, database password, or private API secret in a `NEX
 
 1. Review [`supabase/README.md`](supabase/README.md).
 2. Apply [`supabase/setup.sql`](supabase/setup.sql) to a fresh project, or apply migrations in filename order.
+   The additive follow-up migration [`supabase/migrations/202612240001_phase1_learning_progress.sql`](supabase/migrations/202612240001_phase1_learning_progress.sql) is required for book reading statuses and per-topic roadmap progress.
 3. Configure Supabase Auth redirect URLs and email confirmation.
 4. Configure Google OAuth using [`docs/GOOGLE_AUTH_SETUP.md`](docs/GOOGLE_AUTH_SETUP.md).
 5. Add only confirmed administrator email identities to the private allowlist.

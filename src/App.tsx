@@ -26,11 +26,15 @@ import {
   clearRemoteSaved,
   fetchPublishedResources,
   fetchPublishedBooks,
+  getBookProgress,
+  getRoadmapTopicProgress,
   getPublicUser,
   getRemoteVault,
   updateSkillLevel,
   setRemoteSaved,
   setRemoteStage,
+  setBookProgress,
+  setRoadmapTopicProgress as persistRoadmapTopicProgress,
   syncRemoteVault,
 } from './lib/backend';
 import { isSupabaseConfigured, supabase } from './lib/supabase';
@@ -46,6 +50,7 @@ import {
   ResolvedTheme,
   ToastItem,
   UserVaultData,
+  BookReadingStatus,
 } from './types/devvault';
 import { matchesForgivingQuery } from './utils/fuzzySearch';
 import {
@@ -118,6 +123,8 @@ export function App() {
   const [remoteResources, setRemoteResources] = useState<DevResource[]>([]);
   const [remoteBooks, setRemoteBooks] = useState<DevResource[]>([]);
   const [remoteBooksLoaded, setRemoteBooksLoaded] = useState(false);
+  const [bookProgress, setBookProgressState] = useState<Record<string, BookReadingStatus>>({});
+  const [roadmapTopicProgress, setRoadmapTopicProgress] = useState<Record<string, string[]>>({});
   const [remoteCatalogLoaded, setRemoteCatalogLoaded] = useState(false);
   const [remoteCatalogPending, setRemoteCatalogPending] = useState(() => Boolean(supabase));
   const [resourceReloadKey, setResourceReloadKey] = useState(0);
@@ -168,10 +175,12 @@ export function App() {
         return;
       }
       try {
-        const [profile, loadedVault, admin] = await Promise.all([
+        const [profile, loadedVault, admin, loadedBookProgress, loadedTopicProgress] = await Promise.all([
           getPublicUser(session),
           getRemoteVault(session.user.id),
           checkAdminAccess(),
+          getBookProgress(session.user.id),
+          getRoadmapTopicProgress(session.user.id),
         ]);
         let remoteVault = loadedVault;
         const oauthIntent = getOAuthIntent();
@@ -201,6 +210,8 @@ export function App() {
         setSkillLevel(profile.skillLevel);
         setVaultData(remoteVault);
         setIsAdmin(admin);
+        setBookProgressState(loadedBookProgress);
+        setRoadmapTopicProgress(loadedTopicProgress);
       } catch {
         if (active) {
           const id = `toast_${Date.now()}`;
@@ -522,6 +533,30 @@ export function App() {
     }
   };
 
+  const handleBookProgress = (bookId: string, status: BookReadingStatus) => {
+    const previous = bookProgress[bookId] ?? 'NOT_STARTED';
+    setBookProgressState((current) => ({ ...current, [bookId]: status }));
+    if (currentUser) void setBookProgress(currentUser.id, bookId, status).catch((error: unknown) => {
+      setBookProgressState((current) => ({ ...current, [bookId]: previous }));
+      addToast('Could not save book status', error instanceof Error ? error.message : undefined, 'warning');
+    });
+  };
+
+  const handleToggleTopic = (stageId: string, topic: string) => {
+    const completed = roadmapTopicProgress[stageId]?.includes(topic) ?? false;
+    setRoadmapTopicProgress((current) => ({
+      ...current,
+      [stageId]: completed ? (current[stageId] ?? []).filter((item) => item !== topic) : [...(current[stageId] ?? []), topic],
+    }));
+    if (currentUser) void persistRoadmapTopicProgress(stageId, topic, !completed).catch((error: unknown) => {
+      setRoadmapTopicProgress((current) => ({
+        ...current,
+        [stageId]: completed ? [...(current[stageId] ?? []), topic] : (current[stageId] ?? []).filter((item) => item !== topic),
+      }));
+      addToast('Could not save topic progress', error instanceof Error ? error.message : undefined, 'warning');
+    });
+  };
+
   const handleClearSaved = () => {
     setVaultData((prev) => ({ ...prev, savedIds: [] }));
     if (currentUser) {
@@ -798,13 +833,22 @@ export function App() {
           onResetFilters={handleResetFilters}
         />
 
-        <BooksLibrary books={remoteBooksLoaded ? remoteBooks : [...FREE_PDF_BOOKS, ...OPEN_PDF_BOOKS]} onVisit={handleOpenResourceDetails} />
+        <BooksLibrary
+          books={remoteBooksLoaded ? remoteBooks : [...FREE_PDF_BOOKS, ...OPEN_PDF_BOOKS]}
+          onVisit={handleOpenResourceDetails}
+          savedIds={vaultData.savedIds}
+          onToggleBookmark={handleToggleSave}
+          readingStatus={bookProgress}
+          onReadingStatusChange={handleBookProgress}
+        />
 
         <RoadmapSection
           selectedRoadmapId={selectedRoadmapId}
           onSelectRoadmap={setSelectedRoadmapId}
           completedStages={vaultData.completedStages}
           onToggleStage={handleToggleStage}
+          topicProgress={roadmapTopicProgress}
+          onToggleTopic={handleToggleTopic}
         />
 
         <ToolkitShowcase

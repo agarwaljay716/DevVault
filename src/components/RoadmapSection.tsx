@@ -9,6 +9,8 @@ interface RoadmapSectionProps {
   onSelectRoadmap: (id: string) => void;
   completedStages: string[];
   onToggleStage: (stageId: string) => void;
+  topicProgress?: Record<string, string[]>;
+  onToggleTopic?: (stageId: string, topic: string) => void;
 }
 
 const NODE_POSITIONS = [
@@ -24,14 +26,16 @@ export function RoadmapSection({
   onSelectRoadmap,
   completedStages,
   onToggleStage,
+  topicProgress = {},
+  onToggleTopic,
 }: RoadmapSectionProps) {
   const activeRoadmap = ROADMAPS.find((r) => r.id === selectedRoadmapId) ?? ROADMAPS[0];
 
-  const completedInTrack = activeRoadmap.stages.filter((s) =>
-    completedStages.includes(s.id)
-  ).length;
+  const completedInTrack = activeRoadmap.stages.filter((s) => completedStages.includes(s.id)).length;
+  const totalTopics = activeRoadmap.stages.reduce((sum, stage) => sum + stage.topics.length, 0);
+  const completedTopics = activeRoadmap.stages.reduce((sum, stage) => sum + (topicProgress[stage.id]?.length ?? 0), 0);
   const progressPercent = Math.round(
-    (completedInTrack / activeRoadmap.stages.length) * 100
+    (totalTopics ? completedTopics / totalTopics : completedInTrack / activeRoadmap.stages.length) * 100
   );
 
   return (
@@ -169,7 +173,7 @@ export function RoadmapSection({
                 <div className="flex items-center justify-between text-xs font-semibold text-ink-700 dark:text-slate-200">
                   <span>Track Progress</span>
                   <span className="font-mono font-bold text-[#2A2F36] tabular-nums dark:text-[#2A2F36] dark:text-[#D1D5DB]">
-                    {completedInTrack}/{activeRoadmap.stages.length} (<OdometerNumber value={progressPercent} />%)
+                    {totalTopics ? `${completedTopics}/${totalTopics} topics` : `${completedInTrack}/${activeRoadmap.stages.length} stages`} (<OdometerNumber value={progressPercent} />%)
                   </span>
                 </div>
                 <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-[#0F1115]/10 dark:bg-white/10">
@@ -258,8 +262,8 @@ export function RoadmapSection({
                           key={topic}
                           className="flex items-start gap-2 text-xs font-semibold text-ink-700 dark:text-slate-300"
                         >
-                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0F1115] dark:bg-[#F3F4F6] dark:bg-[#D1D5DB]" />
-                          <span>{topic}</span>
+                          <input type="checkbox" checked={topicProgress[stage.id]?.includes(topic) ?? false} onChange={() => onToggleTopic?.(stage.id, topic)} aria-label={`Mark ${topic} complete`} className="mt-0.5 h-3.5 w-3.5 accent-[#0F1115]" />
+                          <span className={topicProgress[stage.id]?.includes(topic) ? 'text-ink-400 line-through dark:text-slate-500' : ''}>{topic}</span>
                         </li>
                       ))}
                     </ul>

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   BookOpen,
+  Bookmark,
   Download,
   ExternalLink,
   Filter,
@@ -8,7 +9,7 @@ import {
   X,
 } from 'lucide-react';
 import { Fragment } from 'react';
-import { DevResource } from '../types/devvault';
+import { BookReadingStatus, DevResource } from '../types/devvault';
 import { rankResource } from '../data/resources';
 import { TiltCard } from './motion/TiltCard';
 import { Reveal } from './motion/Reveal';
@@ -65,14 +66,19 @@ const COVER_GRADIENTS = [
 interface BooksLibraryProps {
   books: DevResource[];
   onVisit: (book: DevResource) => void;
+  savedIds?: string[];
+  onToggleBookmark?: (id: string) => void;
+  readingStatus?: Record<string, BookReadingStatus>;
+  onReadingStatusChange?: (id: string, status: BookReadingStatus) => void;
 }
 
-export function BooksLibrary({ books, onVisit }: BooksLibraryProps) {
+export function BooksLibrary({ books, onVisit, savedIds = [], onToggleBookmark, readingStatus = {}, onReadingStatusChange }: BooksLibraryProps) {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<BookCategory>('All Categories');
   const [level, setLevel] = useState<'All Levels' | DevResource['level']>('All Levels');
   const [format, setFormat] = useState('All Formats');
   const [sort, setSort] = useState<'recent' | 'az' | 'featured'>('featured');
+  const [bookmarkedOnly, setBookmarkedOnly] = useState(false);
   const [selected, setSelected] = useState<DevResource | null>(null);
   const [visibleCount, setVisibleCount] = useState(12);
   const rankedBooks = useMemo(() => books.map(rankResource), [books]);
@@ -93,7 +99,8 @@ export function BooksLibrary({ books, onVisit }: BooksLibraryProps) {
       const matchesCategory = category === 'All Categories' || categoryFor(book) === category;
       const matchesLevel = level === 'All Levels' || book.level === level;
       const matchesFormat = format === 'All Formats' || book.format.startsWith(format);
-      return matchesQuery && matchesCategory && matchesLevel && matchesFormat;
+      const matchesBookmark = !bookmarkedOnly || savedIds.includes(book.id);
+      return matchesQuery && matchesCategory && matchesLevel && matchesFormat && matchesBookmark;
     });
     return matching.sort((a, b) =>
       sort === 'az'
@@ -102,7 +109,7 @@ export function BooksLibrary({ books, onVisit }: BooksLibraryProps) {
           ? Number(Boolean(b.featured)) - Number(Boolean(a.featured)) || a.title.localeCompare(b.title)
           : b.id.localeCompare(a.id)
     );
-  }, [rankedBooks, category, format, level, query, sort]);
+  }, [rankedBooks, category, format, level, query, sort, bookmarkedOnly, savedIds]);
 
   useEffect(() => setVisibleCount(12), [category, format, level, query, sort]);
   const visible = filtered.slice(0, visibleCount);
@@ -210,7 +217,7 @@ export function BooksLibrary({ books, onVisit }: BooksLibraryProps) {
           </label>
         </div>
 
-        <div className="mt-3 flex flex-wrap items-center gap-2" aria-label="Filter books by level">
+        <div className="mt-3 flex flex-wrap items-center gap-2" aria-label="Book filters">
           <span className="px-1 text-[11px] font-bold uppercase tracking-wide text-ink-400">Level</span>
           {BOOK_LEVELS.map((item) => (
             <button
@@ -227,6 +234,9 @@ export function BooksLibrary({ books, onVisit }: BooksLibraryProps) {
               {item}
             </button>
           ))}
+          <button type="button" aria-pressed={bookmarkedOnly} onClick={() => setBookmarkedOnly((value) => !value)} className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold ${bookmarkedOnly ? 'bg-ink-950 text-white dark:bg-[#F3F4F6] dark:text-[#0F1115]' : 'border border-slate-900/10 bg-white text-ink-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300'}`}>
+            <Bookmark className="h-3.5 w-3.5" /> Bookmarked
+          </button>
         </div>
 
         {visible.length ? (
@@ -296,6 +306,15 @@ export function BooksLibrary({ books, onVisit }: BooksLibraryProps) {
                         <span>{book.language}</span>
                         <span>·</span>
                         <span>{book.format}</span>
+                      </div>
+                      <div className="mt-3 flex items-center gap-2">
+                        <label className="sr-only" htmlFor={`book-status-${book.id}`}>Reading status for {book.title}</label>
+                        <select id={`book-status-${book.id}`} value={readingStatus[book.id] ?? 'NOT_STARTED'} onChange={(event) => onReadingStatusChange?.(book.id, event.target.value as BookReadingStatus)} onClick={(event) => event.stopPropagation()} className="min-w-0 flex-1 rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-[11px] font-semibold text-ink-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200">
+                          <option value="NOT_STARTED">Not started</option>
+                          <option value="CURRENTLY_READING">Currently reading</option>
+                          <option value="COMPLETED">Completed</option>
+                        </select>
+                        {onToggleBookmark && <button type="button" aria-label={`${savedIds.includes(book.id) ? 'Remove' : 'Add'} bookmark for ${book.title}`} onClick={(event) => { event.stopPropagation(); onToggleBookmark(book.id); }} className={`rounded-lg border p-1.5 ${savedIds.includes(book.id) ? 'border-[#0F1115] bg-[#0F1115] text-white dark:border-[#F3F4F6] dark:bg-[#F3F4F6] dark:text-[#0F1115]' : 'border-slate-200 text-ink-500 dark:border-white/10 dark:text-slate-300'}`}><Bookmark className="h-3.5 w-3.5" /></button>}
                       </div>
                     </div>
                   </button>
