@@ -175,6 +175,8 @@ export function App() {
         setIsAdmin(false);
         setSkillLevel(loadSkillLevel());
         setVaultData(loadVaultData());
+        setBookProgressState({});
+        setRoadmapTopicProgress({});
         return;
       }
       // Render the authenticated identity immediately after the PKCE exchange;
@@ -756,6 +758,8 @@ export function App() {
     setCurrentUser(null);
     setIsAdmin(false);
     setVaultData(loadVaultData());
+    setBookProgressState({});
+    setRoadmapTopicProgress({});
     addToast('Signed out', 'Switched back to local guest vault.', 'info');
   };
 

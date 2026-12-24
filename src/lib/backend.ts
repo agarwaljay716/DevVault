@@ -86,8 +86,8 @@ async function resolveResourceAliases(ids: string[]): Promise<Map<string, string
     .select('alias_id, resource_id')
     .in('alias_id', [...new Set(ids)]);
   if (error) {
-    if (error.code === '42P01') return new Map();
-    throw error;
+    if (isMissingDbObject(error)) return new Map();
+    throw normalizeSupabaseError(error, 'Could not resolve resource aliases.');
   }
   return new Map((data ?? []).map((row) => [row.alias_id as string, row.resource_id as string]));
 };
@@ -173,7 +173,7 @@ export async function updateSkillLevel(userId: string, skillLevel: SkillLevel): 
     .from('profiles')
     .update({ skill_level: skillLevel })
     .eq('id', userId);
-  if (error) throw error;
+  if (error) throw normalizeSupabaseError(error, 'Could not save skill level.');
 }
 
 export async function getRemoteVault(userId: string): Promise<UserVaultData> {
@@ -182,8 +182,8 @@ export async function getRemoteVault(userId: string): Promise<UserVaultData> {
     supabase.from('saved_resources').select('resource_id').eq('user_id', userId),
     supabase.from('roadmap_progress').select('stage_id, is_completed, completed_at').eq('user_id', userId),
   ]);
-  if (saved.error) throw saved.error;
-  if (progress.error) throw progress.error;
+  if (saved.error) throw normalizeSupabaseError(saved.error, 'Could not load saved resources.');
+  if (progress.error) throw normalizeSupabaseError(progress.error, 'Could not load roadmap progress.');
   const completed = (progress.data as ProgressRow[]).filter((item) => item.is_completed);
   const activityLog: Record<string, number> = {};
   for (const item of completed) {
@@ -216,14 +216,14 @@ export async function syncRemoteVault(userId: string, data: UserVaultData): Prom
       onConflict: 'user_id,resource_id',
       ignoreDuplicates: true,
     });
-    if (error) throw error;
+    if (error) throw normalizeSupabaseError(error, 'Could not sync saved resources.');
   }
   if (progressRows.length) {
     const { error } = await supabase.from('roadmap_progress').upsert(progressRows, {
       onConflict: 'user_id,stage_id',
       ignoreDuplicates: false,
     });
-    if (error) throw error;
+    if (error) throw normalizeSupabaseError(error, 'Could not sync roadmap progress.');
   }
   return getRemoteVault(userId);
 }
@@ -237,14 +237,14 @@ export async function setRemoteSaved(userId: string, resourceId: string, saved: 
       { user_id: userId, resource_id: canonicalId },
       { onConflict: 'user_id,resource_id', ignoreDuplicates: true }
     );
-    if (error) throw error;
+    if (error) throw normalizeSupabaseError(error, 'Could not save this resource.');
   } else {
     const { error } = await supabase
       .from('saved_resources')
       .delete()
       .eq('user_id', userId)
       .eq('resource_id', canonicalId);
-    if (error) throw error;
+    if (error) throw normalizeSupabaseError(error, 'Could not remove this saved resource.');
   }
 }
 
@@ -262,7 +262,7 @@ export async function setRemoteStage(stageId: string, completed: boolean) {
 export async function clearRemoteSaved(userId: string) {
   if (!supabase) throw new Error('Supabase is not configured.');
   const { error } = await supabase.from('saved_resources').delete().eq('user_id', userId);
-  if (error) throw error;
+  if (error) throw normalizeSupabaseError(error, 'Could not clear saved resources.');
 }
 
 export async function fetchPublishedResources(options: ResourceSearchOptions | string = {}): Promise<ResourceSearchResult> {
@@ -278,7 +278,7 @@ export async function fetchPublishedResources(options: ResourceSearchOptions | s
     page_number: Math.max(1, normalized.page ?? 1),
     page_size: Math.min(100, Math.max(1, normalized.pageSize ?? 100)),
   });
-  if (error) throw error;
+  if (error) throw normalizeSupabaseError(error, 'Could not load resources.');
   const rows = data as ResourceRow[];
   const resources = await Promise.all(rows.map(async (row) => {
     let url = row.url ?? '';
@@ -286,7 +286,7 @@ export async function fetchPublishedResources(options: ResourceSearchOptions | s
       const { data: signed, error: signedError } = await supabase!.storage
         .from(RESOURCE_BUCKET)
         .createSignedUrl(row.storage_path, 3600);
-      if (signedError) throw signedError;
+      if (signedError) throw normalizeSupabaseError(signedError, 'Could not load a resource file.');
       url = signed.signedUrl;
     }
     return {
@@ -320,7 +320,7 @@ export async function fetchPublishedBooks(searchText = ''): Promise<DevResource[
   const { data, error } = await supabase.rpc('search_published_books', {
     search_text: searchText.trim() || null,
   });
-  if (error) throw error;
+  if (error) throw normalizeSupabaseError(error, 'Could not load books.');
   return (data as BookRow[]).map((book) => ({
     id: book.id,
     title: book.title,
@@ -353,8 +353,8 @@ export async function getBookProgress(userId: string): Promise<Record<string, Bo
   if (!supabase) return {};
   const { data, error } = await supabase.from('user_book_progress').select('book_id,status').eq('user_id', userId);
   if (error) {
-    if (error.code === '42P01' || error.code === 'PGRST205') return {};
-    throw error;
+    if (isMissingDbObject(error)) return {};
+    throw normalizeSupabaseError(error, 'Could not load book progress.');
   }
   return Object.fromEntries((data ?? []).map((row) => [row.book_id as string, row.status as BookReadingStatus]));
 }
@@ -372,8 +372,8 @@ export async function getRoadmapTopicProgress(userId: string): Promise<Record<st
   if (!supabase) return {};
   const { data, error } = await supabase.from('user_roadmap_topic_progress').select('stage_id,topic').eq('user_id', userId);
   if (error) {
-    if (error.code === '42P01' || error.code === 'PGRST205') return {};
-    throw error;
+    if (isMissingDbObject(error)) return {};
+    throw normalizeSupabaseError(error, 'Could not load topic progress.');
   }
   return (data ?? []).reduce<Record<string, string[]>>((result, row) => {
     const stage = row.stage_id as string;
