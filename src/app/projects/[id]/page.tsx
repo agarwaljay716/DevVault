@@ -5,9 +5,17 @@ interface ProjectDetailPageProps {
   params: Promise<{ id: string }>;
 }
 
+function safeDecode(value: string): string {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
+}
+
 export async function generateMetadata({ params }: ProjectDetailPageProps): Promise<Metadata> {
   const { id } = await params;
-  const name = decodeURIComponent(id).replace(/^proj-/, '').replace(/-/g, ' ');
+  const name = safeDecode(id).replace(/^proj-/, '').replace(/-/g, ' ');
   return {
     title: `${name} | Project Hub | DEVVAULT`,
     description: `View the DEVVAULT project blueprint, including problem statement, objectives, milestones, implementation steps, and learning resources.`,
@@ -16,5 +24,5 @@ export async function generateMetadata({ params }: ProjectDetailPageProps): Prom
 
 export default async function ProjectDetailRoute({ params }: ProjectDetailPageProps) {
   const { id } = await params;
-  return <ProjectDetail projectId={decodeURIComponent(id)} />;
+  return <ProjectDetail projectId={safeDecode(id)} />;
 }
