@@ -28,6 +28,7 @@ import {
   fetchPublishedBooks,
   getBookProgress,
   getRoadmapTopicProgress,
+  toPublicUser,
   getPublicUser,
   getRemoteVault,
   updateSkillLevel,
@@ -165,6 +166,7 @@ export function App() {
   useEffect(() => {
     if (!supabase) return;
     let active = true;
+    let authBootstrapInProgress = true;
     const hydrate = async (session: import('@supabase/supabase-js').Session | null) => {
       if (!session) {
         if (!active) return;
@@ -174,6 +176,9 @@ export function App() {
         setVaultData(loadVaultData());
         return;
       }
+      // Render the authenticated identity immediately after the PKCE exchange;
+      // profile/vault enrichment continues without making the user wait for UI feedback.
+      setCurrentUser((previous) => previous ?? toPublicUser(session.user));
       try {
         const [profile, loadedVault, admin, loadedBookProgress, loadedTopicProgress] = await Promise.all([
           getPublicUser(session),
@@ -186,7 +191,10 @@ export function App() {
         const oauthIntent = getOAuthIntent();
         const pendingOAuthVault =
           oauthIntent === 'signin' || oauthIntent === 'signup' ? loadPendingOAuthVault() : null;
-        if (oauthIntent && (pendingOAuthVault || loadVaultData())) {
+        // Guest-vault migration is only requested for OAuth sign-up with the
+        // explicit sync option. A normal OAuth sign-in should not wait for an
+        // unnecessary vault merge round-trip.
+        if (pendingOAuthVault) {
           try {
             remoteVault = await syncRemoteVault(
               session.user.id,
@@ -224,9 +232,42 @@ export function App() {
         }
       }
     };
-    void supabase.auth.getSession().then(({ data }) => hydrate(data.session));
+    const bootstrapAuth = async () => {
+      try {
+        const callbackCode = new URLSearchParams(window.location.search).get('code');
+        if (callbackCode) {
+          const callbackIntent = getOAuthIntent() ?? 'signin';
+          const { error } = await supabase!.auth.exchangeCodeForSession(callbackCode);
+          if (error) {
+            clearOAuthCallbackParams();
+            clearOAuthIntent();
+            clearPendingOAuthVault();
+            setAuthModalState({
+              isOpen: true,
+              mode: callbackIntent === 'signup' ? 'signup' : 'signin',
+              error: getOAuthErrorMessage(error),
+            });
+            return;
+          }
+          clearOAuthCallbackParams();
+        }
+        const { data } = await supabase!.auth.getSession();
+        await hydrate(data.session);
+      } catch (error) {
+        clearOAuthCallbackParams();
+        setAuthModalState({
+          isOpen: true,
+          mode: 'signin',
+          error: getOAuthErrorMessage(error instanceof Error ? { message: error.message } : null),
+        });
+      } finally {
+        authBootstrapInProgress = false;
+      }
+    };
+    void bootstrapAuth();
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
       if (event === 'PASSWORD_RECOVERY') setPasswordRecoveryMode('update');
+      if (authBootstrapInProgress) return;
       queueMicrotask(() => void hydrate(session));
     });
     return () => {

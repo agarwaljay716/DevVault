@@ -141,12 +141,12 @@ export function clearOAuthIntent(): void {
 export function clearOAuthCallbackParams(): void {
   try {
     const url = new URL(window.location.href);
-    for (const key of ['error', 'error_code', 'error_description']) {
+    for (const key of ['code', 'state', 'error', 'error_code', 'error_description']) {
       url.searchParams.delete(key);
     }
     if (url.hash) {
       const fragment = new URLSearchParams(url.hash.replace(/^#/, ''));
-      for (const key of ['error', 'error_code', 'error_description']) {
+      for (const key of ['code', 'state', 'error', 'error_code', 'error_description']) {
         fragment.delete(key);
       }
       const nextHash = fragment.toString();

@@ -14,7 +14,10 @@ export const supabase =
         flowType: 'pkce',
         persistSession: true,
         autoRefreshToken: true,
-        detectSessionInUrl: true,
+        // App.tsx performs the PKCE callback exchange once before hydration.
+        // Keeping this off avoids a race between Supabase's auto-detection and
+        // the auth-state listener on the callback page.
+        detectSessionInUrl: false,
       },
     })
   : null;
