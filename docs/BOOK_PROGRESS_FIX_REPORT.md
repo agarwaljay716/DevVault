@@ -1,84 +1,97 @@
 # Book Progress Fix Report
 
 **Date:** 2026-12-25  
-**Issue:** `Could not save book status. Could not find the table 'public.user_book_progress' in the schema cache.`
+**Issues reported:**
+1. `Could not save book status. Could not find the table 'public.user_book_progress' in the schema cache.`
+2. `insert or update on table "user_book_progress" violates foreign key constraint "user_book_progress_book_id_fkey"` (`Key is not present in table "resources"`)
 
-## Root cause (confirmed from code/migrations)
+## Actual root cause
 
-1. **The table is already defined in the repo migration** `supabase/migrations/202612240001_phase1_learning_progress.sql` (creates `public.user_book_progress` with PK `(user_id, book_id)`, FK to `auth.users` and `public.resources`, status check, index, RLS, and owner-only policy).
-2. **The frontend is already correct**: `src/lib/backend.ts` reads/writes `public.user_book_progress` with the expected columns (`user_id`, `book_id`, `status`, `updated_at`).
-3. **The reported error is a Supabase/PostgREST schema-cache error.** This means one of:
-   - the migration was **not applied** to the target Supabase project (most likely), or
-   - it was applied but PostgREST schema cache was stale.
+### Issue 1 — missing table / schema cache
+- The table is defined in repo migration `supabase/migrations/202612240001_phase1_learning_progress.sql`.
+- The frontend uses the correct table/columns (`public.user_book_progress`: `user_id`, `book_id`, `status`, `updated_at`).
+- The Supabase/PostgREST error means the target Supabase project had not applied that migration (or schema cache was stale).
 
-I could not verify the live Supabase project state because no Supabase credentials/service access are available in this environment.
+### Issue 2 — FK violation (`user_book_progress_book_id_fkey`)
+- `user_book_progress.book_id` correctly references `public.resources(id)` (books are unified into `public.resources` with `type='BOOK'` by Phase 1 migration `202612230001_phase1_data_model.sql`).
+- DEVVAULT also renders local static catalog books that are **not DB rows** in `public.resources`:
+  - `FREE_PDF_BOOKS` use `res-pdf-*` IDs (present in seed/resources when seeded)
+  - `OPEN_PDF_BOOKS` use `open-pdf-*` IDs (local-only external catalog records; not present in `public.resources`)
+- When a user changes reading status for a local-only book ID that does not exist in `public.resources`, the FK constraint correctly rejects the insert/update. This is an ID/source mismatch (local-only catalog ID vs DB resource FK), not a broken FK.
 
-## Database fix (version-controlled)
+## Fixes applied (safe)
 
-Added an idempotent repair migration:
+### Database (version-controlled, idempotent)
+- Added `supabase/migrations/202612250003_ensure_book_progress_schema.sql`
+  - creates/ensures `public.user_book_progress` table
+  - PK `(user_id, book_id)` prevents duplicates
+  - FKs: `user_id -> auth.users(id)`, `book_id -> public.resources(id)` (correct for unified DB book resources)
+  - status check (`NOT_STARTED`, `CURRENTLY_READING`, `COMPLETED`)
+  - index `(user_id, status)`
+  - RLS enabled + owner-only policy (`auth.uid() = user_id`)
+  - grants to `authenticated`
+  - `NOTIFY pgrst, 'reload schema';`
+- Regenerated `supabase/setup.sql` to include the migration.
 
-- `supabase/migrations/202612250003_ensure_book_progress_schema.sql`
+### Frontend (minimal)
+- `src/lib/backend.ts`
+  - normalized Supabase errors (real message/code preserved)
+  - `setBookProgress()` validates session and uses authenticated session user for RLS-safe upsert
+  - missing schema-cache/table case returns an actionable message
+- `src/app/App.tsx` / `src/utils/storage.ts`
+  - book progress is cached locally (browser) for resilience
+  - for signed-in users, DB progress is loaded and merged
+  - if DB save fails with FK `23503` for a local-only catalog book (not present in `public.resources`), the status is kept locally and the UI shows a clear info message (no fake DB rows inserted, FK/RLS unchanged)
 
-What it does (safe to run multiple times):
-- `CREATE TABLE IF NOT EXISTS public.user_book_progress (...)`
-- adds unique PK `(user_id, book_id)` (prevents duplicates)
-- FK `user_id -> auth.users(id) ON DELETE CASCADE`
-- FK `book_id -> public.resources(id) ON DELETE CASCADE`
-- status check (`NOT_STARTED`, `CURRENTLY_READING`, `COMPLETED`)
-- index on `(user_id, status)`
-- enables RLS
-- recreates owner-only policy (`using/check auth.uid() = user_id`)
-- grants `select, insert, update, delete` to `authenticated`
-- runs `NOTIFY pgrst, 'reload schema';`
+## Why the FK was kept
+The FK to `public.resources(id)` is the correct relationship for DB-backed book records in DEVVAULT's unified catalog. It was **not disabled**. The fix handles local-only catalog IDs safely without inserting fake resource records.
 
-No existing tables/data are deleted. No RLS weakened.
+## How to apply in Supabase
 
-`supabase/setup.sql` was regenerated and includes this migration.
+Run in Supabase SQL Editor (target project):
 
-## Frontend fix (safe)
+```sql
+-- supabase/migrations/202612250003_ensure_book_progress_schema.sql
+```
 
-Updated `src/lib/backend.ts`:
-- `setBookProgress()` now checks for an active session, uses the authenticated session user for the upsert (RLS-safe), normalizes Supabase errors, and returns a clear actionable message when the table is missing from schema cache.
-- `getBookProgress()` already tolerates missing table during rollout and now uses normalized missing-object detection.
+(Or run the full migration file contents.)
 
-## Security
+Then verify:
 
-RLS remains enabled and owner-only:
-- Read/insert/update/delete allowed only where `user_id = (select auth.uid())`.
-- No public write access.
-- No service-role key exposed.
+```sql
+select to_regclass('public.user_book_progress') as table_name;
+notify pgrst, 'reload schema';
+```
 
-## How to apply in Supabase (required)
+Also ensure the resource/book catalog migrations/seeds were applied so DB-backed books exist in `public.resources` (e.g. `supabase/seed.sql` / setup flow).
 
-1. Open Supabase Dashboard → your project → **SQL Editor**.
-2. Run the migration SQL (recommended): paste contents of `supabase/migrations/202612250003_ensure_book_progress_schema.sql` and execute.
-   - Alternatively run `supabase/migrations/202612240001_phase1_learning_progress.sql` (original) and then run `NOTIFY pgrst, 'reload schema';`
-   - For a fresh/full setup, `supabase/setup.sql` includes the fix.
-3. Confirm table exists:
-   ```sql
-   select to_regclass('public.user_book_progress') as table_name;
-   ```
-4. Confirm API schema cache sees it:
-   ```sql
-   notify pgrst, 'reload schema';
-   ```
-5. In the app, sign in and retry changing book status.
+## Tests performed
 
-## Verification status
-
-**Code/migration verification (done):**
 - `npx tsc --noEmit` — PASS
 - `npm test` — PASS (19/19)
-- SQL migration reviewed for idempotency, FK, unique PK, RLS, grants, schema reload.
+- Static verification: FK target is `public.resources(id)` (correct for unified book resources); frontend now handles local-only catalog IDs without FK error.
 
-**Live Supabase verification (NOT done here):** could not apply migration or test real authenticated read/write against the target Supabase project (no credentials). The issue should be resolved after applying the migration above; if it persists, check that the app is pointed at the same Supabase project and that the migration ran without errors.
+## Live tests NOT performed (blocked)
 
-## Requested manual test checklist (after migration is applied)
+No live Supabase credentials/access in this environment, so I could not execute:
+- real DB migration application on the target project
+- real authenticated book-status save/refresh/re-login persistence
+- second-account isolation test
 
-1. Mark a book as currently reading.
-2. Change it to completed.
-3. Change it back to unread/not started.
-4. Refresh the page.
-5. Log out and log back in.
+Run these after applying migrations:
+1. Mark a DB-backed book as currently reading.
+2. Change to completed.
+3. Change back to unread/not started.
+4. Refresh page.
+5. Log out/log back in.
 6. Verify status persists.
-7. Test with a second account to verify data isolation.
+7. Test with a second account (no cross-user access).
+
+## Files changed
+
+- `supabase/migrations/202612250003_ensure_book_progress_schema.sql` (new)
+- `supabase/setup.sql` (regenerated)
+- `src/lib/backend.ts`
+- `src/app/App.tsx`
+- `src/utils/storage.ts`
+- `docs/BOOK_PROGRESS_FIX_REPORT.md`

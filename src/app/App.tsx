@@ -70,6 +70,8 @@ import {
   loadSkillLevel,
   saveSkillLevel,
   saveVaultData,
+  loadLocalBookProgress,
+  saveLocalBookProgress,
 } from '@/utils/storage';
 import { enforceLoginCooldown } from '@/utils/security';
 import { isValidNewPassword, MIN_PASSWORD_LENGTH } from '@/utils/password';
@@ -125,7 +127,7 @@ export function App() {
   const [remoteResources, setRemoteResources] = useState<DevResource[]>([]);
   const [remoteBooks, setRemoteBooks] = useState<DevResource[]>([]);
   const [remoteBooksLoaded, setRemoteBooksLoaded] = useState(false);
-  const [bookProgress, setBookProgressState] = useState<Record<string, BookReadingStatus>>({});
+  const [bookProgress, setBookProgressState] = useState<Record<string, BookReadingStatus>>(() => loadLocalBookProgress());
   const [roadmapTopicProgress, setRoadmapTopicProgress] = useState<Record<string, string[]>>({});
   const [remoteCatalogLoaded, setRemoteCatalogLoaded] = useState(false);
   const [remoteCatalogPending, setRemoteCatalogPending] = useState(() => Boolean(supabase));
@@ -175,7 +177,7 @@ export function App() {
         setIsAdmin(false);
         setSkillLevel(loadSkillLevel());
         setVaultData(loadVaultData());
-        setBookProgressState({});
+        setBookProgressState(loadLocalBookProgress());
         setRoadmapTopicProgress({});
         return;
       }
@@ -221,7 +223,9 @@ export function App() {
         setSkillLevel(profile.skillLevel);
         setVaultData(remoteVault);
         setIsAdmin(admin);
-        setBookProgressState(loadedBookProgress);
+        const mergedBookProgress = { ...loadLocalBookProgress(), ...loadedBookProgress };
+        setBookProgressState(mergedBookProgress);
+        saveLocalBookProgress(mergedBookProgress);
         setRoadmapTopicProgress(loadedTopicProgress);
       } catch {
         if (active) {
@@ -581,10 +585,25 @@ export function App() {
 
   const handleBookProgress = (bookId: string, status: BookReadingStatus) => {
     const previous = bookProgress[bookId] ?? 'NOT_STARTED';
-    setBookProgressState((current) => ({ ...current, [bookId]: status }));
-    if (currentUser) void setBookProgress(currentUser.id, bookId, status).catch((error: unknown) => {
-      setBookProgressState((current) => ({ ...current, [bookId]: previous }));
-      addToast('Could not save book status', error instanceof Error ? error.message : undefined, 'warning');
+    const nextState = { ...bookProgress, [bookId]: status };
+    setBookProgressState(nextState);
+    saveLocalBookProgress(nextState);
+
+    if (!currentUser) return;
+    void setBookProgress(currentUser.id, bookId, status).catch((error: unknown) => {
+      const message = error instanceof Error ? error.message : undefined;
+      const isMissingBookInDb = /violates foreign key constraint|Key is not present in table "resources"|23503/i.test(message ?? '');
+      if (isMissingBookInDb) {
+        // Local-only catalog book (not present in DB resources). Keep local status.
+        addToast('Book status saved on this device', 'This book is not in the synced catalog database yet, so cloud sync is unavailable for it.', 'info');
+        return;
+      }
+      setBookProgressState((current) => {
+        const rolledBack = { ...current, [bookId]: previous };
+        saveLocalBookProgress(rolledBack);
+        return rolledBack;
+      });
+      addToast('Could not save book status', message, 'warning');
     });
   };
 
@@ -758,7 +777,7 @@ export function App() {
     setCurrentUser(null);
     setIsAdmin(false);
     setVaultData(loadVaultData());
-    setBookProgressState({});
+    setBookProgressState(loadLocalBookProgress());
     setRoadmapTopicProgress({});
     addToast('Signed out', 'Switched back to local guest vault.', 'info');
   };

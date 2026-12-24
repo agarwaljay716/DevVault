@@ -7,6 +7,7 @@ const KEYS = {
   PENDING_SYNC_PREFIX: 'devvault_pending_sync_v1_',
   PENDING_OAUTH_VAULT: 'devvault_pending_oauth_vault_v1',
   SKILL_LEVEL: 'devvault_skill_level_v1',
+  BOOK_PROGRESS: 'devvault_book_progress_v1',
 };
 
 function clearLegacyLocalAccounts(): void {
@@ -139,4 +140,14 @@ export function clearPendingOAuthVault(): void {
   } catch {
     // Ignore unavailable browser storage.
   }
+}
+
+export type LocalBookProgress = Record<string, 'NOT_STARTED' | 'CURRENTLY_READING' | 'COMPLETED'>;
+
+export function loadLocalBookProgress(): LocalBookProgress {
+  return readJson<LocalBookProgress>(KEYS.BOOK_PROGRESS, {});
+}
+
+export function saveLocalBookProgress(progress: LocalBookProgress): void {
+  writeJson(KEYS.BOOK_PROGRESS, progress);
 }
