@@ -588,16 +588,31 @@ export function App() {
 
   const handleToggleTopic = (stageId: string, topic: string) => {
     const completed = roadmapTopicProgress[stageId]?.includes(topic) ?? false;
+    const nextCompleted = !completed;
     setRoadmapTopicProgress((current) => ({
       ...current,
-      [stageId]: completed ? (current[stageId] ?? []).filter((item) => item !== topic) : [...(current[stageId] ?? []), topic],
+      [stageId]: nextCompleted
+        ? [...new Set([...(current[stageId] ?? []), topic])]
+        : (current[stageId] ?? []).filter((item) => item !== topic),
     }));
-    if (currentUser) void persistRoadmapTopicProgress(stageId, topic, !completed).catch((error: unknown) => {
+    if (!currentUser) return;
+    void persistRoadmapTopicProgress(stageId, topic, nextCompleted).catch((error: unknown) => {
       setRoadmapTopicProgress((current) => ({
         ...current,
-        [stageId]: completed ? [...(current[stageId] ?? []), topic] : (current[stageId] ?? []).filter((item) => item !== topic),
+        [stageId]: completed
+          ? [...new Set([...(current[stageId] ?? []), topic])]
+          : (current[stageId] ?? []).filter((item) => item !== topic),
       }));
-      addToast('Could not save topic progress', error instanceof Error ? error.message : undefined, 'warning');
+      if (process.env.NODE_ENV !== 'production') {
+        console.error('Could not save topic progress', { stageId, topic, completed: nextCompleted, error });
+      }
+      const message =
+        error instanceof Error
+          ? error.message
+          : typeof (error as { message?: unknown } | null)?.message === 'string'
+            ? String((error as { message?: string }).message)
+            : undefined;
+      addToast('Could not save topic progress', message, 'warning');
     });
   };
 

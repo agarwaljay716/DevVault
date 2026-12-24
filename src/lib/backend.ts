@@ -2,6 +2,28 @@ import { Session, User } from '@supabase/supabase-js';
 import { BookReadingStatus, DevResource, PublicUser, SkillLevel, UserVaultData } from '@/types/devvault';
 import { RESOURCE_BUCKET, supabase } from '@/lib/supabase';
 
+interface SupabaseLikeError {
+  code?: string;
+  message?: string;
+  details?: string;
+  hint?: string;
+}
+
+function isMissingDbObject(error: unknown): boolean {
+  const code = typeof (error as SupabaseLikeError | null)?.code === 'string' ? (error as SupabaseLikeError).code : '';
+  const message = typeof (error as SupabaseLikeError | null)?.message === 'string' ? (error as SupabaseLikeError).message ?? '' : '';
+  return code === '42P01' || code === 'PGRST202' || code === 'PGRST205' || /Could not find the function|Could not find the table|relation .* does not exist/i.test(message);
+}
+
+function normalizeSupabaseError(error: unknown, fallback: string): Error {
+  if (error instanceof Error) return error;
+  const err = (error ?? {}) as SupabaseLikeError;
+  const message = [err.message, err.details, err.hint].filter((part): part is string => typeof part === 'string' && part.trim().length > 0).join(' ');
+  const normalized = new Error(message || fallback);
+  (normalized as Error & { code?: string }).code = err.code;
+  return normalized;
+}
+
 interface ResourceRow {
   id: string;
   title: string;
@@ -228,11 +250,13 @@ export async function setRemoteSaved(userId: string, resourceId: string, saved: 
 
 export async function setRemoteStage(stageId: string, completed: boolean) {
   if (!supabase) throw new Error('Supabase is not configured.');
+  const { data: sessionData } = await supabase.auth.getSession();
+  if (!sessionData.session?.user.id) throw new Error('Your session has expired. Please sign in again.');
   const { error } = await supabase.rpc('set_roadmap_stage_progress', {
     target_stage_id: stageId,
     completed,
   });
-  if (error) throw error;
+  if (error) throw normalizeSupabaseError(error, 'Could not save roadmap progress.');
 }
 
 export async function clearRemoteSaved(userId: string) {
@@ -341,7 +365,7 @@ export async function setBookProgress(userId: string, bookId: string, status: Bo
     { user_id: userId, book_id: bookId, status, updated_at: new Date().toISOString() },
     { onConflict: 'user_id,book_id' }
   );
-  if (error) throw error;
+  if (error) throw normalizeSupabaseError(error, 'Could not save book progress.');
 }
 
 export async function getRoadmapTopicProgress(userId: string): Promise<Record<string, string[]>> {
@@ -360,10 +384,59 @@ export async function getRoadmapTopicProgress(userId: string): Promise<Record<st
 
 export async function setRoadmapTopicProgress(stageId: string, topic: string, completed: boolean): Promise<void> {
   if (!supabase) throw new Error('Supabase is not configured.');
+  const targetStageId = stageId.trim();
+  const targetTopic = topic.trim();
+  if (!targetStageId || !targetTopic) throw new Error('A roadmap stage and topic are required.');
+
+  const { data: sessionData } = await supabase.auth.getSession();
+  const userId = sessionData.session?.user.id;
+  if (!userId) throw new Error('Your session has expired. Please sign in again.');
+
   const { error } = await supabase.rpc('set_roadmap_topic_progress', {
-    target_stage_id: stageId, target_topic: topic, completed,
+    target_stage_id: targetStageId,
+    target_topic: targetTopic,
+    completed,
   });
-  if (error) throw error;
+
+  if (!error) return;
+
+  // Backward-compatible fallback when the RPC migration is missing but the table/RLS are available.
+  if (isMissingDbObject(error)) {
+    if (completed) {
+      const { error: insertError } = await supabase
+        .from('user_roadmap_topic_progress')
+        .upsert(
+          { user_id: userId, stage_id: targetStageId, topic: targetTopic, completed_at: new Date().toISOString() },
+          { onConflict: 'user_id,stage_id,topic', ignoreDuplicates: true }
+        );
+      if (!insertError) return;
+      if (isMissingDbObject(insertError)) {
+        throw new Error('Learning progress is not available yet. Apply the latest Supabase migrations and reload.');
+      }
+      throw normalizeSupabaseError(insertError, 'Could not save topic progress.');
+    }
+
+    const { error: deleteError } = await supabase
+      .from('user_roadmap_topic_progress')
+      .delete()
+      .eq('user_id', userId)
+      .eq('stage_id', targetStageId)
+      .eq('topic', targetTopic);
+    if (!deleteError) return;
+    if (isMissingDbObject(deleteError)) {
+      throw new Error('Learning progress is not available yet. Apply the latest Supabase migrations and reload.');
+    }
+    throw normalizeSupabaseError(deleteError, 'Could not save topic progress.');
+  }
+
+  const normalized = normalizeSupabaseError(error, 'Could not save topic progress.');
+  if (/Authentication required|JWT|session/i.test(normalized.message)) {
+    throw new Error('Your session has expired. Please sign in again.');
+  }
+  if (/Unknown roadmap stage/i.test(normalized.message)) {
+    throw new Error('This roadmap stage is not synced to the database yet. Please refresh or contact support.');
+  }
+  throw normalized;
 }
 
 export async function checkAdminAccess(): Promise<boolean> {
