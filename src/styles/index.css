@@ -1054,6 +1054,12 @@ html:not(.dark) [class~="text-ink-700"],
 html:not(.dark) [class~="text-ink-600"] { color: #333333 !important; }
 html:not(.dark) [class~="text-ink-500"],
 html:not(.dark) [class~="text-ink-400"] { color: #555555 !important; }
+html:not(.dark) [class~="text-slate-600"],
+html:not(.dark) [class~="text-slate-500"] { color: #333333 !important; }
+html:not(.dark) [class~="text-slate-400"] { color: #555555 !important; }
+html:not(.dark) [class~="text-gray-600"],
+html:not(.dark) [class~="text-gray-500"] { color: #333333 !important; }
+html:not(.dark) [class~="text-gray-400"] { color: #555555 !important; }
 
 .dark [class~="text-ink-950"],
 .dark [class~="text-ink-900"] { color: #FFFFFF !important; }
