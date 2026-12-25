@@ -258,7 +258,7 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
               <span className="font-display text-[1.05rem] font-semibold tracking-[0.08em]">DEVVAULT</span>
             </Link>
 
-            <nav ref={navRef} className="hidden min-w-0 items-center gap-5 lg:gap-6 md:flex" aria-label="Primary" onMouseLeave={() => setOpenGroup(null)}>
+            <nav ref={navRef} className="hidden min-w-0 items-center gap-4 xl:gap-6 lg:flex" aria-label="Primary" onMouseLeave={() => setOpenGroup(null)}>
               <Link href="/#top" className={`${linkClass} shrink-0 text-[#4B5563] hover:text-[#0F1115] dark:text-[#9CA3AF] dark:hover:text-[#F3F4F6]`}>
                 Explore
               </Link>
@@ -364,7 +364,7 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
             </div>
           </div>
 
-          <nav className="flex items-center gap-1 overflow-x-auto border-t border-[#D1D5DB]/70 px-4 py-2 md:hidden dark:border-[#2A2F36]/90" aria-label="Workspace navigation">
+          <nav className="flex items-center gap-1 overflow-x-auto border-t border-[#D1D5DB]/70 px-4 py-2 lg:hidden dark:border-[#2A2F36]/90" aria-label="Workspace navigation">
             {NAV_ITEMS.map(({ href, label, tab }) => (
               <Link
                 key={href}

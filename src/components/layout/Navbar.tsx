@@ -55,7 +55,7 @@ export function Navbar({ user, theme, resolvedTheme, savedCount, onOpenSaved, on
     const platform = nav.userAgentData?.platform || navigator.platform || navigator.userAgent || '';
     setIsApplePlatform(/mac|iphone|ipad|ipod/i.test(platform));
   }, []);
-  const searchShortcut = isApplePlatform ? '⌘K' : 'Ctrl K';
+  const searchShortcut = isApplePlatform ? 'âŒ˜K' : 'Ctrl K';
   const searchShortcutAria = isApplePlatform ? 'Meta+K' : 'Control+K';
   const linkClass = 'text-sm font-medium text-[#4B5563] transition-colors hover:text-[#0F1115] dark:text-[#9CA3AF] dark:hover:text-[#F3F4F6]';
   const iconBtn = 'inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#D1D5DB] bg-white text-[#4B5563] transition hover:border-[#9CA3AF] hover:bg-[#F3F4F6] hover:text-[#0F1115] dark:border-[#2A2F36] dark:bg-transparent dark:text-[#D1D5DB] dark:hover:border-[#4B5563] dark:hover:bg-white/[0.04] dark:hover:text-[#F3F4F6]';
@@ -77,7 +77,7 @@ export function Navbar({ user, theme, resolvedTheme, savedCount, onOpenSaved, on
           <span className="font-display text-[1.05rem] font-semibold tracking-[0.08em]">DEVVAULT</span>
         </button>
 
-        <nav className="hidden min-w-0 items-center gap-4 lg:gap-5 md:flex" aria-label="Primary">
+        <nav className="hidden min-w-0 items-center gap-4 xl:gap-5 lg:flex" aria-label="Primary">
           <button type="button" onClick={() => go('home')} className={linkClass}>Home</button>
           {user && <Link href="/dashboard" className={linkClass}>Dashboard</Link>}
           {groups.map((group) => (
@@ -178,12 +178,12 @@ export function Navbar({ user, theme, resolvedTheme, savedCount, onOpenSaved, on
             </button>
           )}
           {!user ? (
-            <div className="hidden items-center gap-2 md:flex">
+            <div className="hidden items-center gap-2 lg:flex">
               <button type="button" onClick={() => onOpenAuth('signin')} className="h-10 rounded-full px-4 text-sm font-medium text-[#4B5563] transition hover:text-[#0F1115] dark:text-[#D1D5DB] dark:hover:text-[#F3F4F6]">Log in</button>
               <button type="button" onClick={() => onOpenAuth('signup')} className="inline-flex h-10 items-center rounded-full bg-[#0F1115] px-5 text-sm font-semibold text-[#F3F4F6] transition hover:bg-[#2A2F36] dark:bg-[#F3F4F6] dark:text-[#0F1115] dark:hover:bg-white">Sign up</button>
             </div>
           ) : (
-            <div className="hidden items-center gap-2 md:flex">
+            <div className="hidden items-center gap-2 lg:flex">
               <div className="inline-flex items-center gap-2 rounded-full border border-[#D1D5DB] bg-white py-1.5 pl-1.5 pr-3 text-sm text-[#0F1115] dark:border-[#2A2F36] dark:bg-[#171A1F] dark:text-[#F3F4F6]">
                 {user.avatarUrl ? <img src={user.avatarUrl} alt="" referrerPolicy="no-referrer" className="h-7 w-7 rounded-full object-cover" /> : <span className={`flex h-7 w-7 items-center justify-center rounded-full text-[10px] font-bold text-white ${user.avatarColor}`}>{user.name.split(' ').filter(Boolean).slice(0, 2).map((p) => p[0]?.toUpperCase() ?? '').join('')}</span>}
                 <span className="max-w-[100px] truncate font-medium">{user.name.split(' ')[0]}</span>
@@ -191,7 +191,7 @@ export function Navbar({ user, theme, resolvedTheme, savedCount, onOpenSaved, on
               <button type="button" onClick={onSignOut} className={iconBtn} aria-label="Sign out" title="Sign out"><LogOut className="h-4 w-4" /></button>
             </div>
           )}
-          <button type="button" onClick={() => setMobileOpen((v) => !v)} className={iconBtn + ' md:hidden'} aria-label="Toggle menu" aria-expanded={mobileOpen}>{mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}</button>
+          <button type="button" onClick={() => setMobileOpen((v) => !v)} className={iconBtn + ' lg:hidden'} aria-label="Toggle menu" aria-expanded={mobileOpen}>{mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}</button>
         </div>
       </div>
 
@@ -199,7 +199,7 @@ export function Navbar({ user, theme, resolvedTheme, savedCount, onOpenSaved, on
 
       <AnimatePresence>
         {mobileOpen && (
-          <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }} className="overflow-hidden border-t border-[#D1D5DB] bg-[#F3F4F6] dark:border-[#2A2F36] dark:bg-[#0F1115] md:hidden">
+          <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }} className="overflow-hidden border-t border-[#D1D5DB] bg-[#F3F4F6] dark:border-[#2A2F36] dark:bg-[#0F1115] lg:hidden">
             <div className="max-h-[75vh] overflow-y-auto px-4 py-4">
               <button type="button" onClick={() => go('home')} className="block w-full rounded-xl px-3 py-3 text-left text-[15px] font-medium text-[#2A2F36] hover:bg-white dark:text-[#D1D5DB] dark:hover:bg-white/[0.04]">Home</button>
               {user && <Link href="/dashboard" onClick={() => setMobileOpen(false)} className="block rounded-xl px-3 py-3 text-[15px] font-medium text-[#2A2F36] hover:bg-white dark:text-[#D1D5DB] dark:hover:bg-white/[0.04]">Dashboard</Link>}
