@@ -102,3 +102,21 @@ ok route=/dashboard w=430 sw=430 ov=0 hdr=0
 ok route=/dashboard w=640 sw=640 ov=0 hdr=0
 
 ``
+
+## 10) Compact single-row pass (2026-12-26, follow-up)
+User request: fit all desktop nav items/controls in one row (>=1024px), no hidden links, no More menu, no second desktop nav row.
+
+Changes:
+- Reduced header padding/height (py-3.5 -> py-2), compact logo (32px icon, smaller wordmark/gap).
+- Desktop nav now lg:flex (>=1024px) with gap-1.5, 	ext-[13px], whitespace-nowrap, compact item padding.
+- Phase2Shell secondary workspace row now lg:hidden (mobile/tablet only), so no second row on desktop.
+- Right controls compacted to h-9, smaller gaps/padding; search compact (132px at lg, 170px at xl); non-essential labels/counts hidden at smaller desktop widths while actions remain accessible.
+
+DOM verification (local rendered, Edge headless CDP, 1024/1100/1280/1366/1440/1920):
+- /career/dsa ok (ov<=0, hdr=0 all widths)
+- /career/interview ok
+- /dashboard ok
+- /projects ok
+- /discussions ok
+- / (home Navbar) ok
+- /career/opportunities ok
