@@ -91,6 +91,7 @@
     scroll-behavior: smooth;
     overflow-x: clip;
     background-color: var(--bg);
+    color: var(--text);
   }
   body {
     background-color: var(--bg);
@@ -98,6 +99,8 @@
     overflow-x: clip;
     transition: background-color 220ms ease, color 220ms ease;
   }
+  .dark, .dark body { background-color: #000000 !important; color: #FFFFFF !important; }
+  html:not(.dark), html:not(.dark) body { background-color: #FFFFFF !important; color: #000000 !important; }
   .dark body {
     background-image: none;
     background-attachment: fixed;

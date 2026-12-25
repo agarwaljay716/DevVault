@@ -267,7 +267,7 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
 
   return (
     <Phase2Context.Provider value={contextValue}>
-      <div className="flex min-h-screen flex-col bg-[#F3F4F6] text-[#0F1115] dark:bg-[#0F1115] dark:text-[#F3F4F6]">
+      <div className="flex min-h-screen flex-col bg-[#FFFFFF] text-[#000000] dark:bg-[#000000] dark:text-[#FFFFFF]">
         <header className="sticky top-0 z-50 border-b border-[#D1D5DB]/70 bg-[#F3F4F6]/88 backdrop-blur-xl dark:border-[#2A2F36]/90 dark:bg-[#0F1115]/82">
           <div className="mx-auto grid max-w-7xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 px-4 py-2 sm:px-5 lg:px-6">
             <Link href="/" className="group flex min-w-0 shrink-0 items-center gap-2 text-[#0F1115] dark:text-[#F3F4F6]" aria-label="DevVault home">
