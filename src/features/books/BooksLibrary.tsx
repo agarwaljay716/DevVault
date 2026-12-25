@@ -264,61 +264,63 @@ export function BooksLibrary({ books, onVisit, savedIds = [], onToggleBookmark, 
                   intensity={4}
                   className="glass-card min-h-[330px] flex-col overflow-hidden rounded-2xl"
                 >
-                  <button
-                    type="button"
-                    onClick={() => setSelected(book)}
-                    className="flex flex-1 flex-col text-left"
-                  >
-                    <div
-                      className={`relative flex h-36 items-end overflow-hidden bg-gradient-to-br ${cover} p-4 text-white`}
+                  <div className="flex flex-1 flex-col text-left">
+                    <button
+                      type="button"
+                      onClick={() => setSelected(book)}
+                      className="flex flex-1 flex-col text-left"
                     >
-                      {book.coverImageUrl ? (
-                        <img decoding="async"
-                          src={book.coverImageUrl}
-                          alt=""
-                          loading="lazy"
-                          className="absolute inset-0 h-full w-full object-cover opacity-70 transition-transform duration-500 group-hover:scale-105"
-                        />
-                      ) : (
-                        <span className="relative max-w-[90%] font-display text-xl font-bold leading-tight">
-                          {book.title.slice(0, 54)}
+                      <div
+                        className={`relative flex h-36 w-full items-end overflow-hidden bg-gradient-to-br ${cover} p-4 text-white`}
+                      >
+                        {book.coverImageUrl ? (
+                          <img decoding="async"
+                            src={book.coverImageUrl}
+                            alt=""
+                            loading="lazy"
+                            className="absolute inset-0 h-full w-full object-cover opacity-70 transition-transform duration-500 group-hover:scale-105"
+                          />
+                        ) : (
+                          <span className="relative max-w-[90%] font-display text-xl font-bold leading-tight">
+                            {book.title.slice(0, 54)}
+                          </span>
+                        )}
+                        <span className="absolute right-3 top-3 rounded-full border border-[#0F1115]/15 dark:border-white/20 bg-slate-950/40 px-2 py-1 text-[10px] font-bold uppercase tracking-wide backdrop-blur">
+                          Free access
                         </span>
-                      )}
-                      <span className="absolute right-3 top-3 rounded-full border border-[#0F1115]/15 dark:border-white/20 bg-slate-950/40 px-2 py-1 text-[10px] font-bold uppercase tracking-wide backdrop-blur">
-                        Free access
-                      </span>
-                    </div>
-                    <div className="p-4">
-                      <p className="text-[11px] font-bold uppercase tracking-wide text-[#2A2F36] dark:text-[#2A2F36] dark:text-[#D1D5DB]">
-                        {categoryFor(book)}
-                      </p>
-                      <h3 className="mt-1 line-clamp-2 text-base font-bold text-ink-950 dark:text-white">
-                        {book.title}
-                      </h3>
-                      <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-ink-600 dark:text-slate-300">
-                        Author: {book.author ?? 'See official source'} Â· {book.subtitle}
-                      </p>
-                      <div className="mt-3 flex flex-wrap items-center gap-1.5 text-[11px] font-semibold text-ink-500 dark:text-slate-400">
-                        <span className="rounded-full border border-slate-900/10 bg-slate-100 px-2 py-1 font-bold text-ink-700 dark:border-white/10 dark:bg-white/[0.08] dark:text-slate-200">
-                          {book.level}
-                        </span>
-                        <span>Â·</span>
-                        <span>{book.language}</span>
-                        <span>Â·</span>
-                        <span>{book.format}</span>
                       </div>
-                      <div className="mt-3 flex items-center gap-2">
-                        <label className="sr-only" htmlFor={`book-status-${book.id}`}>Reading status for {book.title}</label>
-                        <select id={`book-status-${book.id}`} value={readingStatus[book.id] ?? 'NOT_STARTED'} onChange={(event) => onReadingStatusChange?.(book.id, event.target.value as BookReadingStatus)} onClick={(event) => event.stopPropagation()} className="min-w-0 flex-1 rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-[11px] font-semibold text-ink-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200">
-                          <option value="NOT_STARTED">Not started</option>
-                          <option value="CURRENTLY_READING">Currently reading</option>
-                          <option value="COMPLETED">Completed</option>
-                        </select>
-                        {onToggleBookmark && <button type="button" aria-label={`${savedIds.includes(book.id) ? 'Remove' : 'Add'} bookmark for ${book.title}`} onClick={(event) => { event.stopPropagation(); onToggleBookmark(book.id); }} className={`rounded-lg border p-1.5 ${savedIds.includes(book.id) ? 'border-[#0F1115] bg-[#0F1115] text-white dark:border-[#F3F4F6] dark:bg-[#F3F4F6] dark:text-[#0F1115]' : 'border-slate-200 text-ink-500 dark:border-white/10 dark:text-slate-300'}`}><Bookmark className="h-3.5 w-3.5" /></button>}
+                      <div className="p-4">
+                        <p className="text-[11px] font-bold uppercase tracking-wide text-[#2A2F36] dark:text-[#D1D5DB]">
+                          {categoryFor(book)}
+                        </p>
+                        <h3 className="mt-1 line-clamp-2 text-base font-bold text-ink-950 dark:text-white">
+                          {book.title}
+                        </h3>
+                        <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-ink-600 dark:text-slate-300">
+                          Author: {book.author ?? 'See official source'} | {book.subtitle}
+                        </p>
+                        <div className="mt-3 flex flex-wrap items-center gap-1.5 text-[11px] font-semibold text-ink-500 dark:text-slate-400">
+                          <span className="rounded-full border border-slate-900/10 bg-slate-100 px-2 py-1 font-bold text-ink-700 dark:border-white/10 dark:bg-white/[0.08] dark:text-slate-200">
+                            {book.level}
+                          </span>
+                          <span>|</span>
+                          <span>{book.language}</span>
+                          <span>|</span>
+                          <span>{book.format}</span>
+                        </div>
                       </div>
+                    </button>
+                    <div className="mt-auto flex items-center gap-2 px-4 pb-2">
+                      <label className="sr-only" htmlFor={`book-status-${book.id}`}>Reading status for {book.title}</label>
+                      <select id={`book-status-${book.id}`} value={readingStatus[book.id] ?? 'NOT_STARTED'} onChange={(event) => onReadingStatusChange?.(book.id, event.target.value as BookReadingStatus)} className="min-w-0 flex-1 rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-[11px] font-semibold text-ink-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200">
+                        <option value="NOT_STARTED">Not started</option>
+                        <option value="CURRENTLY_READING">Currently reading</option>
+                        <option value="COMPLETED">Completed</option>
+                      </select>
+                      {onToggleBookmark && <button type="button" aria-label={`${savedIds.includes(book.id) ? 'Remove' : 'Add'} bookmark for ${book.title}`} onClick={(event) => { event.stopPropagation(); onToggleBookmark(book.id); }} className={`rounded-lg border p-1.5 ${savedIds.includes(book.id) ? 'border-[#0F1115] bg-[#0F1115] text-white dark:border-[#F3F4F6] dark:bg-[#F3F4F6] dark:text-[#0F1115]' : 'border-slate-200 text-ink-500 dark:border-white/10 dark:text-slate-300'}`}><Bookmark className="h-3.5 w-3.5" /></button>}
                     </div>
-                  </button>
-                  <div className="mt-auto flex gap-2 px-4 pb-4">
+                  </div>
+                                    <div className="mt-auto flex gap-2 px-4 pb-4">
                     <button
                       type="button"
                       onClick={() => onVisit(book)}
