@@ -129,13 +129,13 @@ export function HeroSection({
           </motion.div>
 
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            <div className="rounded-2xl border border-[#D5DAE0] bg-white/80 px-4 py-3 shadow-sm dark:border-[#343B45] dark:bg-[#171A1F]">
-              <p className="text-xs font-semibold text-[#11151B] dark:text-[#F3F4F6]">Curated for builders</p>
-              <p className="mt-1 text-[11px] leading-relaxed text-[#6B7280] dark:text-[#9CA3AF]">Tools, repos, courses, books & roadmaps</p>
+            <div className="rounded-2xl border border-[#DDDDDD] bg-[#F7F7F7] px-4 py-3 shadow-sm dark:border-[#333333] dark:bg-[#181818]">
+              <p className="text-xs font-semibold text-[#000000] dark:text-[#FFFFFF]">Curated for builders</p>
+              <p className="mt-1 text-[11px] leading-relaxed text-[#333333] dark:text-[#D0D0D0]">Tools, repos, courses, books & roadmaps</p>
             </div>
-            <div className="rounded-2xl border border-[#D5DAE0] bg-white/80 px-4 py-3 shadow-sm dark:border-[#343B45] dark:bg-[#171A1F] sm:text-right">
-              <p className="font-mono text-xs text-[#555D67] dark:text-[#D1D5DB]">{totalResources}+ entries</p>
-              <p className="mt-1 text-[11px] text-[#6B7280] dark:text-[#9CA3AF]">organized by category</p>
+            <div className="rounded-2xl border border-[#DDDDDD] bg-[#F7F7F7] px-4 py-3 shadow-sm dark:border-[#333333] dark:bg-[#181818] sm:text-right">
+              <p className="font-mono text-xs text-[#333333] dark:text-[#D0D0D0]">{totalResources}+ entries</p>
+              <p className="mt-1 text-[11px] text-[#333333] dark:text-[#D0D0D0]">organized by category</p>
             </div>
           </div>
         </motion.div>
@@ -157,17 +157,17 @@ export function HeroSection({
               key={item.id}
               type="button"
               onClick={onExplore}
-              className="group rounded-2xl border border-[#D5DAE0] bg-white p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-[#9CA3AF] hover:shadow-md dark:border-[#343B45] dark:bg-[#191D23] dark:hover:border-[#4B5563]"
+              className="group rounded-2xl border border-[#DDDDDD] bg-[#F7F7F7] p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-[#999999] hover:shadow-md dark:border-[#333333] dark:bg-[#181818] dark:hover:border-[#555555]"
             >
               <div className="flex items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D5DAE0] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#555D67] dark:border-[#4B5563] dark:text-[#D1D5DB]">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DDDDDD] bg-[#FFFFFF] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#333333] dark:border-[#555555] dark:bg-[#111111] dark:text-[#D0D0D0]">
                   <Compass className="h-3 w-3" />
                   {item.category.replace('-', ' ')}
                 </span>
-                <Search className="h-3.5 w-3.5 text-[#89919B] transition group-hover:text-[#11151B] dark:group-hover:text-[#F3F4F6]" />
+                <Search className="h-3.5 w-3.5 text-[#555555] transition group-hover:text-[#000000] dark:text-[#A0A0A0] dark:group-hover:text-[#FFFFFF]" />
               </div>
-              <p className="mt-4 line-clamp-2 text-sm font-semibold leading-snug text-[#11151B] dark:text-[#F3F4F6]">{item.title?.trim() || item.subtitle?.trim() || 'Untitled resource'}</p>
-              <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#6B7280] dark:text-[#9CA3AF]">{item.subtitle}</p>
+              <p className="mt-4 line-clamp-2 text-sm font-semibold leading-snug text-[#000000] dark:text-[#FFFFFF]">{item.title?.trim() || item.subtitle?.trim() || 'Untitled resource'}</p>
+              <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#333333] dark:text-[#D0D0D0]">{item.subtitle}</p>
             </button>
           ))}
         </div>
