@@ -521,7 +521,7 @@ export function ResourceExplorer({
                         onClick={() => onSelectResource(item)}
                         className="mt-4 cursor-pointer text-base font-bold leading-snug text-ink-950 transition-colors group-hover:text-[#2A2F36] dark:text-white dark:group-hover:text-[#0F1115] dark:hover:text-[#F3F4F6]"
                       >
-                        {item.title}
+                        {item.title?.trim() || item.subtitle?.trim() || 'Untitled resource'}
                       </h3>
                       <p className="mt-1.5 line-clamp-2 text-sm font-medium leading-relaxed text-ink-600 dark:text-slate-300">
                         {item.subtitle}

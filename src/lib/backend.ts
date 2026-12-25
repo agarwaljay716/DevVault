@@ -291,9 +291,9 @@ export async function fetchPublishedResources(options: ResourceSearchOptions | s
     }
     return {
       id: row.id,
-      title: row.title,
-      subtitle: row.subtitle,
-      description: row.description,
+      title: row.title?.trim() || row.subtitle?.trim() || 'Untitled resource',
+      subtitle: row.subtitle?.trim() || '',
+      description: row.description ?? '',
       category: row.category,
       language: row.language,
       languages: row.languages ?? [],

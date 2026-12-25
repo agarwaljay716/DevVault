@@ -166,7 +166,7 @@ export function HeroSection({
                 </span>
                 <Search className="h-3.5 w-3.5 text-[#89919B] transition group-hover:text-[#11151B] dark:group-hover:text-[#F3F4F6]" />
               </div>
-              <p className="mt-4 line-clamp-2 text-sm font-semibold leading-snug text-[#11151B] dark:text-[#F3F4F6]">{item.title}</p>
+              <p className="mt-4 line-clamp-2 text-sm font-semibold leading-snug text-[#11151B] dark:text-[#F3F4F6]">{item.title?.trim() || item.subtitle?.trim() || 'Untitled resource'}</p>
               <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#6B7280] dark:text-[#9CA3AF]">{item.subtitle}</p>
             </button>
           ))}
