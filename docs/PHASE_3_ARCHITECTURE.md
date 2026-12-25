@@ -54,7 +54,7 @@
 - Keep styling tokens/components; add small reusable primitives only when needed.
 - Use server routes for AI/moderation/admin actions; client reads/writes only where RLS-safe.
 
-### Backend / AI (removed)\n- Removed (2026-12-26). No AI provider integration, no AI routes, no AI env vars required.\n\n### Data
+### Backend / AI (removed)\r\n- Removed (2026-12-26). No AI provider integration, no AI routes, no AI env vars required.\r\n\r\n### Data
 - Additive migrations only.
 - Reuse existing `profiles`, `resources`, `projects`, `roadmaps`, `collections`, `user_*_progress` tables.
 - New tables only for missing capabilities; strict RLS + indexes + FKs + unique constraints.
