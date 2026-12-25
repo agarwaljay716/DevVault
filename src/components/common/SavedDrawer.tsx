@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { ArrowUpRight, Bookmark, Check, Copy, Download, Trash2, X } from 'lucide-react';
 import { DevResource } from '@/types/devvault';
 
@@ -74,18 +74,18 @@ export function SavedDrawer({
       aria-label="Saved resources vault"
     >
       <div className="absolute inset-0" onClick={onClose} />
-      <aside className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-slate-200 bg-[#12151A] shadow-2xl dark:border-[#D1D5DB] dark:border-[#2A2F36]">
+      <aside className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-[#DDDDDD] bg-[#FFFFFF] text-[#000000] shadow-2xl dark:border-[#333333] dark:bg-[#111111] dark:text-[#FFFFFF]">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4 dark:border-[#0F1115]/10 dark:border-white/10">
+        <div className="flex items-center justify-between border-b border-[#DDDDDD] px-5 py-4 dark:border-[#333333]">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0F1115] dark:bg-[#F3F4F6] text-[#2A2F36] dark:bg-[#F3F4F6]/20 dark:text-[#2A2F36] dark:text-[#D1D5DB]">
-              <Bookmark className="h-4 w-4 fill-[#0F1115] dark:fill-[#D1D5DB]" />
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#000000] text-[#FFFFFF] dark:bg-[#FFFFFF] dark:text-[#000000]">
+              <Bookmark className="h-4 w-4 fill-current" />
             </span>
             <div>
-              <h2 className="text-base font-extrabold text-ink-950 dark:text-white">
+              <h2 className="text-base font-extrabold text-[#000000] dark:text-[#FFFFFF]">
                 Saved Vault
               </h2>
-              <p className="text-xs font-medium text-ink-500 tabular-nums dark:text-slate-400">
+              <p className="text-xs font-medium tabular-nums text-[#555555] dark:text-[#A0A0A0]">
                 {savedResources.length}{' '}
                 {savedResources.length === 1 ? 'bookmark' : 'bookmarks'} stored
               </p>
@@ -95,7 +95,7 @@ export function SavedDrawer({
           <button
             type="button"
             onClick={onClose}
-            className="tactile-btn inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 text-ink-500 hover:bg-slate-50 hover:text-ink-950 dark:border-white/15 dark:text-slate-300 dark:hover:bg-slate-800"
+            className="tactile-btn inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#DDDDDD] text-[#333333] hover:bg-[#F7F7F7] hover:text-[#000000] dark:border-[#555555] dark:text-[#D0D0D0] dark:hover:bg-[#181818] dark:hover:text-[#FFFFFF]"
             aria-label="Close saved drawer"
           >
             <X className="h-4 w-4" />
@@ -104,16 +104,16 @@ export function SavedDrawer({
 
         {/* Export Toolbar */}
         {savedResources.length > 0 && (
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 bg-slate-50/80 px-5 py-2.5 dark:border-[#0F1115]/10 dark:border-white/10 dark:bg-slate-900/60">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DDDDDD] bg-[#F7F7F7] px-5 py-2.5 dark:border-[#333333] dark:bg-[#181818]">
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={handleCopyMarkdown}
-                className="tactile-btn inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-ink-700 hover:border-[#9CA3AF] dark:border-[#4B5563]/40 hover:text-[#2A2F36] dark:border-white/15 dark:bg-[#E5E7EB] dark:bg-[#2A2F36] dark:text-[#F3F4F6]"
+                className="tactile-btn inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#DDDDDD] bg-[#FFFFFF] px-3 py-1 text-xs font-semibold text-[#333333] hover:bg-[#F7F7F7] hover:text-[#000000] dark:border-[#555555] dark:bg-[#111111] dark:text-[#D0D0D0] dark:hover:bg-[#222222] dark:hover:text-[#FFFFFF]"
               >
                 {copied ? (
                   <>
-                    <Check className="h-3.5 w-3.5 text-[#2A2F36]" />
+                    <Check className="h-3.5 w-3.5" />
                     <span>Copied MD</span>
                   </>
                 ) : (
@@ -126,7 +126,7 @@ export function SavedDrawer({
               <button
                 type="button"
                 onClick={handleDownloadJson}
-                className="tactile-btn inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-ink-700 hover:border-[#9CA3AF] dark:border-[#4B5563]/40 hover:text-[#2A2F36] dark:border-white/15 dark:bg-[#E5E7EB] dark:bg-[#2A2F36] dark:text-[#F3F4F6]"
+                className="tactile-btn inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#DDDDDD] bg-[#FFFFFF] px-3 py-1 text-xs font-semibold text-[#333333] hover:bg-[#F7F7F7] hover:text-[#000000] dark:border-[#555555] dark:bg-[#111111] dark:text-[#D0D0D0] dark:hover:bg-[#222222] dark:hover:text-[#FFFFFF]"
               >
                 <Download className="h-3.5 w-3.5" />
                 <span>JSON</span>
@@ -136,7 +136,7 @@ export function SavedDrawer({
             <button
               type="button"
               onClick={onClearAll}
-              className="whitespace-nowrap text-xs font-semibold text-rose-600 hover:text-rose-700 dark:text-rose-400"
+              className="whitespace-nowrap text-xs font-semibold text-rose-600 hover:text-rose-700 dark:text-rose-400 dark:hover:text-rose-300"
             >
               Clear all
             </button>
@@ -147,13 +147,13 @@ export function SavedDrawer({
         <div className="flex-1 overflow-y-auto p-5">
           {savedResources.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center text-center">
-              <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#0F1115] dark:bg-[#F3F4F6] text-[#2A2F36] dark:bg-[#F3F4F6]/20 dark:text-[#2A2F36] dark:text-[#D1D5DB]">
+              <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F7F7F7] text-[#333333] dark:bg-[#181818] dark:text-[#D0D0D0]">
                 <Bookmark className="h-6 w-6" />
               </span>
-              <h3 className="mt-4 text-base font-bold text-ink-900 dark:text-white">
+              <h3 className="mt-4 text-base font-bold text-[#000000] dark:text-[#FFFFFF]">
                 Your vault is empty
               </h3>
-              <p className="mt-1.5 max-w-xs text-sm font-medium text-ink-500 dark:text-slate-400">
+              <p className="mt-1.5 max-w-xs text-sm font-medium text-[#555555] dark:text-[#A0A0A0]">
                 Click the bookmark icon on any roadmap, handbook, GitHub repo, or dev tool
                 to save it here.
               </p>
@@ -165,10 +165,10 @@ export function SavedDrawer({
                 return (
                   <div
                     key={item.id}
-                    className={`overflow-hidden rounded-2xl border border-[#D1D5DB] dark:border-[#2A2F36] bg-white dark:bg-[#171A1F] shadow-sm transition-all duration-200 ${
+                    className={`overflow-hidden rounded-2xl border border-[#DDDDDD] bg-[#F7F7F7] shadow-sm transition-all duration-200 dark:border-[#333333] dark:bg-[#181818] ${
                       isCollapsing
                         ? 'max-h-0 scale-95 border-transparent p-0 opacity-0'
-                        : 'max-h-48 p-4 opacity-100 hover:border-[#9CA3AF] dark:border-[#4B5563]/35'
+                        : 'max-h-48 p-4 opacity-100 hover:border-[#999999] dark:hover:border-[#555555]'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
@@ -178,31 +178,31 @@ export function SavedDrawer({
                           onSelectResource(item);
                           onClose();
                         }}
-                        className="text-left text-sm font-bold text-ink-950 hover:text-[#2A2F36] dark:text-white dark:hover:text-[#2A2F36] dark:hover:text-[#D1D5DB]"
+                        className="text-left text-sm font-bold text-[#000000] hover:text-[#333333] dark:text-[#FFFFFF] dark:hover:text-[#D0D0D0]"
                       >
                         {item.title}
                       </button>
                       <button
                         type="button"
                         onClick={() => handleDeleteWithCollapse(item.id)}
-                        className="shrink-0 rounded-lg p-1 text-ink-400 hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/40"
+                        className="shrink-0 rounded-lg p-1 text-[#666666] hover:bg-rose-50 hover:text-rose-600 dark:text-[#A0A0A0] dark:hover:bg-rose-950/40 dark:hover:text-rose-400"
                         aria-label={`Remove ${item.title}`}
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
                     </div>
-                    <p className="mt-1 line-clamp-2 text-xs font-medium text-ink-500 dark:text-slate-400">
+                    <p className="mt-1 line-clamp-2 text-xs font-medium text-[#555555] dark:text-[#A0A0A0]">
                       {item.subtitle}
                     </p>
                     <div className="mt-3 flex items-center justify-between">
-                      <span className="rounded-full bg-[#0F1115] text-[#F3F4F6] dark:bg-[#F3F4F6] dark:text-[#0F1115] px-2.5 py-0.5 text-xs font-semibold text-[#2A2F36] dark:bg-[#F3F4F6]/20 dark:text-[#2A2F36] dark:text-[#D1D5DB]">
+                      <span className="rounded-full bg-[#000000] px-2.5 py-0.5 text-xs font-semibold text-[#FFFFFF] dark:bg-[#FFFFFF] dark:text-[#000000]">
                         {item.language}
                       </span>
                       <a
                         href={item.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 whitespace-nowrap text-xs font-semibold text-[#2A2F36] hover:underline dark:text-[#2A2F36] dark:text-[#D1D5DB]"
+                        className="inline-flex items-center gap-1 whitespace-nowrap text-xs font-semibold text-[#333333] hover:underline dark:text-[#D0D0D0]"
                       >
                         <span>Open link</span>
                         <ArrowUpRight className="h-3.5 w-3.5" />
@@ -218,4 +218,3 @@ export function SavedDrawer({
     </div>
   );
 }
-

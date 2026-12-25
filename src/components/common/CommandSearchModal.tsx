@@ -55,20 +55,20 @@ export function CommandSearchModal({
       <div className="absolute inset-0" onClick={onClose} />
       <div className="command-search-modal modal-pop relative z-10 box-border min-w-0 w-full max-w-2xl max-h-[calc(100svh-2rem)] overflow-hidden rounded-[28px] border shadow-[0_30px_100px_-35px_rgba(0,0,0,0.9)] sm:max-h-[calc(100svh-8rem)]">
         {/* Search Header */}
-        <div className="flex min-w-0 items-center gap-2 border-b border-slate-200 px-3 py-3 dark:border-[#0F1115]/10 dark:border-white/10 sm:gap-3 sm:px-5 sm:py-4">
-          <Search className="h-5 w-5 text-[#2A2F36] dark:text-[#2A2F36] dark:text-[#D1D5DB]" />
+        <div className="flex min-w-0 items-center gap-2 border-b border-[#DDDDDD] px-3 py-3 dark:border-[#333333] sm:gap-3 sm:px-5 sm:py-4">
+          <Search className="h-5 w-5 text-[#333333] dark:text-[#D0D0D0]" />
           <input
             type="text"
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Forgiving search: ts, k8s, handbook, regex, rust..."
-            className="min-w-0 flex-1 bg-transparent text-sm font-medium text-ink-950 placeholder:text-ink-400 focus:outline-none dark:text-white sm:text-base"
+            className="min-w-0 flex-1 bg-transparent text-sm font-medium text-[#000000] placeholder:text-[#777777] focus:outline-none dark:text-[#FFFFFF] dark:placeholder:text-[#A0A0A0] sm:text-base"
           />
           <button
             type="button"
             onClick={onClose}
-            className="rounded-full p-1 text-ink-400 hover:bg-slate-100 hover:text-ink-700 dark:hover:bg-slate-800 dark:hover:text-white"
+            className="rounded-full p-1 text-[#555555] hover:bg-[#F0F0F0] hover:text-[#000000] dark:text-[#A0A0A0] dark:hover:bg-[#222222] dark:hover:text-[#FFFFFF]"
             aria-label="Close quick search"
           >
             <X className="h-4 w-4" />
@@ -94,17 +94,17 @@ export function CommandSearchModal({
                     className="command-roadmap-result flex min-w-0 w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left transition-colors"
                   >
                     <div className="flex min-w-0 items-center gap-2.5">
-                      <Compass className="h-4 w-4 text-[#2A2F36] dark:text-[#2A2F36] dark:text-[#D1D5DB]" />
+                      <Compass className="h-4 w-4 text-[#333333] dark:text-[#D0D0D0]" />
                       <div className="min-w-0">
-                        <p className="text-sm font-bold text-ink-950 dark:text-white">
+                        <p className="text-sm font-bold text-[#000000] dark:text-[#FFFFFF]">
                           {rm.name}
                         </p>
-                        <p className="text-xs font-medium text-ink-500 dark:text-slate-400">
+                        <p className="text-xs font-medium text-[#555555] dark:text-[#A0A0A0]">
                           {rm.tagline}
                         </p>
                       </div>
                     </div>
-                    <span className="shrink-0 whitespace-nowrap text-xs font-semibold text-[#2A2F36] dark:text-[#2A2F36] dark:text-[#D1D5DB]">
+                    <span className="shrink-0 whitespace-nowrap text-xs font-semibold text-[#333333] dark:text-[#D0D0D0]">
                       View track
                     </span>
                   </button>
@@ -114,11 +114,11 @@ export function CommandSearchModal({
           )}
 
           <div>
-            <p className="px-2 text-xs font-bold uppercase tracking-wider text-ink-400">
+            <p className="px-2 text-xs font-bold uppercase tracking-wider text-[#555555] dark:text-[#A0A0A0]">
               Resources ({matchedResources.length})
             </p>
             {matchedResources.length === 0 ? (
-              <p className="px-3 py-6 text-center text-sm font-medium text-ink-500 dark:text-slate-400">
+              <p className="px-3 py-6 text-center text-sm font-medium text-[#555555] dark:text-[#A0A0A0]">
                 No resources matched &ldquo;{query}&rdquo;.
               </p>
             ) : (
@@ -138,10 +138,10 @@ export function CommandSearchModal({
                         }}
                         className="min-w-0 flex-1 text-left"
                       >
-                        <p className="truncate text-sm font-bold text-ink-950 dark:text-white">
+                        <p className="truncate text-sm font-bold text-[#000000] dark:text-[#FFFFFF]">
                           {item.title}
                         </p>
-                        <p className="truncate text-xs font-medium text-ink-500 dark:text-slate-400">
+                        <p className="truncate text-xs font-medium text-[#555555] dark:text-[#A0A0A0]">
                           {item.language} • {item.subtitle}
                         </p>
                       </button>
@@ -152,19 +152,19 @@ export function CommandSearchModal({
                           onClick={() => onToggleSave(item.id)}
                           className={`rounded-full p-1.5 ${
                             isSaved
-                              ? 'bg-[#0F1115] dark:bg-[#F3F4F6] text-white'
-                              : 'text-ink-400 hover:bg-slate-200 dark:hover:bg-slate-700'
+                              ? 'bg-[#000000] text-[#FFFFFF] dark:bg-[#FFFFFF] dark:text-[#000000]'
+                              : 'text-[#555555] hover:bg-[#F0F0F0] dark:text-[#A0A0A0] dark:hover:bg-[#222222]'
                           }`}
                           aria-label="Toggle bookmark"
                         >
-                          <Bookmark className={`h-3.5 w-3.5 ${isSaved ? 'fill-white' : ''}`} />
+                          <Bookmark className={`h-3.5 w-3.5 ${isSaved ? 'fill-current' : ''}`} />
                         </button>
                         <a
                           href={item.url}
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={() => onVisitResource(item)}
-                          className="rounded-full p-1.5 text-ink-500 hover:bg-slate-200 hover:text-ink-950 dark:text-slate-300 dark:hover:bg-slate-700"
+                          className="rounded-full p-1.5 text-[#555555] hover:bg-[#F0F0F0] hover:text-[#000000] dark:text-[#A0A0A0] dark:hover:bg-[#222222] dark:hover:text-[#FFFFFF]"
                           aria-label={`Open ${item.title}`}
                         >
                           <ArrowUpRight className="h-4 w-4" />

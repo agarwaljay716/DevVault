@@ -49,7 +49,10 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#0F1115',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#FFFFFF' },
+    { media: '(prefers-color-scheme: dark)', color: '#000000' },
+  ],
 };
 
 const jsonLd = {
@@ -71,7 +74,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <script
           nonce={nonce}
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var m=localStorage.getItem('devvault_theme_v1');m=m?JSON.parse(m):'system';var d=m==='dark'||(m==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);var r=document.documentElement;r.classList.toggle('dark',d);r.dataset.theme=d?'dark':'light';r.style.colorScheme=d?'dark':'light';}catch(e){}})();`,
+            __html: `(function(){try{var m=localStorage.getItem('devvault_theme_v1');m=m?JSON.parse(m):'system';var d=m==='dark'||(m==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);var r=document.documentElement;r.classList.toggle('dark',d);r.dataset.theme=d?'dark':'light';r.style.colorScheme=d?'dark':'light';r.style.backgroundColor=d?'#000000':'#FFFFFF';}catch(e){}})();`,
           }}
         />
         <link rel="alternate icon" href="/favicon.svg" />
@@ -86,7 +89,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="bg-[#F3F4F6] text-[#0F1115] antialiased selection:bg-[#9CA3AF]/30 selection:text-[#0F1115] dark:bg-[#0F1115] dark:text-[#F3F4F6]">
+      <body className="bg-[#FFFFFF] text-[#000000] antialiased selection:bg-black/10 selection:text-[#000000] dark:bg-[#000000] dark:text-[#FFFFFF] dark:selection:bg-white/20 dark:selection:text-[#FFFFFF]">
         {children}
       </body>
     </html>

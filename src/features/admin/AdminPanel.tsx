@@ -347,7 +347,7 @@ export function AdminPanel({ onClose, onChanged }: AdminPanelProps) {
                     <button
                       type="button"
                       onClick={() => setVisibleCount((count) => count + RESOURCE_PAGE_SIZE)}
-                      className="rounded-xl border border-[#D1D5DB] dark:border-[#2A2F36] px-4 py-2 text-sm font-bold text-[#2A2F36] hover:bg-[#0F1115] dark:bg-[#F3F4F6] dark:border-[#0F1115]/10 dark:border-white/10 dark:hover:bg-[#E5E7EB] dark:bg-[#2A2F36]"
+                      className="rounded-xl border border-[#DDDDDD] px-4 py-2 text-sm font-bold text-[#333333] hover:bg-[#F7F7F7] dark:border-[#555555] dark:bg-[#181818] dark:text-[#FFFFFF] dark:hover:bg-[#222222]"
                     >
                       Show more resources
                     </button>
