@@ -87,7 +87,7 @@ function Content() {
             <label className="block text-sm font-medium">Achievements (one per line)<textarea value={r.achievements} onChange={set('achievements')} rows={2} className={field} /></label>
           </div>
 
-          <div className="rounded-[24px] border border-[#D1D5DB] bg-white p-8 text-[#111827] dark:border-[#343B45] dark:bg-white print:border-0 print:p-0 print:shadow-none" id="resume-preview">
+          <div className="rounded-[24px] border border-[#D1D5DB] bg-white p-8 text-[#111827] dark:border-[#333333] dark:bg-[#111111] dark:text-[#FFFFFF] print:border-0 print:bg-white print:p-0 print:text-[#111827] print:shadow-none" id="resume-preview">
             <h2 className="text-2xl font-bold">{r.name || 'Your Name'}</h2>
             <p className="mt-1 text-sm text-[#4B5563]">{[r.email,r.phone,r.location].filter(Boolean).join(' · ')}</p>
             {r.links && <p className="mt-1 text-sm text-[#4B5563]">{r.links}</p>}

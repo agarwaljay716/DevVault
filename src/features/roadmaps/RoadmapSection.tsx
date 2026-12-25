@@ -156,11 +156,11 @@ export function RoadmapSection({
             <div className="flex flex-col justify-between gap-5 rounded-[20px] border border-slate-900/[0.06] bg-white/80 p-5 backdrop-blur-xl dark:border-[#0F1115]/10 dark:border-white/10 dark:bg-white/[0.05] sm:flex-row sm:items-center sm:p-6 lg:col-span-8">
               <div>
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <span className="inline-block h-2.5 w-2.5 rounded-full bg-[#0F1115] dark:bg-[#F3F4F6] dark:bg-[#D1D5DB]" />
+                  <span className="inline-block h-2.5 w-2.5 rounded-full bg-[#000000] dark:bg-[#FFFFFF]" />
                   <h3 className="font-display text-xl font-bold text-ink-950 dark:text-white sm:text-2xl">
                     {activeRoadmap.name} Roadmap
                   </h3>
-                  <span className="rounded-full bg-[#202831] px-2.5 py-0.5 text-xs font-bold text-white dark:bg-[#E8EBEF] dark:text-[#141920]">
+                  <span className="rounded-full bg-[#000000] px-2.5 py-0.5 text-xs font-bold text-[#FFFFFF] dark:bg-[#FFFFFF] dark:text-[#000000]">
                     {activeRoadmap.levelRange}
                   </span>
                 </div>
@@ -176,9 +176,9 @@ export function RoadmapSection({
                     {totalTopics ? `${completedTopics}/${totalTopics} topics` : `${completedInTrack}/${activeRoadmap.stages.length} stages`} (<OdometerNumber value={progressPercent} />%)
                   </span>
                 </div>
-                <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-[#0F1115]/10 dark:bg-white/10">
+                <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-[#DDDDDD] dark:bg-[#333333]">
                   <div
-                    className="h-full rounded-full bg-[#0F1115] dark:bg-[#F3F4F6] transition-all duration-500"
+                    className="h-full rounded-full bg-[#000000] dark:bg-[#FFFFFF] transition-all duration-500"
                     style={{ width: `${progressPercent}%` }}
                   />
                 </div>
