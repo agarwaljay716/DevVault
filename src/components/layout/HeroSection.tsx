@@ -6,6 +6,7 @@ import { HeroFallback } from '@/components/three/HeroFallback';
 import { Magnetic } from '@/components/motion/Magnetic';
 import { Reveal } from '@/components/motion/Reveal';
 import { useCanRender3D } from '@/hooks/useCanRender3D';
+import { ResourceTile } from '@/components/common/ResourceTile';
 
 const VaultScene = lazy(() => import('@/components/three/VaultScene'));
 
@@ -153,22 +154,22 @@ export function HeroSection({
         </div>
         <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {(featuredResources.length ? featuredResources : []).slice(0, 4).map((item) => (
-            <button
+            <ResourceTile
               key={item.id}
-              type="button"
               onClick={onExplore}
               className="group rounded-2xl border border-[#DDDDDD] bg-[#F7F7F7] p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-[#999999] hover:shadow-md dark:border-[#333333] dark:bg-[#181818] dark:hover:border-[#555555]"
-            >
-              <div className="flex items-center justify-between gap-3">
+              badge={
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DDDDDD] bg-[#FFFFFF] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#333333] dark:border-[#555555] dark:bg-[#111111] dark:text-[#D0D0D0]">
                   <Compass className="h-3 w-3" />
                   {item.category.replace('-', ' ')}
                 </span>
-                <Search className="h-3.5 w-3.5 text-[#555555] transition group-hover:text-[#000000] dark:text-[#A0A0A0] dark:group-hover:text-[#FFFFFF]" />
-              </div>
-              <p className="mt-4 line-clamp-2 text-sm font-semibold leading-snug text-[#000000] dark:text-[#FFFFFF]">{item.title?.trim() || item.subtitle?.trim() || 'Untitled resource'}</p>
-              <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#333333] dark:text-[#D0D0D0]">{item.subtitle}</p>
-            </button>
+              }
+              icon={<Search className="h-3.5 w-3.5 text-[#555555] transition group-hover:text-[#000000] dark:text-[#A0A0A0] dark:group-hover:text-[#FFFFFF]" />}
+              title={String(item.title ?? '').trim() || String(item.subtitle ?? '').trim() || 'Untitled resource'}
+              description={String(item.subtitle ?? '')}
+              titleClassName="mt-4 line-clamp-2 text-sm font-semibold leading-snug text-[#000000] dark:text-[#FFFFFF]"
+              descriptionClassName="mt-2 line-clamp-2 text-xs leading-relaxed text-[#333333] dark:text-[#D0D0D0]"
+            />
           ))}
         </div>
       </Reveal>

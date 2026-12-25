@@ -1,4 +1,4 @@
-import { ArrowUpRight, BrainCircuit, BookOpen, Boxes, Cpu, Github, Wrench } from 'lucide-react';
+﻿import { ArrowUpRight, BrainCircuit, BookOpen, Boxes, Cpu, Github, Wrench } from 'lucide-react';
 import { ResourceCategory } from '@/types/devvault';
 
 interface CategoryGridProps {
@@ -10,9 +10,9 @@ const categories: Array<{ title: string; description: string; category: Resource
   { title: 'GitHub Repositories', description: 'Open-source power', category: 'github-repo', icon: Github },
   { title: 'Programming Courses', description: 'Learn and level up', category: 'course-docs', icon: BookOpen },
   { title: 'PDF Books', description: 'Essential reading', category: 'handbook', icon: Boxes },
-  { title: 'AI & Machine Learning', description: 'Build whatâ€™s next', category: 'course-docs', icon: BrainCircuit },
-  { title: 'Web Development', description: 'Modern web resources', category: 'course-docs', icon: ArrowUpRight },
-  { title: 'IoT & Embedded Systems', description: 'From devices to ideas', category: 'dev-tool', icon: Cpu },
+  { title: 'AI & Machine Learning', description: 'Courses & docs in the collection', category: 'course-docs', icon: BrainCircuit },
+  { title: 'Web Development', description: 'Courses & docs in the collection', category: 'course-docs', icon: ArrowUpRight },
+  { title: 'IoT & Embedded Systems', description: 'Tools & dev resources in the collection', category: 'dev-tool', icon: Cpu },
 ];
 
 export function CategoryGrid({ onSelect }: CategoryGridProps) {
@@ -22,7 +22,7 @@ export function CategoryGrid({ onSelect }: CategoryGridProps) {
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#89919B]">Browse by category</p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.04em] text-[#11151B] dark:text-[#F3F4F6] sm:text-4xl">Find what youâ€™re looking for</h2>
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.04em] text-[#11151B] dark:text-[#F3F4F6] sm:text-4xl">Find what you&rsquo;re looking for</h2>
           </div>
           <p className="max-w-sm text-sm leading-relaxed text-[#555D67] dark:text-[#B3BAC4]">A focused index of tools, learning material, and references for your next build.</p>
         </div>

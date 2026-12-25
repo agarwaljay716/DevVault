@@ -180,7 +180,7 @@ export function SavedDrawer({
                         }}
                         className="text-left text-sm font-bold text-[#000000] hover:text-[#333333] dark:text-[#FFFFFF] dark:hover:text-[#D0D0D0]"
                       >
-                        {item.title}
+                        {String(item.title ?? '').trim() || 'Untitled resource'}
                       </button>
                       <button
                         type="button"

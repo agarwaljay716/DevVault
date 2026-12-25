@@ -51,7 +51,7 @@ export function ResourceModal({
                 </span>
               </div>
               <h3 className="mt-3 text-balance text-xl font-extrabold text-[var(--text)] sm:text-2xl">
-                {resource.title}
+                {String(resource.title ?? '').trim() || 'Untitled resource'}
               </h3>
             </div>
             <button

@@ -9,7 +9,7 @@ type Props = { params: Promise<{ id: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const resource = await getCachedResource((await params).id);
-  return resource ? { title: `${resource.title} | DEVVAULT`, description: resource.description } : {};
+  return resource ? { title: `${String(resource.title ?? '').trim() || 'Resource'} | DEVVAULT`, description: resource.description } : {};
 }
 
 export default async function ResourcePage({ params }: Props) {

@@ -289,11 +289,13 @@ export async function fetchPublishedResources(options: ResourceSearchOptions | s
       if (signedError) throw normalizeSupabaseError(signedError, 'Could not load a resource file.');
       url = signed.signedUrl;
     }
+    const title = String(row.title ?? '').trim() || String(row.subtitle ?? '').trim() || 'Untitled resource';
+    const subtitle = String(row.subtitle ?? '').trim();
     return {
       id: row.id,
-      title: row.title?.trim() || row.subtitle?.trim() || 'Untitled resource',
-      subtitle: row.subtitle?.trim() || '',
-      description: row.description ?? '',
+      title,
+      subtitle,
+      description: String(row.description ?? ''),
       category: row.category,
       language: row.language,
       languages: row.languages ?? [],

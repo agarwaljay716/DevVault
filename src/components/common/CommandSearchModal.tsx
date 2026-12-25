@@ -139,7 +139,7 @@ export function CommandSearchModal({
                         className="min-w-0 flex-1 text-left"
                       >
                         <p className="truncate text-sm font-bold text-[#000000] dark:text-[#FFFFFF]">
-                          {item.title}
+                          {String(item.title ?? '').trim() || 'Untitled resource'}
                         </p>
                         <p className="truncate text-xs font-medium text-[#555555] dark:text-[#A0A0A0]">
                           {item.language} • {item.subtitle}

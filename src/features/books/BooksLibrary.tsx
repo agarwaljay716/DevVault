@@ -282,7 +282,7 @@ export function BooksLibrary({ books, onVisit, savedIds = [], onToggleBookmark, 
                           />
                         ) : (
                           <span className="relative max-w-[90%] font-display text-xl font-bold leading-tight">
-                            {book.title.slice(0, 54)}
+                            {String(book.title ?? '').trim().slice(0, 54) || 'Untitled book'}
                           </span>
                         )}
                         <span className="absolute right-3 top-3 rounded-full border border-[#0F1115]/15 dark:border-white/20 bg-slate-950/40 px-2 py-1 text-[10px] font-bold uppercase tracking-wide backdrop-blur">
@@ -294,7 +294,7 @@ export function BooksLibrary({ books, onVisit, savedIds = [], onToggleBookmark, 
                           {categoryFor(book)}
                         </p>
                         <h3 className="mt-1 line-clamp-2 text-base font-bold text-ink-950 dark:text-white">
-                          {book.title}
+                          {String(book.title ?? '').trim() || 'Untitled book'}
                         </h3>
                         <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-ink-600 dark:text-slate-300">
                           Author: {book.author ?? 'See official source'} | {book.subtitle}
