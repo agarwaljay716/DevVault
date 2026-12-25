@@ -390,7 +390,7 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
         </main>
 
         <footer className="border-t border-[#D5DAE0] px-4 py-6 text-center text-xs text-[#4B5563] dark:border-[#2A2F36] dark:text-[#9CA3AF]">
-          DEVVAULT · Personal workspace powered by your authenticated vault
+          DEVVAULT Â· Personal workspace powered by your authenticated vault
         </footer>
 
         <ToastStack

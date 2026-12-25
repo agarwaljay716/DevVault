@@ -1,4 +1,4 @@
-﻿import { Suspense, lazy, useRef } from 'react';
+import { Suspense, lazy, useRef } from 'react';
 import { ArrowRight, Compass, Layers3, Search } from 'lucide-react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { DevResource } from '@/types/devvault';
@@ -49,7 +49,7 @@ export function HeroSection({
         >
           <div className="inline-flex items-center gap-2 rounded-full border border-[#D5DAE0] bg-white/60 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#555D67] dark:border-[#4B5563] dark:bg-white/[0.03] dark:text-[#D1D5DB]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#555D67] dark:bg-[#D1D5DB]" />
-            BUILD · LEARN · SHARE · GROW
+            BUILD Â· LEARN Â· SHARE Â· GROW
           </div>
 
           <h1 className="mt-6 max-w-3xl text-balance font-display text-4xl font-bold leading-[0.98] tracking-[-0.045em] text-[#11151B] sm:text-5xl lg:text-6xl xl:text-[4.5rem] dark:text-[#F3F4F6]">
@@ -108,7 +108,7 @@ export function HeroSection({
           transition={{ duration: 0.9, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
         >
           <motion.div
-            className="relative h-[340px] overflow-hidden rounded-[28px] border border-[#D5DAE0] bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.95),transparent_35%),radial-gradient(circle_at_70%_70%,rgba(156,163,175,0.24),transparent_40%),linear-gradient(180deg,#FAFBFC_0%,#E9EDF1_100%)] shadow-[0_25px_80px_-45px_rgba(17,21,27,.5)] dark:border-[#343B45] dark:bg-[radial-gradient(circle_at_30%_20%,rgba(243,244,246,0.12),transparent_35%),radial-gradient(circle_at_70%_70%,rgba(156,163,175,0.12),transparent_40%),linear-gradient(180deg,#171A1F_0%,#0F1115_100%)] sm:h-[440px] lg:h-[580px]"
+            className="relative min-h-[360px] overflow-hidden rounded-[28px] border border-[#D5DAE0] bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.95),transparent_35%),radial-gradient(circle_at_70%_70%,rgba(156,163,175,0.24),transparent_40%),linear-gradient(180deg,#FAFBFC_0%,#E9EDF1_100%)] shadow-[0_25px_80px_-45px_rgba(17,21,27,.5)] dark:border-[#343B45] dark:bg-[radial-gradient(circle_at_30%_20%,rgba(243,244,246,0.12),transparent_35%),radial-gradient(circle_at_70%_70%,rgba(156,163,175,0.12),transparent_40%),linear-gradient(180deg,#171A1F_0%,#0F1115_100%)] sm:min-h-[440px] lg:min-h-[560px]"
             style={visualStyle}
           >
             <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(17,21,27,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(17,21,27,0.06)_1px,transparent_1px)] bg-[size:72px_72px] [mask-image:radial-gradient(ellipse_70%_70%_at_50%_45%,black_30%,transparent_100%)] dark:bg-[linear-gradient(rgba(209,213,219,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(209,213,219,0.05)_1px,transparent_1px)]" />
@@ -123,20 +123,21 @@ export function HeroSection({
               )}
             </div>
 
-            <div className="pointer-events-none absolute left-5 top-5 hidden rounded-full border border-[#BFC7D1] bg-white/80 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#555D67] backdrop-blur dark:border-[#4B5563]/70 dark:bg-[#F3F4F6]/10 dark:text-[#D1D5DB] sm:inline-flex">
+            <div className="pointer-events-none absolute left-5 top-5 z-20 hidden rounded-full border border-[#BFC7D1] bg-white/85 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#555D67] backdrop-blur dark:border-[#4B5563]/70 dark:bg-[#171A1F]/85 dark:text-[#D1D5DB] sm:inline-flex">
               Resource index
             </div>
-            <div className="pointer-events-none absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
-              <div className="rounded-2xl border border-[#D5DAE0] bg-white/80 px-4 py-3 shadow-sm backdrop-blur-md dark:border-[#4B5563]/60 dark:bg-[#0F1115]/80">
-                <p className="text-xs font-semibold text-[#11151B] dark:text-[#F3F4F6]">Curated for builders</p>
-                <p className="mt-1 text-[11px] text-[#89919B]">Tools, repos, courses, books & roadmaps</p>
-              </div>
-              <div className="hidden rounded-2xl border border-[#D5DAE0] bg-white/80 px-4 py-3 text-right shadow-sm backdrop-blur-md dark:border-[#4B5563]/60 dark:bg-[#0F1115]/80 sm:block">
-                <p className="font-mono text-xs text-[#555D67] dark:text-[#D1D5DB]">{totalResources}+ entries</p>
-                <p className="mt-1 text-[11px] text-[#89919B]">organized by category</p>
-              </div>
-            </div>
           </motion.div>
+
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            <div className="rounded-2xl border border-[#D5DAE0] bg-white/80 px-4 py-3 shadow-sm dark:border-[#343B45] dark:bg-[#171A1F]">
+              <p className="text-xs font-semibold text-[#11151B] dark:text-[#F3F4F6]">Curated for builders</p>
+              <p className="mt-1 text-[11px] leading-relaxed text-[#6B7280] dark:text-[#9CA3AF]">Tools, repos, courses, books & roadmaps</p>
+            </div>
+            <div className="rounded-2xl border border-[#D5DAE0] bg-white/80 px-4 py-3 shadow-sm dark:border-[#343B45] dark:bg-[#171A1F] sm:text-right">
+              <p className="font-mono text-xs text-[#555D67] dark:text-[#D1D5DB]">{totalResources}+ entries</p>
+              <p className="mt-1 text-[11px] text-[#6B7280] dark:text-[#9CA3AF]">organized by category</p>
+            </div>
+          </div>
         </motion.div>
       </div>
 
@@ -156,7 +157,7 @@ export function HeroSection({
               key={item.id}
               type="button"
               onClick={onExplore}
-              className="vault-featured-card group rounded-2xl border border-[#32383F] bg-[#1F252C] p-4 text-left transition hover:border-[#454D58] hover:bg-[#252C35]"
+              className="group rounded-2xl border border-[#D5DAE0] bg-white p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-[#9CA3AF] hover:shadow-md dark:border-[#343B45] dark:bg-[#191D23] dark:hover:border-[#4B5563]"
             >
               <div className="flex items-center justify-between gap-3">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D5DAE0] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#555D67] dark:border-[#4B5563] dark:text-[#D1D5DB]">
@@ -166,7 +167,7 @@ export function HeroSection({
                 <Search className="h-3.5 w-3.5 text-[#89919B] transition group-hover:text-[#11151B] dark:group-hover:text-[#F3F4F6]" />
               </div>
               <p className="mt-4 line-clamp-2 text-sm font-semibold leading-snug text-[#11151B] dark:text-[#F3F4F6]">{item.title}</p>
-              <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#89919B]">{item.subtitle}</p>
+              <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#6B7280] dark:text-[#9CA3AF]">{item.subtitle}</p>
             </button>
           ))}
         </div>
