@@ -246,19 +246,19 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
     <Phase2Context.Provider value={contextValue}>
       <div className="flex min-h-screen flex-col bg-[#F3F4F6] text-[#0F1115] dark:bg-[#0F1115] dark:text-[#F3F4F6]">
         <header className="sticky top-0 z-50 border-b border-[#D1D5DB]/70 bg-[#F3F4F6]/88 backdrop-blur-xl dark:border-[#2A2F36]/90 dark:bg-[#0F1115]/82">
-          <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
-            <Link href="/" className="group flex items-center gap-3 text-[#0F1115] dark:text-[#F3F4F6]" aria-label="DevVault home">
-              <span className="relative flex h-9 w-9 items-center justify-center rounded-xl border border-[#D1D5DB] bg-white text-[#0F1115] shadow-sm dark:border-[#4B5563] dark:bg-[#171A1F] dark:text-[#F3F4F6]">
+          <div className="mx-auto grid max-w-7xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-4 py-3 sm:px-6 lg:px-8">
+            <Link href="/" className="group flex min-w-0 shrink-0 items-center gap-3 text-[#0F1115] dark:text-[#F3F4F6]" aria-label="DevVault home">
+              <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#D1D5DB] bg-white text-[#0F1115] shadow-sm dark:border-[#4B5563] dark:bg-[#171A1F] dark:text-[#F3F4F6]">
                 <svg viewBox="0 0 24 24" fill="none" className="h-4.5 w-4.5" stroke="currentColor" strokeWidth="1.8">
                   <path d="M12 3 4.5 7.2v9.6L12 21l7.5-4.2V7.2L12 3Z" />
                   <path d="M12 21v-9" />
                   <path d="m19.5 7.2-7.5 4.8-7.5-4.8" />
                 </svg>
               </span>
-              <span className="font-display text-[1.05rem] font-semibold tracking-[0.08em]">DEVVAULT</span>
+              <span className="hidden font-display text-[1.05rem] font-semibold tracking-[0.08em] sm:inline">DEVVAULT</span>
             </Link>
 
-            <nav ref={navRef} className="hidden min-w-0 items-center gap-4 xl:gap-6 lg:flex" aria-label="Primary" onMouseLeave={() => setOpenGroup(null)}>
+            <nav ref={navRef} className="hidden min-w-0 items-center justify-center gap-4 xl:gap-6 xl:flex" aria-label="Primary" onMouseLeave={() => setOpenGroup(null)}>
               <Link href="/#top" className={`${linkClass} shrink-0 text-[#4B5563] hover:text-[#0F1115] dark:text-[#9CA3AF] dark:hover:text-[#F3F4F6]`}>
                 Explore
               </Link>
@@ -297,7 +297,7 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
               })}
             </nav>
 
-            <div className="flex items-center gap-2 sm:gap-3">
+            <div className="flex min-w-0 items-center justify-end gap-2 sm:gap-3">
               <button
                 type="button"
                 onClick={(e: MouseEvent<HTMLButtonElement>) => {
@@ -305,25 +305,27 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
                   const order: ThemeMode[] = ['light', 'dark', 'system'];
                   setTheme(order[(order.indexOf(theme) + 1) % order.length]);
                 }}
-                className="theme-control inline-flex h-10 items-center gap-2 rounded-full px-3 text-sm font-medium transition"
+                className="theme-control inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-3 text-sm font-medium transition"
                 aria-label={`Theme: ${themeLabel}. Click to switch.`}
                 title={`Theme: ${themeLabel}`}
               >
                 <ThemeIcon className="h-4 w-4" />
-                <span className="hidden sm:inline">{themeLabel}</span>
+                <span className="hidden md:inline">{themeLabel}</span>
               </button>
               {isAdmin && (
                 <Link
                   href="/#admin"
-                  className="hidden h-10 items-center gap-2 rounded-full border border-[#D1D5DB] bg-white px-3.5 text-sm font-medium text-[#0F1115] transition hover:bg-[#F3F4F6] dark:border-[#4B5563] dark:bg-[#171A1F] dark:text-[#F3F4F6] lg:inline-flex"
+                  className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-[#D1D5DB] bg-white px-3 text-sm font-medium text-[#0F1115] transition hover:bg-[#F3F4F6] dark:border-[#4B5563] dark:bg-[#171A1F] dark:text-[#F3F4F6] dark:hover:bg-[#2A2F36]"
+                  aria-label="Admin"
+                  title="Admin"
                 >
                   <ShieldCheck className="h-4 w-4" />
-                  Admin
+                  <span className="hidden xl:inline">Admin</span>
                 </Link>
               )}
               {session ? (
-                <div className="flex items-center gap-2">
-                  <span className="hidden items-center gap-2 rounded-full border border-[#D1D5DB] bg-white py-1.5 pl-1.5 pr-3 text-sm text-[#0F1115] sm:inline-flex dark:border-[#2A2F36] dark:bg-[#171A1F] dark:text-[#F3F4F6]">
+                <div className="flex min-w-0 items-center gap-2">
+                  <span className="hidden items-center gap-2 rounded-full border border-[#D1D5DB] bg-white py-1.5 pl-1.5 pr-1.5 text-sm text-[#0F1115] md:inline-flex xl:pr-3 dark:border-[#2A2F36] dark:bg-[#171A1F] dark:text-[#F3F4F6]">
                     {session.user.avatarUrl ? (
                       <img src={session.user.avatarUrl} alt="" referrerPolicy="no-referrer" className="h-7 w-7 rounded-full object-cover" />
                     ) : (
@@ -331,12 +333,12 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
                         {session.user.name.split(' ').filter(Boolean).slice(0, 2).map((p) => p[0]?.toUpperCase() ?? '').join('')}
                       </span>
                     )}
-                    <span className="max-w-[100px] truncate font-medium">{session.user.name.split(' ')[0]}</span>
+                    <span className="hidden max-w-[100px] truncate font-medium xl:inline">{session.user.name.split(' ')[0]}</span>
                   </span>
                   <button
                     type="button"
                     onClick={() => void handleSignOut()}
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#D1D5DB] bg-white text-[#4B5563] transition hover:border-[#9CA3AF] hover:text-[#0F1115] dark:border-[#2A2F36] dark:bg-transparent dark:text-[#D1D5DB] dark:hover:text-[#F3F4F6]"
+                    className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#D1D5DB] bg-white text-[#4B5563] transition hover:border-[#9CA3AF] hover:text-[#0F1115] dark:border-[#2A2F36] dark:bg-transparent dark:text-[#D1D5DB] dark:hover:text-[#F3F4F6]"
                     aria-label="Sign out"
                     title="Sign out"
                   >
@@ -348,23 +350,24 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
                   <button
                     type="button"
                     onClick={() => openAuth('signin')}
-                    className="h-10 rounded-full px-3 text-sm font-medium text-[#4B5563] transition hover:text-[#0F1115] dark:text-[#D1D5DB] dark:hover:text-[#F3F4F6]"
+                    className="hidden h-10 shrink-0 items-center rounded-full px-3 text-sm font-medium text-[#4B5563] transition hover:text-[#0F1115] sm:inline-flex dark:text-[#D1D5DB] dark:hover:text-[#F3F4F6]"
                   >
                     Log in
                   </button>
                   <button
                     type="button"
                     onClick={() => openAuth('signup')}
-                    className="inline-flex h-10 items-center rounded-full bg-[#0F1115] px-4 text-sm font-semibold text-[#F3F4F6] transition hover:bg-[#2A2F36] dark:bg-[#F3F4F6] dark:text-[#0F1115] dark:hover:bg-white"
+                    className="inline-flex h-10 shrink-0 items-center rounded-full bg-[#0F1115] px-4 text-sm font-semibold text-[#F3F4F6] transition hover:bg-[#2A2F36] dark:bg-[#F3F4F6] dark:text-[#0F1115] dark:hover:bg-white"
                   >
-                    Sign up
+                    <span className="sm:hidden">Sign in</span>
+                    <span className="hidden sm:inline">Sign up</span>
                   </button>
                 </div>
               )}
             </div>
           </div>
 
-          <nav className="flex items-center gap-1 overflow-x-auto border-t border-[#D1D5DB]/70 px-4 py-2 lg:hidden dark:border-[#2A2F36]/90" aria-label="Workspace navigation">
+          <nav className="flex items-center gap-1 overflow-x-auto border-t border-[#D1D5DB]/70 px-4 py-2 xl:hidden dark:border-[#2A2F36]/90" aria-label="Workspace navigation">
             {NAV_ITEMS.map(({ href, label, tab }) => (
               <Link
                 key={href}
@@ -390,7 +393,7 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
         </main>
 
         <footer className="border-t border-[#D5DAE0] px-4 py-6 text-center text-xs text-[#4B5563] dark:border-[#2A2F36] dark:text-[#9CA3AF]">
-          DEVVAULT Â· Personal workspace powered by your authenticated vault
+          DEVVAULT Ã‚Â· Personal workspace powered by your authenticated vault
         </footer>
 
         <ToastStack
