@@ -29,7 +29,28 @@ export function Navbar({ user, theme, resolvedTheme, savedCount, onOpenSaved, on
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   const [bookmarkOpen, setBookmarkOpen] = useState(false);
   const bookmarkRef = useRef<HTMLDivElement>(null);
+  const navCloseTimerRef = useRef<number | null>(null);
+  const clearNavCloseTimer = () => { if (navCloseTimerRef.current) { window.clearTimeout(navCloseTimerRef.current); navCloseTimerRef.current = null; } };
+  const openNavMenu = (label: string) => { clearNavCloseTimer(); setOpenGroup(label); };
+  const scheduleCloseNavMenu = () => { clearNavCloseTimer(); navCloseTimerRef.current = window.setTimeout(() => { setOpenGroup(null); navCloseTimerRef.current = null; }, 280); };
+  useEffect(() => () => clearNavCloseTimer(), []);
+  const navRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll();
+  useEffect(() => {
+    if (!openGroup) return;
+    const onPointer = (event: globalThis.MouseEvent | PointerEvent) => {
+      if (!navRef.current?.contains(event.target as Node)) { clearNavCloseTimer(); setOpenGroup(null); }
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') { clearNavCloseTimer(); setOpenGroup(null); }
+    };
+    document.addEventListener('pointerdown', onPointer);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('pointerdown', onPointer);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [openGroup]);
   useEffect(() => {
     if (!bookmarkOpen) return;
     const onPointer = (event: globalThis.MouseEvent | PointerEvent) => {
@@ -68,7 +89,7 @@ export function Navbar({ user, theme, resolvedTheme, savedCount, onOpenSaved, on
   ];
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[#D1D5DB]/70 bg-[#F3F4F6]/88 backdrop-blur-xl dark:border-[#2A2F36]/90 dark:bg-[#0F1115]/82" onMouseLeave={() => setOpenGroup(null)}>
+    <header className="sticky top-0 z-50 border-b border-[#D1D5DB]/70 bg-[#F3F4F6]/88 backdrop-blur-xl dark:border-[#2A2F36]/90 dark:bg-[#0F1115]/82">
       <div className="mx-auto grid max-w-7xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 px-4 py-2 sm:px-5 lg:px-6">
         <button type="button" onClick={() => go('home')} className="group flex min-w-0 shrink-0 items-center gap-2 text-[#0F1115] dark:text-[#F3F4F6]" aria-label="DevVault home">
           <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#D1D5DB] bg-white text-[#0F1115] shadow-sm dark:border-[#4B5563] dark:bg-[#171A1F] dark:text-[#F3F4F6]">
@@ -77,21 +98,23 @@ export function Navbar({ user, theme, resolvedTheme, savedCount, onOpenSaved, on
           <span className="hidden font-display text-[0.95rem] font-semibold tracking-[0.08em] sm:inline">DEVVAULT</span>
         </button>
 
-        <nav className="hidden min-w-0 flex-1 items-center justify-center gap-1.5 lg:flex xl:gap-2" aria-label="Primary">
+        <nav ref={navRef} className="hidden min-w-0 flex-1 items-center justify-center gap-1.5 lg:flex xl:gap-2" aria-label="Primary">
           <button type="button" onClick={() => go('home')} className={`${linkClass} shrink-0 rounded-md px-1.5 py-1.5`}>Home</button>
           {user && <Link href="/dashboard" className={`${linkClass} shrink-0 rounded-md px-1.5 py-1.5`}>Dashboard</Link>}
           {groups.map((group) => (
-            <div key={group.label} className="relative shrink-0" onMouseEnter={() => setOpenGroup(group.label)}>
-              <button type="button" onClick={() => setOpenGroup((v) => v === group.label ? null : group.label)} className={`inline-flex items-center gap-0.5 rounded-md px-1.5 py-1.5 ${linkClass}`} aria-haspopup="menu" aria-expanded={openGroup === group.label}>
+            <div key={group.label} className="relative shrink-0" onMouseEnter={() => openNavMenu(group.label)} onMouseLeave={scheduleCloseNavMenu}>
+              <button type="button" onClick={() => { clearNavCloseTimer(); setOpenGroup((v) => v === group.label ? null : group.label); }} className={`inline-flex items-center gap-0.5 rounded-md px-1.5 py-1.5 ${linkClass}`} aria-haspopup="menu" aria-expanded={openGroup === group.label}>
                 {group.label} <ChevronDown className={`h-3.5 w-3.5 transition ${openGroup === group.label ? 'rotate-180' : ''}`} />
               </button>
               {openGroup === group.label && (
-                <div className="absolute left-1/2 top-full z-50 mt-3 w-56 -translate-x-1/2 rounded-2xl border border-[#D1D5DB] bg-white p-2 shadow-lg dark:border-[#343B45] dark:bg-[#171A1F]" role="menu" aria-label={group.label}>
+                <div className="absolute left-1/2 top-full z-50 w-56 -translate-x-1/2 pt-2" onMouseEnter={() => openNavMenu(group.label)} onMouseLeave={scheduleCloseNavMenu}>
+                  <div className="rounded-2xl border border-[#D1D5DB] bg-white p-2 shadow-lg dark:border-[#343B45] dark:bg-[#171A1F]" role="menu" aria-label={group.label}>
                   {group.items.map((item) => item.href ? (
-                    <Link key={item.label} href={item.href} role="menuitem" onClick={() => setOpenGroup(null)} className="block rounded-xl px-3 py-2 text-sm text-[#2A2F36] hover:bg-[#F3F4F6] dark:text-[#D1D5DB] dark:hover:bg-[#20252D]">{item.label}</Link>
+                    <Link key={item.label} href={item.href} role="menuitem" onClick={() => { clearNavCloseTimer(); setOpenGroup(null); }} className="block rounded-xl px-3 py-2 text-sm text-[#2A2F36] hover:bg-[#F3F4F6] dark:text-[#D1D5DB] dark:hover:bg-[#20252D]">{item.label}</Link>
                   ) : (
-                    <button key={item.label} type="button" role="menuitem" onClick={item.action} className="block w-full rounded-xl px-3 py-2 text-left text-sm text-[#2A2F36] hover:bg-[#F3F4F6] dark:text-[#D1D5DB] dark:hover:bg-[#20252D]">{item.label}</button>
+                    <button key={item.label} type="button" role="menuitem" onClick={() => { clearNavCloseTimer(); item.action?.(); }} className="block w-full rounded-xl px-3 py-2 text-left text-sm text-[#2A2F36] hover:bg-[#F3F4F6] dark:text-[#D1D5DB] dark:hover:bg-[#20252D]">{item.label}</button>
                   ))}
+                  </div>
                 </div>
               )}
             </div>

@@ -84,6 +84,11 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   const navRef = useRef<HTMLDivElement>(null);
+  const closeTimerRef = useRef<number | null>(null);
+  const clearCloseTimer = () => { if (closeTimerRef.current) { window.clearTimeout(closeTimerRef.current); closeTimerRef.current = null; } };
+  const openMenu = (label: string) => { clearCloseTimer(); setOpenGroup(label); };
+  const scheduleCloseMenu = () => { clearCloseTimer(); closeTimerRef.current = window.setTimeout(() => { setOpenGroup(null); closeTimerRef.current = null; }, 280); };
+  useEffect(() => () => clearCloseTimer(), []);
   const [authState, setAuthState] = useState<{ open: boolean; mode: 'signin' | 'signup' }>({
     open: false,
     mode: 'signin',
@@ -92,10 +97,10 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
   useEffect(() => {
     if (!openGroup) return;
     const onPointer = (event: globalThis.MouseEvent | PointerEvent) => {
-      if (!navRef.current?.contains(event.target as Node)) setOpenGroup(null);
+      if (!navRef.current?.contains(event.target as Node)) { clearCloseTimer(); setOpenGroup(null); }
     };
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setOpenGroup(null);
+      if (event.key === 'Escape') { clearCloseTimer(); setOpenGroup(null); }
     };
     document.addEventListener('pointerdown', onPointer);
     document.addEventListener('keydown', onKey);
@@ -258,17 +263,17 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
               <span className="hidden font-display text-[0.95rem] font-semibold tracking-[0.08em] sm:inline">DEVVAULT</span>
             </Link>
 
-            <nav ref={navRef} className="hidden min-w-0 flex-1 items-center justify-center gap-1.5 lg:flex xl:gap-2" aria-label="Primary" onMouseLeave={() => setOpenGroup(null)}>
+            <nav ref={navRef} className="hidden min-w-0 flex-1 items-center justify-center gap-1.5 lg:flex xl:gap-2" aria-label="Primary">
               <Link href="/#top" className={`${linkClass} shrink-0 rounded-md px-1.5 py-1.5 text-[#4B5563] hover:text-[#0F1115] dark:text-[#9CA3AF] dark:hover:text-[#F3F4F6]`}>
                 Explore
               </Link>
               {NAV_GROUPS.map((group) => {
                 const isActiveGroup = group.items.some((item) => item.tab === active);
                 return (
-                  <div key={group.label} className="relative shrink-0" onMouseEnter={() => setOpenGroup(group.label)}>
+                  <div key={group.label} className="relative shrink-0" onMouseEnter={() => openMenu(group.label)} onMouseLeave={scheduleCloseMenu}>
                     <button
                       type="button"
-                      onClick={() => setOpenGroup((v) => (v === group.label ? null : group.label))}
+                      onClick={() => { clearCloseTimer(); setOpenGroup((v) => (v === group.label ? null : group.label)); }}
                       className={`${linkClass} inline-flex items-center gap-0.5 rounded-md px-1.5 py-1.5 ${isActiveGroup ? 'text-[#0F1115] dark:text-[#F3F4F6]' : 'text-[#4B5563] hover:text-[#0F1115] dark:text-[#9CA3AF] dark:hover:text-[#F3F4F6]'}`}
                       aria-haspopup="menu"
                       aria-expanded={openGroup === group.label}
@@ -277,19 +282,21 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
                       <ChevronDown className={`h-3.5 w-3.5 transition ${openGroup === group.label ? 'rotate-180' : ''}`} />
                     </button>
                     {openGroup === group.label && (
-                      <div className="absolute left-1/2 top-full z-50 mt-3 w-56 -translate-x-1/2 rounded-2xl border border-[#D1D5DB] bg-white p-2 shadow-lg dark:border-[#343B45] dark:bg-[#171A1F]" role="menu" aria-label={group.label}>
+                      <div className="absolute left-1/2 top-full z-50 w-56 -translate-x-1/2 pt-2" onMouseEnter={() => openMenu(group.label)} onMouseLeave={scheduleCloseMenu}>
+                        <div className="rounded-2xl border border-[#D1D5DB] bg-white p-2 shadow-lg dark:border-[#343B45] dark:bg-[#171A1F]" role="menu" aria-label={group.label}>
                         {group.items.map((item) => (
                           <Link
                             key={item.href}
                             href={item.href}
                             role="menuitem"
-                            onClick={() => setOpenGroup(null)}
+                            onClick={() => { clearCloseTimer(); setOpenGroup(null); }}
                             aria-current={active === item.tab ? 'page' : undefined}
                             className={`block rounded-xl px-3 py-2 text-sm transition hover:bg-[#F3F4F6] dark:hover:bg-[#20252D] ${active === item.tab ? 'font-semibold text-[#0F1115] dark:text-[#F3F4F6]' : 'text-[#2A2F36] dark:text-[#D1D5DB]'}`}
                           >
                             {item.label}
                           </Link>
                         ))}
+                        </div>
                       </div>
                     )}
                   </div>

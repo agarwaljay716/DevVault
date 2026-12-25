@@ -120,3 +120,15 @@ DOM verification (local rendered, Edge headless CDP, 1024/1100/1280/1366/1440/19
 - /discussions ok
 - / (home Navbar) ok
 - /career/opportunities ok
+
+## 11) Dropdown hover/close fix (2026-12-26)
+Problem: nav dropdowns closed too quickly when moving pointer from trigger to menu (gap + immediate close on mouseleave).
+
+Fix (both Navbar.tsx and Phase2Shell.tsx):
+- Moved hover handling to each trigger+panel wrapper (onMouseEnter opens, onMouseLeave schedules close).
+- Added 280ms close delay with timeout cleanup/cancel on re-enter.
+- Removed visual/hover gap by replacing mt-3 with an internal pt-2 bridge inside the absolute hover region.
+- Kept click toggle, link-click close, outside-click close, and Escape close.
+- Ensured only one group open at a time (single openGroup state).
+
+Validation: build/tsc/tests pass after change. (Manual pointer-travel feel should be confirmed in real browser.)
