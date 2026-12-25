@@ -1923,9 +1923,10 @@ create table if not exists public.collections (
   name text not null check (char_length(btrim(name)) between 1 and 80),
   description text not null default '' check (char_length(description) <= 500),
   created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now(),
-  constraint collections_owner_name_unique unique (user_id, lower(btrim(name)))
+  updated_at timestamptz not null default now()
 );
+create unique index if not exists collections_owner_name_unique
+  on public.collections (user_id, lower(btrim(name)));
 create index if not exists collections_user_updated_idx
   on public.collections (user_id, updated_at desc);
 

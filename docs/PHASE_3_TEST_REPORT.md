@@ -9,14 +9,15 @@
 - `npm test` — PASS (19/19 existing tests)
 
 ## Static/manual verification (run)
-- Route/API presence confirmed by build output: `/ai/*`, `/api/ai/*`, `/career/*`, `/api/career/skill-gap`, `/showcase/*`, `/u/[id]`, `/profile`, `/discussions`, `/admin/moderation`, `/admin/opportunities`, `/api/community/*`, `/api/admin/opportunities`.
-- Code review checks: AI routes require auth + rate limit + server-side key; admin routes use `requireAdmin()`; community mutations require auth; new schema migration uses RLS/owner/admin policies.
+- Route/API presence confirmed by build output: `/career/dsa`, `/career/interview`, `/career/resume`, `/career/opportunities`, `/showcase/*`, `/u/[id]`, `/profile`, `/discussions`, `/admin/moderation`, `/admin/opportunities`, `/api/community/*`, `/api/admin/opportunities`.
+- Code review checks: admin routes use `requireAdmin()`; community mutations require auth; new schema migration uses RLS/owner/admin policies.
 
 ## Not run (blocked / not available)
-- Live Supabase migration apply for `202612260001_phase3_foundation.sql`.
-- Live auth/RLS CRUD tests for new tables (profiles/showcase/likes/comments/reports/discussions/DSA/resume/opportunities/AI logs).
-- Real AI provider calls (no `AI_API_KEY`).
+- Live auth/RLS CRUD tests for new tables (profiles/showcase/likes/comments/reports/discussions/DSA/resume/opportunities).
 - Browser E2E/manual UI QA (mobile/tablet/desktop), accessibility pass, and performance profiling.
+
+## Update (2026-12-26)
+- AI/skill-gap routes and UI removed from the app. Existing build/test checks were rerun after removal.
 
 ## Release readiness note
 Code compiles and existing tests pass, but Phase 3 is **not live-verified** until the Stage 2 migration is applied in Supabase and real auth/AI/browser QA is completed.

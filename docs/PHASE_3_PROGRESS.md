@@ -16,22 +16,14 @@
 - **Code changes:** None (DB/docs only).
 - **Tests:** `npx tsc --noEmit` PASS. No live SQL execution/RLS session test.
 
-## Stage 3 — AI Learning Assistant + AI Project Generator
-- **Status:** Complete (local implementation, 2026-12-25)
-- **Work:** Added server-side AI provider adapter (OpenAI-compatible chat completions), authenticated/rate-limited AI routes, and Phase 3 AI UI pages. Recommendations are grounded to published DEVVAULT resource IDs from DB; AI keys stay server-side.
-- **Files:** `src/lib/ai.ts`, `src/app/api/ai/learning-assistant/route.ts`, `src/app/api/ai/project-generator/route.ts`, `src/features/ai/AiLearningAssistant.tsx`, `src/features/ai/AiProjectGenerator.tsx`, `src/app/ai/learning-assistant/page.tsx`, `src/app/ai/project-generator/page.tsx`, nav updates in `src/components/layout/Navbar.tsx` and `src/components/layout/Phase2Shell.tsx`
-- **DB changes:** None new. Uses Stage 2 tables `ai_usage_logs` / `ai_saved_generations` when migration is applied (best-effort inserts; feature still responds without them).
-- **Config required (server env):** `AI_API_KEY` (required), optional `AI_BASE_URL` (default `https://api.openai.com/v1`), `AI_MODEL` (default `gpt-4o-mini`).
-- **Tests:** `npx tsc --noEmit` PASS; `npm run build` PASS (routes present).
-- **Notes:** In-memory rate limit only (resets on server restart). No live AI call/DB persistence QA without env + Supabase migration.
+## Stage 3 — AI features (removed)
+- **Status:** Removed from product (2026-12-26) by user decision.
+- **Work removed:** AI Learning Assistant, AI Project Generator, AI provider integration, AI routes/pages, and AI env requirements.
+- **DB:** No production schema changes made. Unused AI tables from Stage 2 migration remain in place if present.
 
-## Stage 4 — Skill Gap Analyzer + Smart Recommendations
-- **Status:** Complete (local implementation, 2026-12-25)
-- **Work:** Added deterministic role-based skill-gap engine (curated role maps), authenticated analysis API, and Career Skill Gap UI. Recommendations are real published DEVVAULT resources matched from DB by target role/missing skills/level (fallback to published catalog).
-- **Files:** `src/lib/skill-gap.ts`, `src/app/api/career/skill-gap/route.ts`, `src/features/career/SkillGapAnalyzer.tsx`, `src/app/career/skill-gap/page.tsx`, nav updates in `src/components/layout/Navbar.tsx` and `src/components/layout/Phase2Shell.tsx`
-- **DB changes:** None.
-- **Tests:** `npx tsc --noEmit` PASS; `npm run build` PASS (`/career/skill-gap`, `/api/career/skill-gap` present).
-- **Notes:** Recommendations are deterministic/DB-backed (not ML). No browsing-pattern personalization yet; can be extended in later stages using existing progress/saved/recent-view data.
+## Stage 4 — Skill Gap Analyzer (removed)
+- **Status:** Removed from product (2026-12-26) as part of AI-feature removal.
+- **Note:** Core career tools remain (DSA tracker, interview prep, resume builder, opportunities).
 
 ## Stage 5 — Developer Profiles + Project Showcase
 - **Status:** Complete (baseline local implementation, 2026-12-25)
@@ -82,7 +74,5 @@
 - **Blocked / not run:** live Supabase migration apply, live RLS/auth QA, real AI API calls, browser E2E/manual responsive QA.
 
 ## Next required live actions
-1. Apply `supabase/migrations/202612260001_phase3_foundation.sql` on Supabase (and previously pending 20261225 book-progress migrations if not applied).
-2. Set server env vars for AI: `AI_API_KEY` (+ optional `AI_BASE_URL`, `AI_MODEL`).
-3. Run live QA: auth, profile visibility/RLS, showcase CRUD, likes/comments/reports, admin moderation/opportunities, DSA/resume DB sync, AI responses.
-4. Commit/push only with explicit approval.
+1. Run live QA: auth, profile visibility/RLS, showcase CRUD, likes/comments/reports, admin moderation/opportunities, DSA/resume DB sync.
+2. Commit/push only with explicit approval.

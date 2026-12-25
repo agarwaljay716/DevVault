@@ -54,16 +54,7 @@
 - Keep styling tokens/components; add small reusable primitives only when needed.
 - Use server routes for AI/moderation/admin actions; client reads/writes only where RLS-safe.
 
-### Backend / AI
-- Add `src/app/api/ai/*` Route Handlers (server-side) with modular provider adapter:
-  - `AIProvider` interface (`generateStructured`, etc.)
-  - default provider via env (`AI_PROVIDER`, provider key/model vars)
-  - no frontend key exposure; clear “AI not configured” response.
-- AI responses must be structured JSON (validated) and include `disclaimer`/confidence notes.
-- Persist only useful artifacts: saved generations, recommendations dismissals, usage logs (minimal metadata), not full private prompts unless needed.
-- Rate limit per user/IP and cap tokens/output size.
-
-### Data
+### Backend / AI (removed)\n- Removed (2026-12-26). No AI provider integration, no AI routes, no AI env vars required.\n\n### Data
 - Additive migrations only.
 - Reuse existing `profiles`, `resources`, `projects`, `roadmaps`, `collections`, `user_*_progress` tables.
 - New tables only for missing capabilities; strict RLS + indexes + FKs + unique constraints.
@@ -101,18 +92,7 @@
 - RLS: owner-only private data; public read only explicitly public/published rows; admin moderation controls.
 - No destructive changes. Update setup/migration docs.
 
-### Stage 3 — AI Learning Assistant + AI Project Generator
-- Server AI provider adapter + env/config + rate limits.
-- `/api/ai/learning-assistant`, `/api/ai/project-generator`.
-- UI pages with structured forms, loading/error states, save/bookmark/collection actions.
-- Use existing resources/roadmaps for recommendations.
-
-### Stage 4 — Skill Gap Analyzer + Smart Recommendations
-- Skill-gap form using existing skills/goals; deterministic + AI-assisted guidance.
-- Recommendation engine based on real DB records + user activity; dismissals persisted.
-- Clear “guidance only” disclaimer.
-
-### Stage 5 — Developer Profiles + Project Showcase
+### Stage 3 — AI (removed)\n- Removed from product (2026-12-26). No AI routes/UI/config.\n\n### Stage 4 — Skill Gap / AI recommendations (removed)\n- Removed from product (2026-12-26).\n\n### Stage 5 — Developer Profiles + Project Showcase
 - Profile editor + public profile page with privacy controls.
 - Showcase CRUD/publish/browse/filter/bookmark; owner-only mutations.
 

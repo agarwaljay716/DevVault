@@ -36,10 +36,10 @@ export function Navbar({ user, theme, resolvedTheme, savedCount, onOpenSaved, on
   const iconBtn = 'inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#D1D5DB] bg-white text-[#4B5563] transition hover:border-[#9CA3AF] hover:bg-[#F3F4F6] hover:text-[#0F1115] dark:border-[#2A2F36] dark:bg-transparent dark:text-[#D1D5DB] dark:hover:border-[#4B5563] dark:hover:bg-white/[0.04] dark:hover:text-[#F3F4F6]';
 
   const groups: Group[] = [
-    { label: 'Learn', items: [{ label: 'Explore', action: () => go('explorer') }, { label: 'Categories', action: () => go('categories') }, { label: 'Collections', href: '/collections' }, { label: 'AI Learning Assistant', href: '/ai/learning-assistant' }] },
-    { label: 'Build', items: [{ label: 'Project Hub', href: '/projects' }, { label: 'AI Project Generator', href: '/ai/project-generator' }, { label: 'Project Showcase', href: '/showcase' }] },
-    { label: 'Career', items: [{ label: 'Skill Gap Analyzer', href: '/career/skill-gap' }, { label: 'DSA Tracker', href: '/career/dsa' }, { label: 'Interview Prep', href: '/career/interview' }, { label: 'Resume Builder', href: '/career/resume' }, { label: 'Opportunities', href: '/career/opportunities' }] },
-    { label: 'Community', items: [{ label: 'Discussions', href: '/discussions' }] },
+    { label: 'Learn', items: [{ label: 'Explore', action: () => go('explorer') }, { label: 'Categories', action: () => go('categories') }, { label: 'Collections', href: '/collections' }] },
+    { label: 'Build', items: [{ label: 'Project Hub', href: '/projects' }, { label: 'Project Showcase', href: '/showcase' }] },
+    { label: 'Career', items: [{ label: 'DSA Tracker', href: '/career/dsa' }, { label: 'Interview Prep', href: '/career/interview' }, { label: 'Resume Builder', href: '/career/resume' }, { label: 'Opportunities', href: '/career/opportunities' }] },
+    { label: 'Community', items: [{ label: 'Discussions', href: '/discussions' }, { label: 'Developer Profiles', href: '/profile' }] },
   ];
 
   return (

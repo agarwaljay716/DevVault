@@ -11,7 +11,7 @@ test('Phase 2 collections migration enables strict owner-only RLS and duplicate 
   assert.match(collections, /create table if not exists public\.collections/);
   assert.match(collections, /create table if not exists public\.collection_items/);
   assert.match(collections, /primary key \(collection_id, item_type, item_id\)/);
-  assert.match(collections, /unique \(user_id, lower\(btrim\(name\)\)\)/);
+  assert.match(collections, /create unique index if not exists collections_owner_name_unique\s+on public\.collections \(user_id, lower\(btrim\(name\)\)\)/);
   assert.match(collections, /alter table public\.collections enable row level security/);
   assert.match(collections, /alter table public\.collection_items enable row level security/);
   assert.match(collections, /Users manage own collections[\s\S]*using \(\(select auth\.uid\(\)\) = user_id\)[\s\S]*with check \(\(select auth\.uid\(\)\) = user_id\)/);
