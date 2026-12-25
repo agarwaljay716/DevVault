@@ -1,6 +1,6 @@
 'use client';
 
-import { MouseEvent, useState } from 'react';
+import { MouseEvent, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
 import { Bookmark, ChevronDown, LogOut, Menu, Monitor, Moon, Search, ShieldCheck, Sun, X } from 'lucide-react';
@@ -27,11 +27,36 @@ type Group = { label: string; items: Array<{ label: string; href?: string; actio
 export function Navbar({ user, theme, resolvedTheme, savedCount, onOpenSaved, onOpenSearch, isAdmin, onOpenAdmin, onOpenAuth, onSignOut, onNavigate, onToggleTheme }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openGroup, setOpenGroup] = useState<string | null>(null);
+  const [bookmarkOpen, setBookmarkOpen] = useState(false);
+  const bookmarkRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll();
+  useEffect(() => {
+    if (!bookmarkOpen) return;
+    const onPointer = (event: globalThis.MouseEvent | PointerEvent) => {
+      if (!bookmarkRef.current?.contains(event.target as Node)) setBookmarkOpen(false);
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setBookmarkOpen(false);
+    };
+    document.addEventListener('pointerdown', onPointer);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('pointerdown', onPointer);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [bookmarkOpen]);
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 26, restDelta: 0.001 });
   const go = (section: 'home' | 'explorer' | 'collections' | 'categories') => { setMobileOpen(false); setOpenGroup(null); onNavigate(section); };
   const ThemeIcon = theme === 'system' ? Monitor : resolvedTheme === 'dark' ? Moon : Sun;
   const themeLabel = theme === 'system' ? 'System' : resolvedTheme === 'dark' ? 'Dark' : 'Light';
+  const [isApplePlatform, setIsApplePlatform] = useState(false);
+  useEffect(() => {
+    const nav = navigator as Navigator & { userAgentData?: { platform?: string } };
+    const platform = nav.userAgentData?.platform || navigator.platform || navigator.userAgent || '';
+    setIsApplePlatform(/mac|iphone|ipad|ipod/i.test(platform));
+  }, []);
+  const searchShortcut = isApplePlatform ? '⌘K' : 'Ctrl K';
+  const searchShortcutAria = isApplePlatform ? 'Meta+K' : 'Control+K';
   const linkClass = 'text-sm font-medium text-[#4B5563] transition-colors hover:text-[#0F1115] dark:text-[#9CA3AF] dark:hover:text-[#F3F4F6]';
   const iconBtn = 'inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#D1D5DB] bg-white text-[#4B5563] transition hover:border-[#9CA3AF] hover:bg-[#F3F4F6] hover:text-[#0F1115] dark:border-[#2A2F36] dark:bg-transparent dark:text-[#D1D5DB] dark:hover:border-[#4B5563] dark:hover:bg-white/[0.04] dark:hover:text-[#F3F4F6]';
 
@@ -78,15 +103,75 @@ export function Navbar({ user, theme, resolvedTheme, savedCount, onOpenSaved, on
             <ThemeIcon className="h-4 w-4" />
             <span className="hidden sm:inline">{themeLabel}</span>
           </button>
-          <button type="button" onClick={onOpenSearch} className="theme-control hidden h-10 w-[190px] items-center gap-2 rounded-xl px-3.5 text-left text-sm transition lg:flex" aria-label="Search resources">
+          <button type="button" onClick={onOpenSearch} className="theme-control hidden h-10 min-w-[210px] items-center gap-2 rounded-xl px-3.5 text-left text-sm transition lg:flex" aria-label="Search resources" aria-keyshortcuts={searchShortcutAria} title={`Search resources (${searchShortcut})`}>
             <Search className="h-4 w-4 shrink-0" />
-            <span>Search...</span>
+            <span className="flex-1">Search...</span>
+            <kbd className="hidden rounded-md border border-[#D1D5DB] bg-[#F3F4F6] px-1.5 py-0.5 text-[10px] font-semibold text-[#6B7280] dark:border-[#4B5563] dark:bg-[#11151B] dark:text-[#9CA3AF] xl:inline-flex">{searchShortcut}</kbd>
           </button>
-          <button type="button" onClick={onOpenSearch} className={'theme-control ' + iconBtn + ' lg:hidden'} aria-label="Search resources"><Search className="h-4 w-4" /></button>
-          <button type="button" onClick={onOpenSaved} className="theme-control hidden h-10 items-center gap-2 rounded-full px-3.5 text-sm font-medium transition sm:inline-flex" aria-label={`Saved resources: ${savedCount}`}>
-            <Bookmark className={`h-4 w-4 ${savedCount > 0 ? 'fill-current' : ''}`} />
-            <span className="tabular-nums">{savedCount}</span>
-          </button>
+          <button type="button" onClick={onOpenSearch} className={'theme-control ' + iconBtn + ' lg:hidden'} aria-label="Search resources" aria-keyshortcuts={searchShortcutAria} title={`Search resources (${searchShortcut})`}><Search className="h-4 w-4" /></button>
+          <div className="relative hidden sm:block" ref={bookmarkRef}>
+            <button
+              type="button"
+              onClick={() => setBookmarkOpen((v) => !v)}
+              className="theme-control inline-flex h-10 items-center gap-2 rounded-full px-3.5 text-sm font-medium transition"
+              aria-label={user ? `Saved resources (${savedCount})` : 'Saved resources. Sign in to save resources.'}
+              aria-haspopup="menu"
+              aria-expanded={bookmarkOpen}
+              aria-controls="saved-resources-menu"
+              title={user ? `Saved resources (${savedCount})` : 'Sign in to save resources'}
+            >
+              <Bookmark className={`h-4 w-4 ${user && savedCount > 0 ? 'fill-current' : ''}`} />
+              <span className="hidden md:inline">Saved</span>
+              {user && <span className="tabular-nums text-[#6B7280] dark:text-[#9CA3AF]">({savedCount})</span>}
+            </button>
+            {bookmarkOpen && (
+              <div id="saved-resources-menu" role="menu" aria-label="Saved resources" className="absolute right-0 top-full z-50 mt-3 w-72 rounded-2xl border border-[#D1D5DB] bg-white p-3 shadow-lg dark:border-[#343B45] dark:bg-[#171A1F]">
+                <p className="px-1 text-sm font-semibold text-[#0F1115] dark:text-[#F3F4F6]">Saved Resources</p>
+                {user ? (
+                  <>
+                    <p className="mt-1 px-1 text-xs text-[#6B7280] dark:text-[#9CA3AF]">
+                      {savedCount > 0 ? `${savedCount} saved resource${savedCount === 1 ? '' : 's'} in your vault.` : 'No saved resources yet. Bookmark resources to find them here.'}
+                    </p>
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => { setBookmarkOpen(false); onOpenSaved(); }}
+                      className="mt-3 inline-flex min-h-[40px] w-full items-center justify-center rounded-xl bg-[#0F1115] px-3 text-sm font-semibold text-[#F3F4F6] transition hover:bg-[#2A2F36] dark:bg-[#F3F4F6] dark:text-[#0F1115]"
+                    >
+                      {savedCount > 0 ? 'View saved resources' : 'Browse resources'}
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <p className="mt-1 px-1 text-xs text-[#6B7280] dark:text-[#9CA3AF]">
+                      Sign in to save resources and sync them across devices.
+                      {savedCount > 0 ? ` You have ${savedCount} local saved item${savedCount === 1 ? '' : 's'} on this device.` : ''}
+                    </p>
+                    <div className="mt-3 grid gap-2">
+                      <button
+                        type="button"
+                        role="menuitem"
+                        onClick={() => { setBookmarkOpen(false); onOpenAuth('signin'); }}
+                        className="inline-flex min-h-[40px] w-full items-center justify-center rounded-xl bg-[#0F1115] px-3 text-sm font-semibold text-[#F3F4F6] transition hover:bg-[#2A2F36] dark:bg-[#F3F4F6] dark:text-[#0F1115]"
+                      >
+                        Sign in to save resources
+                      </button>
+                      {savedCount > 0 && (
+                        <button
+                          type="button"
+                          role="menuitem"
+                          onClick={() => { setBookmarkOpen(false); onOpenSaved(); }}
+                          className="inline-flex min-h-[40px] w-full items-center justify-center rounded-xl border border-[#D1D5DB] px-3 text-sm font-medium text-[#2A2F36] transition hover:bg-[#F3F4F6] dark:border-[#4B5563] dark:text-[#D1D5DB] dark:hover:bg-[#20252D]"
+                        >
+                          View local saved items
+                        </button>
+                      )}
+                    </div>
+                  </>
+                )}
+              </div>
+            )}
+          </div>
           {isAdmin && (
             <button type="button" onClick={onOpenAdmin} className="hidden h-10 items-center gap-2 rounded-full border border-[#D1D5DB] bg-white px-3.5 text-sm font-medium text-[#0F1115] transition hover:bg-[#F3F4F6] dark:border-[#4B5563] dark:bg-[#171A1F] dark:text-[#F3F4F6] dark:hover:bg-[#2A2F36] lg:inline-flex">
               <ShieldCheck className="h-4 w-4" /> Admin
@@ -130,7 +215,7 @@ export function Navbar({ user, theme, resolvedTheme, savedCount, onOpenSaved, on
               ))}
               <div className="my-3 h-px bg-[#D1D5DB] dark:bg-[#2A2F36]" />
               <button type="button" onClick={() => { setMobileOpen(false); onToggleTheme({} as MouseEvent<HTMLButtonElement>); }} className="block w-full rounded-xl px-3 py-3 text-left text-[15px] font-medium text-[#2A2F36] hover:bg-white dark:text-[#D1D5DB] dark:hover:bg-white/[0.04]">Theme: {themeLabel}</button>
-              <button type="button" onClick={() => { setMobileOpen(false); onOpenSaved(); }} className="block w-full rounded-xl px-3 py-3 text-left text-[15px] font-medium text-[#2A2F36] hover:bg-white dark:text-[#D1D5DB] dark:hover:bg-white/[0.04]">Saved ({savedCount})</button>
+              <button type="button" onClick={() => { setMobileOpen(false); if (!user && savedCount === 0) { onOpenAuth('signin'); return; } onOpenSaved(); }} className="block w-full rounded-xl px-3 py-3 text-left text-[15px] font-medium text-[#2A2F36] hover:bg-white dark:text-[#D1D5DB] dark:hover:bg-white/[0.04]">{user ? `Saved resources (${savedCount})` : (savedCount > 0 ? `Saved resources (${savedCount} local)` : 'Saved resources (sign in)')}</button>
               {isAdmin && <button type="button" onClick={() => { setMobileOpen(false); onOpenAdmin(); }} className="block w-full rounded-xl px-3 py-3 text-left text-[15px] font-medium text-[#2A2F36] hover:bg-white dark:text-[#D1D5DB] dark:hover:bg-white/[0.04]">Admin</button>}
               {!user ? (
                 <div className="mt-3 grid grid-cols-2 gap-2">

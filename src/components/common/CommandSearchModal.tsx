@@ -50,6 +50,7 @@ export function CommandSearchModal({
       role="dialog"
       aria-modal="true"
       aria-label="Quick search"
+      data-command-search="true"
     >
       <div className="absolute inset-0" onClick={onClose} />
       <div className="command-search-modal modal-pop relative z-10 box-border min-w-0 w-full max-w-2xl max-h-[calc(100svh-2rem)] overflow-hidden rounded-[28px] border shadow-[0_30px_100px_-35px_rgba(0,0,0,0.9)] sm:max-h-[calc(100svh-8rem)]">

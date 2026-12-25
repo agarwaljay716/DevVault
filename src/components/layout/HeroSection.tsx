@@ -14,6 +14,7 @@ interface HeroSectionProps {
   featuredResources: DevResource[];
   onExplore: () => void;
   onDiscoverCollections: () => void;
+  onSelectCategory: (category: DevResource['category']) => void;
 }
 
 export function HeroSection({
@@ -21,6 +22,7 @@ export function HeroSection({
   featuredResources,
   onExplore,
   onDiscoverCollections,
+  onSelectCategory,
 }: HeroSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const prefersReducedMotion = useReducedMotion();
@@ -113,16 +115,16 @@ export function HeroSection({
             <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,transparent_35%,rgba(233,237,241,0.7)_100%)] dark:bg-[radial-gradient(circle_at_50%_50%,transparent_35%,rgba(15,17,21,0.65)_100%)]" />
             <div className="absolute inset-0">
               {canRender3D ? (
-                <Suspense fallback={<HeroFallback />}>
+                <Suspense fallback={<HeroFallback onSelectCategory={onSelectCategory} />}>
                   <VaultScene />
                 </Suspense>
               ) : (
-                <HeroFallback />
+                <HeroFallback onSelectCategory={onSelectCategory} />
               )}
             </div>
 
             <div className="pointer-events-none absolute left-5 top-5 hidden rounded-full border border-[#BFC7D1] bg-white/80 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#555D67] backdrop-blur dark:border-[#4B5563]/70 dark:bg-[#F3F4F6]/10 dark:text-[#D1D5DB] sm:inline-flex">
-              Live resource index
+              Resource index
             </div>
             <div className="pointer-events-none absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
               <div className="rounded-2xl border border-[#D5DAE0] bg-white/80 px-4 py-3 shadow-sm backdrop-blur-md dark:border-[#4B5563]/60 dark:bg-[#0F1115]/80">
@@ -131,7 +133,7 @@ export function HeroSection({
               </div>
               <div className="hidden rounded-2xl border border-[#D5DAE0] bg-white/80 px-4 py-3 text-right shadow-sm backdrop-blur-md dark:border-[#4B5563]/60 dark:bg-[#0F1115]/80 sm:block">
                 <p className="font-mono text-xs text-[#555D67] dark:text-[#D1D5DB]">{totalResources}+ entries</p>
-                <p className="mt-1 text-[11px] text-[#89919B]">continuously organized</p>
+                <p className="mt-1 text-[11px] text-[#89919B]">organized by category</p>
               </div>
             </div>
           </motion.div>

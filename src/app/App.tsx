@@ -422,19 +422,34 @@ export function App() {
     }).catch(() => {});
   };
 
-  // Global Cmd+K / Ctrl+K shortcut for quick search
+  // Global Cmd/Ctrl+K shortcut for quick search (single handler).
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      const target = e.target as HTMLElement | null;
+      const isEditableTarget =
+        !!target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable ||
+          !!target.closest('[contenteditable="true"]'));
+
+      if ((e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'k') {
+        const insideCommandSearch = !!target?.closest('[data-command-search="true"]');
+        if (isEditableTarget && !insideCommandSearch) return;
         e.preventDefault();
         setIsCommandSearchOpen((prev) => !prev);
-      } else if (e.key === 'Escape') {
+        return;
+      }
+
+      if (e.key === 'Escape') {
         setIsCommandSearchOpen(false);
         setSelectedResource(null);
         setIsSavedDrawerOpen(false);
         setAuthModalState((prev) => ({ ...prev, isOpen: false }));
       }
     };
+
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
@@ -875,6 +890,7 @@ export function App() {
             const el = document.getElementById('showcase');
             if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
           }}
+          onSelectCategory={jumpToExplorerCategory}
         />
 
         <Suspense fallback={<div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8"><div className="h-40 animate-pulse rounded-3xl bg-[#E9EDF1] dark:bg-[#191D23]" /></div>}>
