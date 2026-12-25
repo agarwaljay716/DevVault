@@ -40,7 +40,7 @@ export function Footer({ savedCount, onJumpCategory, onOpenSaved }: FooterProps)
               className="relative inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-[#202831] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#11151B] dark:bg-[#F3F4F6] dark:text-[#0F1115] dark:hover:bg-white"
             >
               <Bookmark className="h-4 w-4" />
-              <span className="tabular-nums">Saved ({savedCount})</span>
+              <span className="tabular-nums">Saved resources ({savedCount})</span>
               <ArrowRight className="h-4 w-4" />
             </button>
           </div>

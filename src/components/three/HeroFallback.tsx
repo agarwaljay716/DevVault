@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import type { CSSProperties } from 'react';
 import { INITIAL_RESOURCES } from '@/data/resources';
 import { ResourceCategory } from '@/types/devvault';
