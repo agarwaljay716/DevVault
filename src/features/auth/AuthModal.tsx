@@ -1,4 +1,4 @@
-﻿import { FormEvent, useEffect, useState } from 'react';
+import { FormEvent, useEffect, useState } from 'react';
 import { ArrowRight, Check, Eye, EyeOff, Github, Lock, Mail, User, X } from 'lucide-react';
 import { GoogleIcon } from '@/features/auth/GoogleIcon';
 import { isValidNewPassword, MIN_PASSWORD_LENGTH } from '@/utils/password';
@@ -226,7 +226,7 @@ export function AuthModal({
             <X className="h-4 w-4" />
           </button>
           <div className="relative flex flex-1 items-center justify-center p-10">
-            <div className="absolute inset-0 opacity-70 [background-image:linear-gradient(rgba(17,21,27,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(17,21,27,0.05)_1px,transparent_1px)] [background-size:44px_44px] dark:[background-image:linear-gradient(rgba(243,244,246,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(243,244,246,0.05)_1px,transparent_1px)]" />
+            <div className="pointer-events-none absolute inset-0 opacity-70 [background-image:linear-gradient(rgba(17,21,27,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(17,21,27,0.05)_1px,transparent_1px)] [background-size:44px_44px] dark:[background-image:linear-gradient(rgba(243,244,246,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(243,244,246,0.05)_1px,transparent_1px)]" />
             <div className="relative mx-auto aspect-square w-full max-w-[420px]">
               <div className="absolute inset-[10%] rounded-[36px] border border-[#BFC7D1] bg-[linear-gradient(145deg,#F8FAFC_0%,#D7DDE5_45%,#BFC8D2_100%)] shadow-[0_30px_80px_rgba(17,21,27,0.18)] dark:border-[#4F5865] dark:bg-[linear-gradient(145deg,#3A414B_0%,#20252D_45%,#141920_100%)] dark:shadow-[0_30px_80px_rgba(0,0,0,0.45)]" />
               <div className="absolute inset-[18%] rounded-[28px] border border-white/70 bg-[linear-gradient(180deg,rgba(255,255,255,0.75),rgba(210,218,227,0.55))] backdrop-blur-sm dark:border-white/10 dark:bg-[linear-gradient(180deg,rgba(255,255,255,0.10),rgba(255,255,255,0.02))]" />

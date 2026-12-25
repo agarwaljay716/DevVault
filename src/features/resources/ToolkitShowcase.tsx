@@ -1,4 +1,4 @@
-﻿import { ArrowUpRight, BookOpen, Boxes, FolderLock, GitFork, LibraryBig, Wrench } from 'lucide-react';
+import { ArrowUpRight, BookOpen, Boxes, FolderLock, GitFork, LibraryBig, Wrench } from 'lucide-react';
 import { Reveal } from '@/components/motion/Reveal';
 import { ResourceCategory } from '@/types/devvault';
 
@@ -25,7 +25,7 @@ const cards: Array<{
 ];
 
 function Visual({ kind }: { kind: (typeof cards)[number]['visual'] }) {
-  const base = 'pointer-events-none absolute inset-0 z-0';
+  const base = 'pointer-events-none absolute inset-0 z-0 hidden sm:block';
   if (kind === 'tools') {
     return (
       <div className={base}>
@@ -127,7 +127,7 @@ export function ToolkitShowcase({ onJumpToCategory, onJumpToRoadmaps }: ToolkitS
             <span className="text-[#4B5563] dark:text-[#9CA3AF]"> developer discovery.</span>
           </h2>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#4B5563] dark:text-[#9CA3AF]">
-            Curated tools, repositories, learning paths and references — organized in one calm, focused vault.
+            Curated tools, repositories, learning paths and references â€” organized in one calm, focused vault.
           </p>
         </Reveal>
 
@@ -148,7 +148,7 @@ export function ToolkitShowcase({ onJumpToCategory, onJumpToRoadmaps }: ToolkitS
                     <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-[#9CA3AF] bg-[#202831] text-[#F3F4F6] dark:border-[#4B5563] dark:bg-[#F3F4F6]/60 dark:text-[#0F1115]">
                       <Icon className="h-5 w-5" />
                     </div>
-                    <div className="mt-auto pt-28">
+                    <div className="mt-auto pt-16 sm:pt-28">
                       <h3 className="font-display text-2xl font-semibold tracking-tight text-[#0F1115] dark:text-[#F3F4F6]">{card.title}</h3>
                       <p className="mt-3 text-sm leading-relaxed text-[#4B5563] dark:text-[#9CA3AF]">{card.description}</p>
                       <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-[#2A2F36] dark:text-[#D1D5DB] transition group-hover:text-[#0F1115] dark:hover:text-[#F3F4F6]">

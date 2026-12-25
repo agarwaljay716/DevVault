@@ -84,7 +84,7 @@ export function BooksLibrary({ books, onVisit, savedIds = [], onToggleBookmark, 
   const rankedBooks = useMemo(() => books.map(rankResource), [books]);
 
   const formats = useMemo(
-    () => ['All Formats', ...Array.from(new Set(rankedBooks.map((book) => book.format.split(' · ')[0])))],
+    () => ['All Formats', ...Array.from(new Set(rankedBooks.map((book) => book.format.split(' Â· ')[0])))],
     [rankedBooks]
   );
 
@@ -148,7 +148,7 @@ export function BooksLibrary({ books, onVisit, savedIds = [], onToggleBookmark, 
             </div>
           </div>
           <div className="relative overflow-hidden rounded-[28px] border border-[#D5DAE0] bg-[linear-gradient(180deg,#F8FAFC_0%,#E7EBF0_100%)] p-6 dark:border-[#343B45] dark:bg-[linear-gradient(180deg,#20252D_0%,#141920_100%)]">
-            <div className="absolute inset-0 opacity-70 [background-image:linear-gradient(rgba(17,21,27,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(17,21,27,0.05)_1px,transparent_1px)] [background-size:36px_36px] dark:[background-image:linear-gradient(rgba(243,244,246,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(243,244,246,0.05)_1px,transparent_1px)]" />
+            <div className="pointer-events-none absolute inset-0 opacity-70 [background-image:linear-gradient(rgba(17,21,27,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(17,21,27,0.05)_1px,transparent_1px)] [background-size:36px_36px] dark:[background-image:linear-gradient(rgba(243,244,246,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(243,244,246,0.05)_1px,transparent_1px)]" />
             <div className="relative mx-auto flex min-h-[220px] max-w-[420px] items-center justify-center">
               <div className="absolute left-[10%] top-[18%] h-10 w-10 rounded-full bg-[radial-gradient(circle_at_30%_30%,#FFFFFF,#C5CDD7)] shadow-md dark:bg-[radial-gradient(circle_at_30%_30%,#D1D5DB,#4B5563)]" />
               <div className="absolute right-[12%] top-[16%] h-14 w-14 rotate-12 rounded-2xl border border-white/70 bg-white/40 dark:border-white/10 dark:bg-white/5" />
@@ -296,15 +296,15 @@ export function BooksLibrary({ books, onVisit, savedIds = [], onToggleBookmark, 
                         {book.title}
                       </h3>
                       <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-ink-600 dark:text-slate-300">
-                        Author: {book.author ?? 'See official source'} · {book.subtitle}
+                        Author: {book.author ?? 'See official source'} Â· {book.subtitle}
                       </p>
                       <div className="mt-3 flex flex-wrap items-center gap-1.5 text-[11px] font-semibold text-ink-500 dark:text-slate-400">
                         <span className="rounded-full border border-slate-900/10 bg-slate-100 px-2 py-1 font-bold text-ink-700 dark:border-white/10 dark:bg-white/[0.08] dark:text-slate-200">
                           {book.level}
                         </span>
-                        <span>·</span>
+                        <span>Â·</span>
                         <span>{book.language}</span>
-                        <span>·</span>
+                        <span>Â·</span>
                         <span>{book.format}</span>
                       </div>
                       <div className="mt-3 flex items-center gap-2">
@@ -414,7 +414,7 @@ export function BooksLibrary({ books, onVisit, savedIds = [], onToggleBookmark, 
                   <h4 className="font-bold dark:text-white">Table of contents</h4>
                   <ul className="mt-2 grid gap-1 text-sm text-ink-600 dark:text-slate-300 sm:grid-cols-2">
                     {selected.tableOfContents.map((item) => (
-                      <li key={item}>• {item}</li>
+                      <li key={item}>â€¢ {item}</li>
                     ))}
                   </ul>
                 </div>
