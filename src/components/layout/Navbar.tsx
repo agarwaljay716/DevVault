@@ -77,7 +77,7 @@ export function Navbar({ user, theme, resolvedTheme, savedCount, onOpenSaved, on
           <span className="font-display text-[1.05rem] font-semibold tracking-[0.08em]">DEVVAULT</span>
         </button>
 
-        <nav className="hidden items-center gap-5 md:flex" aria-label="Primary">
+        <nav className="hidden min-w-0 items-center gap-4 lg:gap-5 md:flex" aria-label="Primary">
           <button type="button" onClick={() => go('home')} className={linkClass}>Home</button>
           {user && <Link href="/dashboard" className={linkClass}>Dashboard</Link>}
           {groups.map((group) => (
@@ -103,7 +103,7 @@ export function Navbar({ user, theme, resolvedTheme, savedCount, onOpenSaved, on
             <ThemeIcon className="h-4 w-4" />
             <span className="hidden sm:inline">{themeLabel}</span>
           </button>
-          <button type="button" onClick={onOpenSearch} className="theme-control hidden h-10 min-w-[210px] items-center gap-2 rounded-xl px-3.5 text-left text-sm transition lg:flex" aria-label="Search resources" aria-keyshortcuts={searchShortcutAria} title={`Search resources (${searchShortcut})`}>
+          <button type="button" onClick={onOpenSearch} className="theme-control hidden h-10 w-[170px] shrink-0 items-center gap-2 rounded-xl px-3.5 text-left text-sm transition lg:flex xl:w-[220px]" aria-label="Search resources" aria-keyshortcuts={searchShortcutAria} title={`Search resources (${searchShortcut})`}>
             <Search className="h-4 w-4 shrink-0" />
             <span className="flex-1">Search...</span>
             <kbd className="hidden rounded-md border border-[#D1D5DB] bg-[#F3F4F6] px-1.5 py-0.5 text-[10px] font-semibold text-[#6B7280] dark:border-[#4B5563] dark:bg-[#11151B] dark:text-[#9CA3AF] xl:inline-flex">{searchShortcut}</kbd>
