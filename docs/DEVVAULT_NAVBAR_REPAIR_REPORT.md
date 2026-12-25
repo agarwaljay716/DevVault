@@ -51,3 +51,8 @@ Scope: Shared top navigation only (Phase2Shell + Navbar). No unrelated homepage/
 ## 10) Remaining issues
 - Phase2Shell <lg uses horizontal scroll nav (all destinations accessible) rather than a hamburger drawer; acceptable but can be upgraded to a drawer if desired.
 - Manual browser QA recommended for 768/1024/1280/1366 on DSA/Interview/Career route transitions.
+
+## Post-fix DOM measurement (local rendered, Edge headless CDP)
+- DSA route (`/career/dsa`) at 320/375/390/430/768/1024/1280/1366/1440: `overflow=0` (or -8), `headerOverlaps=0`.
+- Sampled routes at 1280 (`/`, `/career/interview`, `/career/opportunities`, `/projects`, `/discussions`): `headerOverlaps=0`, no horizontal overflow.
+- Method: CDP `Runtime.evaluate` bounding-rectangle intersection check for visible header/nav elements (decorative layers excluded).
