@@ -401,6 +401,28 @@ function DashboardContent() {
         )}
       </section>
 
+      {/* Phase 3 tools */}
+      <section>
+        <SectionHeader icon={Sparkles} title="AI & Career tools" subtitle="New Phase 3 modules for planning, building, and career growth." />
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          {[
+            { href: '/ai/learning-assistant', title: 'AI Learning Assistant', desc: 'Get a practical plan from real resources.' },
+            { href: '/ai/project-generator', title: 'AI Project Generator', desc: 'Generate a structured project blueprint.' },
+            { href: '/career/skill-gap', title: 'Skill Gap Analyzer', desc: 'See missing skills and next steps.' },
+            { href: '/showcase', title: 'Project Showcase', desc: 'Share and discover community projects.' },
+            { href: '/career/dsa', title: 'DSA Tracker', desc: 'Track core data structures topics.' },
+            { href: '/career/interview', title: 'Interview Prep', desc: 'Practice original interview questions.' },
+            { href: '/career/resume', title: 'Resume Builder', desc: 'Build a private resume and export PDF.' },
+            { href: '/career/opportunities', title: 'Opportunities', desc: 'Browse verified programs and internships.' },
+          ].map((item) => (
+            <Link key={item.href} href={item.href} className="rounded-2xl border border-[#D5DAE0] bg-[#FAFBFC] p-4 transition hover:border-[#9CA3AF] dark:border-[#343B45] dark:bg-[#171A1F] dark:hover:border-[#4B5563]">
+              <p className="text-sm font-semibold text-[#0F1115] dark:text-[#F3F4F6]">{item.title}</p>
+              <p className="mt-1 text-xs leading-relaxed text-[#4B5563] dark:text-[#9CA3AF]">{item.desc}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       {/* Collections and saved projects */}
       <div className="grid gap-8 lg:grid-cols-2">
         <section>

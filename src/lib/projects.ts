@@ -65,7 +65,7 @@ export async function listProjects(
   }
 
   const { data, error } = await request.limit(100);
-  if (error) throw error;
+  if (error) throw new Error(phase2ErrorMessage(error));
 
   const bookmarkedIds = new Set((bookmarkResult.data ?? []).map((row) => row.project_id));
   const categoryNames = new Map(metadata.categories.map((category) => [category.slug, category.name]));

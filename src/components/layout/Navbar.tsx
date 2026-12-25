@@ -1,7 +1,9 @@
+'use client';
+
 import { MouseEvent, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
-import { Bookmark, FolderHeart, LayoutDashboard, LogOut, Menu, Monitor, Moon, Search, ShieldCheck, Sun, X } from 'lucide-react';
+import { Bookmark, ChevronDown, LogOut, Menu, Monitor, Moon, Search, ShieldCheck, Sun, X } from 'lucide-react';
 import { PublicUser, ResolvedTheme, ThemeMode } from '@/types/devvault';
 
 interface NavbarProps {
@@ -20,50 +22,55 @@ interface NavbarProps {
   onNavigate: (section: 'home' | 'explorer' | 'collections' | 'categories') => void;
 }
 
-export function Navbar({
-  user,
-  theme,
-  resolvedTheme,
-  savedCount,
-  onOpenSaved,
-  onOpenSearch,
-  isAdmin,
-  onOpenAdmin,
-  onOpenAuth,
-  onSignOut,
-  onNavigate,
-  onToggleTheme,
-}: NavbarProps) {
+type Group = { label: string; items: Array<{ label: string; href?: string; action?: () => void }> };
+
+export function Navbar({ user, theme, resolvedTheme, savedCount, onOpenSaved, onOpenSearch, isAdmin, onOpenAdmin, onOpenAuth, onSignOut, onNavigate, onToggleTheme }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [openGroup, setOpenGroup] = useState<string | null>(null);
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 26, restDelta: 0.001 });
-  const go = (section: 'home' | 'explorer' | 'collections' | 'categories') => { setMobileOpen(false); onNavigate(section); };
+  const go = (section: 'home' | 'explorer' | 'collections' | 'categories') => { setMobileOpen(false); setOpenGroup(null); onNavigate(section); };
   const ThemeIcon = theme === 'system' ? Monitor : resolvedTheme === 'dark' ? Moon : Sun;
   const themeLabel = theme === 'system' ? 'System' : resolvedTheme === 'dark' ? 'Dark' : 'Light';
   const linkClass = 'text-sm font-medium text-[#4B5563] transition-colors hover:text-[#0F1115] dark:text-[#9CA3AF] dark:hover:text-[#F3F4F6]';
   const iconBtn = 'inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#D1D5DB] bg-white text-[#4B5563] transition hover:border-[#9CA3AF] hover:bg-[#F3F4F6] hover:text-[#0F1115] dark:border-[#2A2F36] dark:bg-transparent dark:text-[#D1D5DB] dark:hover:border-[#4B5563] dark:hover:bg-white/[0.04] dark:hover:text-[#F3F4F6]';
 
+  const groups: Group[] = [
+    { label: 'Learn', items: [{ label: 'Explore', action: () => go('explorer') }, { label: 'Categories', action: () => go('categories') }, { label: 'Collections', href: '/collections' }, { label: 'AI Learning Assistant', href: '/ai/learning-assistant' }] },
+    { label: 'Build', items: [{ label: 'Project Hub', href: '/projects' }, { label: 'AI Project Generator', href: '/ai/project-generator' }, { label: 'Project Showcase', href: '/showcase' }] },
+    { label: 'Career', items: [{ label: 'Skill Gap Analyzer', href: '/career/skill-gap' }, { label: 'DSA Tracker', href: '/career/dsa' }, { label: 'Interview Prep', href: '/career/interview' }, { label: 'Resume Builder', href: '/career/resume' }, { label: 'Opportunities', href: '/career/opportunities' }] },
+    { label: 'Community', items: [{ label: 'Discussions', href: '/discussions' }] },
+  ];
+
   return (
-    <header className="sticky top-0 z-50 border-b border-[#D1D5DB]/70 bg-[#F3F4F6]/88 backdrop-blur-xl dark:border-[#2A2F36]/90 dark:bg-[#0F1115]/82">
+    <header className="sticky top-0 z-50 border-b border-[#D1D5DB]/70 bg-[#F3F4F6]/88 backdrop-blur-xl dark:border-[#2A2F36]/90 dark:bg-[#0F1115]/82" onMouseLeave={() => setOpenGroup(null)}>
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
         <button type="button" onClick={() => go('home')} className="group flex items-center gap-3 text-[#0F1115] dark:text-[#F3F4F6]" aria-label="DevVault home">
           <span className="relative flex h-9 w-9 items-center justify-center rounded-xl border border-[#D1D5DB] bg-white text-[#0F1115] shadow-sm dark:border-[#4B5563] dark:bg-[#171A1F] dark:text-[#F3F4F6]">
-            <svg viewBox="0 0 24 24" fill="none" className="h-4.5 w-4.5" stroke="currentColor" strokeWidth="1.8">
-              <path d="M12 3 4.5 7.2v9.6L12 21l7.5-4.2V7.2L12 3Z" />
-              <path d="M12 21v-9" />
-              <path d="m19.5 7.2-7.5 4.8-7.5-4.8" />
-            </svg>
+            <svg viewBox="0 0 24 24" fill="none" className="h-4.5 w-4.5" stroke="currentColor" strokeWidth="1.8"><path d="M12 3 4.5 7.2v9.6L12 21l7.5-4.2V7.2L12 3Z" /><path d="M12 21v-9" /><path d="m19.5 7.2-7.5 4.8-7.5-4.8" /></svg>
           </span>
           <span className="font-display text-[1.05rem] font-semibold tracking-[0.08em]">DEVVAULT</span>
         </button>
 
-        <nav className="hidden items-center gap-6 lg:gap-8 md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-5 md:flex" aria-label="Primary">
           <button type="button" onClick={() => go('home')} className={linkClass}>Home</button>
-          <button type="button" onClick={() => go('explorer')} className={linkClass}>Explore</button>
-          <button type="button" onClick={() => go('categories')} className={linkClass}>Categories</button>
           {user && <Link href="/dashboard" className={linkClass}>Dashboard</Link>}
-          <Link href="/collections" className={linkClass}>Collections</Link>
-          <Link href="/projects" className={linkClass}>Projects</Link>
+          {groups.map((group) => (
+            <div key={group.label} className="relative" onMouseEnter={() => setOpenGroup(group.label)}>
+              <button type="button" onClick={() => setOpenGroup((v) => v === group.label ? null : group.label)} className={`inline-flex items-center gap-1 ${linkClass}`}>
+                {group.label} <ChevronDown className={`h-3.5 w-3.5 transition ${openGroup === group.label ? 'rotate-180' : ''}`} />
+              </button>
+              {openGroup === group.label && (
+                <div className="absolute left-1/2 top-full z-50 mt-3 w-56 -translate-x-1/2 rounded-2xl border border-[#D1D5DB] bg-white p-2 shadow-lg dark:border-[#343B45] dark:bg-[#171A1F]">
+                  {group.items.map((item) => item.href ? (
+                    <Link key={item.label} href={item.href} onClick={() => setOpenGroup(null)} className="block rounded-xl px-3 py-2 text-sm text-[#2A2F36] hover:bg-[#F3F4F6] dark:text-[#D1D5DB] dark:hover:bg-[#20252D]">{item.label}</Link>
+                  ) : (
+                    <button key={item.label} type="button" onClick={item.action} className="block w-full rounded-xl px-3 py-2 text-left text-sm text-[#2A2F36] hover:bg-[#F3F4F6] dark:text-[#D1D5DB] dark:hover:bg-[#20252D]">{item.label}</button>
+                  ))}
+                </div>
+              )}
+            </div>
+          ))}
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-3">
@@ -71,21 +78,18 @@ export function Navbar({
             <ThemeIcon className="h-4 w-4" />
             <span className="hidden sm:inline">{themeLabel}</span>
           </button>
-          <button type="button" onClick={onOpenSearch} className="theme-control hidden h-10 w-[210px] items-center gap-2 rounded-xl px-3.5 text-left text-sm transition sm:flex" aria-label="Search resources">
+          <button type="button" onClick={onOpenSearch} className="theme-control hidden h-10 w-[190px] items-center gap-2 rounded-xl px-3.5 text-left text-sm transition lg:flex" aria-label="Search resources">
             <Search className="h-4 w-4 shrink-0" />
-            <span>Search resources...</span>
+            <span>Search...</span>
           </button>
-          <button type="button" onClick={onOpenSearch} className={'theme-control ' + iconBtn + ' sm:hidden'} aria-label="Search resources">
-            <Search className="h-4 w-4" />
-          </button>
+          <button type="button" onClick={onOpenSearch} className={'theme-control ' + iconBtn + ' lg:hidden'} aria-label="Search resources"><Search className="h-4 w-4" /></button>
           <button type="button" onClick={onOpenSaved} className="theme-control hidden h-10 items-center gap-2 rounded-full px-3.5 text-sm font-medium transition sm:inline-flex" aria-label={`Saved resources: ${savedCount}`}>
             <Bookmark className={`h-4 w-4 ${savedCount > 0 ? 'fill-current' : ''}`} />
             <span className="tabular-nums">{savedCount}</span>
           </button>
           {isAdmin && (
             <button type="button" onClick={onOpenAdmin} className="hidden h-10 items-center gap-2 rounded-full border border-[#D1D5DB] bg-white px-3.5 text-sm font-medium text-[#0F1115] transition hover:bg-[#F3F4F6] dark:border-[#4B5563] dark:bg-[#171A1F] dark:text-[#F3F4F6] dark:hover:bg-[#2A2F36] lg:inline-flex">
-              <ShieldCheck className="h-4 w-4" />
-              Admin
+              <ShieldCheck className="h-4 w-4" /> Admin
             </button>
           )}
           {!user ? (
@@ -96,23 +100,13 @@ export function Navbar({
           ) : (
             <div className="hidden items-center gap-2 md:flex">
               <div className="inline-flex items-center gap-2 rounded-full border border-[#D1D5DB] bg-white py-1.5 pl-1.5 pr-3 text-sm text-[#0F1115] dark:border-[#2A2F36] dark:bg-[#171A1F] dark:text-[#F3F4F6]">
-                {user.avatarUrl ? (
-                  <img src={user.avatarUrl} alt="" referrerPolicy="no-referrer" className="h-7 w-7 rounded-full object-cover" />
-                ) : (
-                  <span className={`flex h-7 w-7 items-center justify-center rounded-full text-[10px] font-bold text-white ${user.avatarColor}`}>
-                    {user.name.split(' ').filter(Boolean).slice(0, 2).map((p) => p[0]?.toUpperCase() ?? '').join('')}
-                  </span>
-                )}
+                {user.avatarUrl ? <img src={user.avatarUrl} alt="" referrerPolicy="no-referrer" className="h-7 w-7 rounded-full object-cover" /> : <span className={`flex h-7 w-7 items-center justify-center rounded-full text-[10px] font-bold text-white ${user.avatarColor}`}>{user.name.split(' ').filter(Boolean).slice(0, 2).map((p) => p[0]?.toUpperCase() ?? '').join('')}</span>}
                 <span className="max-w-[100px] truncate font-medium">{user.name.split(' ')[0]}</span>
               </div>
-              <button type="button" onClick={onSignOut} className={iconBtn} aria-label="Sign out" title="Sign out">
-                <LogOut className="h-4 w-4" />
-              </button>
+              <button type="button" onClick={onSignOut} className={iconBtn} aria-label="Sign out" title="Sign out"><LogOut className="h-4 w-4" /></button>
             </div>
           )}
-          <button type="button" onClick={() => setMobileOpen((v) => !v)} className={iconBtn + ' md:hidden'} aria-label="Toggle menu" aria-expanded={mobileOpen}>
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
+          <button type="button" onClick={() => setMobileOpen((v) => !v)} className={iconBtn + ' md:hidden'} aria-label="Toggle menu" aria-expanded={mobileOpen}>{mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}</button>
         </div>
       </div>
 
@@ -121,34 +115,30 @@ export function Navbar({
       <AnimatePresence>
         {mobileOpen && (
           <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }} className="overflow-hidden border-t border-[#D1D5DB] bg-[#F3F4F6] dark:border-[#2A2F36] dark:bg-[#0F1115] md:hidden">
-            <div className="flex flex-col gap-1 px-4 py-4">
-              {(['home', 'explorer', 'categories'] as const).map((item) => (
-                <button key={item} type="button" onClick={() => go(item)} className="rounded-xl px-3 py-3 text-left text-[15px] font-medium capitalize text-[#2A2F36] transition hover:bg-white dark:text-[#D1D5DB] dark:hover:bg-white/[0.04] dark:hover:text-[#F3F4F6]">{item}</button>
+            <div className="max-h-[75vh] overflow-y-auto px-4 py-4">
+              <button type="button" onClick={() => go('home')} className="block w-full rounded-xl px-3 py-3 text-left text-[15px] font-medium text-[#2A2F36] hover:bg-white dark:text-[#D1D5DB] dark:hover:bg-white/[0.04]">Home</button>
+              {user && <Link href="/dashboard" onClick={() => setMobileOpen(false)} className="block rounded-xl px-3 py-3 text-[15px] font-medium text-[#2A2F36] hover:bg-white dark:text-[#D1D5DB] dark:hover:bg-white/[0.04]">Dashboard</Link>}
+              {groups.map((group) => (
+                <div key={group.label} className="mt-2">
+                  <p className="px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6B7280] dark:text-[#9CA3AF]">{group.label}</p>
+                  {group.items.map((item) => item.href ? (
+                    <Link key={item.label} href={item.href} onClick={() => setMobileOpen(false)} className="block rounded-xl px-3 py-2.5 text-sm text-[#2A2F36] hover:bg-white dark:text-[#D1D5DB] dark:hover:bg-white/[0.04]">{item.label}</Link>
+                  ) : (
+                    <button key={item.label} type="button" onClick={item.action} className="block w-full rounded-xl px-3 py-2.5 text-left text-sm text-[#2A2F36] hover:bg-white dark:text-[#D1D5DB] dark:hover:bg-white/[0.04]">{item.label}</button>
+                  ))}
+                </div>
               ))}
-              {user && (
-                <Link href="/dashboard" onClick={() => setMobileOpen(false)} className="inline-flex items-center gap-2 rounded-xl px-3 py-3 text-[15px] font-medium text-[#2A2F36] transition hover:bg-white dark:text-[#D1D5DB] dark:hover:bg-white/[0.04] dark:hover:text-[#F3F4F6]">
-                  <LayoutDashboard className="h-4 w-4" /> Dashboard
-                </Link>
-              )}
-              <Link href="/collections" onClick={() => setMobileOpen(false)} className="inline-flex items-center gap-2 rounded-xl px-3 py-3 text-[15px] font-medium text-[#2A2F36] transition hover:bg-white dark:text-[#D1D5DB] dark:hover:bg-white/[0.04] dark:hover:text-[#F3F4F6]">
-                <FolderHeart className="h-4 w-4" /> Collections
-              </Link>
-              <Link href="/projects" onClick={() => setMobileOpen(false)} className="rounded-xl px-3 py-3 text-[15px] font-medium text-[#2A2F36] transition hover:bg-white dark:text-[#D1D5DB] dark:hover:bg-white/[0.04] dark:hover:text-[#F3F4F6]">
-                Projects
-              </Link>
-              <div className="my-2 h-px bg-[#D1D5DB] dark:bg-[#2A2F36]" />
-              <button type="button" onClick={() => { setMobileOpen(false); onToggleTheme({} as MouseEvent<HTMLButtonElement>); }} className="rounded-xl px-3 py-3 text-left text-[15px] font-medium text-[#2A2F36] hover:bg-white dark:text-[#D1D5DB] dark:hover:bg-white/[0.04]">Theme: {themeLabel}</button>
-              <button type="button" onClick={() => { setMobileOpen(false); onOpenSaved(); }} className="rounded-xl px-3 py-3 text-left text-[15px] font-medium text-[#2A2F36] hover:bg-white dark:text-[#D1D5DB] dark:hover:bg-white/[0.04]">Saved ({savedCount})</button>
-              {isAdmin && (
-                <button type="button" onClick={() => { setMobileOpen(false); onOpenAdmin(); }} className="rounded-xl px-3 py-3 text-left text-[15px] font-medium text-[#2A2F36] hover:bg-white dark:text-[#D1D5DB] dark:hover:bg-white/[0.04]">Admin</button>
-              )}
+              <div className="my-3 h-px bg-[#D1D5DB] dark:bg-[#2A2F36]" />
+              <button type="button" onClick={() => { setMobileOpen(false); onToggleTheme({} as MouseEvent<HTMLButtonElement>); }} className="block w-full rounded-xl px-3 py-3 text-left text-[15px] font-medium text-[#2A2F36] hover:bg-white dark:text-[#D1D5DB] dark:hover:bg-white/[0.04]">Theme: {themeLabel}</button>
+              <button type="button" onClick={() => { setMobileOpen(false); onOpenSaved(); }} className="block w-full rounded-xl px-3 py-3 text-left text-[15px] font-medium text-[#2A2F36] hover:bg-white dark:text-[#D1D5DB] dark:hover:bg-white/[0.04]">Saved ({savedCount})</button>
+              {isAdmin && <button type="button" onClick={() => { setMobileOpen(false); onOpenAdmin(); }} className="block w-full rounded-xl px-3 py-3 text-left text-[15px] font-medium text-[#2A2F36] hover:bg-white dark:text-[#D1D5DB] dark:hover:bg-white/[0.04]">Admin</button>}
               {!user ? (
                 <div className="mt-3 grid grid-cols-2 gap-2">
                   <button type="button" onClick={() => { setMobileOpen(false); onOpenAuth('signin'); }} className="min-h-[46px] rounded-full border border-[#9CA3AF] px-4 text-sm font-semibold text-[#0F1115] dark:border-[#4B5563] dark:text-[#F3F4F6]">Log in</button>
                   <button type="button" onClick={() => { setMobileOpen(false); onOpenAuth('signup'); }} className="min-h-[46px] rounded-full bg-[#0F1115] px-4 text-sm font-semibold text-[#F3F4F6] dark:bg-[#F3F4F6] dark:text-[#0F1115]">Sign up</button>
                 </div>
               ) : (
-                <button type="button" onClick={() => { setMobileOpen(false); onSignOut(); }} className="mt-3 inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-[#9CA3AF] px-4 text-sm font-semibold text-[#0F1115] dark:border-[#4B5563] dark:text-[#F3F4F6]">
+                <button type="button" onClick={() => { setMobileOpen(false); onSignOut(); }} className="mt-3 inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full border border-[#9CA3AF] px-4 text-sm font-semibold text-[#0F1115] dark:border-[#4B5563] dark:text-[#F3F4F6]">
                   <LogOut className="h-4 w-4" /> Sign out
                 </button>
               )}

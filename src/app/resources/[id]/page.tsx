@@ -33,7 +33,7 @@ export default async function ResourcePage({ params }: Props) {
             {(resource.tags ?? []).map((tag: string) => <span key={tag} className="rounded-full border border-[#D5DAE0] bg-[#F2F4F7] px-3 py-1.5 text-xs font-medium text-[#555D67] dark:border-[#343B45] dark:bg-[#F3F4F6]/10 dark:text-[#D1D5DB]">{tag}</span>)}
           </div>
           <div className="mt-10 flex flex-wrap gap-3">
-            {resource.url && <a className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#202831] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#11151B] dark:bg-[#E8EBEF] dark:text-[#141920] dark:hover:bg-white" href={resource.url} target="_blank" rel="noreferrer">Open resource <ArrowUpRight className="h-4 w-4" /></a>}
+            {resource.url && <a className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#202831] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#11151B] dark:bg-[#E8EBEF] dark:text-[#141920] dark:hover:bg-white" href={resource.url} target="_blank" rel="noopener noreferrer">Open resource <ArrowUpRight className="h-4 w-4" /></a>}
             <Link href="/#explorer" className="inline-flex items-center gap-2 rounded-full border border-[#9CA3AF] dark:border-[#4B5563] px-6 py-3 text-sm font-semibold text-[#0F1115] dark:text-[#F3F4F6] transition hover:bg-[#0F1115]/[0.03] dark:bg-white/[0.04]">Explore more</Link>
           </div>
         </div>

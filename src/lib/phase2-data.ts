@@ -59,7 +59,7 @@ export async function fetchCatalogEntries(ids: string[]): Promise<Map<string, Ca
       .select('id,title,subtitle,type,category,url,badge,metric')
       .in('id', chunk)
       .eq('status', 'published');
-    if (error) throw error;
+    if (error) throw new Error(phase2ErrorMessage(error));
     for (const row of (data ?? []) as CatalogRow[]) {
       map.set(row.id, {
         id: row.id,

@@ -2,7 +2,7 @@
 
 import { createContext, MouseEvent, ReactNode, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { BookOpen, FolderHeart, LayoutDashboard, LogOut, Monitor, Moon, ShieldCheck, Sun } from 'lucide-react';
+import { BookOpen, FolderHeart, LayoutDashboard, LogOut, Monitor, Moon, ShieldCheck, Sun, Target } from 'lucide-react';
 import { AuthModal } from '@/features/auth/AuthModal';
 import { ToastStack } from '@/components/common/ToastStack';
 import { checkAdminAccess } from '@/lib/backend';
@@ -15,7 +15,7 @@ import { getOAuthErrorMessage, setOAuthIntent } from '@/utils/googleAuth';
 import { PublicUser, ResolvedTheme, ThemeMode, ToastItem } from '@/types/devvault';
 import { Phase2Session } from '@/types/phase2';
 
-type Phase2Tab = 'dashboard' | 'collections' | 'projects' | 'none';
+type Phase2Tab = 'dashboard' | 'collections' | 'projects' | 'ai-learn' | 'ai-projects' | 'none';
 
 interface Phase2ContextValue {
   session: Phase2Session | null;
@@ -44,6 +44,12 @@ const NAV_ITEMS: { href: string; label: string; tab: Phase2Tab; icon: typeof Lay
   { href: '/dashboard', label: 'Dashboard', tab: 'dashboard', icon: LayoutDashboard },
   { href: '/collections', label: 'Collections', tab: 'collections', icon: FolderHeart },
   { href: '/projects', label: 'Projects', tab: 'projects', icon: BookOpen },
+  { href: '/ai/learning-assistant', label: 'AI Learn', tab: 'ai-learn', icon: BookOpen },
+  { href: '/ai/project-generator', label: 'AI Projects', tab: 'ai-projects', icon: BookOpen },
+  { href: '/career/skill-gap', label: 'Career', tab: 'none', icon: Target },
+  { href: '/career/dsa', label: 'DSA', tab: 'none', icon: Target },
+  { href: '/career/interview', label: 'Interview', tab: 'none', icon: Target },
+  { href: '/showcase', label: 'Showcase', tab: 'none', icon: BookOpen },
 ];
 
 export function Phase2Shell({ active, children }: { active: Phase2Tab; children: ReactNode }) {
