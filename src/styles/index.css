@@ -915,6 +915,19 @@ textarea {
 }
 input::placeholder, textarea::placeholder { color: var(--placeholder) !important; opacity: 1; }
 
+/* ---------- Dark mode fallbacks (generic; specific dark:bg-* rules below override) ---------- */
+.dark [class~="bg-white"],
+.dark [class~="bg-[#FFFFFF]"] { background-color: #111111 !important; }
+.dark [class*="bg-white/"]:not([class*="dark:bg-white"]) { background-color: #111111 !important; }
+.dark [class~="bg-[#F7F7F7]"],
+.dark [class~="bg-[#FAFBFC]"],
+.dark [class~="bg-[#F9FAFB]"] { background-color: #111111 !important; }
+.dark [class~="bg-[#F3F4F6]"],
+.dark [class~="bg-[#F2F4F7]"],
+.dark [class~="bg-[#E9EDF1]"],
+.dark [class~="bg-[#E5E7EB]"],
+.dark [class~="bg-[#F1F5F9]"] { background-color: #000000 !important; }
+
 /* ---------- Dark mode ---------- */
 .dark body,
 .dark [class~="dark:bg-[#0F1115]"] { background-color: #000000 !important; }
@@ -928,6 +941,7 @@ input::placeholder, textarea::placeholder { color: var(--placeholder) !important
 .dark [class~="dark:bg-[#1C2128]"],
 .dark [class~="dark:bg-[#1E293B]"] { background-color: #111111 !important; }
 
+.dark [class~="dark:bg-[#181818]"],
 .dark [class~="dark:bg-[#20252D]"],
 .dark [class~="dark:bg-[#252C35]"],
 .dark [class~="dark:bg-[#2A2F36]"] { background-color: #181818 !important; }
@@ -952,9 +966,10 @@ input::placeholder, textarea::placeholder { color: var(--placeholder) !important
 .dark [class~="dark:hover:text-[#D1D5DB]"]:hover { color: #D0D0D0 !important; }
 
 /* Hover/interactive surfaces */
-[class~="hover:bg-[#F3F4F6]"]:hover { background-color: #F0F0F0 !important; }
-[class~="hover:bg-[#E5E7EB]"]:hover { background-color: #EAEAEA !important; }
-[class~="hover:bg-white"]:hover { background-color: #F7F7F7 !important; }
+html:not(.dark) [class~="hover:bg-[#F3F4F6]"]:hover { background-color: #F0F0F0 !important; }
+html:not(.dark) [class~="hover:bg-[#E5E7EB]"]:hover { background-color: #EAEAEA !important; }
+html:not(.dark) [class~="hover:bg-white"]:hover { background-color: #F7F7F7 !important; }
+.dark [class~="hover:bg-white"]:hover { background-color: #222222 !important; }
 .dark [class*="dark:hover:bg-white/[0.04]"]:hover { background-color: rgba(255,255,255,0.06) !important; }
 .dark [class~="dark:hover:bg-[#171A1F]"]:hover { background-color: #1A1A1A !important; }
 .dark [class~="dark:hover:bg-[#11151B]"]:hover { background-color: #181818 !important; }
