@@ -22,7 +22,7 @@ function Content() {
   })(); }, []);
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-6xl">
       <div className="mb-8"><p className="inline-flex rounded-full border border-[#D1D5DB] bg-white px-3 py-1 text-xs font-semibold text-[#4B5563] dark:border-[#343B45] dark:bg-[#171A1F] dark:text-[#9CA3AF]">Career</p><h1 className="mt-4 font-display text-3xl font-bold text-[#0F1115] dark:text-[#F3F4F6]">Opportunity Board</h1><p className="mt-2 text-sm text-[#4B5563] dark:text-[#9CA3AF]">Curated internships, hackathons, and programs. Only real, admin-managed listings.</p></div>
       {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : error ? <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p> : items.length === 0 ? <div className="rounded-[24px] border border-dashed border-[#D1D5DB] p-8 text-center text-sm text-[#4B5563] dark:border-[#343B45] dark:text-[#9CA3AF]">No opportunities published yet. Admins can add verified listings.</div> : (
         <div className="grid gap-4 md:grid-cols-2">{items.map((o) => (
@@ -40,7 +40,7 @@ function Content() {
           </article>
         ))}</div>
       )}
-    </main>
+    </div>
   );
 }
 

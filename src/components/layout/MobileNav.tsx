@@ -52,7 +52,7 @@ export function MobileNav({ active, savedCount, onHome, onExplore, onBooks, onRo
               <span className={`relative inline-flex h-8 w-8 items-center justify-center rounded-full ${isActive ? 'bg-[#E5E7EB] dark:bg-[#2A2F36]' : ''}`}>
                 <Icon className={`h-5 w-5 ${isSaved && savedCount > 0 ? 'fill-current' : ''}`} />
                 {isSaved && savedCount > 0 && (
-                  <span className="absolute -right-1 -top-1 inline-flex min-w-[18px] items-center justify-center rounded-full bg-[#0F1115] text-[#F3F4F6] dark:bg-[#F3F4F6] dark:text-[#0F1115] px-1 text-[10px] font-bold leading-4 text-[#0F1115]">
+                  <span className="absolute -right-1 -top-1 inline-flex min-w-[18px] items-center justify-center rounded-full bg-[#0F1115] px-1 text-[10px] font-bold leading-4 text-[#F3F4F6] dark:bg-[#F3F4F6] dark:text-[#0F1115]">
                     {savedCount > 99 ? '99+' : savedCount}
                   </span>
                 )}

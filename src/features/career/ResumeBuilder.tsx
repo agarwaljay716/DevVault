@@ -68,7 +68,7 @@ function Content() {
   const set = (k: keyof Resume) => (e: any) => setR({ ...r, [k]: e.target.value });
 
   return (
-    <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-7xl">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div><p className="inline-flex rounded-full border border-[#D1D5DB] bg-white px-3 py-1 text-xs font-semibold text-[#4B5563] dark:border-[#343B45] dark:bg-[#171A1F] dark:text-[#9CA3AF]">Career</p><h1 className="mt-4 font-display text-3xl font-bold text-[#0F1115] dark:text-[#F3F4F6]">Resume Builder</h1><p className="mt-2 text-sm text-[#4B5563] dark:text-[#9CA3AF]">Private by default. Fill details, preview, then print/save as PDF.</p></div>
         <div className="flex gap-2"><button onClick={() => void save()} disabled={saving} className="inline-flex items-center gap-2 rounded-full border border-[#D1D5DB] bg-white px-4 py-2 text-sm font-medium dark:border-[#343B45] dark:bg-[#171A1F] dark:text-[#F3F4F6]">{saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}Save</button><button onClick={() => window.print()} className="inline-flex items-center gap-2 rounded-full bg-[#0F1115] px-4 py-2 text-sm font-semibold text-white dark:bg-[#F3F4F6] dark:text-[#0F1115]"><Printer className="h-4 w-4" />Print / PDF</button></div>
@@ -101,7 +101,7 @@ function Content() {
           </div>
         </div>
       )}
-    </main>
+    </div>
   );
 }
 

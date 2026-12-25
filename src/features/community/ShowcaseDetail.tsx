@@ -93,7 +93,7 @@ function Content({ slug }: { slug: string }) {
   };
 
   return (
-    <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-4xl">
       {loading ? <div className="flex min-h-[220px] items-center justify-center"><Loader2 className="h-5 w-5 animate-spin text-[#4B5563]" /></div>
       : error ? <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>
       : !project ? <div className="rounded-[24px] border border-[#D1D5DB] bg-white p-8 text-center dark:border-[#343B45] dark:bg-[#171A1F]"><h1 className="font-display text-2xl font-bold text-[#0F1115] dark:text-[#F3F4F6]">Project not found</h1><p className="mt-2 text-sm text-[#4B5563] dark:text-[#9CA3AF]">It may be private, removed, or unpublished.</p><Link href="/showcase" className="mt-4 inline-block text-sm font-medium underline">Back to showcase</Link></div>
@@ -137,8 +137,8 @@ function Content({ slug }: { slug: string }) {
           </section>
         </div>
       )}
-    </main>
+    </div>
   );
 }
 
-export function ShowcaseDetail({ slug }: { slug: string }) { return <Phase2Shell active="none"><Content slug={slug} /></Phase2Shell>; }
+export function ShowcaseDetail({ slug }: { slug: string }) { return <Phase2Shell active="showcase"><Content slug={slug} /></Phase2Shell>; }

@@ -27,7 +27,7 @@ function Content() {
   }, [session, sessionLoading]);
 
   if (!sessionLoading && !session) {
-    return <main className="mx-auto max-w-3xl px-4 py-10"><div className="rounded-[24px] border border-[#D1D5DB] bg-white p-8 text-center dark:border-[#343B45] dark:bg-[#171A1F]"><h1 className="font-display text-2xl font-bold text-[#0F1115] dark:text-[#F3F4F6]">Sign in to manage your profile</h1><p className="mt-2 text-sm text-[#4B5563] dark:text-[#9CA3AF]">Your developer profile is private until you make it public.</p><button onClick={() => openAuth('signin')} className="mt-5 rounded-full bg-[#0F1115] px-5 py-2.5 text-sm font-semibold text-white dark:bg-[#F3F4F6] dark:text-[#0F1115]">Sign in</button></div></main>;
+    return <div className="mx-auto max-w-3xl px-4 py-10"><div className="rounded-[24px] border border-[#D1D5DB] bg-white p-8 text-center dark:border-[#343B45] dark:bg-[#171A1F]"><h1 className="font-display text-2xl font-bold text-[#0F1115] dark:text-[#F3F4F6]">Sign in to manage your profile</h1><p className="mt-2 text-sm text-[#4B5563] dark:text-[#9CA3AF]">Your developer profile is private until you make it public.</p><button onClick={() => openAuth('signin')} className="mt-5 rounded-full bg-[#0F1115] px-5 py-2.5 text-sm font-semibold text-white dark:bg-[#F3F4F6] dark:text-[#0F1115]">Sign in</button></div></div>;
   }
 
   const save = async (e: React.FormEvent) => {
@@ -42,7 +42,7 @@ function Content() {
   };
 
   return (
-    <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-4xl">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="inline-flex items-center gap-2 rounded-full border border-[#D1D5DB] bg-white px-3 py-1 text-xs font-semibold text-[#4B5563] dark:border-[#343B45] dark:bg-[#171A1F] dark:text-[#9CA3AF]"><UserCircle2 className="h-3.5 w-3.5" /> Developer Profile</p>
@@ -100,10 +100,10 @@ function Content() {
           </button>
         </form>
       )}
-    </main>
+    </div>
   );
 }
 
 export function ProfileEditor() {
-  return <Phase2Shell active="none"><Content /></Phase2Shell>;
+  return <Phase2Shell active="profile"><Content /></Phase2Shell>;
 }

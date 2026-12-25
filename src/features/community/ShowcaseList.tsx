@@ -15,7 +15,7 @@ function Content() {
   useEffect(() => { listPublishedShowcase().then(setItems).catch((e) => setError(e instanceof Error ? e.message : 'Could not load showcase.')).finally(() => setLoading(false)); }, []);
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-6xl">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="inline-flex items-center gap-2 rounded-full border border-[#D1D5DB] bg-white px-3 py-1 text-xs font-semibold text-[#4B5563] dark:border-[#343B45] dark:bg-[#171A1F] dark:text-[#9CA3AF]"><Rocket className="h-3.5 w-3.5" /> Community</p>
@@ -42,8 +42,8 @@ function Content() {
             <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#0F1115] dark:text-[#F3F4F6]">View project <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" /></span>
           </Link>
         ))}</div>}
-    </main>
+    </div>
   );
 }
 
-export function ShowcaseList() { return <Phase2Shell active="none"><Content /></Phase2Shell>; }
+export function ShowcaseList() { return <Phase2Shell active="showcase"><Content /></Phase2Shell>; }

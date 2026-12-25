@@ -47,7 +47,7 @@ function Content() {
 
   const solved = DSA_TOPICS.filter(t => progress[t.id] === 'SOLVED').length;
   return (
-    <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-5xl">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="inline-flex items-center gap-2 rounded-full border border-[#D1D5DB] bg-white px-3 py-1 text-xs font-semibold text-[#4B5563] dark:border-[#343B45] dark:bg-[#171A1F] dark:text-[#9CA3AF]"><CheckCircle2 className="h-3.5 w-3.5" /> Career</p>
@@ -70,7 +70,7 @@ function Content() {
           </div>
         ))}</div>
       )}
-    </main>
+    </div>
   );
 }
 

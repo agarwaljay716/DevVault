@@ -26,7 +26,7 @@ function Content() {
   const [error, setError] = useState<string | null>(null);
 
   if (!sessionLoading && !session) {
-    return <main className="mx-auto max-w-3xl px-4 py-10"><div className="rounded-[24px] border border-[#D1D5DB] bg-white p-8 text-center dark:border-[#343B45] dark:bg-[#171A1F]"><h1 className="font-display text-2xl font-bold text-[#0F1115] dark:text-[#F3F4F6]">Sign in to share a project</h1><button onClick={() => openAuth('signin')} className="mt-5 rounded-full bg-[#0F1115] px-5 py-2.5 text-sm font-semibold text-white dark:bg-[#F3F4F6] dark:text-[#0F1115]">Sign in</button></div></main>;
+    return <div className="mx-auto max-w-3xl px-4 py-10"><div className="rounded-[24px] border border-[#D1D5DB] bg-white p-8 text-center dark:border-[#343B45] dark:bg-[#171A1F]"><h1 className="font-display text-2xl font-bold text-[#0F1115] dark:text-[#F3F4F6]">Sign in to share a project</h1><button onClick={() => openAuth('signin')} className="mt-5 rounded-full bg-[#0F1115] px-5 py-2.5 text-sm font-semibold text-white dark:bg-[#F3F4F6] dark:text-[#0F1115]">Sign in</button></div></div>;
   }
 
   const submit = async (e: React.FormEvent) => {
@@ -48,7 +48,7 @@ function Content() {
 
   const field = "mt-2 w-full rounded-xl border border-[#D1D5DB] bg-[#F9FAFB] px-3 py-2.5 text-sm dark:border-[#343B45] dark:bg-[#0F1115] dark:text-[#F3F4F6]";
   return (
-    <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-4xl">
       <div className="mb-8">
         <p className="inline-flex items-center gap-2 rounded-full border border-[#D1D5DB] bg-white px-3 py-1 text-xs font-semibold text-[#4B5563] dark:border-[#343B45] dark:bg-[#171A1F] dark:text-[#9CA3AF]"><Rocket className="h-3.5 w-3.5" /> Project Showcase</p>
         <h1 className="mt-4 font-display text-3xl font-bold tracking-tight text-[#0F1115] dark:text-[#F3F4F6]">Share your project</h1>
@@ -77,8 +77,8 @@ function Content() {
         {error && <p className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
         <button type="submit" disabled={saving} className="inline-flex items-center gap-2 rounded-full bg-[#0F1115] px-5 py-3 text-sm font-semibold text-white disabled:opacity-60 dark:bg-[#F3F4F6] dark:text-[#0F1115]">{saving ? <Loader2 className="h-4 w-4 animate-spin" /> : null}{saving ? 'Saving...' : 'Save project'}</button>
       </form>
-    </main>
+    </div>
   );
 }
 
-export function ShowcaseCreate() { return <Phase2Shell active="none"><Content /></Phase2Shell>; }
+export function ShowcaseCreate() { return <Phase2Shell active="showcase"><Content /></Phase2Shell>; }

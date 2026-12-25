@@ -85,7 +85,7 @@ export function Navbar({ user, theme, resolvedTheme, savedCount, onOpenSaved, on
     { label: 'Learn', items: [{ label: 'Explore', action: () => go('explorer') }, { label: 'Categories', action: () => go('categories') }, { label: 'Collections', href: '/collections' }] },
     { label: 'Build', items: [{ label: 'Project Hub', href: '/projects' }, { label: 'Project Showcase', href: '/showcase' }] },
     { label: 'Career', items: [{ label: 'DSA Tracker', href: '/career/dsa' }, { label: 'Interview Prep', href: '/career/interview' }, { label: 'Resume Builder', href: '/career/resume' }, { label: 'Opportunities', href: '/career/opportunities' }] },
-    { label: 'Community', items: [{ label: 'Discussions', href: '/discussions' }, { label: 'Developer Profiles', href: '/profile' }] },
+    { label: 'Community', items: [{ label: 'Discussions', href: '/discussions' }, { label: 'My Profile', href: '/profile' }] },
   ];
 
   return (

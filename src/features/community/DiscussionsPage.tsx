@@ -41,7 +41,7 @@ function Content() {
   };
 
   return (
-    <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-5xl">
       <div className="mb-8"><p className="inline-flex items-center gap-2 rounded-full border border-[#D1D5DB] bg-white px-3 py-1 text-xs font-semibold text-[#4B5563] dark:border-[#343B45] dark:bg-[#171A1F] dark:text-[#9CA3AF]"><MessageSquarePlus className="h-3.5 w-3.5" /> Community</p><h1 className="mt-4 font-display text-3xl font-bold text-[#0F1115] dark:text-[#F3F4F6]">Discussions</h1><p className="mt-2 text-sm text-[#4B5563] dark:text-[#9CA3AF]">Ask questions, share ideas, and learn together.</p></div>
       <div className="grid gap-6 lg:grid-cols-[380px_minmax(0,1fr)]">
         <form onSubmit={submit} className="rounded-[24px] border border-[#D1D5DB] bg-white p-5 dark:border-[#343B45] dark:bg-[#171A1F]">
@@ -60,8 +60,8 @@ function Content() {
           ))}
         </div>
       </div>
-    </main>
+    </div>
   );
 }
 
-export function DiscussionsPage() { return <Phase2Shell active="none"><Content /></Phase2Shell>; }
+export function DiscussionsPage() { return <Phase2Shell active="community"><Content /></Phase2Shell>; }

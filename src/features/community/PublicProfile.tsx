@@ -32,7 +32,7 @@ function Content({ userId }: { userId: string }) {
   }, [userId]);
 
   return (
-    <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-4xl">
       {loading ? <div className="flex min-h-[220px] items-center justify-center"><Loader2 className="h-5 w-5 animate-spin text-[#4B5563]" /></div>
       : error ? <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-300">{error}</p>
       : !profile ? <div className="rounded-[24px] border border-[#D1D5DB] bg-white p-8 text-center dark:border-[#343B45] dark:bg-[#171A1F]"><h1 className="font-display text-2xl font-bold text-[#0F1115] dark:text-[#F3F4F6]">Profile not public</h1><p className="mt-2 text-sm text-[#4B5563] dark:text-[#9CA3AF]">This profile doesn’t exist or is private.</p></div>
@@ -71,7 +71,7 @@ function Content({ userId }: { userId: string }) {
           )}
         </div>
       )}
-    </main>
+    </div>
   );
 }
 

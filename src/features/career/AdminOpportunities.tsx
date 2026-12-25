@@ -8,7 +8,7 @@ import { Loader2 } from 'lucide-react';
 type Opp = { id: string; title: string; organization: string; category: string; is_verified: boolean; is_published: boolean; deadline: string | null; application_url: string | null };
 
 function Content() {
-  const { session, sessionLoading, openAuth } = usePhase2();
+  const { session, sessionLoading, openAuth, isAdmin } = usePhase2();
   const [items, setItems] = useState<Opp[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -21,7 +21,7 @@ function Content() {
     const json = await res.json(); if (!res.ok) { setError(json.error || 'Failed'); setLoading(false); return; }
     setItems(json.opportunities ?? []); setLoading(false);
   };
-  useEffect(() => { if (!sessionLoading && session) void load(); else if (!sessionLoading) setLoading(false); }, [session, sessionLoading]);
+  useEffect(() => { if (!sessionLoading && session && isAdmin) void load(); else if (!sessionLoading) setLoading(false); }, [session, sessionLoading, isAdmin]);
 
   const create = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -37,10 +37,11 @@ function Content() {
     setItems((arr) => arr.map(x => x.id===id ? { ...x, [key]: value } : x));
   };
 
-  if (!sessionLoading && !session) return <main className="mx-auto max-w-3xl px-4 py-10"><button onClick={()=>openAuth('signin')} className="rounded-full bg-[#0F1115] px-5 py-2.5 text-sm font-semibold text-white dark:bg-[#F3F4F6] dark:text-[#0F1115]">Sign in</button></main>;
+  if (!sessionLoading && !session) return <div className="mx-auto max-w-3xl py-12"><p className="text-sm text-[#4B5563] dark:text-[#9CA3AF]">Sign in to manage opportunities.</p><button onClick={()=>openAuth('signin')} className="mt-4 rounded-full bg-[#0F1115] px-5 py-2.5 text-sm font-semibold text-white dark:bg-[#F3F4F6] dark:text-[#0F1115]">Sign in</button></div>;
+  if (!sessionLoading && session && !isAdmin) return <div className="mx-auto max-w-3xl py-12 text-sm text-[#4B5563] dark:text-[#9CA3AF]">Administrator access is required.</div>;
   const input = "mt-1 w-full rounded-xl border border-[#D1D5DB] bg-[#F9FAFB] px-3 py-2 text-sm dark:border-[#343B45] dark:bg-[#0F1115] dark:text-[#F3F4F6]";
   return (
-    <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-6xl">
       <h1 className="font-display text-3xl font-bold text-[#0F1115] dark:text-[#F3F4F6]">Manage Opportunities</h1>
       <p className="mt-2 text-sm text-[#4B5563] dark:text-[#9CA3AF]">Admin-only. Add real, verified opportunities only.</p>
       {error && <p className="mt-3 text-sm text-red-600">{error}</p>}
@@ -67,7 +68,7 @@ function Content() {
           ))}
         </div>
       </div>
-    </main>
+    </div>
   );
 }
 

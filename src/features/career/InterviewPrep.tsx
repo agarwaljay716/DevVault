@@ -23,7 +23,7 @@ function Content() {
   const reset = () => { setIndex(0); setSelected(null); setScore(0); setAnswered(0); };
 
   return (
-    <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-4xl">
       <div className="mb-8">
         <p className="inline-flex items-center gap-2 rounded-full border border-[#D1D5DB] bg-white px-3 py-1 text-xs font-semibold text-[#4B5563] dark:border-[#343B45] dark:bg-[#171A1F] dark:text-[#9CA3AF]"><Brain className="h-3.5 w-3.5" /> Career</p>
         <h1 className="mt-4 font-display text-3xl font-bold tracking-tight text-[#0F1115] dark:text-[#F3F4F6]">Interview Prep</h1>
@@ -63,7 +63,7 @@ function Content() {
           </div>
         )}
       </div>
-    </main>
+    </div>
   );
 }
 

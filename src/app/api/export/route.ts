@@ -30,7 +30,14 @@ export async function GET(request: NextRequest) {
     '',
     '## Bookmarks',
     '',
-    ...(payload.bookmarks.length ? payload.bookmarks.map((resource) => `- [${resource.title}](${resource.url}) — ${resource.description}`) : ['- No bookmarks saved.']),
+    ...(payload.bookmarks.length
+      ? payload.bookmarks.map((resource) => {
+          const title = String(resource.title ?? 'Untitled resource');
+          const url = typeof resource.url === 'string' && /^https?:\/\//i.test(resource.url) ? resource.url : '';
+          const description = String(resource.description ?? '').trim();
+          return url ? `- [${title}](${url})${description ? ` — ${description}` : ''}` : `- ${title}${description ? ` — ${description}` : ''}`;
+        })
+      : ['- No bookmarks saved.']),
     '',
     '## Roadmap progress',
     '',

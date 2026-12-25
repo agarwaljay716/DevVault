@@ -2,7 +2,7 @@
 
 import { createContext, MouseEvent, ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { BookOpen, ChevronDown, FolderHeart, LayoutDashboard, LogOut, Monitor, Moon, ShieldCheck, Sun, Target } from 'lucide-react';
+import { ChevronDown, LogOut, Monitor, Moon, ShieldCheck, Sun } from 'lucide-react';
 import { AuthModal } from '@/features/auth/AuthModal';
 import { ToastStack } from '@/components/common/ToastStack';
 import { checkAdminAccess } from '@/lib/backend';
@@ -15,7 +15,19 @@ import { getOAuthErrorMessage, setOAuthIntent } from '@/utils/googleAuth';
 import { PublicUser, ResolvedTheme, ThemeMode, ToastItem } from '@/types/devvault';
 import { Phase2Session } from '@/types/phase2';
 
-type Phase2Tab = 'dashboard' | 'collections' | 'projects' | 'career' | 'showcase' | 'community' | 'profile' | 'none';
+type Phase2Tab =
+  | 'dashboard'
+  | 'collections'
+  | 'projects'
+  | 'career'
+  | 'career-dsa'
+  | 'career-interview'
+  | 'career-resume'
+  | 'career-opportunities'
+  | 'showcase'
+  | 'community'
+  | 'profile'
+  | 'none';
 
 interface Phase2ContextValue {
   session: Phase2Session | null;
@@ -40,19 +52,25 @@ function resolveTheme(mode: ThemeMode): ResolvedTheme {
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
 
-const NAV_ITEMS: { href: string; label: string; tab: Phase2Tab; icon: typeof LayoutDashboard }[] = [
-  { href: '/dashboard', label: 'Dashboard', tab: 'dashboard', icon: LayoutDashboard },
-  { href: '/collections', label: 'Collections', tab: 'collections', icon: FolderHeart },
-  { href: '/projects', label: 'Projects', tab: 'projects', icon: BookOpen },
-  { href: '/showcase', label: 'Showcase', tab: 'showcase', icon: BookOpen },
-  { href: '/career/dsa', label: 'DSA', tab: 'career', icon: Target },
-  { href: '/career/interview', label: 'Interview', tab: 'career', icon: Target },
-  { href: '/career/resume', label: 'Resume', tab: 'career', icon: Target },
-  { href: '/career/opportunities', label: 'Opportunities', tab: 'career', icon: Target },
-  { href: '/discussions', label: 'Community', tab: 'community', icon: BookOpen },
+const NAV_ITEMS: { href: string; label: string; tab: Phase2Tab }[] = [
+  { href: '/#explorer', label: 'Explore', tab: 'none' },
+  { href: '/#books', label: 'Books', tab: 'none' },
+  { href: '/#roadmaps', label: 'Roadmaps', tab: 'none' },
+  { href: '/dashboard', label: 'Dashboard', tab: 'dashboard' },
+  { href: '/projects', label: 'Projects', tab: 'projects' },
+  { href: '/career/dsa', label: 'Career', tab: 'career-dsa' },
+  { href: '/discussions', label: 'Community', tab: 'community' },
 ];
 
 type NavGroup = { label: string; items: { href: string; label: string; tab: Phase2Tab }[] };
+
+function isTabActive(active: Phase2Tab, tab: Phase2Tab): boolean {
+  if (active === tab) return true;
+  if (tab === 'career' || tab.startsWith('career-')) {
+    return active === 'career' || active.startsWith('career-');
+  }
+  return false;
+}
 
 const NAV_GROUPS: NavGroup[] = [
   { label: 'Workspace', items: [
@@ -64,10 +82,10 @@ const NAV_GROUPS: NavGroup[] = [
     { href: '/showcase', label: 'Showcase', tab: 'showcase' },
   ]},
   { label: 'Career', items: [
-    { href: '/career/dsa', label: 'DSA Tracker', tab: 'career' },
-    { href: '/career/interview', label: 'Interview Prep', tab: 'career' },
-    { href: '/career/resume', label: 'Resume Builder', tab: 'career' },
-    { href: '/career/opportunities', label: 'Opportunities', tab: 'career' },
+    { href: '/career/dsa', label: 'DSA Tracker', tab: 'career-dsa' },
+    { href: '/career/interview', label: 'Interview Prep', tab: 'career-interview' },
+    { href: '/career/resume', label: 'Resume Builder', tab: 'career-resume' },
+    { href: '/career/opportunities', label: 'Opportunities', tab: 'career-opportunities' },
   ]},
   { label: 'Community', items: [
     { href: '/discussions', label: 'Discussions', tab: 'community' },
@@ -264,11 +282,14 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
             </Link>
 
             <nav ref={navRef} className="hidden min-w-0 flex-1 items-center justify-center gap-1.5 lg:flex xl:gap-2" aria-label="Primary">
-              <Link href="/#top" className={`${linkClass} shrink-0 rounded-md px-1.5 py-1.5 text-[#4B5563] hover:text-[#0F1115] dark:text-[#9CA3AF] dark:hover:text-[#F3F4F6]`}>
+              <Link href="/" className={`${linkClass} shrink-0 rounded-md px-1.5 py-1.5 text-[#4B5563] hover:text-[#0F1115] dark:text-[#9CA3AF] dark:hover:text-[#F3F4F6]`}>
+                Home
+              </Link>
+              <Link href="/#explorer" className={`${linkClass} shrink-0 rounded-md px-1.5 py-1.5 text-[#4B5563] hover:text-[#0F1115] dark:text-[#9CA3AF] dark:hover:text-[#F3F4F6]`}>
                 Explore
               </Link>
               {NAV_GROUPS.map((group) => {
-                const isActiveGroup = group.items.some((item) => item.tab === active);
+                const isActiveGroup = group.items.some((item) => isTabActive(active, item.tab));
                 return (
                   <div key={group.label} className="relative shrink-0" onMouseEnter={() => openMenu(group.label)} onMouseLeave={scheduleCloseMenu}>
                     <button
@@ -290,8 +311,8 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
                             href={item.href}
                             role="menuitem"
                             onClick={() => { clearCloseTimer(); setOpenGroup(null); }}
-                            aria-current={active === item.tab ? 'page' : undefined}
-                            className={`block rounded-xl px-3 py-2 text-sm transition hover:bg-[#F3F4F6] dark:hover:bg-[#20252D] ${active === item.tab ? 'font-semibold text-[#0F1115] dark:text-[#F3F4F6]' : 'text-[#2A2F36] dark:text-[#D1D5DB]'}`}
+                            aria-current={isTabActive(active, item.tab) ? 'page' : undefined}
+                            className={`block rounded-xl px-3 py-2 text-sm transition hover:bg-[#F3F4F6] dark:hover:bg-[#20252D] ${isTabActive(active, item.tab) ? 'font-semibold text-[#0F1115] dark:text-[#F3F4F6]' : 'text-[#2A2F36] dark:text-[#D1D5DB]'}`}
                           >
                             {item.label}
                           </Link>
@@ -321,10 +342,10 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
               </button>
               {isAdmin && (
                 <Link
-                  href="/#admin"
+                  href="/admin/moderation"
                   className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-[#D1D5DB] bg-white px-2.5 text-[13px] font-medium text-[#0F1115] transition hover:bg-[#F3F4F6] dark:border-[#4B5563] dark:bg-[#171A1F] dark:text-[#F3F4F6] dark:hover:bg-[#2A2F36]"
-                  aria-label="Admin"
-                  title="Admin"
+                  aria-label="Admin moderation"
+                  title="Admin moderation"
                 >
                   <ShieldCheck className="h-4 w-4" />
                   <span className="hidden 2xl:inline">Admin</span>
@@ -357,7 +378,7 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
                   <button
                     type="button"
                     onClick={() => openAuth('signin')}
-                    className="hidden h-9 shrink-0 items-center rounded-full px-2.5 text-[13px] font-medium text-[#4B5563] transition hover:text-[#0F1115] md:inline-flex dark:text-[#D1D5DB] dark:hover:text-[#F3F4F6]"
+                    className="inline-flex h-9 shrink-0 items-center rounded-full px-2.5 text-[13px] font-medium text-[#4B5563] transition hover:text-[#0F1115] dark:text-[#D1D5DB] dark:hover:text-[#F3F4F6]"
                   >
                     Log in
                   </button>
@@ -366,8 +387,7 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
                     onClick={() => openAuth('signup')}
                     className="inline-flex h-9 shrink-0 items-center rounded-full bg-[#0F1115] px-3.5 text-[13px] font-semibold text-[#F3F4F6] transition hover:bg-[#2A2F36] dark:bg-[#F3F4F6] dark:text-[#0F1115] dark:hover:bg-white"
                   >
-                    <span className="sm:hidden">Sign in</span>
-                    <span className="hidden sm:inline">Sign up</span>
+                    Sign up
                   </button>
                 </div>
               )}
@@ -377,11 +397,11 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
           <nav className="flex items-center gap-1 overflow-x-auto border-t border-[#D1D5DB]/70 px-4 py-2 lg:hidden dark:border-[#2A2F36]/90" aria-label="Workspace navigation">
             {NAV_ITEMS.map(({ href, label, tab }) => (
               <Link
-                key={href}
+                key={`${href}-${label}`}
                 href={href}
-                aria-current={active === tab ? 'page' : undefined}
+                aria-current={isTabActive(active, tab) ? 'page' : undefined}
                 className={`whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-semibold transition ${
-                  active === tab
+                  isTabActive(active, tab)
                     ? 'bg-[#0F1115] text-[#F3F4F6] dark:bg-[#F3F4F6] dark:text-[#0F1115]'
                     : 'text-[#4B5563] hover:bg-white dark:text-[#9CA3AF] dark:hover:bg-white/[0.04]'
                 }`}
@@ -389,9 +409,6 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
                 {label}
               </Link>
             ))}
-            <Link href="/#top" className="whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-semibold text-[#4B5563] hover:bg-white dark:text-[#9CA3AF] dark:hover:bg-white/[0.04]">
-              Explore
-            </Link>
           </nav>
         </header>
 
@@ -400,7 +417,7 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
         </main>
 
         <footer className="border-t border-[#D5DAE0] px-4 py-6 text-center text-xs text-[#4B5563] dark:border-[#2A2F36] dark:text-[#9CA3AF]">
-          DEVVAULT Ã‚Â· Personal workspace powered by your authenticated vault
+          DEVVAULT · Personal workspace powered by your authenticated vault
         </footer>
 
         <ToastStack
