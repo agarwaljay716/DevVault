@@ -91,7 +91,7 @@ export function Navbar({ user, theme, resolvedTheme, savedCount, onOpenSaved, on
   return (
     <header className="sticky top-0 z-50 border-b border-[#D1D5DB]/70 bg-[#F3F4F6]/88 backdrop-blur-xl dark:border-[#2A2F36]/90 dark:bg-[#0F1115]/82">
       <div className="mx-auto grid max-w-7xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 px-4 py-2 sm:px-5 lg:px-6">
-        <button type="button" onClick={() => go('home')} className="group flex min-w-0 shrink-0 items-center gap-2 text-[#0F1115] dark:text-[#F3F4F6]" aria-label="DevVault home">
+        <button type="button" onClick={() => go('home')} className="group flex min-w-0 shrink-0 items-center gap-2 text-dv-text dark:text-dv-text-dark" aria-label="DevVault home">
           <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#D1D5DB] bg-white text-[#0F1115] shadow-sm dark:border-[#4B5563] dark:bg-[#171A1F] dark:text-[#F3F4F6]">
             <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4" stroke="currentColor" strokeWidth="1.8"><path d="M12 3 4.5 7.2v9.6L12 21l7.5-4.2V7.2L12 3Z" /><path d="M12 21v-9" /><path d="m19.5 7.2-7.5 4.8-7.5-4.8" /></svg>
           </span>
@@ -145,14 +145,14 @@ export function Navbar({ user, theme, resolvedTheme, savedCount, onOpenSaved, on
             >
               <Bookmark className={`h-4 w-4 ${user && savedCount > 0 ? 'fill-current' : ''}`} />
               <span className="hidden xl:inline">Saved</span>
-              {user && <span className="hidden tabular-nums text-[#6B7280] dark:text-[#9CA3AF] xl:inline">({savedCount})</span>}
+              {user && <span className="hidden tabular-nums text-dv-faint dark:text-dv-faint-dark xl:inline">({savedCount})</span>}
             </button>
             {bookmarkOpen && (
               <div id="saved-resources-menu" role="menu" aria-label="Saved resources" className="absolute right-0 top-full z-50 mt-3 w-72 rounded-2xl border border-[#D1D5DB] bg-white p-3 shadow-lg dark:border-[#343B45] dark:bg-[#171A1F]">
-                <p className="px-1 text-sm font-semibold text-[#0F1115] dark:text-[#F3F4F6]">Saved Resources</p>
+                <p className="px-1 text-sm font-semibold text-dv-text dark:text-dv-text-dark">Saved Resources</p>
                 {user ? (
                   <>
-                    <p className="mt-1 px-1 text-xs text-[#6B7280] dark:text-[#9CA3AF]">
+                    <p className="mt-1 px-1 text-xs text-dv-faint dark:text-dv-faint-dark">
                       {savedCount > 0 ? `${savedCount} saved resource${savedCount === 1 ? '' : 's'} in your vault.` : 'No saved resources yet. Bookmark resources to find them here.'}
                     </p>
                     <button
@@ -166,7 +166,7 @@ export function Navbar({ user, theme, resolvedTheme, savedCount, onOpenSaved, on
                   </>
                 ) : (
                   <>
-                    <p className="mt-1 px-1 text-xs text-[#6B7280] dark:text-[#9CA3AF]">
+                    <p className="mt-1 px-1 text-xs text-dv-faint dark:text-dv-faint-dark">
                       Sign in to save resources and sync them across devices.
                       {savedCount > 0 ? ` You have ${savedCount} local saved item${savedCount === 1 ? '' : 's'} on this device.` : ''}
                     </p>
@@ -228,7 +228,7 @@ export function Navbar({ user, theme, resolvedTheme, savedCount, onOpenSaved, on
               {user && <Link href="/dashboard" onClick={() => setMobileOpen(false)} className="block rounded-xl px-3 py-3 text-[15px] font-medium text-[#2A2F36] hover:bg-white dark:text-[#D1D5DB] dark:hover:bg-white/[0.04]">Dashboard</Link>}
               {groups.map((group) => (
                 <div key={group.label} className="mt-2">
-                  <p className="px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6B7280] dark:text-[#9CA3AF]">{group.label}</p>
+                  <p className="px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-dv-faint dark:text-dv-faint-dark">{group.label}</p>
                   {group.items.map((item) => item.href ? (
                     <Link key={item.label} href={item.href} onClick={() => setMobileOpen(false)} className="block rounded-xl px-3 py-2.5 text-sm text-[#2A2F36] hover:bg-white dark:text-[#D1D5DB] dark:hover:bg-white/[0.04]">{item.label}</Link>
                   ) : (

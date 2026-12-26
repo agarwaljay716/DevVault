@@ -33,7 +33,7 @@ function Visual({ kind }: { kind: (typeof cards)[number]['visual'] }) {
           {['API', 'JSON', 'REGEX', 'DOCS'].map((t, i) => (
             <div key={t} className={`rounded-2xl border border-[#9CA3AF] dark:border-[#4B5563]/70 bg-white/85 dark:bg-[#F3F4F6]/70 px-4 py-3 backdrop-blur ${i === 0 ? 'translate-y-6' : ''}`}>
               <div className="h-2 w-10 rounded-full bg-[#9CA3AF]/50" />
-              <p className="mt-3 font-mono text-xs tracking-[0.18em] text-[#0F1115] dark:text-[#F3F4F6]">{t}</p>
+              <p className="mt-3 font-mono text-xs tracking-[0.18em] text-dv-text dark:text-dv-text-dark">{t}</p>
             </div>
           ))}
         </div>
@@ -121,12 +121,12 @@ export function ToolkitShowcase({ onJumpToCategory, onJumpToRoadmaps }: ToolkitS
     <section id="showcase" className="border-t border-[#D5DAE0] bg-[#F2F4F7] px-4 py-12 sm:px-6 sm:py-24 lg:px-8 dark:border-[#343B45] dark:bg-[#191D23]">
       <div className="mx-auto max-w-7xl">
         <Reveal className="max-w-2xl">
-          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#4B5563] dark:text-[#9CA3AF]">Built for developers</p>
-          <h2 className="mt-4 font-display text-3xl font-bold tracking-[-0.035em] text-[#0F1115] dark:text-[#F3F4F6] sm:text-4xl lg:text-5xl">
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-dv-muted dark:text-dv-muted-dark">Built for developers</p>
+          <h2 className="mt-4 font-display text-3xl font-bold tracking-[-0.035em] text-dv-text dark:text-dv-text-dark sm:text-4xl lg:text-5xl">
             A premium workspace for
-            <span className="text-[#4B5563] dark:text-[#9CA3AF]"> developer discovery.</span>
+            <span className="text-dv-muted dark:text-dv-muted-dark"> developer discovery.</span>
           </h2>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-[#4B5563] dark:text-[#9CA3AF]">
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-dv-muted dark:text-dv-muted-dark">
             Curated tools, repositories, learning paths and references â€” organized in one calm, focused vault.
           </p>
         </Reveal>
@@ -140,7 +140,7 @@ export function ToolkitShowcase({ onJumpToCategory, onJumpToRoadmaps }: ToolkitS
                 <button
                   type="button"
                   onClick={() => handle(card)}
-                  className={`vault-discovery-card group relative flex min-h-[230px] w-full flex-col overflow-hidden rounded-[24px] border border-[#D5DAE0] bg-[#FAFBFC] p-5 text-left transition duration-300 hover:-translate-y-1 hover:border-[#89919B] hover:shadow-[0_24px_80px_-30px_rgba(17,21,27,0.22)] sm:p-7 ${large ? 'sm:min-h-[320px]' : ''} ${card.visual === 'vault' ? 'sm:min-h-[280px]' : ''}`}
+                  className={`vault-discovery-card group relative flex min-h-[230px] w-full flex-col overflow-hidden rounded-[24px] border border-dv-border bg-dv-surface p-5 text-left transition duration-300 hover:-translate-y-1 hover:border-[#89919B] hover:shadow-[0_24px_80px_-30px_rgba(17,21,27,0.22)] sm:p-7 ${large ? 'sm:min-h-[320px]' : ''} ${card.visual === 'vault' ? 'sm:min-h-[280px]' : ''}`}
                 >
                   <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_0%,rgba(243,244,246,0.08),transparent_40%)] opacity-80" />
                   <Visual kind={card.visual} />
@@ -149,8 +149,8 @@ export function ToolkitShowcase({ onJumpToCategory, onJumpToRoadmaps }: ToolkitS
                       <Icon className="h-5 w-5" />
                     </div>
                     <div className="mt-auto pt-16 sm:pt-28">
-                      <h3 className="font-display text-2xl font-semibold tracking-tight text-[#0F1115] dark:text-[#F3F4F6]">{card.title}</h3>
-                      <p className="mt-3 text-sm leading-relaxed text-[#4B5563] dark:text-[#9CA3AF]">{card.description}</p>
+                      <h3 className="font-display text-2xl font-semibold tracking-tight text-dv-text dark:text-dv-text-dark">{card.title}</h3>
+                      <p className="mt-3 text-sm leading-relaxed text-dv-muted dark:text-dv-muted-dark">{card.description}</p>
                       <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-[#2A2F36] dark:text-[#D1D5DB] transition group-hover:text-[#0F1115] dark:hover:text-[#F3F4F6]">
                         Explore <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                       </span>

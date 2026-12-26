@@ -31,7 +31,7 @@ export function MobileNav({ active, savedCount, onHome, onExplore, onBooks, onRo
 
   return (
     <nav
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-[#D5DAE0] bg-[#FAFBFC]/95 pb-[max(env(safe-area-inset-bottom),0.5rem)] pt-2 backdrop-blur-xl dark:border-[#2A2F36] dark:bg-[#0F1115]/95 md:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-dv-border bg-dv-surface/95 pb-[max(env(safe-area-inset-bottom),0.5rem)] pt-2 backdrop-blur-xl dark:border-[#2A2F36] dark:bg-[#0F1115]/95 md:hidden"
       aria-label="Mobile navigation"
     >
       <div className="mx-auto grid max-w-lg grid-cols-5 gap-1 px-2">
@@ -46,7 +46,7 @@ export function MobileNav({ active, savedCount, onHome, onExplore, onBooks, onRo
               aria-current={isActive ? 'page' : undefined}
               aria-label={isSaved ? `Saved, ${savedCount} items` : label}
               className={`relative flex min-h-[52px] flex-col items-center justify-center gap-1 rounded-xl px-1 text-[11px] font-semibold transition-colors ${
-                isActive ? 'text-[#0F1115] dark:text-[#F3F4F6]' : 'text-[#4B5563] dark:text-[#9CA3AF] hover:text-[#0F1115] dark:hover:text-[#F3F4F6]'
+                isActive ? 'text-dv-text dark:text-dv-text-dark' : 'text-dv-muted dark:text-dv-muted-dark hover:text-[#0F1115] dark:hover:text-[#F3F4F6]'
               }`}
             >
               <span className={`relative inline-flex h-8 w-8 items-center justify-center rounded-full ${isActive ? 'bg-[#E5E7EB] dark:bg-[#2A2F36]' : ''}`}>

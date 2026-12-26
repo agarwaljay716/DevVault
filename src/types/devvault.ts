@@ -4,7 +4,10 @@ export type ResourceCategory =
   | 'handbook'
   | 'github-repo'
   | 'dev-tool'
-  | 'dsa';
+  | 'dsa'
+  | 'ai-ml'
+  | 'web-dev'
+  | 'iot-embedded';
 
 export type ThemeMode = 'light' | 'dark' | 'system';
 export type ResolvedTheme = 'light' | 'dark';

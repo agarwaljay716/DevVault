@@ -270,7 +270,7 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
       <div className="flex min-h-screen flex-col bg-[#FFFFFF] text-[#000000] dark:bg-[#000000] dark:text-[#FFFFFF]">
         <header className="sticky top-0 z-50 border-b border-[#D1D5DB]/70 bg-[#F3F4F6]/88 backdrop-blur-xl dark:border-[#2A2F36]/90 dark:bg-[#0F1115]/82">
           <div className="mx-auto grid max-w-7xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 px-4 py-2 sm:px-5 lg:px-6">
-            <Link href="/" className="group flex min-w-0 shrink-0 items-center gap-2 text-[#0F1115] dark:text-[#F3F4F6]" aria-label="DevVault home">
+            <Link href="/" className="group flex min-w-0 shrink-0 items-center gap-2 text-dv-text dark:text-dv-text-dark" aria-label="DevVault home">
               <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#D1D5DB] bg-white text-[#0F1115] shadow-sm dark:border-[#4B5563] dark:bg-[#171A1F] dark:text-[#F3F4F6]">
                 <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4" stroke="currentColor" strokeWidth="1.8">
                   <path d="M12 3 4.5 7.2v9.6L12 21l7.5-4.2V7.2L12 3Z" />
@@ -295,7 +295,7 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
                     <button
                       type="button"
                       onClick={() => { clearCloseTimer(); setOpenGroup((v) => (v === group.label ? null : group.label)); }}
-                      className={`${linkClass} inline-flex items-center gap-0.5 rounded-md px-1.5 py-1.5 ${isActiveGroup ? 'text-[#0F1115] dark:text-[#F3F4F6]' : 'text-[#4B5563] hover:text-[#0F1115] dark:text-[#9CA3AF] dark:hover:text-[#F3F4F6]'}`}
+                      className={`${linkClass} inline-flex items-center gap-0.5 rounded-md px-1.5 py-1.5 ${isActiveGroup ? 'text-dv-text dark:text-dv-text-dark' : 'text-[#4B5563] hover:text-[#0F1115] dark:text-[#9CA3AF] dark:hover:text-[#F3F4F6]'}`}
                       aria-haspopup="menu"
                       aria-expanded={openGroup === group.label}
                     >
@@ -312,7 +312,7 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
                             role="menuitem"
                             onClick={() => { clearCloseTimer(); setOpenGroup(null); }}
                             aria-current={isTabActive(active, item.tab) ? 'page' : undefined}
-                            className={`block rounded-xl px-3 py-2 text-sm transition hover:bg-[#F3F4F6] dark:hover:bg-[#20252D] ${isTabActive(active, item.tab) ? 'font-semibold text-[#0F1115] dark:text-[#F3F4F6]' : 'text-[#2A2F36] dark:text-[#D1D5DB]'}`}
+                            className={`block rounded-xl px-3 py-2 text-sm transition hover:bg-[#F3F4F6] dark:hover:bg-[#20252D] ${isTabActive(active, item.tab) ? 'font-semibold text-dv-text dark:text-dv-text-dark' : 'text-[#2A2F36] dark:text-[#D1D5DB]'}`}
                           >
                             {item.label}
                           </Link>

@@ -55,7 +55,7 @@ export function HeroSection({
 
           <h1 className="mt-6 max-w-3xl text-balance font-display text-4xl font-bold leading-[0.98] tracking-[-0.045em] text-[#11151B] sm:text-5xl lg:text-6xl xl:text-[4.5rem] dark:text-[#F3F4F6]">
             Everything Developers Need.
-            <span className="mt-2 block text-[#555D67] dark:text-[#B3BAC4]">One Vault.</span>
+            <span className="mt-2 block text-dv-muted dark:text-dv-muted-dark">One Vault.</span>
           </h1>
 
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#555D67] sm:text-lg dark:text-[#B3BAC4]">
@@ -86,18 +86,18 @@ export function HeroSection({
 
           <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-[#D5DAE0] pt-6 dark:border-[#2A2F36]">
             <div>
-              <p className="font-display text-2xl font-bold text-[#11151B] dark:text-[#F3F4F6]">{totalResources}+</p>
-              <p className="mt-1 text-xs font-medium uppercase tracking-[0.14em] text-[#89919B]">Curated resources</p>
+              <p className="font-display text-2xl font-bold text-dv-text dark:text-dv-text-dark">{totalResources}+</p>
+              <p className="mt-1 text-xs font-medium uppercase tracking-[0.14em] text-dv-faint dark:text-dv-faint-dark">Curated resources</p>
             </div>
             <div className="h-10 w-px bg-[#D5DAE0] dark:bg-[#2A2F36]" aria-hidden="true" />
             <div>
-              <p className="font-display text-2xl font-bold text-[#11151B] dark:text-[#F3F4F6]">6</p>
-              <p className="mt-1 text-xs font-medium uppercase tracking-[0.14em] text-[#89919B]">Resource collections</p>
+              <p className="font-display text-2xl font-bold text-dv-text dark:text-dv-text-dark">6</p>
+              <p className="mt-1 text-xs font-medium uppercase tracking-[0.14em] text-dv-faint dark:text-dv-faint-dark">Resource collections</p>
             </div>
             <div className="h-10 w-px bg-[#D5DAE0] dark:bg-[#2A2F36]" aria-hidden="true" />
             <div>
-              <p className="font-display text-2xl font-bold text-[#11151B] dark:text-[#F3F4F6]">Free</p>
-              <p className="mt-1 text-xs font-medium uppercase tracking-[0.14em] text-[#89919B]">Open access</p>
+              <p className="font-display text-2xl font-bold text-dv-text dark:text-dv-text-dark">Free</p>
+              <p className="mt-1 text-xs font-medium uppercase tracking-[0.14em] text-dv-faint dark:text-dv-faint-dark">Open access</p>
             </div>
           </div>
         </motion.div>
@@ -145,10 +145,10 @@ export function HeroSection({
       <Reveal className="mx-auto mt-10 max-w-7xl" delay={0.1}>
         <div className="flex flex-col gap-4 border-t border-[#D5DAE0] pt-6 dark:border-[#2A2F36] sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#89919B]">Inside the vault</p>
-            <p className="mt-2 max-w-2xl text-sm text-[#555D67] dark:text-[#9CA3AF]">A focused selection of developer resources, ready to explore.</p>
+            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-dv-faint dark:text-dv-faint-dark">Inside the vault</p>
+            <p className="mt-2 max-w-2xl text-sm text-dv-muted dark:text-dv-muted-dark">A focused selection of developer resources, ready to explore.</p>
           </div>
-          <button type="button" onClick={onExplore} className="inline-flex items-center gap-2 text-sm font-semibold text-[#202831] transition hover:text-[#11151B] dark:text-[#F3F4F6] dark:hover:text-white">
+          <button type="button" onClick={onExplore} className="inline-flex items-center gap-2 text-sm font-semibold text-[#202831] transition hover:text-dv-text dark:text-dv-text-dark dark:hover:text-white">
             Browse all resources <ArrowRight className="h-4 w-4" />
           </button>
         </div>

@@ -3,7 +3,7 @@ import { headers } from 'next/headers';
 import type { ReactNode } from 'react';
 import '@/styles/index.css';
 
-const siteUrl = 'https://dev-vault-black-five.vercel.app/';
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://dev-vault-solve-x7.vercel.app').replace(/\/$/, '');
 const title = 'DEVVAULT – Everything Developers Need. One Vault.';
 const description =
   'DEVVAULT is your developer resource hub. Discover programming tools, GitHub repositories, courses, books, PDFs, tutorials, and essential resources to accelerate your development journey.';
