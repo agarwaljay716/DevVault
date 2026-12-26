@@ -55,7 +55,7 @@
     --surface-elevated: #FFFFFF;
     --text: #000000;
     --text-secondary: #333333;
-    --text-muted: #555555;
+    --text-muted: #000000;
     --border: #DDDDDD;
     --border-strong: #999999;
     --primary: #000000;
@@ -75,7 +75,7 @@
     --surface-elevated: #181818;
     --text: #FFFFFF;
     --text-secondary: #D0D0D0;
-    --text-muted: #A0A0A0;
+    --text-muted: #FFFFFF;
     --border: #333333;
     --border-strong: #555555;
     --primary: #FFFFFF;
@@ -1047,8 +1047,8 @@ html:not(.dark) [class~="hover:bg-white"]:hover { background-color: #F7F7F7 !imp
 .dark [class~="dark:text-[#0F1115]"] { color: #000000 !important; }
 
 /* Muted text on dark surfaces that used too-low contrast */
-.dark .text-gray-400, .dark [class~="dark:text-gray-400"] { color: #A0A0A0 !important; }
-.dark .text-gray-500, .dark [class~="dark:text-gray-500"] { color: #A0A0A0 !important; }
+.dark .text-gray-400, .dark [class~="dark:text-gray-400"] { color: #FFFFFF !important; }
+.dark .text-gray-500, .dark [class~="dark:text-gray-500"] { color: #FFFFFF !important; }
 
 /* Named Tailwind palette classes used across components (theme-safe) */
 html:not(.dark) [class~="text-ink-950"],
@@ -1058,11 +1058,11 @@ html:not(.dark) [class~="text-ink-600"] { color: #333333 !important; }
 html:not(.dark) [class~="text-ink-500"],
 html:not(.dark) [class~="text-ink-400"] { color: #555555 !important; }
 html:not(.dark) [class~="text-slate-600"],
-html:not(.dark) [class~="text-slate-500"] { color: #333333 !important; }
-html:not(.dark) [class~="text-slate-400"] { color: #555555 !important; }
+html:not(.dark) [class~="text-slate-500"],
+html:not(.dark) [class~="text-slate-400"] { color: #000000 !important; }
 html:not(.dark) [class~="text-gray-600"],
-html:not(.dark) [class~="text-gray-500"] { color: #333333 !important; }
-html:not(.dark) [class~="text-gray-400"] { color: #555555 !important; }
+html:not(.dark) [class~="text-gray-500"],
+html:not(.dark) [class~="text-gray-400"] { color: #000000 !important; }
 
 .dark [class~="text-ink-950"],
 .dark [class~="text-ink-900"] { color: #FFFFFF !important; }
@@ -1088,9 +1088,9 @@ html:not(.dark) [class~="text-gray-400"] { color: #555555 !important; }
 .dark [class*="dark:hover:bg-slate-800"]:hover,
 .dark [class*="dark:hover:bg-slate-700"]:hover { background-color: #222222 !important; }
 .dark [class~="text-slate-300"],
-.dark [class~="text-slate-200"] { color: #D0D0D0 !important; }
+.dark [class~="text-slate-200"],
 .dark [class~="text-slate-400"],
-.dark [class~="text-slate-500"] { color: #A0A0A0 !important; }
+.dark [class~="text-slate-500"] { color: #FFFFFF !important; }
 .dark [class~="text-white"] { color: #FFFFFF !important; }
 
 /* Borders/dividers */
