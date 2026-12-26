@@ -94,7 +94,7 @@ export function PasswordRecoveryModal({
                 Email address
                 <span className="relative mt-1.5 block">
                   <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" />
-                  <input type="email" required autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-10 pr-3 text-sm font-medium text-ink-900 focus:border-[#9CA3AF] dark:border-[#4B5563] focus:outline-none dark:border-slate-700 dark:bg-[#E5E7EB] dark:bg-[#2A2F36] dark:text-[#F3F4F6]" />
+                  <input type="email" required autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-10 pr-3 text-sm font-medium text-ink-900 focus:border-[#9CA3AF] dark:border-[#4B5563] focus:outline-none dark:border-slate-700 dark:bg-[#2A2F36] dark:text-[#F3F4F6]" />
                 </span>
               </label>
             ) : (
@@ -103,12 +103,12 @@ export function PasswordRecoveryModal({
                   New password
                   <span className="relative mt-1.5 block">
                     <KeyRound className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" />
-                    <input type="password" required minLength={MIN_PASSWORD_LENGTH} autoComplete="new-password" value={password} onChange={(event) => setPassword(event.target.value)} placeholder={`At least ${MIN_PASSWORD_LENGTH} characters`} className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-10 pr-3 text-sm font-medium text-ink-900 focus:border-[#9CA3AF] dark:border-[#4B5563] focus:outline-none dark:border-slate-700 dark:bg-[#E5E7EB] dark:bg-[#2A2F36] dark:text-[#F3F4F6]" />
+                    <input type="password" required minLength={MIN_PASSWORD_LENGTH} autoComplete="new-password" value={password} onChange={(event) => setPassword(event.target.value)} placeholder={`At least ${MIN_PASSWORD_LENGTH} characters`} className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-10 pr-3 text-sm font-medium text-ink-900 focus:border-[#9CA3AF] dark:border-[#4B5563] focus:outline-none dark:border-slate-700 dark:bg-[#2A2F36] dark:text-[#F3F4F6]" />
                   </span>
                 </label>
                 <label className="block text-xs font-semibold text-ink-700 dark:text-slate-200">
                   Confirm new password
-                  <input type="password" required minLength={MIN_PASSWORD_LENGTH} autoComplete="new-password" value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} placeholder="Enter it again" className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm font-medium text-ink-900 focus:border-[#9CA3AF] dark:border-[#4B5563] focus:outline-none dark:border-slate-700 dark:bg-[#E5E7EB] dark:bg-[#2A2F36] dark:text-[#F3F4F6]" />
+                  <input type="password" required minLength={MIN_PASSWORD_LENGTH} autoComplete="new-password" value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} placeholder="Enter it again" className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm font-medium text-ink-900 focus:border-[#9CA3AF] dark:border-[#4B5563] focus:outline-none dark:border-slate-700 dark:bg-[#2A2F36] dark:text-[#F3F4F6]" />
                 </label>
               </>
             )}

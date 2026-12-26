@@ -295,7 +295,7 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
                     <button
                       type="button"
                       onClick={() => { clearCloseTimer(); setOpenGroup((v) => (v === group.label ? null : group.label)); }}
-                      className={`${linkClass} inline-flex items-center gap-0.5 rounded-md px-1.5 py-1.5 ${isActiveGroup ? 'text-dv-text dark:text-dv-text-dark' : 'text-[#4B5563] hover:text-[#0F1115] dark:text-[#9CA3AF] dark:hover:text-[#F3F4F6]'}`}
+                      className={`${linkClass} inline-flex items-center gap-0.5 rounded-md px-1.5 py-1.5 ${isActiveGroup ? 'text-dv-text' : 'text-[#4B5563] hover:text-[#0F1115] dark:text-[#9CA3AF] dark:hover:text-[#F3F4F6]'}`}
                       aria-haspopup="menu"
                       aria-expanded={openGroup === group.label}
                     >
@@ -312,7 +312,7 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
                             role="menuitem"
                             onClick={() => { clearCloseTimer(); setOpenGroup(null); }}
                             aria-current={isTabActive(active, item.tab) ? 'page' : undefined}
-                            className={`block rounded-xl px-3 py-2 text-sm transition hover:bg-[#F3F4F6] dark:hover:bg-[#20252D] ${isTabActive(active, item.tab) ? 'font-semibold text-dv-text dark:text-dv-text-dark' : 'text-[#2A2F36] dark:text-[#D1D5DB]'}`}
+                            className={`block rounded-xl px-3 py-2 text-sm transition hover:bg-[#F3F4F6] dark:hover:bg-[#20252D] ${isTabActive(active, item.tab) ? 'font-semibold text-dv-text' : 'text-[#2A2F36] dark:text-[#D1D5DB]'}`}
                           >
                             {item.label}
                           </Link>
@@ -400,11 +400,7 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
                 key={`${href}-${label}`}
                 href={href}
                 aria-current={isTabActive(active, tab) ? 'page' : undefined}
-                className={`whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-semibold transition ${
-                  isTabActive(active, tab)
-                    ? 'bg-[#0F1115] text-[#F3F4F6] dark:bg-[#F3F4F6] dark:text-[#0F1115]'
-                    : 'text-[#4B5563] hover:bg-white dark:text-[#9CA3AF] dark:hover:bg-white/[0.04]'
-                }`}
+                className={`whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-semibold transition ${isTabActive(active, tab) ? 'bg-[#0F1115] text-[#F3F4F6] dark:bg-[#F3F4F6] dark:text-[#0F1115]' : 'text-[#4B5563] hover:bg-white dark:text-[#9CA3AF] dark:hover:bg-white/[0.04]'}`}
               >
                 {label}
               </Link>

@@ -208,11 +208,7 @@ function AddItemDialog({
               key={type}
               type="button"
               onClick={() => setItemType(type)}
-              className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
-                itemType === type
-                  ? 'bg-[#0F1115] text-[#F3F4F6] dark:bg-[#F3F4F6] dark:text-[#0F1115]'
-                  : 'text-[#4B5563] dark:text-[#9CA3AF]'
-              }`}
+              className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${ itemType === type ? 'bg-[#0F1115] text-[#F3F4F6] dark:bg-[#F3F4F6]' : 'text-[#4B5563] dark:text-[#9CA3AF]' }`}
             >
               {type === 'BOOK' ? 'Books' : 'Resources'}
             </button>

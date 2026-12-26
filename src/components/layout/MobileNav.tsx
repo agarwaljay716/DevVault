@@ -45,9 +45,7 @@ export function MobileNav({ active, savedCount, onHome, onExplore, onBooks, onRo
               onClick={handlers[id]}
               aria-current={isActive ? 'page' : undefined}
               aria-label={isSaved ? `Saved, ${savedCount} items` : label}
-              className={`relative flex min-h-[52px] flex-col items-center justify-center gap-1 rounded-xl px-1 text-[11px] font-semibold transition-colors ${
-                isActive ? 'text-dv-text dark:text-dv-text-dark' : 'text-dv-muted dark:text-dv-muted-dark hover:text-[#0F1115] dark:hover:text-[#F3F4F6]'
-              }`}
+              className={`relative flex min-h-[52px] flex-col items-center justify-center gap-1 rounded-xl px-1 text-[11px] font-semibold transition-colors ${isActive ? 'text-dv-text dark:text-dv-text-dark' : 'text-dv-muted dark:text-dv-muted-dark hover:text-[#0F1115] dark:hover:text-[#F3F4F6]'}`}
             >
               <span className={`relative inline-flex h-8 w-8 items-center justify-center rounded-full ${isActive ? 'bg-[#E5E7EB] dark:bg-[#2A2F36]' : ''}`}>
                 <Icon className={`h-5 w-5 ${isSaved && savedCount > 0 ? 'fill-current' : ''}`} />

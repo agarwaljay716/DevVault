@@ -162,9 +162,9 @@ export function BooksLibrary({ books, onVisit, savedIds = [], onToggleBookmark, 
             </div>
           </div>        </Reveal>
 
-        <div className="mt-7 grid gap-3 rounded-2xl border border-slate-200/80 bg-white/80 p-3 shadow-sm backdrop-blur-md dark:border-[#0F1115]/10 dark:border-white/10 dark:bg-[#0F1115]/[0.03] dark:bg-white/[0.04] sm:grid-cols-2 lg:grid-cols-[minmax(220px,1.5fr)_repeat(3,minmax(0,1fr))]">
+        <div className="mt-7 grid gap-3 rounded-2xl border border-slate-200/80 bg-white/80 p-3 shadow-sm backdrop-blur-md dark:border-[#0F1115]/10 dark:border-white/10 dark:bg-white/[0.04] sm:grid-cols-2 lg:grid-cols-[minmax(220px,1.5fr)_repeat(3,minmax(0,1fr))]">
           <label className="flex items-center gap-2 rounded-xl border border-slate-200 px-3 dark:border-[#0F1115]/10 dark:border-white/10 dark:bg-slate-900/60">
-            <Search className="h-4 w-4 shrink-0 text-ink-400 dark:text-[#2A2F36] dark:text-[#D1D5DB]/70" />
+            <Search className="h-4 w-4 shrink-0 text-ink-400 dark:text-[#D1D5DB]/70" />
             <input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
@@ -226,16 +226,12 @@ export function BooksLibrary({ books, onVisit, savedIds = [], onToggleBookmark, 
               type="button"
               aria-pressed={level === item}
               onClick={() => setLevel(item)}
-              className={`tactile-btn rounded-full px-3 py-1.5 text-xs font-semibold ${
-                level === item
-                  ? 'bg-ink-950 text-white dark:bg-[#F3F4F6] dark:text-[#0F1115]'
-                  : 'border border-slate-900/10 bg-white text-ink-600 hover:bg-slate-100 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:bg-white/[0.08]'
-              }`}
+              className={`tactile-btn rounded-full px-3 py-1.5 text-xs font-semibold ${ level === item ? 'bg-ink-950' : 'border border-slate-900/10 bg-white text-ink-600 hover:bg-slate-100 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:bg-white/[0.08]' }`}
             >
               {item}
             </button>
           ))}
-          <button type="button" aria-pressed={bookmarkedOnly} onClick={() => setBookmarkedOnly((value) => !value)} className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold ${bookmarkedOnly ? 'bg-ink-950 text-white dark:bg-[#F3F4F6] dark:text-[#0F1115]' : 'border border-slate-900/10 bg-white text-ink-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300'}`}>
+          <button type="button" aria-pressed={bookmarkedOnly} onClick={() => setBookmarkedOnly((value) => !value)} className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold ${bookmarkedOnly ? 'bg-ink-950' : 'border border-slate-900/10 bg-white text-ink-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300'}`}>
             <Bookmark className="h-3.5 w-3.5" /> Bookmarked
           </button>
         </div>
@@ -320,14 +316,14 @@ export function BooksLibrary({ books, onVisit, savedIds = [], onToggleBookmark, 
                         <option value="CURRENTLY_READING">Currently reading</option>
                         <option value="COMPLETED">Completed</option>
                       </select>
-                      {onToggleBookmark && <button type="button" aria-label={`${savedIds.includes(book.id) ? 'Remove' : 'Add'} bookmark for ${book.title}`} onClick={(event) => { event.stopPropagation(); onToggleBookmark(book.id); }} className={`rounded-lg border p-1.5 ${savedIds.includes(book.id) ? 'border-[#0F1115] bg-[#0F1115] text-white dark:border-[#F3F4F6] dark:bg-[#F3F4F6] dark:text-[#0F1115]' : 'border-slate-200 text-ink-500 dark:border-white/10 dark:text-slate-300'}`}><Bookmark className="h-3.5 w-3.5" /></button>}
+                      {onToggleBookmark && <button type="button" aria-label={`${savedIds.includes(book.id) ? 'Remove' : 'Add'} bookmark for ${book.title}`} onClick={(event) => { event.stopPropagation(); onToggleBookmark(book.id); }} className={`rounded-lg border p-1.5 ${savedIds.includes(book.id) ? 'border-[#0F1115] bg-[#0F1115] dark:border-[#F3F4F6] dark:bg-[#F3F4F6]' : 'border-slate-200 text-ink-500 dark:border-white/10 dark:text-slate-300'}`}><Bookmark className="h-3.5 w-3.5" /></button>}
                     </div>
                   </div>
                                     <div className="mt-auto flex gap-2 px-4 pb-4">
                     <button
                       type="button"
                       onClick={() => onVisit(book)}
-                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#0F1115] dark:bg-[#F3F4F6] px-3 py-2 text-xs font-bold text-white hover:bg-[#E5E7EB] dark:bg-[#2A2F36] dark:bg-[#F3F4F6] dark:text-[#0F1115] dark:hover:bg-[#D1D5DB]"
+                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#0F1115] px-3 py-2 text-xs font-bold text-white hover:bg-[#E5E7EB] dark:bg-[#F3F4F6] dark:text-[#0F1115] dark:hover:bg-[#D1D5DB]"
                     >
                       <ExternalLink className="h-3.5 w-3.5" />
                       Read online
@@ -349,7 +345,7 @@ export function BooksLibrary({ books, onVisit, savedIds = [], onToggleBookmark, 
             })}
           </div>
         ) : (
-          <div className="mt-7 rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-ink-500 dark:border-white/15 dark:bg-[#0F1115]/[0.02] dark:bg-white/[0.03] dark:text-slate-400">
+          <div className="mt-7 rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-ink-500 dark:border-white/15 dark:bg-white/[0.03] dark:text-slate-400">
             No books match these filters.
           </div>
         )}
@@ -362,7 +358,7 @@ export function BooksLibrary({ books, onVisit, savedIds = [], onToggleBookmark, 
             <button
               type="button"
               onClick={() => setVisibleCount((count) => count + 12)}
-              className="tactile-btn rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-[#2A2F36] dark:border-[#0F1115]/10 dark:border-white/10 dark:bg-[#0F1115]/[0.03] dark:bg-white/[0.04] dark:text-[#F3F4F6]"
+              className="tactile-btn rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-[#2A2F36] dark:border-[#0F1115]/10 dark:border-white/10 dark:bg-white/[0.04] dark:text-[#F3F4F6]"
             >
               Show more books
             </button>
@@ -382,13 +378,13 @@ export function BooksLibrary({ books, onVisit, savedIds = [], onToggleBookmark, 
             <button
               type="button"
               onClick={() => setSelected(null)}
-              className="absolute right-4 top-4 z-10 rounded-full bg-white/90 p-2 text-ink-700 shadow dark:bg-[#E5E7EB] dark:bg-[#2A2F36] dark:text-[#F3F4F6]"
+              className="absolute right-4 top-4 z-10 rounded-full bg-white/90 p-2 text-ink-700 shadow dark:bg-[#2A2F36] dark:text-[#F3F4F6]"
               aria-label="Close book details"
             >
               <X className="h-4 w-4" />
             </button>
             <div className="p-6 sm:p-8">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#2A2F36] dark:text-[#2A2F36] dark:text-[#D1D5DB]">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#2A2F36] dark:text-[#D1D5DB]">
                 Book details
               </p>
               <h3 className="mt-2 max-w-3xl font-display text-2xl font-bold text-ink-950 dark:text-white">
@@ -428,7 +424,7 @@ export function BooksLibrary({ books, onVisit, savedIds = [], onToggleBookmark, 
                 <button
                   type="button"
                   onClick={() => onVisit(selected)}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#0F1115] dark:bg-[#F3F4F6] px-5 py-2.5 text-sm font-bold text-white dark:bg-[#F3F4F6] dark:text-[#0F1115]"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#0F1115] px-5 py-2.5 text-sm font-bold text-white dark:bg-[#F3F4F6] dark:text-[#0F1115]"
                 >
                   <ExternalLink className="h-4 w-4" />
                   Read online

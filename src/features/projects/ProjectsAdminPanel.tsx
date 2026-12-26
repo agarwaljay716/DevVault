@@ -232,9 +232,7 @@ export function ProjectsAdminPanel({ accessToken, metadata, onChanged, notify }:
               key={item}
               type="button"
               onClick={() => setTab(item)}
-              className={`rounded-full px-3 py-1.5 text-xs font-semibold capitalize transition ${
-                tab === item ? 'bg-[#0F1115] text-[#F3F4F6] dark:bg-[#F3F4F6] dark:text-[#0F1115]' : 'text-[#4B5563] dark:text-[#9CA3AF]'
-              }`}
+              className={`rounded-full px-3 py-1.5 text-xs font-semibold capitalize transition ${ tab === item ? 'bg-[#0F1115] text-[#F3F4F6] dark:bg-[#F3F4F6]' : 'text-[#4B5563] dark:text-[#9CA3AF]' }`}
             >
               {item}
             </button>

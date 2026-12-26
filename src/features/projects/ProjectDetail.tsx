@@ -171,11 +171,7 @@ function DetailContent({ projectId }: { projectId: string }) {
               type="button"
               disabled={bookmarkPending}
               onClick={() => void handleBookmark()}
-              className={`inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold transition disabled:opacity-50 ${
-                isBookmarked
-                  ? 'bg-[#0F1115] text-[#F3F4F6] dark:bg-[#F3F4F6] dark:text-[#0F1115]'
-                  : 'border border-[#D1D5DB] bg-white text-[#0F1115] hover:bg-[#F3F4F6] dark:border-[#343B45] dark:bg-[#171A1F] dark:text-[#F3F4F6] dark:hover:bg-[#2A2F36]'
-              }`}
+              className={`inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold transition disabled:opacity-50 ${ isBookmarked ? 'bg-[#0F1115]' : 'border border-[#D1D5DB] bg-white text-[#0F1115] hover:bg-[#F3F4F6] dark:border-[#343B45] dark:bg-[#171A1F] dark:text-[#F3F4F6] dark:hover:bg-[#2A2F36]' }`}
             >
               {bookmarkPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Bookmark className={`h-4 w-4 ${isBookmarked ? 'fill-current' : ''}`} />}
               {isBookmarked ? 'Bookmarked' : 'Bookmark'}

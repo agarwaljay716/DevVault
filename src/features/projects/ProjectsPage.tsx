@@ -62,11 +62,7 @@ function ProjectCard({
           type="button"
           disabled={bookmarkPending}
           onClick={() => onToggleBookmark(project)}
-          className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition disabled:opacity-50 ${
-            project.is_bookmarked
-              ? 'border-[#0F1115] bg-[#0F1115] text-[#F3F4F6] dark:border-[#F3F4F6] dark:bg-[#F3F4F6] dark:text-[#0F1115]'
-              : 'border-[#D1D5DB] bg-white text-[#4B5563] hover:text-[#0F1115] dark:border-[#343B45] dark:bg-[#20252D] dark:text-[#9CA3AF] dark:hover:text-white'
-          }`}
+          className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition disabled:opacity-50 ${ project.is_bookmarked ? 'border-[#0F1115] bg-[#0F1115] dark:border-[#F3F4F6]' : 'border-[#D1D5DB] bg-white text-[#4B5563] hover:text-[#0F1115] dark:border-[#343B45] dark:bg-[#20252D] dark:text-[#9CA3AF] dark:hover:text-white' }`}
           aria-label={project.is_bookmarked ? `Remove ${project.title} bookmark` : `Bookmark ${project.title}`}
           aria-pressed={project.is_bookmarked}
         >

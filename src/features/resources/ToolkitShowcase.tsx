@@ -88,7 +88,7 @@ function Visual({ kind }: { kind: (typeof cards)[number]['visual'] }) {
       <div className={base}>
         <div className="absolute right-6 top-8 grid grid-cols-3 gap-2">
           {Array.from({ length: 9 }).map((_, i) => (
-            <div key={i} className={`h-10 w-10 rounded-xl border ${i % 3 === 0 ? 'border-[#9CA3AF]/60 bg-[#0F1115] dark:bg-[#F3F4F6]/10' : 'border-[#9CA3AF] dark:border-[#4B5563]/70 bg-[#0F1115] dark:bg-[#F3F4F6]/50'}`} />
+            <div key={i} className={`h-10 w-10 rounded-xl border ${i % 3 === 0 ? 'border-[#9CA3AF]/60 bg-[#0F1115]' : 'border-[#9CA3AF] dark:border-[#4B5563]/70 bg-[#0F1115] dark:bg-[#F3F4F6]/50'}`} />
           ))}
         </div>
       </div>

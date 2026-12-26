@@ -150,11 +150,7 @@ export function CommandSearchModal({
                         <button
                           type="button"
                           onClick={() => onToggleSave(item.id)}
-                          className={`rounded-full p-1.5 ${
-                            isSaved
-                              ? 'bg-[#000000] text-[#FFFFFF] dark:bg-[#FFFFFF] dark:text-[#000000]'
-                              : 'text-[#555555] hover:bg-[#F0F0F0] dark:text-[#A0A0A0] dark:hover:bg-[#222222]'
-                          }`}
+                          className={`rounded-full p-1.5 ${isSaved ? 'bg-[#000000] text-[#FFFFFF] dark:bg-[#FFFFFF] dark:text-[#000000]' : 'text-[#555555] hover:bg-[#F0F0F0] dark:text-[#A0A0A0] dark:hover:bg-[#222222]'}`}
                           aria-label="Toggle bookmark"
                         >
                           <Bookmark className={`h-3.5 w-3.5 ${isSaved ? 'fill-current' : ''}`} />
