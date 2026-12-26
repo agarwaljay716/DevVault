@@ -8,6 +8,7 @@ import {
   Search,
   X,
 } from 'lucide-react';
+import Image from 'next/image';
 import { Fragment } from 'react';
 import { BookReadingStatus, DevResource } from '@/types/devvault';
 import { rankResource } from '@/data/resources';
@@ -274,10 +275,12 @@ export function BooksLibrary({ books, onVisit, savedIds = [], onToggleBookmark, 
                         className={`relative flex h-36 w-full items-end overflow-hidden bg-gradient-to-br ${cover} p-4 text-white`}
                       >
                         {book.coverImageUrl ? (
-                          <img decoding="async"
+                          <Image
                             src={book.coverImageUrl}
-                            alt=""
-                            loading="lazy"
+                            alt={String(book.title ?? '').trim() || 'Book cover'}
+                            fill
+                            sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw"
+                            unoptimized
                             className="absolute inset-0 h-full w-full object-cover opacity-70 transition-transform duration-500 group-hover:scale-105"
                           />
                         ) : (

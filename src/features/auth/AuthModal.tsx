@@ -128,32 +128,32 @@ export function AuthModal({
 
             {mode === 'signup' && (
               <div>
-                <label className="mb-1.5 block text-xs font-semibold text-[#555D67] dark:text-[#B3BAC4]">Full Name</label>
+                <label htmlFor="auth-name" className="mb-1.5 block text-xs font-semibold text-[#555D67] dark:text-[#B3BAC4]">Full Name</label>
                 <div className={inputWrap}>
                   <User className={iconCls} />
-                  <input type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder="Alex Rivera" className={inputCls} autoComplete="name" />
+                  <input id="auth-name" type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder="Alex Rivera" className={inputCls} autoComplete="name" />
                   {nameValid && <Check className="absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#555D67]" />}
                 </div>
               </div>
             )}
 
             <div>
-              <label className="mb-1.5 block text-xs font-semibold text-[#555D67] dark:text-[#B3BAC4]">Email Address</label>
+              <label htmlFor="auth-email" className="mb-1.5 block text-xs font-semibold text-[#555D67] dark:text-[#B3BAC4]">Email Address</label>
               <div className={inputWrap}>
                 <Mail className={iconCls} />
-                <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" className={inputCls} autoComplete="email" />
+                <input id="auth-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" className={inputCls} autoComplete="email" />
               </div>
             </div>
 
             <div className={mode === 'signup' ? 'grid gap-4 sm:grid-cols-2' : ''}>
               <div>
                 <div className="mb-1.5 flex items-center justify-between gap-3">
-                  <label className="text-xs font-semibold text-[#555D67] dark:text-[#B3BAC4]">Password</label>
+                  <label htmlFor="auth-password" className="text-xs font-semibold text-[#555D67] dark:text-[#B3BAC4]">Password</label>
                   {mode === 'signin' && <button type="button" onClick={() => onForgotPassword(email)} className="text-xs font-medium text-[#89919B] underline-offset-2 hover:text-[#11151B] hover:underline dark:hover:text-[#F3F4F6]">Forgot password?</button>}
                 </div>
                 <div className={inputWrap}>
                   <Lock className={iconCls} />
-                  <input type={showPassword ? 'text' : 'password'} value={password} onChange={(e) => setPassword(e.target.value)} placeholder={mode === 'signup' ? `At least ${MIN_PASSWORD_LENGTH} characters` : 'Enter your password'} className={inputCls} autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} />
+                  <input id="auth-password" type={showPassword ? 'text' : 'password'} value={password} onChange={(e) => setPassword(e.target.value)} placeholder={mode === 'signup' ? `At least ${MIN_PASSWORD_LENGTH} characters` : 'Enter your password'} className={inputCls} autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} />
                   <button type="button" onClick={() => setShowPassword((v) => !v)} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#89919B] hover:text-[#11151B] dark:hover:text-[#F3F4F6]" aria-label={showPassword ? 'Hide password' : 'Show password'}>
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
@@ -161,10 +161,10 @@ export function AuthModal({
               </div>
               {mode === 'signup' && (
                 <div>
-                  <label className="mb-1.5 block text-xs font-semibold text-[#555D67] dark:text-[#B3BAC4]">Confirm Password</label>
+                  <label htmlFor="auth-confirm-password" className="mb-1.5 block text-xs font-semibold text-[#555D67] dark:text-[#B3BAC4]">Confirm Password</label>
                   <div className={inputWrap}>
                     <Lock className={iconCls} />
-                    <input type={showConfirm ? 'text' : 'password'} value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} placeholder="Confirm password" className={inputCls} autoComplete="new-password" />
+                    <input id="auth-confirm-password" type={showConfirm ? 'text' : 'password'} value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} placeholder="Confirm password" className={inputCls} autoComplete="new-password" />
                     <button type="button" onClick={() => setShowConfirm((v) => !v)} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#89919B] hover:text-[#11151B] dark:hover:text-[#F3F4F6]" aria-label={showConfirm ? 'Hide password' : 'Show password'}>
                       {showConfirm ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                     </button>
@@ -176,8 +176,8 @@ export function AuthModal({
             {mode === 'signup' && (
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1.5 block text-xs font-semibold text-[#555D67] dark:text-[#B3BAC4]">Focus area</label>
-                  <select value={focusRole} onChange={(e) => setFocusRole(e.target.value)} className="w-full rounded-xl border border-[#D5DAE0] bg-[#FAFBFC] px-3.5 py-3 text-sm text-[#11151B] focus:border-[#89919B] focus:outline-none dark:border-[#343B45] dark:bg-[#191D23] dark:text-[#F3F4F6]">
+                  <label htmlFor="auth-focus-role" className="mb-1.5 block text-xs font-semibold text-[#555D67] dark:text-[#B3BAC4]">Focus area</label>
+                  <select id="auth-focus-role" value={focusRole} onChange={(e) => setFocusRole(e.target.value)} className="w-full rounded-xl border border-[#D5DAE0] bg-[#FAFBFC] px-3.5 py-3 text-sm text-[#11151B] focus:border-[#89919B] focus:outline-none dark:border-[#343B45] dark:bg-[#191D23] dark:text-[#F3F4F6]">
                     {FOCUS_ROLES.map((r) => <option key={r} value={r}>{r}</option>)}
                   </select>
                 </div>
