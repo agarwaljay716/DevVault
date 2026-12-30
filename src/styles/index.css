@@ -16,50 +16,51 @@
     --space-16: 64px;
     --space-20: 80px;
 
-    /* Slate neutral ramp + muted steel-blue accent */
-    --bg: #F7F8FA;
+    /* Paper white light mode + muted steel-blue accent */
+    --bg: #FAFBFC;
     --bg-secondary: #F1F3F5;
     --surface: #FFFFFF;
-    --surface-2: #F3F5F7;
+    --surface-2: #F6F7F8;
     --surface-elevated: #FFFFFF;
-    --text: #1C232B;
-    --text-secondary: #4B5561;
-    --text-muted: #66707A;
-    --border: #DCE2E8;
-    --border-strong: #C8D2DC;
+    --text: #14181D;
+    --text-secondary: #3E4751;
+    --text-muted: #5B6570;
+    --border: #E4E7EB;
+    --border-strong: #C9D1D9;
     --primary: #1F2A33;
-    --primary-fg: #F7F8FA;
+    --primary-fg: #FAFBFC;
     --accent: #4E6E8E;
     --accent-fg: #FFFFFF;
     --accent-soft: rgba(78, 110, 142, 0.1);
     --focus: #4E6E8E;
-    --overlay: rgba(28, 35, 43, 0.52);
+    --overlay: rgba(20, 24, 29, 0.5);
     --input-bg: #FFFFFF;
-    --input-text: #1C232B;
+    --input-text: #14181D;
     --placeholder: #7A848E;
   }
 
   .dark {
-    --bg: #12161B;
-    --bg-secondary: #171C22;
-    --surface: #171C22;
-    --surface-2: #1D232B;
-    --surface-elevated: #1D232B;
-    --text: #EDF1F4;
-    --text-secondary: #C7CFD8;
-    --text-muted: #9AA5B1;
-    --border: #2C353F;
-    --border-strong: #3A4652;
-    --primary: #EDF1F4;
-    --primary-fg: #12161B;
-    --accent: #8BA7C4;
-    --accent-fg: #12161B;
-    --accent-soft: rgba(139, 167, 196, 0.14);
-    --focus: #8BA7C4;
-    --overlay: rgba(8, 10, 13, 0.72);
-    --input-bg: #171C22;
-    --input-text: #EDF1F4;
-    --placeholder: #8A949E;
+    /* Brushed titanium dark mode */
+    --bg: #0A0B0D;
+    --bg-secondary: #111215;
+    --surface: #1C1E22;
+    --surface-2: #26282D;
+    --surface-elevated: #26282D;
+    --text: #EDEEF0;
+    --text-secondary: #C4C8CD;
+    --text-muted: #9499A1;
+    --border: #2C2F34;
+    --border-strong: #3A3E45;
+    --primary: #7FA3C2;
+    --primary-fg: #0A0B0D;
+    --accent: #7FA3C2;
+    --accent-fg: #0A0B0D;
+    --accent-soft: rgba(127, 163, 194, 0.14);
+    --focus: #7FA3C2;
+    --overlay: rgba(4, 5, 7, 0.74);
+    --input-bg: #1C1E22;
+    --input-text: #EDEEF0;
+    --placeholder: #6B6F76;
   }
 
   html {
@@ -83,9 +84,35 @@
   }
 
   .dark ::selection {
-    background-color: rgba(139, 167, 196, 0.28);
-    color: #EDF1F4;
+    background-color: rgba(127, 163, 194, 0.28);
+    color: #EDEEF0;
   }
+
+  /* Brushed titanium surface treatment (dark mode only) */
+  .dark :is(
+    .bg-\[var\(--surface\)\],
+    .bg-\[var\(--surface-elevated\)\]
+  ):is(.border, [class*="rounded"]) {
+    background-image: linear-gradient(155deg, #26282D 0%, #1C1E22 60%, #222428 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.04), 0 1px 3px rgba(0,0,0,0.5);
+  }
+
+  .dark aside:is(.border-r, .border),
+  .dark nav[aria-label="Mobile navigation"],
+  .dark header.sticky.border-b,
+  .dark [role="dialog"] > div,
+  .dark .shadow-float.border,
+  .dark .shadow-card.border {
+    background-image: linear-gradient(155deg, #26282D 0%, #1C1E22 60%, #222428 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.04), 0 1px 3px rgba(0,0,0,0.5);
+  }
+
+  /* Dark-mode accent lift for vault.blue usage */
+  .dark .text-vault-blue { color: #7FA3C2; }
+  .dark .bg-vault-blue { background-color: #7FA3C2; }
+  .dark .border-vault-blue { border-color: #7FA3C2; }
+  .dark .ring-vault-blue { --tw-ring-color: #7FA3C2; }
+  .dark .outline-vault-blue { outline-color: #7FA3C2; }
 
   :focus-visible {
     outline: 2px solid var(--focus);
