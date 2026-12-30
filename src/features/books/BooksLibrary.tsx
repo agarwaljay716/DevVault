@@ -162,14 +162,18 @@ export function BooksLibrary({ books, onVisit, savedIds = [], onToggleBookmark, 
  <Reveal className="h-full" delay={staggerDelay(index % 6)}>
  <article className="group flex h-full min-h-[340px] flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] transition duration-200 ease-out hover:-translate-y-0.5 hover:border-[var(--border-strong)] hover:shadow-card">
  <button type="button" onClick={() => setSelected(book)} className="flex flex-1 flex-col text-left">
- <div className="relative flex h-36 w-full items-end overflow-hidden bg-[var(--bg-secondary)] p-4">
+ <div className="relative flex h-44 w-full items-end overflow-hidden bg-[var(--bg-secondary)] p-4">
  {book.coverImageUrl ? (
- <Image src={book.coverImageUrl} alt={`Cover of ${title}`} fill sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw" className="absolute inset-0 h-full w-full object-cover opacity-85" />
+ <Image src={book.coverImageUrl} alt={`Cover of ${title}`} fill sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw" className="absolute inset-0 h-full w-full object-cover" />
  ) : (
- <div className="absolute inset-0 bg-[var(--surface-2)]" />
+ <div className="absolute inset-0" style={{ background: `linear-gradient(160deg, hsl(${(title.length * 37) % 360} 35% 28%) 0%, hsl(${(title.length * 37 + 40) % 360} 28% 18%) 100%)` }} />
  )}
- <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_20%,rgba(28,35,43,0.08)_100%)]" />
- <span className="relative max-w-[92%] font-display text-base font-semibold leading-6 text-[var(--text)]">{title.slice(0, 64)}</span>
+ <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.06)_0%,rgba(0,0,0,0.45)_100%)]" />
+ <div className="relative max-w-[92%]">
+   <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/70">DevVault Book</p>
+   <p className="mt-2 font-display text-base font-semibold leading-6 text-white">{title.slice(0, 72)}</p>
+   {book.author ? <p className="mt-1 text-xs text-white/75">{book.author}</p> : null}
+ </div>
  </div>
  <div className="p-4">
  <p className="text-sm text-[var(--accent)]">{categoryFor(book)}</p>

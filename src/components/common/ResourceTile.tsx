@@ -7,6 +7,7 @@ interface ResourceTileProps {
   badge?: ReactNode;
   icon?: ReactNode;
   trailing?: ReactNode;
+  coverImageUrl?: string;
   onClick?: () => void;
   className?: string;
   titleClassName?: string;
@@ -20,6 +21,7 @@ export function ResourceTile({
   badge,
   icon,
   trailing,
+  coverImageUrl,
   onClick,
   className = '',
   titleClassName = '',
@@ -33,8 +35,15 @@ export function ResourceTile({
     <button
       type="button"
       onClick={onClick}
-      className={`group flex h-full w-full flex-col rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 text-left transition duration-200 ease-out hover:-translate-y-0.5 hover:border-[var(--border-strong)] hover:shadow-card ${className}`}
+      className={`group flex h-full w-full flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] text-left transition duration-200 ease-out hover:-translate-y-0.5 hover:border-[var(--border-strong)] hover:shadow-card ${className}`}
     >
+      {coverImageUrl ? (
+        <span className="relative block h-40 w-full overflow-hidden bg-[var(--surface-2)]">
+          <img src={coverImageUrl} alt={`Cover of ${String(title ?? '').trim() || 'resource'}`} loading="lazy" className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]" />
+          <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.02)_0%,rgba(0,0,0,0.18)_100%)]" />
+        </span>
+      ) : null}
+      <span className="flex flex-1 flex-col p-5">
       {(badge || icon || showEyebrowTop) && (
         <span className="flex w-full items-start justify-between gap-3">
           <span className="flex min-w-0 items-center gap-2">
@@ -70,6 +79,7 @@ export function ResourceTile({
           {trailing}
         </span>
       ) : null}
+      </span>
     </button>
   );
 }

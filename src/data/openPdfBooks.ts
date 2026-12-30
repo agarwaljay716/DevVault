@@ -72,40 +72,6 @@ export const OPEN_PDF_BOOKS: DevResource[] = [
     "downloadable": false
   },
   {
-    "id": "open-pdf-003",
-    "title": "كتاب احترف الرازبيري باي",
-    "subtitle": "Open programming and computer-science PDF indexed by the Ebook Foundation.",
-    "description": "A publicly linked PDF from the Ebook Foundation free programming books index. Open the original source to read it and verify the publisher’s current access and licence terms.",
-    "category": "handbook",
-    "language": "Multi-Language",
-    "languages": [
-      "Multi-Language"
-    ],
-    "level": "All Levels",
-    "format": "Open PDF · External source",
-    "url": "https://www.ev-center.com/uploads/2/1/2/6/21261678/كتاب_احترف_الرازبيري_باي.pdf",
-    "badge": "OPEN PDF",
-    "metric": "External PDF",
-    "tags": [
-      "Books",
-      "PDF",
-      "Open Resource",
-      "Programming"
-    ],
-    "highlights": [
-      "Opens the original external source",
-      "Indexed from a public free-books catalogue",
-      "Verify access and licence terms at the source"
-    ],
-    "featured": true,
-    "accentBg": "bg-[#F3F4F6]",
-    "accentText": "text-[#2A2F36]",
-    "author": "See source",
-    "publisher": "Ebook Foundation index",
-    "license": "Verify at source",
-    "downloadable": false
-  },
-  {
     "id": "open-pdf-004",
     "title": "Scratch",
     "subtitle": "Open programming and computer-science PDF indexed by the Ebook Foundation.",
@@ -1002,74 +968,6 @@ export const OPEN_PDF_BOOKS: DevResource[] = [
     "level": "All Levels",
     "format": "Open PDF · External source",
     "url": "https://repository.kallipos.gr/bitstream/11419/6443/3/00_master_document-KOY.pdf",
-    "badge": "OPEN PDF",
-    "metric": "External PDF",
-    "tags": [
-      "Books",
-      "PDF",
-      "Open Resource",
-      "Programming"
-    ],
-    "highlights": [
-      "Opens the original external source",
-      "Indexed from a public free-books catalogue",
-      "Verify access and licence terms at the source"
-    ],
-    "featured": false,
-    "accentBg": "bg-[#F3F4F6]",
-    "accentText": "text-[#2A2F36]",
-    "author": "See source",
-    "publisher": "Ebook Foundation index",
-    "license": "Verify at source",
-    "downloadable": false
-  },
-  {
-    "id": "open-pdf-031",
-    "title": "DataStructures ΚΟΥ",
-    "subtitle": "Open programming and computer-science PDF indexed by the Ebook Foundation.",
-    "description": "A publicly linked PDF from the Ebook Foundation free programming books index. Open the original source to read it and verify the publisher’s current access and licence terms.",
-    "category": "handbook",
-    "language": "Multi-Language",
-    "languages": [
-      "Multi-Language"
-    ],
-    "level": "All Levels",
-    "format": "Open PDF · External source",
-    "url": "https://repository.kallipos.gr/bitstream/11419/6217/3/DataStructures-%CE%9A%CE%9F%CE%A5.pdf",
-    "badge": "OPEN PDF",
-    "metric": "External PDF",
-    "tags": [
-      "Books",
-      "PDF",
-      "Open Resource",
-      "Programming"
-    ],
-    "highlights": [
-      "Opens the original external source",
-      "Indexed from a public free-books catalogue",
-      "Verify access and licence terms at the source"
-    ],
-    "featured": false,
-    "accentBg": "bg-[#F3F4F6]",
-    "accentText": "text-[#2A2F36]",
-    "author": "See source",
-    "publisher": "Ebook Foundation index",
-    "license": "Verify at source",
-    "downloadable": false
-  },
-  {
-    "id": "open-pdf-032",
-    "title": "ΚΕΦΑΛΑΙΟ 15",
-    "subtitle": "Open programming and computer-science PDF indexed by the Ebook Foundation.",
-    "description": "A publicly linked PDF from the Ebook Foundation free programming books index. Open the original source to read it and verify the publisher’s current access and licence terms.",
-    "category": "handbook",
-    "language": "Multi-Language",
-    "languages": [
-      "Multi-Language"
-    ],
-    "level": "All Levels",
-    "format": "Open PDF · External source",
-    "url": "https://repository.kallipos.gr/bitstream/11419/6232/2/%CE%9A%CE%95%CE%A6%CE%91%CE%9B%CE%91%CE%99%CE%9F%2015.pdf",
     "badge": "OPEN PDF",
     "metric": "External PDF",
     "tags": [
@@ -3416,40 +3314,6 @@ export const OPEN_PDF_BOOKS: DevResource[] = [
     "level": "All Levels",
     "format": "Open PDF · External source",
     "url": "https://moked.education.gov.il/MafmarFiles/C_LangIG_3Version.pdf",
-    "badge": "OPEN PDF",
-    "metric": "External PDF",
-    "tags": [
-      "Books",
-      "PDF",
-      "Open Resource",
-      "Programming"
-    ],
-    "highlights": [
-      "Opens the original external source",
-      "Indexed from a public free-books catalogue",
-      "Verify access and licence terms at the source"
-    ],
-    "featured": false,
-    "accentBg": "bg-[#F3F4F6]",
-    "accentText": "text-[#2A2F36]",
-    "author": "See source",
-    "publisher": "Ebook Foundation index",
-    "license": "Verify at source",
-    "downloadable": false
-  },
-  {
-    "id": "open-pdf-102",
-    "title": "מבוא לתכנות בסביבת האינטרנט 090216",
-    "subtitle": "Open programming and computer-science PDF indexed by the Ebook Foundation.",
-    "description": "A publicly linked PDF from the Ebook Foundation free programming books index. Open the original source to read it and verify the publisher’s current access and licence terms.",
-    "category": "handbook",
-    "language": "Multi-Language",
-    "languages": [
-      "Multi-Language"
-    ],
-    "level": "All Levels",
-    "format": "Open PDF · External source",
-    "url": "https://meyda.education.gov.il/files/free%20books/%D7%9E%D7%91%D7%95%D7%90%20%D7%9C%D7%AA%D7%9B%D7%A0%D7%95%D7%AA%20%D7%91%D7%A1%D7%91%D7%99%D7%91%D7%AA%20%D7%94%D7%90%D7%99%D7%A0%D7%98%D7%A8%D7%A0%D7%98%20090216.pdf",
     "badge": "OPEN PDF",
     "metric": "External PDF",
     "tags": [
@@ -14522,74 +14386,6 @@ export const OPEN_PDF_BOOKS: DevResource[] = [
     "downloadable": false
   },
   {
-    "id": "open-pdf-428",
-    "title": "Internet, Domeny i DNS – Podręcznik edukacyjny od podstaw",
-    "subtitle": "Open programming and computer-science PDF indexed by the Ebook Foundation.",
-    "description": "A publicly linked PDF from the Ebook Foundation free programming books index. Open the original source to read it and verify the publisher’s current access and licence terms.",
-    "category": "handbook",
-    "language": "Multi-Language",
-    "languages": [
-      "Multi-Language"
-    ],
-    "level": "All Levels",
-    "format": "Open PDF · External source",
-    "url": "https://mzdrowy.github.io/books/Internet,%20Domeny%20i%20DNS%20%E2%80%93%20Podr%C4%99cznik%20edukacyjny%20od%20podstaw.pdf",
-    "badge": "OPEN PDF",
-    "metric": "External PDF",
-    "tags": [
-      "Books",
-      "PDF",
-      "Open Resource",
-      "Programming"
-    ],
-    "highlights": [
-      "Opens the original external source",
-      "Indexed from a public free-books catalogue",
-      "Verify access and licence terms at the source"
-    ],
-    "featured": false,
-    "accentBg": "bg-[#F3F4F6]",
-    "accentText": "text-[#2A2F36]",
-    "author": "See source",
-    "publisher": "Ebook Foundation index",
-    "license": "Verify at source",
-    "downloadable": false
-  },
-  {
-    "id": "open-pdf-429",
-    "title": "Pod skórą systemu",
-    "subtitle": "Open programming and computer-science PDF indexed by the Ebook Foundation.",
-    "description": "A publicly linked PDF from the Ebook Foundation free programming books index. Open the original source to read it and verify the publisher’s current access and licence terms.",
-    "category": "handbook",
-    "language": "Multi-Language",
-    "languages": [
-      "Multi-Language"
-    ],
-    "level": "All Levels",
-    "format": "Open PDF · External source",
-    "url": "https://mzdrowy.github.io/books/Pod%20sk%C3%B3r%C4%85%20systemu.pdf",
-    "badge": "OPEN PDF",
-    "metric": "External PDF",
-    "tags": [
-      "Books",
-      "PDF",
-      "Open Resource",
-      "Programming"
-    ],
-    "highlights": [
-      "Opens the original external source",
-      "Indexed from a public free-books catalogue",
-      "Verify access and licence terms at the source"
-    ],
-    "featured": false,
-    "accentBg": "bg-[#F3F4F6]",
-    "accentText": "text-[#2A2F36]",
-    "author": "See source",
-    "publisher": "Ebook Foundation index",
-    "license": "Verify at source",
-    "downloadable": false
-  },
-  {
     "id": "open-pdf-430",
     "title": "Struktury danych i ich zastosowania",
     "subtitle": "Open programming and computer-science PDF indexed by the Ebook Foundation.",
@@ -14908,40 +14704,6 @@ export const OPEN_PDF_BOOKS: DevResource[] = [
     "level": "All Levels",
     "format": "Open PDF · External source",
     "url": "https://mst.mimuw.edu.pl/wyklady/poc/wyklad.pdf",
-    "badge": "OPEN PDF",
-    "metric": "External PDF",
-    "tags": [
-      "Books",
-      "PDF",
-      "Open Resource",
-      "Programming"
-    ],
-    "highlights": [
-      "Opens the original external source",
-      "Indexed from a public free-books catalogue",
-      "Verify access and licence terms at the source"
-    ],
-    "featured": false,
-    "accentBg": "bg-[#F3F4F6]",
-    "accentText": "text-[#2A2F36]",
-    "author": "See source",
-    "publisher": "Ebook Foundation index",
-    "license": "Verify at source",
-    "downloadable": false
-  },
-  {
-    "id": "open-pdf-440",
-    "title": "Mam stronę i co dalej",
-    "subtitle": "Open programming and computer-science PDF indexed by the Ebook Foundation.",
-    "description": "A publicly linked PDF from the Ebook Foundation free programming books index. Open the original source to read it and verify the publisher’s current access and licence terms.",
-    "category": "handbook",
-    "language": "Multi-Language",
-    "languages": [
-      "Multi-Language"
-    ],
-    "level": "All Levels",
-    "format": "Open PDF · External source",
-    "url": "https://mzdrowy.github.io/books/Mam%20stron%C4%99%20i%20co%20dalej.pdf",
     "badge": "OPEN PDF",
     "metric": "External PDF",
     "tags": [
