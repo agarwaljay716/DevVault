@@ -534,6 +534,23 @@
 @media (max-width: 760px) { .dashboard-sidebar { position: fixed; z-index: 80; left: 0; top: 0; transform: translateX(-100%); transition: transform .22s ease; box-shadow: 12px 0 30px #10131b22; }.dashboard-sidebar.is-open { transform: translateX(0); }.sidebar-close, .mobile-menu { display: grid; place-items: center; }.mobile-menu { color: #333943; }.dashboard-topbar { height: 62px; padding: 0 16px; }.dashboard-crumb { flex: 1; }.dashboard-actions { gap: 7px; }.dashboard-search { width: 38px; padding: 0 10px; }.dashboard-search input { display: none; }.dashboard-content { padding: 28px 16px 35px; }.dashboard-heading { align-items: start; flex-direction: column; margin-bottom: 22px; }.primary-action { align-self: stretch; }.dashboard-grid-top, .dashboard-grid-bottom { grid-template-columns: 1fr; }.roadmap-cards { grid-template-columns: 1fr; } }
 @media (max-width: 460px) { .dashboard-metrics { gap: 9px; }.dashboard-metric { min-height: 92px; padding: 12px; }.dashboard-metric em { display: none; }.dashboard-icon { width: 34px; height: 34px; }.dashboard-metric strong { font-size: 18px; }.dashboard-metric div span { font-size: 10px; }.dashboard-panel { padding: 15px; }.chart-wrap { gap: 6px; }.chart-area { padding: 0; }.chart-bar { width: 70%; }.dashboard-auth { margin: 8vh 16px; padding: 36px 20px; } }
 
+@media (hover: hover) and (pointer: fine) {
+  .dashboard-panel { transition: transform 260ms cubic-bezier(.22,1,.36,1), box-shadow 260ms ease, border-color 200ms ease; }
+  .dashboard-panel:hover { transform: translateY(-3px); border-color: #cfd3ff; box-shadow: 0 16px 34px #303df215; }
+  .dashboard-nav a:not(.active), .attention-item, .roadmap-cards a, .outline-action { transition: background-color 180ms ease, color 180ms ease, transform 180ms ease, box-shadow 180ms ease; }
+  .attention-item:hover, .roadmap-cards a:hover { transform: translateX(3px); background: #f4f5ff; box-shadow: 0 7px 15px #303df20d; }
+  .outline-action:hover { color: #303df2; background: #f6f7ff; border-color: #cdd1ff; }
+  .primary-action { transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease; }
+  .primary-action:hover { transform: translateY(-2px); background: #303df2; box-shadow: 0 9px 18px #303df244; }
+  .dashboard-metric:hover .dashboard-icon { animation: dashboard-icon-pulse 900ms ease both; }
+}
+@keyframes dashboard-icon-pulse { 50% { transform: rotate(-5deg) scale(1.1); } }
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-panel, .dashboard-nav a, .attention-item, .roadmap-cards a, .primary-action { transition: none !important; }
+  .dashboard-metric:hover, .dashboard-panel:hover, .attention-item:hover, .roadmap-cards a:hover, .primary-action:hover { transform: none !important; }
+  .dashboard-metric:hover .dashboard-icon { animation: none !important; }
+}
+
 /* ---------- Legacy-to-Design-System Soft Mapping (no hierarchy flattening) ---------- */
 /* Admin panels: guarantee high-contrast forms & actions */
 .admin-panel form {
