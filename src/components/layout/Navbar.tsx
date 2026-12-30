@@ -115,21 +115,21 @@ export function Navbar({ user, theme, resolvedTheme, activeSection, savedCount, 
         </div>
 
         <div className="flex shrink-0 items-center gap-2">
-          <button type="button" onClick={onOpenSearch} className="hidden h-9 w-40 items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 text-left text-sm text-[var(--text-muted)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:text-[var(--text)] md:flex xl:w-48" aria-label="Search resources" aria-keyshortcuts={searchShortcutAria} title={`Search resources (${searchShortcut})`}>
+          <button type="button" onClick={onOpenSearch} className="hidden h-9 w-44 items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 text-left text-sm text-[var(--text-muted)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:text-[var(--text)] xl:flex 2xl:w-52" aria-label="Search resources" aria-keyshortcuts={searchShortcutAria} title={`Search resources (${searchShortcut})`}>
             <Search className="h-4 w-4 shrink-0" strokeWidth={1.75} />
             <span className="flex-1 truncate">Search</span>
             <kbd className="rounded border border-[var(--border)] bg-[var(--surface-2)] px-1.5 py-0.5 font-mono text-[10px] leading-none text-[var(--text-muted)]">{searchShortcut}</kbd>
           </button>
-          <button type="button" onClick={onOpenSearch} className={`${iconBtn} md:hidden`} aria-label="Search resources" aria-keyshortcuts={searchShortcutAria}><Search className="h-4 w-4" strokeWidth={1.75} /></button>
-          <button type="button" onClick={onToggleTheme} className="inline-flex h-9 shrink-0 items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 text-sm text-[var(--text-secondary)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]" aria-label={`Theme: ${themeLabel}. Click to switch.`} title={`Theme: ${themeLabel}`}>
+          <button type="button" onClick={onOpenSearch} className={`${iconBtn} xl:hidden`} aria-label="Search resources" aria-keyshortcuts={searchShortcutAria}><Search className="h-4 w-4" strokeWidth={1.75} /></button>
+          <button type="button" onClick={onToggleTheme} className="inline-flex h-9 shrink-0 items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 text-sm text-[var(--text-secondary)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)] hover:text-[var(--text)] 2xl:px-3" aria-label={`Theme: ${themeLabel}. Click to switch.`} title={`Theme: ${themeLabel}`}>
             <ThemeIcon className="h-4 w-4" strokeWidth={1.75} />
-            <span className="hidden xl:inline">{themeLabel}</span>
+            <span className="hidden 2xl:inline">{themeLabel}</span>
           </button>
 
           <div className="relative hidden sm:block" ref={bookmarkRef}>
-            <button type="button" onClick={() => setBookmarkOpen((v) => !v)} className="inline-flex h-9 shrink-0 items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 text-sm text-[var(--text-secondary)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]" aria-label={user ? `Saved resources (${savedCount})` : 'Saved resources'} aria-haspopup="menu" aria-expanded={bookmarkOpen}>
+            <button type="button" onClick={() => setBookmarkOpen((v) => !v)} className="inline-flex h-9 shrink-0 items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 text-sm text-[var(--text-secondary)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)] hover:text-[var(--text)] 2xl:px-3" aria-label={user ? `Saved resources (${savedCount})` : 'Saved resources'} aria-haspopup="menu" aria-expanded={bookmarkOpen}>
               <Bookmark className={`h-4 w-4 ${savedCount > 0 ? 'fill-[var(--accent)] text-[var(--accent)]' : ''}`} strokeWidth={1.75} />
-              <span className="hidden xl:inline">Saved</span>
+              <span className="hidden 2xl:inline">Saved</span>
               {savedCount > 0 && <span className="rounded bg-[var(--surface-2)] px-1.5 py-0.5 font-mono text-[10px] leading-none tabular-nums text-[var(--text)]">{savedCount}</span>}
             </button>
             {bookmarkOpen && (

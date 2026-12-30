@@ -379,7 +379,7 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
                 <span className="font-display text-sm font-bold tracking-[0.08em]">DEVVAULT</span>
               </Link>
 
-              <nav ref={navRef} className="hidden items-center gap-1 lg:flex" aria-label="Primary">
+              <nav ref={navRef} className="hidden items-center gap-1 2xl:flex" aria-label="Primary">
                 <Link
                   href="/"
                   className="whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[13px] font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-2)]/60 hover:text-[var(--text)]"
@@ -465,7 +465,7 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
               <button
                 type="button"
                 onClick={() => setQuickJumpOpen(true)}
-                className="hidden h-8 w-44 items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 text-left text-[13px] text-[var(--text-muted)] transition hover:border-[var(--border-strong)] hover:text-[var(--text)] md:flex"
+                className="hidden h-8 w-44 items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 text-left text-[13px] text-[var(--text-muted)] transition hover:border-[var(--border-strong)] hover:text-[var(--text)] xl:flex"
                 aria-label="Quick navigation"
               >
                 <Search className="h-3.5 w-3.5 shrink-0" />
@@ -478,7 +478,7 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
               <button
                 type="button"
                 onClick={() => setQuickJumpOpen(true)}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] md:hidden"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] xl:hidden"
                 aria-label="Quick navigation"
               >
                 <Search className="h-4 w-4" />
@@ -496,7 +496,7 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
                 title={`Theme: ${themeLabel}`}
               >
                 <ThemeIcon className="h-3.5 w-3.5" />
-                <span className="hidden xl:inline">{themeLabel}</span>
+                <span className="hidden 2xl:inline">{themeLabel}</span>
               </button>
 
               {isAdmin && (
@@ -599,7 +599,7 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
             </div>
           </div>
 
-          <nav className="mask-scroll-x flex items-center gap-1.5 overflow-x-auto border-t border-[var(--border)] px-4 py-2 lg:hidden" aria-label="Workspace navigation">
+          <nav className="mask-scroll-x flex items-center gap-1.5 overflow-x-auto border-t border-[var(--border)] px-4 py-2 2xl:hidden" aria-label="Workspace navigation">
             {NAV_ITEMS.map(({ href, label, tab }) => (
               <Link
                 key={`${href}-${label}`}
