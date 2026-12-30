@@ -400,14 +400,14 @@ export function Navbar({
  <div className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--surface)]/80 backdrop-blur-xl lg:hidden">
  <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
  <button type="button" onClick={() => go('home')} className="flex items-center gap-3" aria-label="DevVault home">
- <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text)]">
+ <span className="dv-gradient-mark flex h-8 w-8 items-center justify-center rounded-lg">
  <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4" stroke="currentColor" strokeWidth="1.75">
  <path d="M12 3 4.5 7.2v9.6L12 21l7.5-4.2V7.2L12 3Z" />
  <path d="M12 21v-9" />
  <path d="m19.5 7.2-7.5 4.8-7.5-4.8" />
  </svg>
  </span>
- <span className="font-display text-sm font-semibold text-[var(--text)]">DevVault</span>
+ <span className="font-display text-sm font-semibold text-[var(--text)] dv-gradient-text">DevVault</span>
  </button>
  <div className="flex items-center gap-2">
  <button type="button" onClick={onOpenSearch} className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)]" aria-label="Search">

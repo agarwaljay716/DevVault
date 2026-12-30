@@ -321,20 +321,21 @@
   border-color: var(--border-strong);
 }
 
-/* ---------- Interaction Primitives ---------- */
+/* ---------- Interaction Primitives (spatial UI) ---------- */
 .spatial-stage {
   perspective: 1400px;
+  perspective-origin: 50% 30%;
 }
 
 .spatial-tilt {
   transform-style: preserve-3d;
-  transition: transform 180ms ease-out,
-    box-shadow 180ms ease-out,
-    border-color 150ms ease-out;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms ease-out,
+    border-color 180ms ease-out;
 }
 
 .spatial-tilt:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px) rotateX(0.6deg);
   border-color: var(--border-strong);
 }
 
@@ -343,16 +344,47 @@
   will-change: transform;
 }
 
+.spatial-surface {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms ease-out, border-color 180ms ease-out;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.7) inset,
+    0 1px 2px rgba(49, 46, 129, 0.05),
+    0 18px 42px -24px rgba(49, 46, 129, 0.26);
+}
+.dark .spatial-surface {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.08) inset,
+    0 1px 2px rgba(0, 0, 0, 0.25),
+    0 24px 56px -28px rgba(0, 0, 0, 0.78);
+}
 @media (hover: hover) and (pointer: fine) {
   .tilt-card {
-    transition: border-color 180ms ease-out, box-shadow 180ms ease-out;
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease-out, box-shadow 260ms ease-out;
   }
   .tilt-card:hover {
+    transform: translateY(-4px) translateZ(0);
     border-color: var(--border-strong);
-    box-shadow: 0 18px 38px -20px rgba(49, 46, 129, 0.24);
+    box-shadow: 0 22px 46px -24px rgba(49, 46, 129, 0.3);
   }
   .dark .tilt-card:hover {
-    box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.75);
+    box-shadow: 0 24px 52px -24px rgba(0, 0, 0, 0.82);
+  }
+  .spatial-surface:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-strong);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.75) inset,
+      0 2px 4px rgba(49, 46, 129, 0.06),
+      0 28px 58px -26px rgba(49, 46, 129, 0.36);
+  }
+  .dark .spatial-surface:hover {
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.1) inset,
+      0 2px 6px rgba(0, 0, 0, 0.35),
+      0 34px 68px -28px rgba(0, 0, 0, 0.88);
   }
 }
 

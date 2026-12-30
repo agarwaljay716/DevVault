@@ -7,7 +7,6 @@ import {
  AlertTriangle,
  ArrowUpRight,
  BarChart3,
- Bell,
  BookOpen,
  Bookmark,
  BriefcaseBusiness,
@@ -50,7 +49,7 @@ function sum(nums: number[]) { return nums.reduce((a, b) => a + b, 0); }
 
 function StatCard({ icon: Icon, iconClass, value, label, delta }: { icon: typeof Users; iconClass: string; value: string; label: string; delta: string }) {
  return (
- <motion.article initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, ease: EASE_OUT }} className="group rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-card transition-all duration-200 hover:-translate-y-1 hover:border-[var(--border-strong)] hover:shadow-float">
+ <motion.article initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, ease: EASE_OUT }} className="spatial-surface group rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-card">
  <div className="flex items-start justify-between gap-3">
  <span className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${iconClass}`}><Icon className="h-[18px] w-[18px]" /></span>
  <span className="rounded-full bg-[var(--surface-2)] px-2 py-1 text-xs font-medium text-[var(--text-muted)]">{delta}</span>
@@ -414,15 +413,11 @@ function DashboardContent() {
  <span className="font-semibold text-[var(--text)]">Dashboard</span>
  </div>
  </div>
- <div className="flex items-center gap-2 sm:gap-3">
- <label className="hidden h-10 w-[280px] items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 text-[var(--text-muted)] shadow-sm transition focus-within:border-[var(--border-strong)] md:flex">
+  <div className="flex items-center gap-2 sm:gap-3">
+ <Link href="/#explorer" className="hidden h-10 w-[280px] items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 text-[var(--text-muted)] shadow-sm transition hover:border-[var(--border-strong)] hover:text-[var(--text)] md:flex" aria-label="Search resources, roadmaps, projects">
  <Search className="h-4 w-4 shrink-0" />
- <input placeholder="Search resources, roadmaps, projects…" aria-label="Search resources, roadmaps, projects" className="w-full bg-transparent text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] outline-none" />
- </label>
- <button type="button" className="relative inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] transition hover:bg-[var(--surface-2)] hover:text-[var(--text)]" aria-label="Notifications">
- <Bell className="h-4 w-4" />
- <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-[var(--accent)]" />
- </button>
+ <span className="text-sm">Search resources, roadmaps, projects...</span>
+ </Link>
  <Link href="/profile" className="dv-gradient-mark hidden h-10 w-10 items-center justify-center rounded-full text-xs font-semibold sm:inline-flex" aria-label="Open profile">
  {name.slice(0, 2).toUpperCase()}
  </Link>
