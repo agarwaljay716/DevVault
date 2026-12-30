@@ -1,5 +1,5 @@
 import { NextRequest } from 'next/server';
-import { isResponse, requireRequestUser } from '@/lib/server-api';
+import { enforceRateLimit, isResponse, requireRequestUser, safeApiError } from '@/lib/server-api';
 
 function safeFilterValue(value: string): string | null {
   // Allow only conservative tag/id characters to prevent PostgREST filter injection.
@@ -18,6 +18,7 @@ function safeId(value: string): string | null {
 export async function GET(request: NextRequest) {
   const auth = await requireRequestUser(request);
   if (isResponse(auth)) return auth.response;
+  if (!enforceRateLimit(`feed:${auth.user.id}`, 60, 60_000)) return Response.json({ error: 'Too many requests.' }, { status: 429 });
 
   const { client, user } = auth;
   const [{ data: savedTags }, { data: viewedRoadmaps }] = await Promise.all([
@@ -47,6 +48,6 @@ export async function GET(request: NextRequest) {
     query = query.eq('is_featured', true);
   }
   const { data, error } = await query.order('is_featured', { ascending: false }).order('updated_at', { ascending: false });
-  if (error) return Response.json({ error: error.message }, { status: 500 });
+  if (error) return safeApiError(error, { status: 500, publicMessage: 'Could not load feed.', context: 'feed.get' });
   return Response.json({ resources: data ?? [], fallback: tags.length === 0 && roadmapIds.length === 0 });
 }

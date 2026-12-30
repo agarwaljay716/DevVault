@@ -1,0 +1,43 @@
+﻿name: db-backup
+
+on:
+  schedule:
+    - cron: '30 2 * * *' # daily 02:30 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+    steps:
+      - name: Validate secret is configured
+        run: |
+          if [ -z "" ]; then
+            echo "SUPABASE_DB_URL secret is not configured. Backup NOT performed."
+            exit 1
+          fi
+
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+
+      - name: Create backup
+        run: |
+          mkdir -p backups
+          stamp=20261230T152739Z
+          # Custom format for reliable restore testing with pg_restore.
+          pg_dump --format=custom --no-owner --no-privileges --file="backups/devvault-.dump" ""
+          ls -lh backups
+
+      - name: Upload backup artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: devvault-db-backup
+          path: backups/*.dump
+          retention-days: 14

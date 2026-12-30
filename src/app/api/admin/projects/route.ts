@@ -1,5 +1,5 @@
 import { NextRequest } from 'next/server';
-import { enforceRateLimit, isResponse, requireAdmin } from '@/lib/server-api';
+import { enforceRateLimit, getClientIp, isResponse, readJsonBody, requireAdmin, safeApiError } from '@/lib/server-api';
 
 const DIFFICULTIES = new Set(['BEGINNER', 'INTERMEDIATE', 'ADVANCED']);
 const ID_PATTERN = /^proj-[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -114,33 +114,32 @@ export async function GET(request: NextRequest) {
   }
   const table = entity === 'project' ? 'projects' : entity === 'category' ? 'project_categories' : 'project_technologies';
   const { data, error } = await auth.client.from(table).select('*').order('updated_at', { ascending: false });
-  if (error) return Response.json({ error: error.message }, { status: 500 });
+  if (error) return safeApiError(error, { status: 500, publicMessage: 'Could not load projects.', context: 'admin.projects.get' });
   return Response.json({ items: data ?? [] });
 }
 
 export async function POST(request: NextRequest) {
   const auth = await requireAdmin(request);
   if (isResponse(auth)) return auth.response;
-  if (!checkLimit(`admin-projects-post:${auth.user.id}`)) {
+  if (!checkLimit(`admin-projects-post:${auth.user.id}:${getClientIp(request)}`)) {
     return Response.json({ error: 'Too many requests.' }, { status: 429 });
   }
-  let body: unknown;
-  try { body = await request.json(); } catch { return Response.json({ error: 'Invalid JSON.' }, { status: 400 }); }
-  const payload = (body ?? {}) as Record<string, unknown>;
+  const payload = await readJsonBody(request);
+  if (!payload) return Response.json({ error: 'Invalid JSON body.' }, { status: 400 });
   const entity = (payload.entity ?? 'project') as Entity;
 
   if (entity === 'category') {
     const fields = categoryFields(payload);
     if (!fields) return Response.json({ error: 'Valid category slug and name are required.' }, { status: 400 });
     const { data, error } = await auth.client.from('project_categories').insert(fields).select().single();
-    if (error) return Response.json({ error: error.message }, { status: 400 });
+    if (error) return safeApiError(error, { status: 400, publicMessage: 'Request could not be completed.', context: 'admin.projects' });
     return Response.json({ item: data }, { status: 201 });
   }
   if (entity === 'technology') {
     const fields = technologyFields(payload);
     if (!fields) return Response.json({ error: 'Valid technology slug and name are required.' }, { status: 400 });
     const { data, error } = await auth.client.from('project_technologies').insert(fields).select().single();
-    if (error) return Response.json({ error: error.message }, { status: 400 });
+    if (error) return safeApiError(error, { status: 400, publicMessage: 'Request could not be completed.', context: 'admin.projects' });
     return Response.json({ item: data }, { status: 201 });
   }
   if (entity !== 'project') return Response.json({ error: 'Invalid entity.' }, { status: 400 });
@@ -154,19 +153,18 @@ export async function POST(request: NextRequest) {
     .insert({ ...fields, id, created_by: auth.user.id })
     .select()
     .single();
-  if (error) return Response.json({ error: error.message }, { status: 400 });
+  if (error) return safeApiError(error, { status: 400, publicMessage: 'Request could not be completed.', context: 'admin.projects' });
   return Response.json({ item: data }, { status: 201 });
 }
 
 export async function PATCH(request: NextRequest) {
   const auth = await requireAdmin(request);
   if (isResponse(auth)) return auth.response;
-  if (!checkLimit(`admin-projects-patch:${auth.user.id}`)) {
+  if (!checkLimit(`admin-projects-patch:${auth.user.id}:${getClientIp(request)}`)) {
     return Response.json({ error: 'Too many requests.' }, { status: 429 });
   }
-  let body: unknown;
-  try { body = await request.json(); } catch { return Response.json({ error: 'Invalid JSON.' }, { status: 400 }); }
-  const payload = (body ?? {}) as Record<string, unknown>;
+  const payload = await readJsonBody(request);
+  if (!payload) return Response.json({ error: 'Invalid JSON body.' }, { status: 400 });
   const entity = (payload.entity ?? 'project') as Entity;
   const id = typeof payload.id === 'string' ? payload.id.trim() : '';
   if (!id) return Response.json({ error: 'An id is required.' }, { status: 400 });
@@ -177,7 +175,7 @@ export async function PATCH(request: NextRequest) {
     const { slug: _slug, ...updates } = fields;
     void _slug;
     const { data, error } = await auth.client.from('project_categories').update(updates).eq('slug', id).select().single();
-    if (error) return Response.json({ error: error.message }, { status: 400 });
+    if (error) return safeApiError(error, { status: 400, publicMessage: 'Request could not be completed.', context: 'admin.projects' });
     return Response.json({ item: data });
   }
   if (entity === 'technology') {
@@ -186,7 +184,7 @@ export async function PATCH(request: NextRequest) {
     const { slug: _slug, ...updates } = fields;
     void _slug;
     const { data, error } = await auth.client.from('project_technologies').update(updates).eq('slug', id).select().single();
-    if (error) return Response.json({ error: error.message }, { status: 400 });
+    if (error) return safeApiError(error, { status: 400, publicMessage: 'Request could not be completed.', context: 'admin.projects' });
     return Response.json({ item: data });
   }
   if (entity !== 'project') return Response.json({ error: 'Invalid entity.' }, { status: 400 });
@@ -196,7 +194,7 @@ export async function PATCH(request: NextRequest) {
     return Response.json({ error: 'Valid project fields are required.' }, { status: 400 });
   }
   const { data, error } = await auth.client.from('projects').update(fields).eq('id', id).select().single();
-  if (error) return Response.json({ error: error.message }, { status: 400 });
+  if (error) return safeApiError(error, { status: 400, publicMessage: 'Request could not be completed.', context: 'admin.projects' });
   return Response.json({ item: data });
 }
 
@@ -214,6 +212,6 @@ export async function DELETE(request: NextRequest) {
   const table = entity === 'project' ? 'projects' : entity === 'category' ? 'project_categories' : 'project_technologies';
   const column = entity === 'project' ? 'id' : 'slug';
   const { error } = await auth.client.from(table).delete().eq(column, id);
-  if (error) return Response.json({ error: error.message }, { status: 400 });
+  if (error) return safeApiError(error, { status: 400, publicMessage: 'Request could not be completed.', context: 'admin.projects' });
   return Response.json({ ok: true });
 }

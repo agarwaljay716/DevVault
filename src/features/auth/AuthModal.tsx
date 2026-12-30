@@ -1,7 +1,7 @@
 import { FormEvent, useEffect, useState } from 'react';
 import { ArrowRight, Check, Eye, EyeOff, Github, Lock, Mail, User, X } from 'lucide-react';
 import { GoogleIcon } from '@/features/auth/GoogleIcon';
-import { isValidNewPassword, MIN_PASSWORD_LENGTH } from '@/utils/password';
+import { isValidNewPassword, MIN_PASSWORD_LENGTH, passwordStrengthHint } from '@/utils/password';
 
 interface AuthModalProps {
   isOpen: boolean;
@@ -61,7 +61,7 @@ export function AuthModal({
     if (!emailValid) { setError('Enter a valid email address.'); return; }
     if (mode === 'signup') {
       if (!nameValid) { setError('Enter your full name (at least 2 characters).'); return; }
-      if (!isValidNewPassword(password)) { setError(`Use at least ${MIN_PASSWORD_LENGTH} characters for your password.`); return; }
+      if (!isValidNewPassword(password)) { setError(passwordStrengthHint()); return; }
       if (password !== confirmPassword) { setError('Passwords do not match.'); return; }
     } else if (!password) { setError('Enter your password.'); return; }
     setSubmitting(true);
@@ -153,7 +153,7 @@ export function AuthModal({
                 </div>
                 <div className={inputWrap}>
                   <Lock className={iconCls} />
-                  <input id="auth-password" type={showPassword ? 'text' : 'password'} value={password} onChange={(e) => setPassword(e.target.value)} placeholder={mode === 'signup' ? `At least ${MIN_PASSWORD_LENGTH} characters` : 'Enter your password'} className={inputCls} autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} />
+                  <input id="auth-password" type={showPassword ? 'text' : 'password'} value={password} onChange={(e) => setPassword(e.target.value)} placeholder={mode === 'signup' ? `At least ${MIN_PASSWORD_LENGTH} chars, letter + number` : 'Enter your password'} className={inputCls} autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} />
                   <button type="button" onClick={() => setShowPassword((v) => !v)} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#89919B] hover:text-[#11151B] dark:hover:text-[#F3F4F6]" aria-label={showPassword ? 'Hide password' : 'Show password'}>
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>

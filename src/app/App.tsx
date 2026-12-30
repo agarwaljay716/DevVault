@@ -74,7 +74,7 @@ import {
   saveLocalBookProgress,
 } from '@/utils/storage';
 import { enforceLoginCooldown } from '@/utils/security';
-import { isValidNewPassword, MIN_PASSWORD_LENGTH } from '@/utils/password';
+import { isValidNewPassword, passwordStrengthHint } from '@/utils/password';
 import { canCompleteStage, mergeVaultData } from '@/utils/vault';
 import {
   clearOAuthCallbackParams,
@@ -671,7 +671,17 @@ export function App() {
     const normalizedEmail = email.trim().toLowerCase();
     const pendingVault = loadPendingVaultSync(normalizedEmail);
     const { data, error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
-    if (error) return { ok: false as const, error: error.message };
+    if (error) {
+      const raw = (error.message ?? '').toLowerCase();
+      const safe = raw.includes('invalid login credentials') || raw.includes('invalid email or password')
+        ? 'Invalid email or password.'
+        : raw.includes('email not confirmed')
+          ? 'Please confirm your email address before signing in.'
+          : raw.includes('too many requests') || raw.includes('rate limit')
+            ? 'Too many attempts. Please wait a moment and try again.'
+            : 'Sign-in could not be completed. Please try again.';
+      return { ok: false as const, error: safe };
+    }
     if (!data.session) return { ok: false as const, error: 'Sign in did not return a session.' };
     const [user, loadedVault] = await Promise.all([
       getPublicUser(data.session),
@@ -745,7 +755,7 @@ export function App() {
       return { ok: false as const, error: 'Supabase is not configured. Add the project URL and publishable key.' };
     }
     if (!isValidNewPassword(params.password)) {
-      return { ok: false as const, error: `Use at least ${MIN_PASSWORD_LENGTH} characters for your password.` };
+      return { ok: false as const, error: passwordStrengthHint() };
     }
     const cooldown = enforceLoginCooldown();
     if (cooldown) return { ok: false as const, error: `Please wait ${cooldown} seconds before trying again.` };
@@ -760,7 +770,16 @@ export function App() {
         emailRedirectTo: window.location.origin,
       },
     });
-    if (error) return { ok: false as const, error: error.message };
+    if (error) {
+      const raw = (error.message ?? '').toLowerCase();
+      if (raw.includes('already registered') || raw.includes('already exists') || raw.includes('user_already_exists')) {
+        return { ok: false as const, error: 'An account could not be created with these details. Try signing in or resetting your password.' };
+      }
+      if (raw.includes('too many requests') || raw.includes('rate limit')) {
+        return { ok: false as const, error: 'Too many attempts. Please wait a moment and try again.' };
+      }
+      return { ok: false as const, error: 'Sign-up could not be completed. Please try again.' };
+    }
     if (!data.session) {
       return { ok: true as const, needsConfirmation: true };
     }
@@ -799,17 +818,26 @@ export function App() {
 
   const handleRequestPasswordReset = async (email: string) => {
     if (!supabase) return { ok: false as const, error: 'Supabase is not configured.' };
-    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    const cooldown = enforceLoginCooldown();
+    if (cooldown) return { ok: false as const, error: `Please wait ${cooldown} seconds before trying again.` };
+    const { error } = await supabase.auth.resetPasswordForEmail(email.trim().toLowerCase(), {
       redirectTo: window.location.origin,
     });
-    if (error) return { ok: false as const, error: error.message };
+    if (error) {
+      const raw = (error.message ?? '').toLowerCase();
+      if (raw.includes('too many requests') || raw.includes('rate limit')) {
+        return { ok: false as const, error: 'Too many attempts. Please wait a moment and try again.' };
+      }
+      // Avoid account enumeration; do not reveal whether the email exists.
+      return { ok: true as const };
+    }
     return { ok: true as const };
   };
 
   const handleUpdatePassword = async (password: string) => {
     if (!supabase) return { ok: false as const, error: 'Supabase is not configured.' };
     if (!isValidNewPassword(password)) {
-      return { ok: false as const, error: `Use at least ${MIN_PASSWORD_LENGTH} characters for your new password.` };
+      return { ok: false as const, error: passwordStrengthHint() };
     }
     const { error } = await supabase.auth.updateUser({ password });
     if (error) return { ok: false as const, error: error.message };
