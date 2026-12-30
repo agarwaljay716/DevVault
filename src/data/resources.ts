@@ -2,6 +2,8 @@ import { DevResource, LANGUAGE_OPTIONS, LanguageFilter, LevelFilter, ResourceCat
 import { FREE_PDF_BOOKS } from '@/data/freePdfBooks';
 import { OPEN_PDF_BOOKS } from '@/data/openPdfBooks';
 import { CURATED_ENGLISH_BOOKS } from '@/data/curatedEnglishBooks';
+import { OPEN_LIBRARY_ENGLISH_BOOKS } from '@/data/openLibraryEnglishBooks';
+import { CURATED_ENGLISH_RESOURCES } from '@/data/curatedEnglishResources';
 
 const DSA_LANGUAGES = LANGUAGE_OPTIONS.filter(
   (language) => !['DevOps', 'AI / ML', 'UI / CSS', 'Multi-Language'].includes(language)
@@ -1850,7 +1852,9 @@ const RAW_RESOURCES: DevResource[] = [
   ...DSA_RESOURCES,
   ...ADDITIONAL_RESOURCES,
   ...FREE_PDF_BOOKS,
+  ...CURATED_ENGLISH_RESOURCES,
   ...CURATED_ENGLISH_BOOKS,
+  ...OPEN_LIBRARY_ENGLISH_BOOKS,
   ...OPEN_PDF_BOOKS,
 ];
 
