@@ -12,6 +12,7 @@ import {
   Moon,
   Search,
   ShieldCheck,
+  Sparkles,
   Sun,
   UserCircle2,
   X,
@@ -49,6 +50,7 @@ interface Phase2ContextValue {
   refreshSession: () => Promise<void>;
   notify: (title: string, subtitle?: string, tone?: ToastItem['tone']) => void;
   openAuth: (mode?: 'signin' | 'signup') => void;
+  signOut: () => Promise<void>;
 }
 
 const Phase2Context = createContext<Phase2ContextValue | null>(null);
@@ -337,8 +339,8 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
   }, [notify]);
 
   const contextValue = useMemo<Phase2ContextValue>(
-    () => ({ session, sessionLoading, isAdmin, refreshSession, notify, openAuth }),
-    [session, sessionLoading, isAdmin, refreshSession, notify, openAuth]
+    () => ({ session, sessionLoading, isAdmin, refreshSession, notify, openAuth, signOut: handleSignOut }),
+    [session, sessionLoading, isAdmin, refreshSession, notify, openAuth, handleSignOut]
   );
 
   const ThemeIcon = theme === 'system' ? Monitor : resolvedTheme === 'dark' ? Moon : Sun;
@@ -354,6 +356,15 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
   return (
     <Phase2Context.Provider value={contextValue}>
       <div className={`flex min-h-screen flex-col bg-[var(--bg)] text-[var(--text)] ${active === 'dashboard' ? 'phase2-dashboard-shell' : 'phase2-product-shell'}`}>
+        {active !== 'dashboard' && (
+          <aside className="phase2-universal-sidebar" aria-label="DevVault workspace navigation">
+            <Link href="/" className="phase2-universal-brand" aria-label="DevVault home"><span>✦</span><strong>DEVVAULT</strong></Link>
+            <div className="phase2-universal-workspace"><Sparkles className="h-4 w-4" /><span><small>WORKSPACE</small><b>Developer Hub</b></span><ChevronDown className="h-3.5 w-3.5" /></div>
+            {NAV_GROUPS.map((group) => <div key={group.label} className="phase2-universal-group"><p>{group.label}</p>{group.items.map((item) => <Link key={item.href} href={item.href} className={isTabActive(active, item.tab) ? 'active' : ''} aria-current={isTabActive(active, item.tab) ? 'page' : undefined}><LayoutDashboard className="h-4 w-4" /><span>{item.label}</span></Link>)}</div>)}
+            <div className="phase2-universal-spacer" />
+            <Link href="/profile" className="phase2-universal-profile"><span>{session?.user.name.slice(0, 2).toUpperCase() ?? 'DV'}</span><b>{session?.user.name ?? 'Developer'}</b><ChevronDown className="h-3.5 w-3.5" /></Link>
+          </aside>
+        )}
         <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur-xl">
           <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
             <div className="flex min-w-0 items-center gap-6">

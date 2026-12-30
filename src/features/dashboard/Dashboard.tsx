@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import {
   AlertTriangle, ArrowUpRight, BarChart3, Bell, BookOpen, BriefcaseBusiness,
-  ChevronDown, CircleDollarSign, Database, FolderKanban, LayoutDashboard,
+  ChevronDown, CircleDollarSign, Database, FileText, FolderKanban, Globe2, LayoutDashboard,
   LifeBuoy, LockKeyhole, Menu, RefreshCw, Search, Settings, Sparkles, Users, X,
 } from 'lucide-react';
 import { Phase2Shell, usePhase2, userDisplayName } from '@/components/layout/Phase2Shell';
@@ -13,13 +13,11 @@ import { loadDashboardData } from '@/lib/dashboard';
 import { phase2ErrorMessage } from '@/lib/phase2-data';
 import { DashboardData } from '@/types/phase2';
 
-const navItems = [
-  { label: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
-  { label: 'Resources', href: '/#explorer', icon: Database },
-  { label: 'Roadmaps', href: '/#roadmaps', icon: BarChart3 },
-  { label: 'Projects', href: '/projects', icon: FolderKanban },
-  { label: 'Books', href: '/#books', icon: BookOpen },
-  { label: 'Career', href: '/career/dsa', icon: BriefcaseBusiness },
+const navGroups = [
+  { label: 'LEARN', items: [{ label: 'Dashboard', href: '/dashboard', icon: LayoutDashboard }, { label: 'Resources', href: '/#explorer', icon: Database }, { label: 'Courses & docs', href: '/#explorer', icon: BookOpen }, { label: 'PDF books', href: '/#books', icon: BookOpen }, { label: 'Roadmaps', href: '/#roadmaps', icon: BarChart3 }] },
+  { label: 'BUILD', items: [{ label: 'Projects', href: '/projects', icon: FolderKanban }, { label: 'Collections', href: '/collections', icon: FolderKanban }] },
+  { label: 'CAREER', items: [{ label: 'DSA tracker', href: '/career/dsa', icon: BriefcaseBusiness }, { label: 'Interview prep', href: '/career/interview', icon: Sparkles }, { label: 'Resume builder', href: '/career/resume', icon: FileText }] },
+  { label: 'COMMUNITY', items: [{ label: 'Discussions', href: '/discussions', icon: Users }, { label: 'Showcase', href: '/showcase', icon: Globe2 }] },
 ];
 
 function PanelSkeleton() { return <div className="dashboard-skeleton" aria-busy="true" aria-label="Loading dashboard"><div /><div /><div /><div /></div>; }
@@ -28,15 +26,16 @@ function MetricCard({ icon: Icon, value, label, accent, detail }: { icon: typeof
   return <motion.article className="dashboard-metric" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} whileHover={{ y: -5, scale: 1.015 }} transition={{ duration: .42, ease: 'easeOut' }}><span className={`dashboard-icon ${accent}`}><Icon size={19} aria-hidden="true" /></span><div><strong>{value}</strong><span>{label}</span></div><em>{detail}</em></motion.article>;
 }
 
-function DashboardSidebar({ name, mobileOpen, close }: { name: string; mobileOpen: boolean; close: () => void }) {
+function DashboardSidebar({ name, avatarUrl, mobileOpen, close }: { name: string; avatarUrl?: string | null; mobileOpen: boolean; close: () => void }) {
+  const { signOut } = usePhase2();
+  const [profileOpen, setProfileOpen] = useState(false);
   return <motion.aside className={`dashboard-sidebar ${mobileOpen ? 'is-open' : ''}`} initial={{ x: -24, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ duration: .5, ease: 'easeOut' }}>
     <div className="dashboard-brand"><span className="brand-mark">✦</span><span>DEVVAULT</span><button className="sidebar-close" onClick={close} aria-label="Close navigation"><X size={18} /></button></div>
     <div className="dashboard-workspace"><span className="workspace-mark"><Sparkles size={16} /></span><span><small>WORKSPACE</small><strong>Developer Hub</strong></span><ChevronDown size={15} /></div>
-    <p className="sidebar-label">MANAGE YOUR VAULT</p>
-    <nav className="dashboard-nav" aria-label="Dashboard navigation">{navItems.map(({ label, href, icon: Icon }) => <Link key={label} href={href} className={label === 'Dashboard' ? 'active' : ''} onClick={close}><Icon size={17} /><span>{label}</span></Link>)}</nav>
+    {navGroups.map((group) => <div key={group.label}><p className="sidebar-label">{group.label}</p><nav className="dashboard-nav" aria-label={`${group.label} navigation`}>{group.items.map(({ label, href, icon: Icon }) => <Link key={label} href={href} className={label === 'Dashboard' ? 'active' : ''} onClick={close}><Icon size={17} /><span>{label}</span></Link>)}</nav></div>)}
     <div className="sidebar-spacer" />
     <nav className="dashboard-nav sidebar-secondary" aria-label="Secondary navigation"><Link href="/profile" onClick={close}><Settings size={17} /><span>Settings</span></Link><Link href="/discussions" onClick={close}><LifeBuoy size={17} /><span>Help center</span></Link></nav>
-    <Link href="/profile" className="dashboard-user" onClick={close}><span className="user-avatar">{name.slice(0, 2).toUpperCase()}</span><span><strong>{name}</strong><small>Developer</small></span><ChevronDown size={15} /></Link>
+    <div className="dashboard-profile-wrap"><button type="button" className="dashboard-user" onClick={() => setProfileOpen((open) => !open)} aria-expanded={profileOpen}>{avatarUrl ? <img src={avatarUrl} alt="" className="user-avatar" referrerPolicy="no-referrer" /> : <span className="user-avatar">{name.slice(0, 2).toUpperCase()}</span>}<span><strong>{name}</strong><small>Developer</small></span><ChevronDown size={15} /></button>{profileOpen && <div className="dashboard-profile-menu"><Link href="/profile" onClick={close}>My profile</Link><Link href="/profile" onClick={close}>Account settings</Link><button type="button" onClick={() => void signOut()}>Sign out</button></div>}</div>
   </motion.aside>;
 }
 
@@ -64,7 +63,7 @@ function DashboardContent() {
   if (!session) return <div className="dashboard-auth"><span className="dashboard-icon blue"><LockKeyhole size={23} /></span><h1>Your personal dashboard</h1><p>Sign in to see your learning progress, saved resources, books, roadmaps, collections, and projects in one place.</p><div><button onClick={() => openAuth('signin')}>Sign in <ArrowUpRight size={16} /></button><button className="secondary" onClick={() => openAuth('signup')}>Create account</button></div><Link href="/#explorer">Continue exploring the public catalog</Link></div>;
   if (error || !data) return <div className="dashboard-auth"><span className="dashboard-icon red"><RefreshCw size={23} /></span><h1>Could not load your dashboard</h1><p>{error ?? 'Please try again.'}</p><button onClick={() => { notify('Retrying dashboard', undefined, 'info'); setReloadKey((key) => key + 1); }}>Retry</button></div>;
   const name = userDisplayName(session.user); const percentage = Math.round((data.stats.completedTopics / Math.max(data.stats.completedTopics + data.stats.activeRoadmaps * 3, 1)) * 100); const gauge = Math.max(18, Math.min(96, percentage + 24));
-  return <motion.div className="dashboard-frame" initial="hidden" animate="show" variants={{ hidden: {}, show: { transition: { staggerChildren: .07 } } }}><DashboardSidebar name={name} mobileOpen={mobileOpen} close={() => setMobileOpen(false)} /><div className="dashboard-main">
+  return <motion.div className="dashboard-frame" initial="hidden" animate="show" variants={{ hidden: {}, show: { transition: { staggerChildren: .07 } } }}><DashboardSidebar name={name} avatarUrl={session.user.avatarUrl} mobileOpen={mobileOpen} close={() => setMobileOpen(false)} /><div className="dashboard-main">
     <header className="dashboard-topbar"><button className="mobile-menu" onClick={() => setMobileOpen(true)} aria-label="Open navigation"><Menu size={20} /></button><div className="dashboard-crumb"><span>Developer Hub</span><b>/</b><strong>Dashboard</strong></div><div className="dashboard-actions"><label className="dashboard-search"><Search size={17} /><input placeholder="Search your vault" aria-label="Search your vault" /></label><button aria-label="Notifications" className="icon-button"><Bell size={18} /><i /></button><Link href="/profile" className="top-avatar">{name.slice(0, 2).toUpperCase()}</Link></div></header>
     <div className="dashboard-content"><div className="dashboard-heading"><div><p className="eyebrow">DEVVAULT / DASHBOARD</p><h1>Platform overview</h1><p>Monitor your learning, resources, and developer progress.</p></div><Link href="/projects" className="primary-action"><Sparkles size={16} /> Open project hub</Link></div>
       <section className="dashboard-metrics"><MetricCard icon={Users} value={`${data.stats.activeRoadmaps}`} label="Active roadmaps" accent="blue" detail={`${percentage}% focused`} /><MetricCard icon={CircleDollarSign} value={`${data.stats.bookmarks}`} label="Saved resources" accent="green" detail="Across your vault" /><MetricCard icon={Database} value={`${data.stats.savedBooks}`} label="Books in library" accent="purple" detail="Keep learning" /><MetricCard icon={FolderKanban} value={`${data.stats.savedProjects}`} label="Saved projects" accent="red" detail="Ideas to build" /></section>
