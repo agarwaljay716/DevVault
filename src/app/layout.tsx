@@ -50,7 +50,7 @@ export const viewport: Viewport = {
  width: 'device-width',
  initialScale: 1,
  themeColor: [
- { media: '(prefers-color-scheme: light)', color: '#FAFBFC' },
+ { media: '(prefers-color-scheme: light)', color: '#F4F5FF' },
  { media: '(prefers-color-scheme: dark)', color: '#070A17' },
  ],
 };
@@ -74,7 +74,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
  <script
  nonce={nonce}
  dangerouslySetInnerHTML={{
- __html: `(function(){try{var m=localStorage.getItem('devvault_theme_v1');m=m?JSON.parse(m):'dark';var d=m==='dark'||(m==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);var r=document.documentElement;r.classList.toggle('dark',d);r.dataset.theme=d?'dark':'light';r.style.colorScheme=d?'dark':'light';r.style.backgroundColor=d?'#070A17':'#FAFBFC';}catch(e){}})();`,
+ __html: `(function(){try{var m=localStorage.getItem('devvault_theme_v1');m=m?JSON.parse(m):'dark';var d=m==='dark'||(m==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);var r=document.documentElement;r.classList.toggle('dark',d);r.dataset.theme=d?'dark':'light';r.style.colorScheme=d?'dark':'light';r.style.backgroundColor=d?'#070A17':'#F4F5FF';}catch(e){}})();`,
  }}
  />
  <link rel="alternate icon" href="/favicon.svg" />
