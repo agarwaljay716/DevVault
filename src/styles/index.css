@@ -16,51 +16,50 @@
     --space-16: 64px;
     --space-20: 80px;
 
-    /* Daylight Design System (Vercel / Linear Light) */
-    --bg: #FAFAFA;
-    --bg-secondary: #F4F4F5;
+    /* Slate neutral ramp + muted steel-blue accent */
+    --bg: #F7F8FA;
+    --bg-secondary: #F1F3F5;
     --surface: #FFFFFF;
-    --surface-2: #F4F4F5;
+    --surface-2: #F3F5F7;
     --surface-elevated: #FFFFFF;
-    --text: #09090B;
-    --text-secondary: #3F3F46;
-    --text-muted: #52525B;
-    --border: #E4E4E7;
-    --border-strong: #D4D4D8;
-    --primary: #09090B;
-    --primary-fg: #FFFFFF;
-    --accent: #2563EB;
+    --text: #1C232B;
+    --text-secondary: #4B5561;
+    --text-muted: #66707A;
+    --border: #DCE2E8;
+    --border-strong: #C8D2DC;
+    --primary: #1F2A33;
+    --primary-fg: #F7F8FA;
+    --accent: #4E6E8E;
     --accent-fg: #FFFFFF;
-    --accent-soft: rgba(37, 99, 235, 0.08);
-    --focus: #2563EB;
-    --overlay: rgba(9, 9, 11, 0.55);
+    --accent-soft: rgba(78, 110, 142, 0.1);
+    --focus: #4E6E8E;
+    --overlay: rgba(28, 35, 43, 0.52);
     --input-bg: #FFFFFF;
-    --input-text: #09090B;
-    --placeholder: #71717A;
+    --input-text: #1C232B;
+    --placeholder: #7A848E;
   }
 
   .dark {
-    /* Midnight Obsidian Design System (Linear / Raycast Dark) */
-    --bg: #09090B;
-    --bg-secondary: #111114;
-    --surface: #111114;
-    --surface-2: #18181B;
-    --surface-elevated: #18181B;
-    --text: #FAFAFA;
-    --text-secondary: #D4D4D8;
-    --text-muted: #A1A1AA;
-    --border: #27272A;
-    --border-strong: #3F3F46;
-    --primary: #FAFAFA;
-    --primary-fg: #09090B;
-    --accent: #60A5FA;
-    --accent-fg: #09090B;
-    --accent-soft: rgba(96, 165, 250, 0.14);
-    --focus: #60A5FA;
-    --overlay: rgba(0, 0, 0, 0.72);
-    --input-bg: #111114;
-    --input-text: #FAFAFA;
-    --placeholder: #71717A;
+    --bg: #12161B;
+    --bg-secondary: #171C22;
+    --surface: #171C22;
+    --surface-2: #1D232B;
+    --surface-elevated: #1D232B;
+    --text: #EDF1F4;
+    --text-secondary: #C7CFD8;
+    --text-muted: #9AA5B1;
+    --border: #2C353F;
+    --border-strong: #3A4652;
+    --primary: #EDF1F4;
+    --primary-fg: #12161B;
+    --accent: #8BA7C4;
+    --accent-fg: #12161B;
+    --accent-soft: rgba(139, 167, 196, 0.14);
+    --focus: #8BA7C4;
+    --overlay: rgba(8, 10, 13, 0.72);
+    --input-bg: #171C22;
+    --input-text: #EDF1F4;
+    --placeholder: #8A949E;
   }
 
   html {
@@ -79,13 +78,13 @@
   }
 
   ::selection {
-    background-color: rgba(37, 99, 235, 0.18);
+    background-color: rgba(78, 110, 142, 0.18);
     color: inherit;
   }
 
   .dark ::selection {
-    background-color: rgba(96, 165, 250, 0.28);
-    color: #FAFAFA;
+    background-color: rgba(139, 167, 196, 0.28);
+    color: #EDF1F4;
   }
 
   :focus-visible {
@@ -155,52 +154,30 @@
   z-index: 9999;
 }
 
-/* ---------- Refined Surface Primitives ---------- */
+/* ---------- Surface primitives ---------- */
 .hero-mesh {
-  background:
-    radial-gradient(60% 60% at 15% 10%, rgba(37, 99, 235, 0.08) 0%, transparent 65%),
-    radial-gradient(50% 50% at 88% 15%, rgba(99, 102, 241, 0.07) 0%, transparent 60%),
-    linear-gradient(180deg, #FFFFFF 0%, #F4F4F5 100%);
+  background: var(--bg);
 }
 
 .dark .hero-mesh {
-  background:
-    radial-gradient(60% 60% at 15% 10%, rgba(96, 165, 250, 0.12) 0%, transparent 65%),
-    radial-gradient(50% 50% at 88% 15%, rgba(99, 102, 241, 0.09) 0%, transparent 60%),
-    linear-gradient(180deg, #111114 0%, #09090B 100%);
+  background: var(--bg);
 }
 
 .pastel-panel-blue,
 .pastel-panel-lavender,
 .pastel-panel-mint,
-.pastel-panel-amber {
-  background:
-    radial-gradient(circle at 18% 18%, rgba(37, 99, 235, 0.05) 0%, transparent 56%),
-    var(--surface);
+.pastel-panel-amber,
+.course-showcase-panel {
+  background: var(--surface);
   border: 1px solid var(--border);
 }
 
 .dark .pastel-panel-blue,
 .dark .pastel-panel-lavender,
 .dark .pastel-panel-mint,
-.dark .pastel-panel-amber {
-  background:
-    radial-gradient(circle at 18% 18%, rgba(96, 165, 250, 0.07) 0%, transparent 58%),
-    var(--surface);
-  border: 1px solid var(--border);
-}
-
-.course-showcase-panel {
-  background:
-    radial-gradient(circle at 82% 18%, rgba(37, 99, 235, 0.06) 0%, transparent 54%),
-    var(--surface);
-  border: 1px solid var(--border);
-}
-
+.dark .pastel-panel-amber,
 .dark .course-showcase-panel {
-  background:
-    radial-gradient(circle at 82% 18%, rgba(96, 165, 250, 0.08), transparent 56%),
-    var(--surface);
+  background: var(--surface);
   border: 1px solid var(--border);
 }
 
