@@ -64,7 +64,7 @@ export function Navbar({ user, theme, resolvedTheme, activeSection, savedCount, 
   }, []);
   const searchShortcut = isApplePlatform ? 'Cmd K' : 'Ctrl K';
   const searchShortcutAria = isApplePlatform ? 'Meta+K' : 'Control+K';
-  const navLinkBase = 'whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-150';
+  const navLinkBase = 'whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-medium transition-colors duration-150';
   const iconBtn = 'inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]';
 
   const groups: Group[] = [
@@ -89,7 +89,7 @@ export function Navbar({ user, theme, resolvedTheme, activeSection, savedCount, 
             <span className="font-display text-sm font-semibold tracking-[0.02em] text-[var(--text)]">DevVault</span>
           </button>
 
-          <nav ref={navRef} className="hidden items-center gap-1 xl:flex xl:gap-1 2xl:gap-2" aria-label="Primary">
+          <nav ref={navRef} className="hidden items-center gap-1 2xl:flex 2xl:gap-1" aria-label="Primary">
             <button type="button" onClick={() => go('home')} className={`${navLinkBase} ${activeSection === 'home' ? 'bg-[var(--surface-2)] text-[var(--text)]' : 'text-[var(--text-muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]'}`}>Home</button>
             {user && <Link href="/dashboard" className={`${navLinkBase} text-[var(--text-muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]`}>Dashboard</Link>}
             {groups.map((group) => (
@@ -156,12 +156,12 @@ export function Navbar({ user, theme, resolvedTheme, activeSection, savedCount, 
           {isAdmin && <button type="button" onClick={onOpenAdmin} className="hidden h-9 shrink-0 items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 text-sm text-[var(--text-secondary)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)] hover:text-[var(--text)] xl:inline-flex" aria-label="Admin panel"><ShieldCheck className="h-4 w-4 text-[var(--accent)]" strokeWidth={1.75} /><span>Admin</span></button>}
 
           {!user ? (
-            <div className="hidden items-center gap-2 xl:flex">
+            <div className="hidden items-center gap-2 lg:flex">
               <button type="button" onClick={() => onOpenAuth('signin')} className="h-9 rounded-lg px-3 text-sm font-medium text-[var(--text-secondary)] transition-colors duration-150 hover:bg-[var(--surface-2)] hover:text-[var(--text)]">Log in</button>
               <button type="button" onClick={() => onOpenAuth('signup')} className="inline-flex h-9 items-center rounded-lg bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-fg)] transition-colors duration-150 hover:opacity-90">Sign up</button>
             </div>
           ) : (
-            <div className="relative hidden xl:block" ref={profileRef}>
+            <div className="relative hidden lg:block" ref={profileRef}>
               <button type="button" onClick={() => setProfileOpen((v) => !v)} className="inline-flex h-9 items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] py-1 pl-1 pr-3 text-sm text-[var(--text)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)]" aria-haspopup="menu" aria-expanded={profileOpen}>
                 {user.avatarUrl ? <img src={user.avatarUrl} alt="" referrerPolicy="no-referrer" className="h-6 w-6 rounded-full object-cover" /> : <span className={`flex h-6 w-6 items-center justify-center rounded-full text-[10px] font-medium text-white ${user.avatarColor}`}>{user.name.split(' ').filter(Boolean).slice(0, 2).map((p) => p[0]?.toUpperCase() ?? '').join('')}</span>}
                 <span className="max-w-[96px] truncate font-medium">{user.name.split(' ')[0]}</span>
@@ -187,12 +187,12 @@ export function Navbar({ user, theme, resolvedTheme, activeSection, savedCount, 
             </div>
           )}
 
-          <button type="button" onClick={() => setMobileOpen((v) => !v)} className={`${iconBtn} xl:hidden`} aria-label="Toggle menu" aria-expanded={mobileOpen}>{mobileOpen ? <X className="h-4 w-4" strokeWidth={1.75} /> : <Menu className="h-4 w-4" strokeWidth={1.75} />}</button>
+          <button type="button" onClick={() => setMobileOpen((v) => !v)} className={`${iconBtn} 2xl:hidden`} aria-label="Toggle menu" aria-expanded={mobileOpen}>{mobileOpen ? <X className="h-4 w-4" strokeWidth={1.75} /> : <Menu className="h-4 w-4" strokeWidth={1.75} />}</button>
         </div>
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-[var(--border)] bg-[var(--surface)] xl:hidden">
+        <div className="border-t border-[var(--border)] bg-[var(--surface)] 2xl:hidden">
           <div className="max-h-[75vh] overflow-y-auto px-4 py-4">
             <button type="button" onClick={() => go('home')} className="block w-full rounded-lg px-3 py-2 text-left text-sm font-medium text-[var(--text)] hover:bg-[var(--surface-2)]">Home</button>
             {user && <Link href="/dashboard" onClick={() => setMobileOpen(false)} className="block rounded-lg px-3 py-2 text-sm font-medium text-[var(--text)] hover:bg-[var(--surface-2)]">Dashboard</Link>}
