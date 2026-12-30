@@ -1,8 +1,33 @@
-﻿'use client';
+"use client";
 
 import { MouseEvent, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { Bookmark, ChevronDown, FolderHeart, LayoutDashboard, LogOut, Menu, Monitor, Moon, Search, ShieldCheck, Sun, UserCircle2, X } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
+import {
+  Bookmark,
+  Briefcase,
+  ChevronDown,
+  Code2,
+  Compass,
+  FileText,
+  FolderHeart,
+  FolderKanban,
+  Home,
+  LayoutDashboard,
+  LayoutGrid,
+  LogOut,
+  Menu,
+  MessageSquareCode,
+  MessagesSquare,
+  Monitor,
+  Moon,
+  Rocket,
+  Search,
+  ShieldCheck,
+  Sun,
+  UserCircle2,
+  X,
+} from 'lucide-react';
 import { PublicUser, ResolvedTheme, ThemeMode } from '@/types/devvault';
 
 interface NavbarProps {
@@ -21,39 +46,71 @@ interface NavbarProps {
   onNavigate: (section: 'home' | 'explorer' | 'collections' | 'categories') => void;
 }
 
-type Group = { label: string; items: Array<{ label: string; href?: string; action?: () => void }> };
+type NavLeaf = {
+  label: string;
+  icon: typeof Home;
+  href?: string;
+  action?: () => void;
+  active?: boolean;
+  badge?: string;
+};
 
-export function Navbar({ user, theme, resolvedTheme, activeSection, savedCount, onOpenSaved, onOpenSearch, isAdmin, onOpenAdmin, onOpenAuth, onSignOut, onNavigate, onToggleTheme }: NavbarProps) {
+type NavGroupDef = {
+  id: string;
+  label: string;
+  items: NavLeaf[];
+};
+
+export function Navbar({
+  user,
+  theme,
+  resolvedTheme,
+  activeSection,
+  savedCount,
+  onOpenSaved,
+  onOpenSearch,
+  isAdmin,
+  onOpenAdmin,
+  onOpenAuth,
+  onSignOut,
+  onNavigate,
+  onToggleTheme,
+}: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [openGroup, setOpenGroup] = useState<string | null>(null);
-  const [bookmarkOpen, setBookmarkOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
-  const bookmarkRef = useRef<HTMLDivElement>(null);
+  const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
   const profileRef = useRef<HTMLDivElement>(null);
-  const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    if (!openGroup) return;
-    const onPointer = (event: globalThis.MouseEvent | PointerEvent) => { if (!navRef.current?.contains(event.target as Node)) setOpenGroup(null); };
-    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') setOpenGroup(null); };
-    document.addEventListener('pointerdown', onPointer);
-    document.addEventListener('keydown', onKey);
-    return () => { document.removeEventListener('pointerdown', onPointer); document.removeEventListener('keydown', onKey); };
-  }, [openGroup]);
-
-  useEffect(() => {
-    if (!bookmarkOpen && !profileOpen) return;
+    if (!profileOpen) return;
     const onPointer = (event: globalThis.MouseEvent | PointerEvent) => {
-      if (bookmarkOpen && !bookmarkRef.current?.contains(event.target as Node)) setBookmarkOpen(false);
-      if (profileOpen && !profileRef.current?.contains(event.target as Node)) setProfileOpen(false);
+      if (!profileRef.current?.contains(event.target as Node)) setProfileOpen(false);
     };
-    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') { setBookmarkOpen(false); setProfileOpen(false); } };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setProfileOpen(false);
+    };
     document.addEventListener('pointerdown', onPointer);
     document.addEventListener('keydown', onKey);
-    return () => { document.removeEventListener('pointerdown', onPointer); document.removeEventListener('keydown', onKey); };
-  }, [bookmarkOpen, profileOpen]);
+    return () => {
+      document.removeEventListener('pointerdown', onPointer);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [profileOpen]);
 
-  const go = (section: 'home' | 'explorer' | 'collections' | 'categories') => { setMobileOpen(false); setOpenGroup(null); onNavigate(section); };
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMobileOpen(false);
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [mobileOpen]);
+
+  const go = (section: 'home' | 'explorer' | 'collections' | 'categories') => {
+    setMobileOpen(false);
+    onNavigate(section);
+  };
+
   const ThemeIcon = theme === 'system' ? Monitor : resolvedTheme === 'dark' ? Moon : Sun;
   const themeLabel = theme === 'system' ? 'System' : resolvedTheme === 'dark' ? 'Dark' : 'Light';
   const [isApplePlatform, setIsApplePlatform] = useState(false);
@@ -62,158 +119,333 @@ export function Navbar({ user, theme, resolvedTheme, activeSection, savedCount, 
     const platform = nav.userAgentData?.platform || navigator.platform || navigator.userAgent || '';
     setIsApplePlatform(/mac|iphone|ipad|ipod/i.test(platform));
   }, []);
-  const searchShortcut = isApplePlatform ? 'Cmd K' : 'Ctrl K';
-  const searchShortcutAria = isApplePlatform ? 'Meta+K' : 'Control+K';
-  const navLinkBase = 'whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-medium transition-colors duration-150';
-  const iconBtn = 'inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]';
+  const searchShortcut = isApplePlatform ? '?K' : 'Ctrl K';
 
-  const groups: Group[] = [
-    { label: 'Learn', items: [{ label: 'Browse resources', action: () => go('explorer') }, { label: 'Browse categories', action: () => go('categories') }, { label: 'Saved collections', href: '/collections' }] },
-    { label: 'Build', items: [{ label: 'Project hub', href: '/projects' }, { label: 'Project showcase', href: '/showcase' }] },
-    { label: 'Career', items: [{ label: 'DSA tracker', href: '/career/dsa' }, { label: 'Interview prep', href: '/career/interview' }, { label: 'Resume builder', href: '/career/resume' }, { label: 'Opportunities', href: '/career/opportunities' }] },
-    { label: 'Community', items: [{ label: 'Discussions', href: '/discussions' }, { label: 'Developer profile', href: '/profile' }] },
+  const groups: NavGroupDef[] = [
+    {
+      id: 'discover',
+      label: 'Discover',
+      items: [
+        { label: 'Home', icon: Home, action: () => go('home'), active: activeSection === 'home' },
+        { label: 'Explore', icon: Compass, action: () => go('explorer'), active: activeSection === 'explorer' },
+        { label: 'Categories', icon: LayoutGrid, action: () => go('categories') },
+        { label: 'Collections', icon: FolderHeart, href: '/collections' },
+      ],
+    },
+    {
+      id: 'build',
+      label: 'Build',
+      items: [
+        { label: 'Projects', icon: FolderKanban, href: '/projects' },
+        { label: 'Showcase', icon: Rocket, href: '/showcase' },
+      ],
+    },
+    {
+      id: 'career',
+      label: 'Career',
+      items: [
+        { label: 'DSA Tracker', icon: Code2, href: '/career/dsa' },
+        { label: 'Interview Prep', icon: MessageSquareCode, href: '/career/interview' },
+        { label: 'Resume Builder', icon: FileText, href: '/career/resume' },
+        { label: 'Opportunities', icon: Briefcase, href: '/career/opportunities' },
+      ],
+    },
+    {
+      id: 'community',
+      label: 'Community',
+      items: [
+        { label: 'Discussions', icon: MessagesSquare, href: '/discussions' },
+        { label: 'Profile', icon: UserCircle2, href: '/profile' },
+      ],
+    },
   ];
 
+  const toggleGroup = (id: string) => setCollapsed((prev) => ({ ...prev, [id]: !prev[id] }));
+
+  const NavItem = ({ item }: { item: NavLeaf }) => {
+    const Icon = item.icon;
+    const base =
+      'group relative flex w-full items-center gap-3 rounded-xl px-3 py-2 text-[13px] font-medium transition-all duration-200 ease-out';
+    const active = item.active
+      ? 'bg-[var(--primary)]/[0.08] text-[var(--text)] shadow-[inset_0_0_0_1px_rgba(128,128,128,0.08)] dark:bg-white/[0.08]'
+      : 'text-[var(--text-muted)] hover:bg-[var(--surface-2)]/80 hover:text-[var(--text)]';
+    const content = (
+      <>
+        <span className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition-all duration-200 ${item.active ? 'bg-[var(--primary)] text-[var(--primary-fg)] shadow-sm' : 'bg-[var(--surface-2)]/70 text-[var(--text-muted)] group-hover:bg-[var(--surface-2)] group-hover:text-[var(--text)]'}`}>
+          <Icon className="h-[15px] w-[15px]" strokeWidth={1.8} />
+        </span>
+        <span className="min-w-0 flex-1 truncate">{item.label}</span>
+        {item.badge && <span className="rounded-md bg-[var(--surface-2)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--text-muted)]">{item.badge}</span>}
+        {item.active && <motion.span layoutId="sidebar-active-dot" className="absolute right-2 h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />}
+      </>
+    );
+
+    if (item.href) {
+      return (
+        <Link href={item.href} onClick={() => setMobileOpen(false)} className={`${base} ${active}`} aria-current={item.active ? 'page' : undefined}>
+          {content}
+        </Link>
+      );
+    }
+    return (
+      <button type="button" onClick={item.action} className={`${base} ${active}`} aria-current={item.active ? 'page' : undefined}>
+        {content}
+      </button>
+    );
+  };
+
+  const SidebarContent = ({ mobile = false }: { mobile?: boolean }) => (
+    <div className="flex h-full flex-col">
+      {/* Brand */}
+      <div className="flex items-center justify-between px-4 pb-4 pt-5">
+        <button type="button" onClick={() => go('home')} className="group flex items-center gap-3 text-left" aria-label="DevVault home">
+          <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-[linear-gradient(180deg,var(--surface),var(--surface-2))] text-[var(--text)] shadow-sm transition-transform duration-200 group-hover:scale-[1.03]">
+            <svg viewBox="0 0 24 24" fill="none" className="h-[18px] w-[18px]" stroke="currentColor" strokeWidth="1.75">
+              <path d="M12 3 4.5 7.2v9.6L12 21l7.5-4.2V7.2L12 3Z" />
+              <path d="M12 21v-9" />
+              <path d="m19.5 7.2-7.5 4.8-7.5-4.8" />
+            </svg>
+          </span>
+          <div className="min-w-0">
+            <p className="font-display text-[15px] font-semibold tracking-[0.01em] text-[var(--text)]">DevVault</p>
+            <p className="text-[11px] text-[var(--text-muted)]">Developer workspace</p>
+          </div>
+        </button>
+        {mobile && (
+          <button type="button" onClick={() => setMobileOpen(false)} className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]" aria-label="Close menu">
+            <X className="h-4 w-4" />
+          </button>
+        )}
+      </div>
+
+      {/* Search */}
+      <div className="px-3 pb-3">
+        <button
+          type="button"
+          onClick={() => { setMobileOpen(false); onOpenSearch(); }}
+          className="group flex w-full items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)]/70 px-3 py-2.5 text-left text-[13px] text-[var(--text-muted)] shadow-sm transition-all duration-200 hover:border-[var(--border-strong)] hover:bg-[var(--surface)] hover:text-[var(--text)]"
+          aria-label="Search resources"
+        >
+          <Search className="h-4 w-4 shrink-0" strokeWidth={1.75} />
+          <span className="flex-1 truncate">Search</span>
+          <kbd className="hidden rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-1.5 py-0.5 font-mono text-[10px] leading-none text-[var(--text-muted)] sm:inline-block">{searchShortcut}</kbd>
+        </button>
+      </div>
+
+      <div className="mx-4 h-px bg-[var(--border)]/80" />
+
+      {/* Nav groups */}
+      <div className="flex-1 overflow-y-auto px-3 py-3">
+        {user && (
+          <div className="mb-3">
+            <NavItem item={{ label: 'Dashboard', icon: LayoutDashboard, href: '/dashboard' }} />
+          </div>
+        )}
+
+        <div className="space-y-4">
+          {groups.map((group) => {
+            const isCollapsed = !!collapsed[group.id];
+            return (
+              <div key={group.id}>
+                <button
+                  type="button"
+                  onClick={() => toggleGroup(group.id)}
+                  className="flex w-full items-center justify-between rounded-lg px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--text-muted)] transition-colors hover:text-[var(--text-secondary)]"
+                  aria-expanded={!isCollapsed}
+                  aria-controls={`sidebar-group-${group.id}`}
+                >
+                  <span>{group.label}</span>
+                  <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-200 ${isCollapsed ? '-rotate-90' : ''}`} />
+                </button>
+                <AnimatePresence initial={false}>
+                  {!isCollapsed && (
+                    <motion.div
+                      id={`sidebar-group-${group.id}`}
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                      className="overflow-hidden"
+                    >
+                      <div className="mt-1 space-y-1">
+                        {group.items.map((item) => (
+                          <NavItem key={item.label} item={item} />
+                        ))}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="mx-4 h-px bg-[var(--border)]/80" />
+
+      {/* Bottom actions */}
+      <div className="space-y-1 px-3 py-3">
+        <button
+          type="button"
+          onClick={() => { setMobileOpen(false); if (!user && savedCount === 0) { onOpenAuth('signin'); return; } onOpenSaved(); }}
+          className="group flex w-full items-center gap-3 rounded-xl px-3 py-2 text-[13px] font-medium text-[var(--text-muted)] transition-all duration-200 hover:bg-[var(--surface-2)]/80 hover:text-[var(--text)]"
+        >
+          <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--surface-2)]/70 text-[var(--text-muted)] transition-colors group-hover:text-[var(--text)]">
+            <Bookmark className={`h-[15px] w-[15px] ${savedCount > 0 ? 'fill-[var(--accent)] text-[var(--accent)]' : ''}`} strokeWidth={1.8} />
+          </span>
+          <span className="flex-1 truncate text-left">Saved</span>
+          {savedCount > 0 && <span className="rounded-md bg-[var(--surface-2)] px-1.5 py-0.5 font-mono text-[10px] tabular-nums text-[var(--text)]">{savedCount}</span>}
+        </button>
+
+        <button
+          type="button"
+          onClick={onToggleTheme}
+          className="group flex w-full items-center gap-3 rounded-xl px-3 py-2 text-[13px] font-medium text-[var(--text-muted)] transition-all duration-200 hover:bg-[var(--surface-2)]/80 hover:text-[var(--text)]"
+          aria-label={`Theme: ${themeLabel}. Click to switch.`}
+        >
+          <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--surface-2)]/70 text-[var(--text-muted)] transition-colors group-hover:text-[var(--text)]">
+            <ThemeIcon className="h-[15px] w-[15px]" strokeWidth={1.8} />
+          </span>
+          <span className="flex-1 truncate text-left">Theme</span>
+          <span className="text-[11px] text-[var(--text-muted)]">{themeLabel}</span>
+        </button>
+
+        {isAdmin && (
+          <button
+            type="button"
+            onClick={() => { setMobileOpen(false); onOpenAdmin(); }}
+            className="group flex w-full items-center gap-3 rounded-xl px-3 py-2 text-[13px] font-medium text-[var(--text-muted)] transition-all duration-200 hover:bg-[var(--surface-2)]/80 hover:text-[var(--text)]"
+          >
+            <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--surface-2)]/70 text-[var(--accent)]">
+              <ShieldCheck className="h-[15px] w-[15px]" strokeWidth={1.8} />
+            </span>
+            <span className="flex-1 truncate text-left">Admin</span>
+          </button>
+        )}
+      </div>
+
+      {/* User / auth */}
+      <div className="border-t border-[var(--border)]/80 p-3">
+        {user ? (
+          <div className="relative" ref={profileRef}>
+            <button
+              type="button"
+              onClick={() => setProfileOpen((v) => !v)}
+              className="flex w-full items-center gap-3 rounded-xl px-2 py-2 text-left transition-all duration-200 hover:bg-[var(--surface-2)]/80"
+              aria-haspopup="menu"
+              aria-expanded={profileOpen}
+            >
+              {user.avatarUrl ? (
+                <img src={user.avatarUrl} alt="" referrerPolicy="no-referrer" className="h-9 w-9 rounded-xl object-cover ring-1 ring-[var(--border)]" />
+              ) : (
+                <span className={`flex h-9 w-9 items-center justify-center rounded-xl text-xs font-semibold text-white ring-1 ring-white/10 ${user.avatarColor}`}>
+                  {user.name.split(' ').filter(Boolean).slice(0, 2).map((p) => p[0]?.toUpperCase() ?? '').join('')}
+                </span>
+              )}
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-[13px] font-medium text-[var(--text)]">{user.name}</p>
+                <p className="truncate text-[11px] text-[var(--text-muted)]">{user.email}</p>
+              </div>
+              <ChevronDown className={`h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform duration-200 ${profileOpen ? 'rotate-180' : ''}`} />
+            </button>
+
+            <AnimatePresence>
+              {profileOpen && (
+                <motion.div
+                  initial={{ opacity: 0, y: 6, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 6, scale: 0.98 }}
+                  transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute bottom-full left-0 right-0 z-50 mb-2 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-1.5 shadow-float"
+                  role="menu"
+                >
+                  <Link href="/dashboard" onClick={() => { setProfileOpen(false); setMobileOpen(false); }} role="menuitem" className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13px] text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)]">
+                    <LayoutDashboard className="h-4 w-4" strokeWidth={1.75} /> Dashboard
+                  </Link>
+                  <Link href="/profile" onClick={() => { setProfileOpen(false); setMobileOpen(false); }} role="menuitem" className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13px] text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)]">
+                    <UserCircle2 className="h-4 w-4" strokeWidth={1.75} /> Profile
+                  </Link>
+                  <div className="my-1 h-px bg-[var(--border)]" />
+                  <button type="button" role="menuitem" onClick={() => { setProfileOpen(false); setMobileOpen(false); onSignOut(); }} className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-[13px] text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)]">
+                    <LogOut className="h-4 w-4" strokeWidth={1.75} /> Sign out
+                  </button>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        ) : (
+          <div className="grid gap-2">
+            <button type="button" onClick={() => { setMobileOpen(false); onOpenAuth('signup'); }} className="inline-flex h-10 items-center justify-center rounded-xl bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-fg)] transition-all duration-200 hover:opacity-90 active:scale-[0.99]">
+              Sign up
+            </button>
+            <button type="button" onClick={() => { setMobileOpen(false); onOpenAuth('signin'); }} className="inline-flex h-10 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 text-sm font-medium text-[var(--text-secondary)] transition-all duration-200 hover:bg-[var(--surface-2)] hover:text-[var(--text)]">
+              Log in
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+
   return (
-    <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--bg)]/95 backdrop-blur-sm">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        <div className="flex min-w-0 items-center gap-6 xl:gap-8">
-          <button type="button" onClick={() => go('home')} className="group flex shrink-0 items-center gap-2.5 text-[var(--text)]" aria-label="DevVault home">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text)]">
+    <>
+      {/* Desktop sidebar */}
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[280px] border-r border-[var(--border)] bg-[color-mix(in_srgb,var(--bg)_88%,var(--surface))] backdrop-blur-xl lg:flex lg:flex-col">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-[radial-gradient(ellipse_at_top_left,rgba(128,128,128,0.08),transparent_70%)]" />
+        <SidebarContent />
+      </aside>
+
+      {/* Mobile top bar */}
+      <div className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--bg)]/90 backdrop-blur-xl lg:hidden">
+        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
+          <button type="button" onClick={() => go('home')} className="flex items-center gap-2.5" aria-label="DevVault home">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text)]">
               <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4" stroke="currentColor" strokeWidth="1.75">
                 <path d="M12 3 4.5 7.2v9.6L12 21l7.5-4.2V7.2L12 3Z" />
                 <path d="M12 21v-9" />
                 <path d="m19.5 7.2-7.5 4.8-7.5-4.8" />
               </svg>
             </span>
-            <span className="font-display text-sm font-semibold tracking-[0.02em] text-[var(--text)]">DevVault</span>
+            <span className="font-display text-sm font-semibold tracking-[0.01em] text-[var(--text)]">DevVault</span>
           </button>
-
-          <nav ref={navRef} className="hidden items-center gap-1 2xl:flex 2xl:gap-1" aria-label="Primary">
-            <button type="button" onClick={() => go('home')} className={`${navLinkBase} ${activeSection === 'home' ? 'bg-[var(--surface-2)] text-[var(--text)]' : 'text-[var(--text-muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]'}`}>Home</button>
-            {user && <Link href="/dashboard" className={`${navLinkBase} text-[var(--text-muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]`}>Dashboard</Link>}
-            {groups.map((group) => (
-              <div key={group.label} className="relative">
-                <button type="button" onClick={() => setOpenGroup((v) => (v === group.label ? null : group.label))} className={`${navLinkBase} inline-flex items-center gap-1 ${openGroup === group.label ? 'bg-[var(--surface-2)] text-[var(--text)]' : 'text-[var(--text-muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]'}`} aria-haspopup="menu" aria-expanded={openGroup === group.label}>
-                  {group.label}
-                  <ChevronDown className={`h-4 w-4 transition-transform duration-150 ${openGroup === group.label ? 'rotate-180' : ''}`} strokeWidth={1.75} />
-                </button>
-                {openGroup === group.label && (
-                  <div className="absolute left-0 top-full z-50 w-56 pt-2">
-                    <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-2 shadow-float" role="menu" aria-label={group.label}>
-                      {group.items.map((item) => item.href ? (
-                        <Link key={item.label} href={item.href} role="menuitem" onClick={() => setOpenGroup(null)} className="block rounded-lg px-3 py-2 text-sm text-[var(--text-secondary)] transition-colors duration-150 hover:bg-[var(--surface-2)] hover:text-[var(--text)]">{item.label}</Link>
-                      ) : (
-                        <button key={item.label} type="button" role="menuitem" onClick={() => { item.action?.(); }} className="block w-full rounded-lg px-3 py-2 text-left text-sm text-[var(--text-secondary)] transition-colors duration-150 hover:bg-[var(--surface-2)] hover:text-[var(--text)]">{item.label}</button>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
-            ))}
-          </nav>
-        </div>
-
-        <div className="flex shrink-0 items-center gap-2">
-          <button type="button" onClick={onOpenSearch} className={iconBtn} aria-label="Search resources" aria-keyshortcuts={searchShortcutAria} title={`Search (${searchShortcut})`}><Search className="h-4 w-4" strokeWidth={1.75} /></button>
-          <button type="button" onClick={onToggleTheme} className={iconBtn} aria-label={`Theme: ${themeLabel}. Click to switch.`} title={`Theme: ${themeLabel}`}>
-            <ThemeIcon className="h-4 w-4" strokeWidth={1.75} />
-          </button>
-
-          <div className="relative hidden sm:block" ref={bookmarkRef}>
-            <button type="button" onClick={() => setBookmarkOpen((v) => !v)} className="relative inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]" aria-label={user ? `Saved resources (${savedCount})` : 'Saved resources'} aria-haspopup="menu" aria-expanded={bookmarkOpen} title="Saved resources">
-              <Bookmark className={`h-4 w-4 ${savedCount > 0 ? 'fill-[var(--accent)] text-[var(--accent)]' : ''}`} strokeWidth={1.75} />
-              {savedCount > 0 && <span className="absolute -right-1 -top-1 inline-flex min-w-[18px] items-center justify-center rounded-full bg-[var(--surface-2)] px-1 py-0.5 font-mono text-[9px] leading-none tabular-nums text-[var(--text)] ring-1 ring-[var(--border)]">{savedCount}</span>}
+          <div className="flex items-center gap-2">
+            <button type="button" onClick={onOpenSearch} className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)]" aria-label="Search">
+              <Search className="h-4 w-4" />
             </button>
-            {bookmarkOpen && (
-              <div role="menu" aria-label="Saved resources" className="absolute right-0 top-full z-50 mt-2 w-72 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-float">
-                <p className="text-sm font-medium text-[var(--text)]">Saved resources</p>
-                {user ? (
-                  <>
-                    <p className="mt-2 text-sm leading-6 text-[var(--text-muted)]">{savedCount > 0 ? `${savedCount} saved resource${savedCount === 1 ? '' : 's'} in your vault.` : 'No saved resources yet.'}</p>
-                    <button type="button" role="menuitem" onClick={() => { setBookmarkOpen(false); onOpenSaved(); }} className="mt-4 inline-flex h-10 w-full items-center justify-center rounded-lg bg-[var(--primary)] px-3 text-sm font-medium text-[var(--primary-fg)] transition-colors duration-150 hover:opacity-90">{savedCount > 0 ? 'Open saved' : 'Browse library'}</button>
-                  </>
-                ) : (
-                  <>
-                    <p className="mt-2 text-sm leading-6 text-[var(--text-muted)]">Sign in to sync bookmarks across devices.{savedCount > 0 ? ` (${savedCount} saved locally)` : ''}</p>
-                    <div className="mt-4 grid gap-2">
-                      <button type="button" role="menuitem" onClick={() => { setBookmarkOpen(false); onOpenAuth('signin'); }} className="inline-flex h-10 w-full items-center justify-center rounded-lg bg-[var(--primary)] px-3 text-sm font-medium text-[var(--primary-fg)]">Sign in</button>
-                      {savedCount > 0 && <button type="button" role="menuitem" onClick={() => { setBookmarkOpen(false); onOpenSaved(); }} className="inline-flex h-10 w-full items-center justify-center rounded-lg border border-[var(--border)] px-3 text-sm text-[var(--text-secondary)] hover:bg-[var(--surface-2)]">View local items ({savedCount})</button>}
-                    </div>
-                  </>
-                )}
-              </div>
-            )}
+            <button type="button" onClick={() => setMobileOpen(true)} className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)]" aria-label="Open menu" aria-expanded={mobileOpen}>
+              <Menu className="h-4 w-4" />
+            </button>
           </div>
-
-          {isAdmin && <button type="button" onClick={onOpenAdmin} className="hidden h-9 shrink-0 items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 text-sm text-[var(--text-secondary)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)] hover:text-[var(--text)] xl:inline-flex" aria-label="Admin panel"><ShieldCheck className="h-4 w-4 text-[var(--accent)]" strokeWidth={1.75} /><span>Admin</span></button>}
-
-          {!user ? (
-            <div className="hidden items-center gap-2 lg:flex">
-              <button type="button" onClick={() => onOpenAuth('signin')} className="h-9 rounded-lg px-3 text-sm font-medium text-[var(--text-secondary)] transition-colors duration-150 hover:bg-[var(--surface-2)] hover:text-[var(--text)]">Log in</button>
-              <button type="button" onClick={() => onOpenAuth('signup')} className="inline-flex h-9 items-center rounded-lg bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-fg)] transition-colors duration-150 hover:opacity-90">Sign up</button>
-            </div>
-          ) : (
-            <div className="relative hidden lg:block" ref={profileRef}>
-              <button type="button" onClick={() => setProfileOpen((v) => !v)} className="inline-flex h-9 items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] py-1 pl-1 pr-3 text-sm text-[var(--text)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)]" aria-haspopup="menu" aria-expanded={profileOpen}>
-                {user.avatarUrl ? <img src={user.avatarUrl} alt="" referrerPolicy="no-referrer" className="h-6 w-6 rounded-full object-cover" /> : <span className={`flex h-6 w-6 items-center justify-center rounded-full text-[10px] font-medium text-white ${user.avatarColor}`}>{user.name.split(' ').filter(Boolean).slice(0, 2).map((p) => p[0]?.toUpperCase() ?? '').join('')}</span>}
-                <span className="max-w-[96px] truncate font-medium">{user.name.split(' ')[0]}</span>
-                <ChevronDown className="h-4 w-4 text-[var(--text-muted)]" strokeWidth={1.75} />
-              </button>
-              {profileOpen && (
-                <div role="menu" className="absolute right-0 top-full z-50 mt-2 w-56 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-2 shadow-float">
-                  <div className="border-b border-[var(--border)] px-3 py-2">
-                    <p className="truncate text-sm font-medium text-[var(--text)]">{user.name}</p>
-                    <p className="truncate text-xs text-[var(--text-muted)]">{user.email}</p>
-                  </div>
-                  <div className="py-1">
-                    <Link href="/dashboard" onClick={() => setProfileOpen(false)} role="menuitem" className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-[var(--text-secondary)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]"><LayoutDashboard className="h-4 w-4" strokeWidth={1.75} /> Dashboard</Link>
-                    <Link href="/collections" onClick={() => setProfileOpen(false)} role="menuitem" className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-[var(--text-secondary)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]"><FolderHeart className="h-4 w-4" strokeWidth={1.75} /> Collections</Link>
-                    <Link href="/profile" onClick={() => setProfileOpen(false)} role="menuitem" className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-[var(--text-secondary)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]"><UserCircle2 className="h-4 w-4" strokeWidth={1.75} /> Developer profile</Link>
-                    {isAdmin && <button type="button" role="menuitem" onClick={() => { setProfileOpen(false); onOpenAdmin(); }} className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-[var(--text-secondary)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]"><ShieldCheck className="h-4 w-4 text-[var(--accent)]" strokeWidth={1.75} /> Resource admin</button>}
-                  </div>
-                  <div className="border-t border-[var(--border)] pt-1">
-                    <button type="button" role="menuitem" onClick={() => { setProfileOpen(false); onSignOut(); }} className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-[var(--text-secondary)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]"><LogOut className="h-4 w-4" strokeWidth={1.75} /> Sign out</button>
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
-
-          <button type="button" onClick={() => setMobileOpen((v) => !v)} className={`${iconBtn} 2xl:hidden`} aria-label="Toggle menu" aria-expanded={mobileOpen}>{mobileOpen ? <X className="h-4 w-4" strokeWidth={1.75} /> : <Menu className="h-4 w-4" strokeWidth={1.75} />}</button>
         </div>
       </div>
 
-      {mobileOpen && (
-        <div className="border-t border-[var(--border)] bg-[var(--surface)] 2xl:hidden">
-          <div className="max-h-[75vh] overflow-y-auto px-4 py-4">
-            <button type="button" onClick={() => go('home')} className="block w-full rounded-lg px-3 py-2 text-left text-sm font-medium text-[var(--text)] hover:bg-[var(--surface-2)]">Home</button>
-            {user && <Link href="/dashboard" onClick={() => setMobileOpen(false)} className="block rounded-lg px-3 py-2 text-sm font-medium text-[var(--text)] hover:bg-[var(--surface-2)]">Dashboard</Link>}
-            {groups.map((group) => (
-              <div key={group.label} className="mt-4">
-                <p className="px-3 py-1 text-sm font-medium text-[var(--text-muted)]">{group.label}</p>
-                {group.items.map((item) => item.href ? (
-                  <Link key={item.label} href={item.href} onClick={() => setMobileOpen(false)} className="block rounded-lg px-3 py-2 text-sm text-[var(--text-secondary)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]">{item.label}</Link>
-                ) : (
-                  <button key={item.label} type="button" onClick={item.action} className="block w-full rounded-lg px-3 py-2 text-left text-sm text-[var(--text-secondary)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]">{item.label}</button>
-                ))}
-              </div>
-            ))}
-            <div className="my-4 h-px bg-[var(--border)]" />
-            <button type="button" onClick={() => { setMobileOpen(false); onToggleTheme({} as MouseEvent<HTMLButtonElement>); }} className="block w-full rounded-lg px-3 py-2 text-left text-sm text-[var(--text-secondary)] hover:bg-[var(--surface-2)]">Theme: {themeLabel}</button>
-            <button type="button" onClick={() => { setMobileOpen(false); if (!user && savedCount === 0) { onOpenAuth('signin'); return; } onOpenSaved(); }} className="block w-full rounded-lg px-3 py-2 text-left text-sm text-[var(--text-secondary)] hover:bg-[var(--surface-2)]">{user ? `Saved resources (${savedCount})` : savedCount > 0 ? `Saved resources (${savedCount} local)` : 'Saved resources (sign in)'}</button>
-            {isAdmin && <button type="button" onClick={() => { setMobileOpen(false); onOpenAdmin(); }} className="block w-full rounded-lg px-3 py-2 text-left text-sm text-[var(--text-secondary)] hover:bg-[var(--surface-2)]">Admin panel</button>}
-            {!user ? (
-              <div className="mt-4 grid grid-cols-2 gap-2">
-                <button type="button" onClick={() => { setMobileOpen(false); onOpenAuth('signin'); }} className="h-10 rounded-lg border border-[var(--border)] px-4 text-sm font-medium text-[var(--text)]">Log in</button>
-                <button type="button" onClick={() => { setMobileOpen(false); onOpenAuth('signup'); }} className="h-10 rounded-lg bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-fg)]">Sign up</button>
-              </div>
-            ) : (
-              <button type="button" onClick={() => { setMobileOpen(false); onSignOut(); }} className="mt-4 inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-[var(--border)] px-4 text-sm font-medium text-[var(--text-secondary)]"><LogOut className="h-4 w-4" strokeWidth={1.75} /> Sign out</button>
-            )}
-          </div>
-        </div>
-      )}
-    </header>
+      {/* Mobile drawer */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <>
+            <motion.button
+              type="button"
+              aria-label="Close menu"
+              className="fixed inset-0 z-50 bg-black/30 backdrop-blur-[2px] lg:hidden"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={() => setMobileOpen(false)}
+            />
+            <motion.aside
+              className="fixed inset-y-0 left-0 z-50 w-[min(320px,calc(100vw-1.5rem))] border-r border-[var(--border)] bg-[var(--bg)] shadow-2xl lg:hidden"
+              initial={{ x: '-100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '-100%' }}
+              transition={{ type: 'spring', stiffness: 380, damping: 34 }}
+              aria-label="Navigation menu"
+            >
+              <SidebarContent mobile />
+            </motion.aside>
+          </>
+        )}
+      </AnimatePresence>
+    </>
   );
 }

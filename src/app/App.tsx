@@ -879,7 +879,7 @@ export function App() {
   };
 
   return (
-    <div className="patch-site min-h-[100svh] bg-[var(--bg)] text-[var(--text)] transition-colors">
+    <div className="patch-site min-h-[100svh] bg-[var(--bg)] text-[var(--text)] transition-colors lg:pl-[280px]">
       <Navbar
         user={currentUser}
         theme={theme}
@@ -906,7 +906,7 @@ export function App() {
         }}
       />
 
-      <main className="pb-24 md:pb-0">
+      <main className="pb-24 lg:pb-0">
         <HeroSection
           totalResources={allResources.length}
           featuredResources={featuredResources}
