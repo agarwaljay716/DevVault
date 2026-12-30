@@ -24,19 +24,23 @@ import { getProjectDetail, setProjectBookmark, type ProjectDetailResult } from '
 import { ProjectDifficulty } from '@/types/phase2';
 
 function difficultyClass(difficulty: ProjectDifficulty): string {
-  if (difficulty === 'BEGINNER') return 'border-[#D1D5DB] bg-[#F3F4F6] text-[#2A2F36] dark:border-[#343B45] dark:bg-[#2A2F36] dark:text-[#F3F4F6]';
-  if (difficulty === 'INTERMEDIATE') return 'border-[#9CA3AF] bg-white text-[#0F1115] dark:border-[#4B5563] dark:bg-[#20252D] dark:text-[#F3F4F6]';
-  return 'border-[#0F1115] bg-[#0F1115] text-[#F3F4F6] dark:border-[#F3F4F6] dark:bg-[#F3F4F6] dark:text-[#0F1115]';
+  if (difficulty === 'BEGINNER') {
+    return 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-950/40 dark:text-emerald-300';
+  }
+  if (difficulty === 'INTERMEDIATE') {
+    return 'border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-500/30 dark:bg-amber-950/40 dark:text-amber-300';
+  }
+  return 'border-violet-200 bg-violet-50 text-violet-700 dark:border-violet-500/30 dark:bg-violet-950/40 dark:text-violet-300';
 }
 
 function Section({ title, icon, children }: { title: string; icon: React.ReactNode; children: React.ReactNode }) {
   return (
-    <section className="rounded-[24px] border border-[#D5DAE0] bg-[#FAFBFC] p-5 dark:border-[#343B45] dark:bg-[#171A1F] sm:p-6">
-      <div className="mb-4 flex items-center gap-2">
-        <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#D1D5DB] bg-white text-[#0F1115] dark:border-[#343B45] dark:bg-[#20252D] dark:text-[#F3F4F6]">
+    <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-card sm:p-6">
+      <div className="mb-4 flex items-center gap-2.5">
+        <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface-2)] text-[var(--accent)]">
           {icon}
         </span>
-        <h2 className="font-display text-lg font-semibold tracking-tight text-[#0F1115] dark:text-[#F3F4F6]">{title}</h2>
+        <h2 className="font-display text-lg font-bold tracking-tight text-[var(--text)]">{title}</h2>
       </div>
       {children}
     </section>
@@ -44,12 +48,12 @@ function Section({ title, icon, children }: { title: string; icon: React.ReactNo
 }
 
 function BulletList({ items, empty }: { items: string[]; empty: string }) {
-  if (items.length === 0) return <p className="text-sm text-[#4B5563] dark:text-[#9CA3AF]">{empty}</p>;
+  if (items.length === 0) return <p className="text-sm text-[var(--text-muted)]">{empty}</p>;
   return (
     <ul className="space-y-2">
       {items.map((item, index) => (
-        <li key={`${index}-${item}`} className="flex items-start gap-2 text-sm text-[#2A2F36] dark:text-[#D1D5DB]">
-          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#4B5563] dark:text-[#9CA3AF]" />
+        <li key={`${index}-${item}`} className="flex items-start gap-2 text-sm text-[var(--text-secondary)]">
+          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" />
           <span>{item}</span>
         </li>
       ))}
@@ -84,7 +88,10 @@ function DetailContent({ projectId }: { projectId: string }) {
 
   const handleBookmark = async () => {
     if (!data) return;
-    if (!session) { openAuth('signin'); return; }
+    if (!session) {
+      openAuth('signin');
+      return;
+    }
     setBookmarkPending(true);
     try {
       const next = !data.isBookmarked;
@@ -101,11 +108,11 @@ function DetailContent({ projectId }: { projectId: string }) {
   if (loading) {
     return (
       <div className="space-y-4">
-        <div className="skeleton h-10 w-40 rounded-full" />
-        <div className="skeleton h-64 rounded-[28px]" />
+        <div className="skeleton h-9 w-36 rounded-lg" />
+        <div className="skeleton h-64 rounded-2xl" />
         <div className="grid gap-4 lg:grid-cols-2">
-          <div className="skeleton h-56 rounded-[24px]" />
-          <div className="skeleton h-56 rounded-[24px]" />
+          <div className="skeleton h-52 rounded-2xl" />
+          <div className="skeleton h-52 rounded-2xl" />
         </div>
       </div>
     );
@@ -113,21 +120,30 @@ function DetailContent({ projectId }: { projectId: string }) {
 
   if (error) {
     return (
-      <div className="rounded-[24px] border border-[#D5DAE0] bg-[#FAFBFC] p-8 text-center dark:border-[#343B45] dark:bg-[#171A1F]">
-        <p className="font-display text-lg font-semibold text-[#0F1115] dark:text-[#F3F4F6]">Could not load this project</p>
-        <p className="mt-2 text-sm text-[#4B5563] dark:text-[#9CA3AF]">{error}</p>
-        <button type="button" onClick={() => void load()} className="mt-4 inline-flex h-10 items-center rounded-full bg-[#0F1115] px-5 text-sm font-semibold text-[#F3F4F6] dark:bg-[#F3F4F6] dark:text-[#0F1115]">Retry</button>
+      <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-8 text-center">
+        <p className="font-display text-lg font-semibold text-[var(--text)]">Could not load this project</p>
+        <p className="mt-2 text-sm text-[var(--text-muted)]">{error}</p>
+        <button
+          type="button"
+          onClick={() => void load()}
+          className="mt-4 inline-flex h-10 items-center rounded-xl bg-[var(--primary)] px-5 text-sm font-semibold text-[var(--primary-fg)]"
+        >
+          Retry
+        </button>
       </div>
     );
   }
 
   if (!data) {
     return (
-      <div className="rounded-[24px] border border-dashed border-[#D1D5DB] bg-[#FAFBFC] p-10 text-center dark:border-[#343B45] dark:bg-[#171A1F]">
-        <BookOpen className="mx-auto h-8 w-8 text-[#4B5563] dark:text-[#9CA3AF]" />
-        <h1 className="mt-4 font-display text-xl font-semibold text-[#0F1115] dark:text-[#F3F4F6]">Project not found</h1>
-        <p className="mt-2 text-sm text-[#4B5563] dark:text-[#9CA3AF]">This project may not be published or may have been removed.</p>
-        <Link href="/projects" className="mt-5 inline-flex h-10 items-center gap-2 rounded-full bg-[#0F1115] px-5 text-sm font-semibold text-[#F3F4F6] dark:bg-[#F3F4F6] dark:text-[#0F1115]">
+      <div className="rounded-2xl border border-dashed border-[var(--border-strong)] bg-[var(--surface)] p-10 text-center">
+        <BookOpen className="mx-auto h-8 w-8 text-[var(--text-muted)]" />
+        <h1 className="mt-4 font-display text-xl font-semibold text-[var(--text)]">Project not found</h1>
+        <p className="mt-2 text-sm text-[var(--text-muted)]">This project may not be published or may have been removed.</p>
+        <Link
+          href="/projects"
+          className="mt-5 inline-flex h-10 items-center gap-2 rounded-xl bg-[var(--primary)] px-5 text-sm font-semibold text-[var(--primary-fg)]"
+        >
           <ArrowLeft className="h-4 w-4" /> Back to Project Hub
         </Link>
       </div>
@@ -138,23 +154,30 @@ function DetailContent({ projectId }: { projectId: string }) {
 
   return (
     <div className="space-y-6">
-      <Link href="/projects" className="inline-flex items-center gap-2 text-sm font-semibold text-[#4B5563] transition hover:text-[#0F1115] dark:text-[#9CA3AF] dark:hover:text-[#F3F4F6]">
+      <Link
+        href="/projects"
+        className="inline-flex items-center gap-2 text-sm font-medium text-[var(--text-muted)] transition hover:text-[var(--text)]"
+      >
         <ArrowLeft className="h-4 w-4" /> Back to Project Hub
       </Link>
 
-      <section className="rounded-[28px] border border-[#D5DAE0] bg-[#FAFBFC] p-6 dark:border-[#343B45] dark:bg-[linear-gradient(180deg,#1A1E24_0%,#12151A_100%)] sm:p-8">
+      <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-card sm:p-8">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
           <div className="max-w-3xl">
             <div className="flex flex-wrap gap-2">
-              <span className="rounded-full border border-[#D1D5DB] bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-[#4B5563] dark:border-[#343B45] dark:bg-[#20252D] dark:text-[#D1D5DB]">
+              <span className="rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--text-secondary)]">
                 {categoryName}
               </span>
-              <span className={`rounded-full border px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] ${difficultyClass(project.difficulty)}`}>
+              <span className={`rounded-md border px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.1em] ${difficultyClass(project.difficulty)}`}>
                 {project.difficulty.toLowerCase()}
               </span>
             </div>
-            <h1 className="mt-4 font-display text-3xl font-bold tracking-[-0.03em] text-[#0F1115] dark:text-[#F3F4F6] sm:text-4xl">{project.title}</h1>
-            <p className="mt-3 text-sm leading-relaxed text-[#4B5563] dark:text-[#9CA3AF] sm:text-base">{project.short_description}</p>
+            <h1 className="mt-4 font-display text-3xl font-bold tracking-[-0.03em] text-[var(--text)] sm:text-4xl">
+              {project.title}
+            </h1>
+            <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+              {project.short_description}
+            </p>
           </div>
           <div className="flex shrink-0 flex-wrap items-center gap-2">
             {project.github_url && (
@@ -162,7 +185,7 @@ function DetailContent({ projectId }: { projectId: string }) {
                 href={project.github_url}
                 target="_blank"
                 rel="noreferrer noopener"
-                className="inline-flex h-11 items-center gap-2 rounded-full border border-[#D1D5DB] bg-white px-5 text-sm font-semibold text-[#0F1115] transition hover:bg-[#F3F4F6] dark:border-[#343B45] dark:bg-[#171A1F] dark:text-[#F3F4F6] dark:hover:bg-[#2A2F36]"
+                className="inline-flex h-10 items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 text-sm font-semibold text-[var(--text)] transition hover:bg-[var(--surface-2)]"
               >
                 <GitBranch className="h-4 w-4" /> GitHub <ExternalLink className="h-3.5 w-3.5" />
               </a>
@@ -171,7 +194,11 @@ function DetailContent({ projectId }: { projectId: string }) {
               type="button"
               disabled={bookmarkPending}
               onClick={() => void handleBookmark()}
-              className={`inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold transition disabled:opacity-50 ${ isBookmarked ? 'bg-[#0F1115]' : 'border border-[#D1D5DB] bg-white text-[#0F1115] hover:bg-[#F3F4F6] dark:border-[#343B45] dark:bg-[#171A1F] dark:text-[#F3F4F6] dark:hover:bg-[#2A2F36]' }`}
+              className={`inline-flex h-10 items-center gap-2 rounded-xl px-4 text-sm font-semibold transition disabled:opacity-50 ${
+                isBookmarked
+                  ? 'border border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
+                  : 'bg-[var(--primary)] text-[var(--primary-fg)] hover:opacity-90'
+              }`}
             >
               {bookmarkPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Bookmark className={`h-4 w-4 ${isBookmarked ? 'fill-current' : ''}`} />}
               {isBookmarked ? 'Bookmarked' : 'Bookmark'}
@@ -180,24 +207,26 @@ function DetailContent({ projectId }: { projectId: string }) {
         </div>
 
         <div className="mt-6 grid gap-3 sm:grid-cols-3">
-          <div className="rounded-2xl border border-[#D5DAE0] bg-white p-4 dark:border-[#343B45] dark:bg-[#20252D]">
-            <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#4B5563] dark:text-[#9CA3AF]">Difficulty</p>
-            <p className="mt-1 text-sm font-semibold text-[#0F1115] dark:text-[#F3F4F6]">{project.difficulty.charAt(0) + project.difficulty.slice(1).toLowerCase()}</p>
+          <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-secondary)] p-4">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--text-muted)]">Difficulty</p>
+            <p className="mt-1 text-sm font-semibold text-[var(--text)]">
+              {project.difficulty.charAt(0) + project.difficulty.slice(1).toLowerCase()}
+            </p>
           </div>
-          <div className="rounded-2xl border border-[#D5DAE0] bg-white p-4 dark:border-[#343B45] dark:bg-[#20252D]">
-            <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#4B5563] dark:text-[#9CA3AF]">Implementation steps</p>
-            <p className="mt-1 text-sm font-semibold text-[#0F1115] dark:text-[#F3F4F6]">{project.implementation_steps.length} planned steps</p>
+          <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-secondary)] p-4">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--text-muted)]">Implementation steps</p>
+            <p className="mt-1 text-sm font-semibold text-[var(--text)]">{project.implementation_steps.length} planned steps</p>
           </div>
-          <div className="rounded-2xl border border-[#D5DAE0] bg-white p-4 dark:border-[#343B45] dark:bg-[#20252D]">
-            <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#4B5563] dark:text-[#9CA3AF]">Core features</p>
-            <p className="mt-1 text-sm font-semibold text-[#0F1115] dark:text-[#F3F4F6]">{project.core_features.length} core features</p>
+          <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-secondary)] p-4">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--text-muted)]">Core features</p>
+            <p className="mt-1 text-sm font-semibold text-[var(--text)]">{project.core_features.length} core features</p>
           </div>
         </div>
       </section>
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Section title="Problem statement" icon={<Target className="h-4 w-4" />}>
-          <p className="text-sm leading-relaxed text-[#2A2F36] dark:text-[#D1D5DB]">
+          <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
             {project.problem_statement || 'No problem statement has been added for this project yet.'}
           </p>
         </Section>
@@ -209,18 +238,28 @@ function DetailContent({ projectId }: { projectId: string }) {
       <div className="grid gap-6 lg:grid-cols-2">
         <Section title="Required skills" icon={<ListChecks className="h-4 w-4" />}>
           <div className="flex flex-wrap gap-2">
-            {project.required_skills.length > 0 ? project.required_skills.map((skill) => (
-              <span key={skill} className="rounded-full border border-[#D1D5DB] bg-white px-3 py-1.5 text-xs font-medium text-[#2A2F36] dark:border-[#343B45] dark:bg-[#20252D] dark:text-[#D1D5DB]">{skill}</span>
-            )) : <p className="text-sm text-[#4B5563] dark:text-[#9CA3AF]">No required skills listed yet.</p>}
+            {project.required_skills.length > 0 ? (
+              project.required_skills.map((skill) => (
+                <span key={skill} className="rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1 text-xs font-medium text-[var(--text-secondary)]">
+                  {skill}
+                </span>
+              ))
+            ) : (
+              <p className="text-sm text-[var(--text-muted)]">No required skills listed yet.</p>
+            )}
           </div>
         </Section>
         <Section title="Technology stack" icon={<Wrench className="h-4 w-4" />}>
           <div className="flex flex-wrap gap-2">
-            {project.technology_slugs.length > 0 ? project.technology_slugs.map((slug) => (
-              <span key={slug} className="rounded-md bg-[#E5E7EB] px-2.5 py-1.5 text-xs font-semibold text-[#2A2F36] dark:bg-[#2A2F36] dark:text-[#D1D5DB]">
-                {technologyNames[slug] ?? slug}
-              </span>
-            )) : <p className="text-sm text-[#4B5563] dark:text-[#9CA3AF]">No technologies listed yet.</p>}
+            {project.technology_slugs.length > 0 ? (
+              project.technology_slugs.map((slug) => (
+                <span key={slug} className="rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-1 text-xs font-semibold text-[var(--text)]">
+                  {technologyNames[slug] ?? slug}
+                </span>
+              ))
+            ) : (
+              <p className="text-sm text-[var(--text-muted)]">No technologies listed yet.</p>
+            )}
           </div>
         </Section>
       </div>
@@ -240,22 +279,26 @@ function DetailContent({ projectId }: { projectId: string }) {
 
       <Section title="Step-by-step implementation roadmap" icon={<ListChecks className="h-4 w-4" />}>
         {project.implementation_steps.length === 0 ? (
-          <p className="text-sm text-[#4B5563] dark:text-[#9CA3AF]">No implementation steps have been added yet.</p>
+          <p className="text-sm text-[var(--text-muted)]">No implementation steps have been added yet.</p>
         ) : (
-          <ol className="space-y-4">
+          <ol className="space-y-3">
             {project.implementation_steps.map((step, index) => (
-              <li key={`${index}-${step.title}`} className="rounded-2xl border border-[#D5DAE0] bg-white p-4 dark:border-[#343B45] dark:bg-[#20252D]">
+              <li key={`${index}-${step.title}`} className="rounded-xl border border-[var(--border)] bg-[var(--bg-secondary)] p-4">
                 <div className="flex items-start gap-3">
-                  <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#0F1115] text-xs font-bold text-[#F3F4F6] dark:bg-[#F3F4F6] dark:text-[#0F1115]">
+                  <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--primary)] text-xs font-bold text-[var(--primary-fg)]">
                     {index + 1}
                   </span>
                   <div className="min-w-0">
-                    <p className="text-sm font-semibold text-[#0F1115] dark:text-[#F3F4F6]">{step.title}</p>
-                    {step.description && <p className="mt-1 text-sm leading-relaxed text-[#4B5563] dark:text-[#9CA3AF]">{step.description}</p>}
+                    <p className="text-sm font-semibold text-[var(--text)]">{step.title}</p>
+                    {step.description && (
+                      <p className="mt-1 text-sm leading-relaxed text-[var(--text-muted)]">{step.description}</p>
+                    )}
                     {step.topics && step.topics.length > 0 && (
                       <div className="mt-3 flex flex-wrap gap-1.5">
                         {step.topics.map((topic) => (
-                          <span key={topic} className="rounded-md bg-[#F3F4F6] px-2 py-1 text-[10px] font-semibold text-[#2A2F36] dark:bg-[#2A2F36] dark:text-[#D1D5DB]">{topic}</span>
+                          <span key={topic} className="rounded-md border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-secondary)]">
+                            {topic}
+                          </span>
                         ))}
                       </div>
                     )}
@@ -269,14 +312,16 @@ function DetailContent({ projectId }: { projectId: string }) {
 
       <Section title="Suggested milestones" icon={<Flag className="h-4 w-4" />}>
         {project.milestones.length === 0 ? (
-          <p className="text-sm text-[#4B5563] dark:text-[#9CA3AF]">No milestones have been added yet.</p>
+          <p className="text-sm text-[var(--text-muted)]">No milestones have been added yet.</p>
         ) : (
           <div className="grid gap-3 sm:grid-cols-2">
             {project.milestones.map((milestone, index) => (
-              <div key={`${index}-${milestone.title}`} className="rounded-2xl border border-[#D5DAE0] bg-white p-4 dark:border-[#343B45] dark:bg-[#20252D]">
-                <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#4B5563] dark:text-[#9CA3AF]">Milestone {index + 1}</p>
-                <p className="mt-1 text-sm font-semibold text-[#0F1115] dark:text-[#F3F4F6]">{milestone.title}</p>
-                {milestone.outcome && <p className="mt-1 text-xs leading-relaxed text-[#4B5563] dark:text-[#9CA3AF]">{milestone.outcome}</p>}
+              <div key={`${index}-${milestone.title}`} className="rounded-xl border border-[var(--border)] bg-[var(--bg-secondary)] p-4">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--accent)]">
+                  Milestone {index + 1}
+                </p>
+                <p className="mt-1 text-sm font-semibold text-[var(--text)]">{milestone.title}</p>
+                {milestone.outcome && <p className="mt-1 text-xs leading-relaxed text-[var(--text-muted)]">{milestone.outcome}</p>}
               </div>
             ))}
           </div>
@@ -290,20 +335,22 @@ function DetailContent({ projectId }: { projectId: string }) {
       <div className="grid gap-6 lg:grid-cols-2">
         <Section title="Related DEVVAULT resources" icon={<BookOpen className="h-4 w-4" />}>
           {relatedResources.length === 0 ? (
-            <p className="text-sm text-[#4B5563] dark:text-[#9CA3AF]">No related resources linked yet. Explore the full catalog for supporting materials.</p>
+            <p className="text-sm text-[var(--text-muted)]">
+              No related resources linked yet. Explore the full catalog for supporting materials.
+            </p>
           ) : (
             <div className="space-y-2">
               {relatedResources.map((entry) => (
                 <Link
                   key={entry.id}
                   href={catalogEntryHref(entry)}
-                  className="flex items-center justify-between gap-3 rounded-xl border border-[#D5DAE0] bg-white px-4 py-3 transition hover:border-[#9CA3AF] dark:border-[#343B45] dark:bg-[#20252D] dark:hover:border-[#4B5563]"
+                  className="flex items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--bg-secondary)] px-4 py-3 transition hover:border-[var(--border-strong)]"
                 >
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-[#0F1115] dark:text-[#F3F4F6]">{entry.title}</p>
-                    <p className="truncate text-xs text-[#4B5563] dark:text-[#9CA3AF]">{entry.subtitle || entry.metric}</p>
+                    <p className="truncate text-sm font-semibold text-[var(--text)]">{entry.title}</p>
+                    <p className="truncate text-xs text-[var(--text-muted)]">{entry.subtitle || entry.metric}</p>
                   </div>
-                  <ArrowUpRight className="h-4 w-4 shrink-0 text-[#4B5563] dark:text-[#9CA3AF]" />
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--text-muted)]" />
                 </Link>
               ))}
             </div>
@@ -312,20 +359,22 @@ function DetailContent({ projectId }: { projectId: string }) {
 
         <Section title="Relevant books & tutorials" icon={<BookOpen className="h-4 w-4" />}>
           {relatedBooks.length === 0 ? (
-            <p className="text-sm text-[#4B5563] dark:text-[#9CA3AF]">No related books linked yet. Browse the books library for supporting reading.</p>
+            <p className="text-sm text-[var(--text-muted)]">
+              No related books linked yet. Browse the books library for supporting reading.
+            </p>
           ) : (
             <div className="space-y-2">
               {relatedBooks.map((entry) => (
                 <Link
                   key={entry.id}
                   href={catalogEntryHref(entry)}
-                  className="flex items-center justify-between gap-3 rounded-xl border border-[#D5DAE0] bg-white px-4 py-3 transition hover:border-[#9CA3AF] dark:border-[#343B45] dark:bg-[#20252D] dark:hover:border-[#4B5563]"
+                  className="flex items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--bg-secondary)] px-4 py-3 transition hover:border-[var(--border-strong)]"
                 >
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-[#0F1115] dark:text-[#F3F4F6]">{entry.title}</p>
-                    <p className="truncate text-xs text-[#4B5563] dark:text-[#9CA3AF]">{entry.subtitle || entry.metric}</p>
+                    <p className="truncate text-sm font-semibold text-[var(--text)]">{entry.title}</p>
+                    <p className="truncate text-xs text-[var(--text-muted)]">{entry.subtitle || entry.metric}</p>
                   </div>
-                  <ArrowUpRight className="h-4 w-4 shrink-0 text-[#4B5563] dark:text-[#9CA3AF]" />
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--text-muted)]" />
                 </Link>
               ))}
             </div>
@@ -334,15 +383,14 @@ function DetailContent({ projectId }: { projectId: string }) {
       </div>
 
       {project.github_url ? (
-        <div className="rounded-[20px] border border-[#D5DAE0] bg-[#FAFBFC] p-4 text-sm text-[#4B5563] dark:border-[#343B45] dark:bg-[#171A1F] dark:text-[#9CA3AF]">
-          <span className="font-semibold text-[#0F1115] dark:text-[#F3F4F6]">Reference repository:</span>{' '}
-          <a href={project.github_url} target="_blank" rel="noreferrer noopener" className="underline underline-offset-2 hover:text-[#0F1115] dark:hover:text-[#F3F4F6]">
+        <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 text-sm text-[var(--text-muted)]">
+          <span className="font-semibold text-[var(--text)]">Reference repository:</span>{' '}
+          <a href={project.github_url} target="_blank" rel="noreferrer noopener" className="text-[var(--accent)] underline underline-offset-2">
             {project.github_url}
           </a>
-          <span className="ml-2 text-xs">(external link, verified format)</span>
         </div>
       ) : (
-        <div className="rounded-[20px] border border-dashed border-[#D1D5DB] bg-[#FAFBFC] p-4 text-sm text-[#4B5563] dark:border-[#343B45] dark:bg-[#171A1F] dark:text-[#9CA3AF]">
+        <div className="rounded-xl border border-dashed border-[var(--border-strong)] bg-[var(--surface)] p-4 text-sm text-[var(--text-muted)]">
           No official GitHub repository is linked for this blueprint. Use the implementation steps above as your source of truth.
         </div>
       )}

@@ -2,7 +2,20 @@
 
 import { createContext, MouseEvent, ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ChevronDown, LogOut, Monitor, Moon, ShieldCheck, Sun } from 'lucide-react';
+import {
+  ArrowRight,
+  ChevronDown,
+  FolderHeart,
+  LayoutDashboard,
+  LogOut,
+  Monitor,
+  Moon,
+  Search,
+  ShieldCheck,
+  Sun,
+  UserCircle2,
+  X,
+} from 'lucide-react';
 import { AuthModal } from '@/features/auth/AuthModal';
 import { ToastStack } from '@/components/common/ToastStack';
 import { checkAdminAccess } from '@/lib/backend';
@@ -73,24 +86,50 @@ function isTabActive(active: Phase2Tab, tab: Phase2Tab): boolean {
 }
 
 const NAV_GROUPS: NavGroup[] = [
-  { label: 'Workspace', items: [
-    { href: '/dashboard', label: 'Dashboard', tab: 'dashboard' },
-    { href: '/collections', label: 'Collections', tab: 'collections' },
-  ]},
-  { label: 'Build', items: [
-    { href: '/projects', label: 'Projects', tab: 'projects' },
-    { href: '/showcase', label: 'Showcase', tab: 'showcase' },
-  ]},
-  { label: 'Career', items: [
-    { href: '/career/dsa', label: 'DSA Tracker', tab: 'career-dsa' },
-    { href: '/career/interview', label: 'Interview Prep', tab: 'career-interview' },
-    { href: '/career/resume', label: 'Resume Builder', tab: 'career-resume' },
-    { href: '/career/opportunities', label: 'Opportunities', tab: 'career-opportunities' },
-  ]},
-  { label: 'Community', items: [
-    { href: '/discussions', label: 'Discussions', tab: 'community' },
-    { href: '/profile', label: 'Developer Profile', tab: 'profile' },
-  ]},
+  {
+    label: 'Workspace',
+    items: [
+      { href: '/dashboard', label: 'Dashboard', tab: 'dashboard' },
+      { href: '/collections', label: 'Collections', tab: 'collections' },
+    ],
+  },
+  {
+    label: 'Build',
+    items: [
+      { href: '/projects', label: 'Project Hub', tab: 'projects' },
+      { href: '/showcase', label: 'Project Showcase', tab: 'showcase' },
+    ],
+  },
+  {
+    label: 'Career',
+    items: [
+      { href: '/career/dsa', label: 'DSA Tracker', tab: 'career-dsa' },
+      { href: '/career/interview', label: 'Interview Prep', tab: 'career-interview' },
+      { href: '/career/resume', label: 'Resume Builder', tab: 'career-resume' },
+      { href: '/career/opportunities', label: 'Opportunities', tab: 'career-opportunities' },
+    ],
+  },
+  {
+    label: 'Community',
+    items: [
+      { href: '/discussions', label: 'Discussions', tab: 'community' },
+      { href: '/profile', label: 'Developer Profile', tab: 'profile' },
+    ],
+  },
+];
+
+const QUICK_ROUTES = [
+  { href: '/', title: 'Home & Catalog', desc: 'Explore resources, books & interactive roadmaps' },
+  { href: '/dashboard', title: 'Personal Dashboard', desc: 'Your saved progress, collections & views' },
+  { href: '/collections', title: 'Collections', desc: 'Organize saved resources & books' },
+  { href: '/projects', title: 'Project Hub', desc: 'Blueprints & implementation steps' },
+  { href: '/showcase', title: 'Project Showcase', desc: 'Community builds & repositories' },
+  { href: '/career/dsa', title: 'DSA Tracker', desc: 'Track core algorithms & data structures' },
+  { href: '/career/interview', title: 'Interview Prep', desc: 'Practice original developer questions' },
+  { href: '/career/resume', title: 'Resume Builder', desc: 'Private resume editor & PDF export' },
+  { href: '/career/opportunities', title: 'Opportunities', desc: 'Verified internships & programs' },
+  { href: '/discussions', title: 'Discussions', desc: 'Ask questions and share insights' },
+  { href: '/profile', title: 'Developer Profile', desc: 'Manage your public developer identity' },
 ];
 
 export function Phase2Shell({ active, children }: { active: Phase2Tab; children: ReactNode }) {
@@ -101,32 +140,67 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
   const [isAdmin, setIsAdmin] = useState(false);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const [openGroup, setOpenGroup] = useState<string | null>(null);
+  const [profileOpen, setProfileOpen] = useState(false);
+  const [quickJumpOpen, setQuickJumpOpen] = useState(false);
+  const [quickQuery, setQuickQuery] = useState('');
   const navRef = useRef<HTMLDivElement>(null);
+  const profileRef = useRef<HTMLDivElement>(null);
   const closeTimerRef = useRef<number | null>(null);
-  const clearCloseTimer = () => { if (closeTimerRef.current) { window.clearTimeout(closeTimerRef.current); closeTimerRef.current = null; } };
-  const openMenu = (label: string) => { clearCloseTimer(); setOpenGroup(label); };
-  const scheduleCloseMenu = () => { clearCloseTimer(); closeTimerRef.current = window.setTimeout(() => { setOpenGroup(null); closeTimerRef.current = null; }, 280); };
+
+  const clearCloseTimer = () => {
+    if (closeTimerRef.current) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  };
+  const openMenu = (label: string) => {
+    clearCloseTimer();
+    setOpenGroup(label);
+  };
+  const scheduleCloseMenu = () => {
+    clearCloseTimer();
+    closeTimerRef.current = window.setTimeout(() => {
+      setOpenGroup(null);
+      closeTimerRef.current = null;
+    }, 240);
+  };
   useEffect(() => () => clearCloseTimer(), []);
+
   const [authState, setAuthState] = useState<{ open: boolean; mode: 'signin' | 'signup' }>({
     open: false,
     mode: 'signin',
   });
 
   useEffect(() => {
-    if (!openGroup) return;
-    const onPointer = (event: globalThis.MouseEvent | PointerEvent) => {
-      if (!navRef.current?.contains(event.target as Node)) { clearCloseTimer(); setOpenGroup(null); }
-    };
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') { clearCloseTimer(); setOpenGroup(null); }
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        setQuickJumpOpen((v) => !v);
+      } else if (event.key === 'Escape') {
+        clearCloseTimer();
+        setOpenGroup(null);
+        setProfileOpen(false);
+        setQuickJumpOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  useEffect(() => {
+    if (!openGroup && !profileOpen) return;
+    const onPointer = (event: globalThis.MouseEvent | PointerEvent) => {
+      if (openGroup && !navRef.current?.contains(event.target as Node)) {
+        clearCloseTimer();
+        setOpenGroup(null);
+      }
+      if (profileOpen && !profileRef.current?.contains(event.target as Node)) {
+        setProfileOpen(false);
+      }
     };
     document.addEventListener('pointerdown', onPointer);
-    document.addEventListener('keydown', onKey);
-    return () => {
-      document.removeEventListener('pointerdown', onPointer);
-      document.removeEventListener('keydown', onKey);
-    };
-  }, [openGroup]);
+    return () => document.removeEventListener('pointerdown', onPointer);
+  }, [openGroup, profileOpen]);
 
   const notify = useCallback((title: string, subtitle?: string, tone?: ToastItem['tone']) => {
     const id = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
@@ -192,46 +266,52 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
     setAuthState({ open: true, mode });
   }, []);
 
-  const handleSignIn = useCallback(async (email: string, password: string) => {
-    if (!supabase || !isSupabaseConfigured) {
-      return { ok: false as const, error: 'Supabase is not configured.' };
-    }
-    const cooldown = enforceLoginCooldown();
-    if (cooldown) return { ok: false as const, error: `Please wait ${cooldown} seconds before trying again.` };
-    const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
-    if (error) return { ok: false as const, error: error.message };
-    await refreshSession();
-    notify('Welcome back', 'Your personal vault is ready.');
-    return { ok: true as const };
-  }, [notify, refreshSession]);
+  const handleSignIn = useCallback(
+    async (email: string, password: string) => {
+      if (!supabase || !isSupabaseConfigured) {
+        return { ok: false as const, error: 'Supabase is not configured.' };
+      }
+      const cooldown = enforceLoginCooldown();
+      if (cooldown) return { ok: false as const, error: `Please wait ${cooldown} seconds before trying again.` };
+      const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+      if (error) return { ok: false as const, error: error.message };
+      await refreshSession();
+      notify('Welcome back', 'Your personal vault is ready.');
+      return { ok: true as const };
+    },
+    [notify, refreshSession]
+  );
 
-  const handleSignUp = useCallback(async (params: {
-    name: string;
-    email: string;
-    password: string;
-    focusRole: string;
-    syncGuest: boolean;
-  }) => {
-    if (!supabase || !isSupabaseConfigured) {
-      return { ok: false as const, error: 'Supabase is not configured.' };
-    }
-    if (!isValidNewPassword(params.password)) {
-      return { ok: false as const, error: `Use at least ${MIN_PASSWORD_LENGTH} characters for your password.` };
-    }
-    const { data, error } = await supabase.auth.signUp({
-      email: params.email.trim(),
-      password: params.password,
-      options: {
-        data: { name: params.name.trim(), focus_role: params.focusRole },
-        emailRedirectTo: window.location.origin,
-      },
-    });
-    if (error) return { ok: false as const, error: error.message };
-    if (!data.session) return { ok: true as const, needsConfirmation: true };
-    await refreshSession();
-    notify('Account created', 'Your personal workspace is ready.');
-    return { ok: true as const };
-  }, [notify, refreshSession]);
+  const handleSignUp = useCallback(
+    async (params: {
+      name: string;
+      email: string;
+      password: string;
+      focusRole: string;
+      syncGuest: boolean;
+    }) => {
+      if (!supabase || !isSupabaseConfigured) {
+        return { ok: false as const, error: 'Supabase is not configured.' };
+      }
+      if (!isValidNewPassword(params.password)) {
+        return { ok: false as const, error: `Use at least ${MIN_PASSWORD_LENGTH} characters for your password.` };
+      }
+      const { data, error } = await supabase.auth.signUp({
+        email: params.email.trim(),
+        password: params.password,
+        options: {
+          data: { name: params.name.trim(), focus_role: params.focusRole },
+          emailRedirectTo: window.location.origin,
+        },
+      });
+      if (error) return { ok: false as const, error: error.message };
+      if (!data.session) return { ok: true as const, needsConfirmation: true };
+      await refreshSession();
+      notify('Account created', 'Your personal workspace is ready.');
+      return { ok: true as const };
+    },
+    [notify, refreshSession]
+  );
 
   const handleOAuth = useCallback(async (mode: 'signin' | 'signup', syncGuest: boolean) => {
     void syncGuest;
@@ -263,69 +343,136 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
 
   const ThemeIcon = theme === 'system' ? Monitor : resolvedTheme === 'dark' ? Moon : Sun;
   const themeLabel = theme === 'system' ? 'System' : resolvedTheme === 'dark' ? 'Dark' : 'Light';
-  const linkClass = 'text-[13px] font-medium transition-colors whitespace-nowrap';
+  const filteredRoutes = useMemo(() => {
+    const q = quickQuery.trim().toLowerCase();
+    if (!q) return QUICK_ROUTES;
+    return QUICK_ROUTES.filter(
+      (r) => r.title.toLowerCase().includes(q) || r.desc.toLowerCase().includes(q)
+    );
+  }, [quickQuery]);
 
   return (
     <Phase2Context.Provider value={contextValue}>
-      <div className="flex min-h-screen flex-col bg-[#FFFFFF] text-[#000000] dark:bg-[#000000] dark:text-[#FFFFFF]">
-        <header className="sticky top-0 z-50 border-b border-[#D1D5DB]/70 bg-[#F3F4F6]/88 backdrop-blur-xl dark:border-[#2A2F36]/90 dark:bg-[#0F1115]/82">
-          <div className="mx-auto grid max-w-7xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 px-4 py-2 sm:px-5 lg:px-6">
-            <Link href="/" className="group flex min-w-0 shrink-0 items-center gap-2 text-dv-text dark:text-dv-text-dark" aria-label="DevVault home">
-              <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#D1D5DB] bg-white text-[#0F1115] shadow-sm dark:border-[#4B5563] dark:bg-[#171A1F] dark:text-[#F3F4F6]">
-                <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4" stroke="currentColor" strokeWidth="1.8">
-                  <path d="M12 3 4.5 7.2v9.6L12 21l7.5-4.2V7.2L12 3Z" />
-                  <path d="M12 21v-9" />
-                  <path d="m19.5 7.2-7.5 4.8-7.5-4.8" />
-                </svg>
-              </span>
-              <span className="hidden font-display text-[0.95rem] font-semibold tracking-[0.08em] sm:inline">DEVVAULT</span>
-            </Link>
+      <div className="flex min-h-screen flex-col bg-[var(--bg)] text-[var(--text)]">
+        <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur-xl">
+          <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+            <div className="flex min-w-0 items-center gap-6">
+              <Link href="/" className="group flex shrink-0 items-center gap-2.5 text-[var(--text)]" aria-label="DevVault home">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] shadow-sm transition group-hover:border-[var(--border-strong)]">
+                  <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4" stroke="currentColor" strokeWidth="1.9">
+                    <path d="M12 3 4.5 7.2v9.6L12 21l7.5-4.2V7.2L12 3Z" />
+                    <path d="M12 21v-9" />
+                    <path d="m19.5 7.2-7.5 4.8-7.5-4.8" />
+                  </svg>
+                </span>
+                <span className="font-display text-sm font-bold tracking-[0.08em]">DEVVAULT</span>
+              </Link>
 
-            <nav ref={navRef} className="hidden min-w-0 flex-1 items-center justify-center gap-1.5 lg:flex xl:gap-2" aria-label="Primary">
-              <Link href="/" className={`${linkClass} shrink-0 rounded-md px-1.5 py-1.5 text-[#4B5563] hover:text-[#0F1115] dark:text-[#9CA3AF] dark:hover:text-[#F3F4F6]`}>
-                Home
-              </Link>
-              <Link href="/#explorer" className={`${linkClass} shrink-0 rounded-md px-1.5 py-1.5 text-[#4B5563] hover:text-[#0F1115] dark:text-[#9CA3AF] dark:hover:text-[#F3F4F6]`}>
-                Explore
-              </Link>
-              {NAV_GROUPS.map((group) => {
-                const isActiveGroup = group.items.some((item) => isTabActive(active, item.tab));
-                return (
-                  <div key={group.label} className="relative shrink-0" onMouseEnter={() => openMenu(group.label)} onMouseLeave={scheduleCloseMenu}>
-                    <button
-                      type="button"
-                      onClick={() => { clearCloseTimer(); setOpenGroup((v) => (v === group.label ? null : group.label)); }}
-                      className={`${linkClass} inline-flex items-center gap-0.5 rounded-md px-1.5 py-1.5 ${isActiveGroup ? 'text-dv-text' : 'text-[#4B5563] hover:text-[#0F1115] dark:text-[#9CA3AF] dark:hover:text-[#F3F4F6]'}`}
-                      aria-haspopup="menu"
-                      aria-expanded={openGroup === group.label}
+              <nav ref={navRef} className="hidden items-center gap-1 lg:flex" aria-label="Primary">
+                <Link
+                  href="/"
+                  className="whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[13px] font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-2)]/60 hover:text-[var(--text)]"
+                >
+                  Home
+                </Link>
+                <Link
+                  href="/#explorer"
+                  className="whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[13px] font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-2)]/60 hover:text-[var(--text)]"
+                >
+                  Explore
+                </Link>
+                {NAV_GROUPS.map((group) => {
+                  const isActiveGroup = group.items.some((item) => isTabActive(active, item.tab));
+                  return (
+                    <div
+                      key={group.label}
+                      className="relative"
+                      onMouseEnter={() => openMenu(group.label)}
+                      onMouseLeave={scheduleCloseMenu}
                     >
-                      {group.label}
-                      <ChevronDown className={`h-3.5 w-3.5 transition ${openGroup === group.label ? 'rotate-180' : ''}`} />
-                    </button>
-                    {openGroup === group.label && (
-                      <div className="absolute left-1/2 top-full z-50 w-56 -translate-x-1/2 pt-2" onMouseEnter={() => openMenu(group.label)} onMouseLeave={scheduleCloseMenu}>
-                        <div className="rounded-2xl border border-[#D1D5DB] bg-white p-2 shadow-lg dark:border-[#343B45] dark:bg-[#171A1F]" role="menu" aria-label={group.label}>
-                        {group.items.map((item) => (
-                          <Link
-                            key={item.href}
-                            href={item.href}
-                            role="menuitem"
-                            onClick={() => { clearCloseTimer(); setOpenGroup(null); }}
-                            aria-current={isTabActive(active, item.tab) ? 'page' : undefined}
-                            className={`block rounded-xl px-3 py-2 text-sm transition hover:bg-[#F3F4F6] dark:hover:bg-[#20252D] ${isTabActive(active, item.tab) ? 'font-semibold text-dv-text' : 'text-[#2A2F36] dark:text-[#D1D5DB]'}`}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          clearCloseTimer();
+                          setOpenGroup((v) => (v === group.label ? null : group.label));
+                        }}
+                        className={`inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[13px] transition-colors ${
+                          isActiveGroup
+                            ? 'bg-[var(--surface-2)] font-semibold text-[var(--text)]'
+                            : 'font-medium text-[var(--text-muted)] hover:bg-[var(--surface-2)]/60 hover:text-[var(--text)]'
+                        }`}
+                        aria-haspopup="menu"
+                        aria-expanded={openGroup === group.label}
+                      >
+                        {group.label}
+                        <ChevronDown
+                          className={`h-3.5 w-3.5 transition-transform duration-150 ${
+                            openGroup === group.label ? 'rotate-180' : ''
+                          }`}
+                        />
+                      </button>
+                      {openGroup === group.label && (
+                        <div
+                          className="absolute left-0 top-full z-50 w-52 pt-1.5"
+                          onMouseEnter={() => openMenu(group.label)}
+                          onMouseLeave={scheduleCloseMenu}
+                        >
+                          <div
+                            className="modal-pop rounded-xl border border-[var(--border)] bg-[var(--surface)] p-1.5 shadow-float"
+                            role="menu"
+                            aria-label={group.label}
                           >
-                            {item.label}
-                          </Link>
-                        ))}
+                            {group.items.map((item) => (
+                              <Link
+                                key={item.href}
+                                href={item.href}
+                                role="menuitem"
+                                onClick={() => {
+                                  clearCloseTimer();
+                                  setOpenGroup(null);
+                                }}
+                                aria-current={isTabActive(active, item.tab) ? 'page' : undefined}
+                                className={`block rounded-lg px-3 py-2 text-[13px] transition ${
+                                  isTabActive(active, item.tab)
+                                    ? 'bg-[var(--surface-2)] font-semibold text-[var(--text)]'
+                                    : 'font-medium text-[var(--text-secondary)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]'
+                                }`}
+                              >
+                                {item.label}
+                              </Link>
+                            ))}
+                          </div>
                         </div>
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </nav>
+                      )}
+                    </div>
+                  );
+                })}
+              </nav>
+            </div>
 
-            <div className="flex min-w-0 shrink-0 items-center justify-end gap-1.5">
+            <div className="flex shrink-0 items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setQuickJumpOpen(true)}
+                className="hidden h-8 w-44 items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 text-left text-[13px] text-[var(--text-muted)] transition hover:border-[var(--border-strong)] hover:text-[var(--text)] md:flex"
+                aria-label="Quick navigation"
+              >
+                <Search className="h-3.5 w-3.5 shrink-0" />
+                <span className="flex-1 truncate">Jump to...</span>
+                <kbd className="rounded border border-[var(--border)] bg-[var(--surface-2)] px-1.5 py-0.5 font-mono text-[10px] font-medium">
+                  ⌘K
+                </kbd>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setQuickJumpOpen(true)}
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] md:hidden"
+                aria-label="Quick navigation"
+              >
+                <Search className="h-4 w-4" />
+              </button>
+
               <button
                 type="button"
                 onClick={(e: MouseEvent<HTMLButtonElement>) => {
@@ -333,59 +480,106 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
                   const order: ThemeMode[] = ['light', 'dark', 'system'];
                   setTheme(order[(order.indexOf(theme) + 1) % order.length]);
                 }}
-                className="theme-control inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full px-2.5 text-[13px] font-medium transition"
+                className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 text-xs font-medium text-[var(--text-secondary)] transition hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]"
                 aria-label={`Theme: ${themeLabel}. Click to switch.`}
                 title={`Theme: ${themeLabel}`}
               >
-                <ThemeIcon className="h-4 w-4" />
+                <ThemeIcon className="h-3.5 w-3.5" />
                 <span className="hidden xl:inline">{themeLabel}</span>
               </button>
+
               {isAdmin && (
                 <Link
                   href="/admin/moderation"
-                  className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-[#D1D5DB] bg-white px-2.5 text-[13px] font-medium text-[#0F1115] transition hover:bg-[#F3F4F6] dark:border-[#4B5563] dark:bg-[#171A1F] dark:text-[#F3F4F6] dark:hover:bg-[#2A2F36]"
+                  className="hidden h-8 shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 text-xs font-medium text-[var(--text-secondary)] transition hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)] hover:text-[var(--text)] xl:inline-flex"
                   aria-label="Admin moderation"
-                  title="Admin moderation"
                 >
-                  <ShieldCheck className="h-4 w-4" />
-                  <span className="hidden 2xl:inline">Admin</span>
+                  <ShieldCheck className="h-3.5 w-3.5 text-[var(--accent)]" />
+                  <span>Admin</span>
                 </Link>
               )}
+
               {session ? (
-                <div className="flex min-w-0 items-center gap-2">
-                  <span className="hidden items-center gap-1.5 rounded-full border border-[#D1D5DB] bg-white py-1 pl-1 pr-1 text-[13px] text-[#0F1115] lg:inline-flex xl:pr-2.5 dark:border-[#2A2F36] dark:bg-[#171A1F] dark:text-[#F3F4F6]">
+                <div className="relative" ref={profileRef}>
+                  <button
+                    type="button"
+                    onClick={() => setProfileOpen((v) => !v)}
+                    className="inline-flex h-8 items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] py-1 pl-1.5 pr-2.5 text-[13px] text-[var(--text)] transition hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)]"
+                    aria-haspopup="menu"
+                    aria-expanded={profileOpen}
+                  >
                     {session.user.avatarUrl ? (
-                      <img src={session.user.avatarUrl} alt="" referrerPolicy="no-referrer" className="h-7 w-7 rounded-full object-cover" />
+                      <img src={session.user.avatarUrl} alt="" referrerPolicy="no-referrer" className="h-5 w-5 rounded-full object-cover" />
                     ) : (
-                      <span className={`flex h-7 w-7 items-center justify-center rounded-full text-[10px] font-bold text-white ${session.user.avatarColor}`}>
+                      <span className={`flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-bold text-white ${session.user.avatarColor}`}>
                         {session.user.name.split(' ').filter(Boolean).slice(0, 2).map((p) => p[0]?.toUpperCase() ?? '').join('')}
                       </span>
                     )}
-                    <span className="hidden max-w-[100px] truncate font-medium xl:inline">{session.user.name.split(' ')[0]}</span>
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => void handleSignOut()}
-                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#D1D5DB] bg-white text-[#4B5563] transition hover:border-[#9CA3AF] hover:text-[#0F1115] dark:border-[#2A2F36] dark:bg-transparent dark:text-[#D1D5DB] dark:hover:text-[#F3F4F6]"
-                    aria-label="Sign out"
-                    title="Sign out"
-                  >
-                    <LogOut className="h-4 w-4" />
+                    <span className="hidden max-w-[90px] truncate font-medium sm:inline">
+                      {session.user.name.split(' ')[0]}
+                    </span>
+                    <ChevronDown className="h-3.5 w-3.5 text-[var(--text-muted)]" />
                   </button>
+
+                  {profileOpen && (
+                    <div
+                      role="menu"
+                      className="modal-pop absolute right-0 top-full z-50 mt-2 w-56 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-1.5 shadow-float"
+                    >
+                      <div className="border-b border-[var(--border)] px-3 py-2">
+                        <p className="truncate text-xs font-semibold text-[var(--text)]">{session.user.name}</p>
+                        <p className="truncate text-[11px] text-[var(--text-muted)]">{session.user.email}</p>
+                      </div>
+                      <div className="py-1">
+                        <Link href="/dashboard" onClick={() => setProfileOpen(false)} role="menuitem" className="flex items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium text-[var(--text-secondary)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]">
+                          <LayoutDashboard className="h-4 w-4" /> Dashboard
+                        </Link>
+                        <Link href="/collections" onClick={() => setProfileOpen(false)} role="menuitem" className="flex items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium text-[var(--text-secondary)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]">
+                          <FolderHeart className="h-4 w-4" /> Collections
+                        </Link>
+                        <Link href="/profile" onClick={() => setProfileOpen(false)} role="menuitem" className="flex items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium text-[var(--text-secondary)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]">
+                          <UserCircle2 className="h-4 w-4" /> Developer Profile
+                        </Link>
+                        {isAdmin && (
+                          <>
+                            <Link href="/admin/moderation" onClick={() => setProfileOpen(false)} role="menuitem" className="flex items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium text-[var(--text-secondary)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]">
+                              <ShieldCheck className="h-4 w-4 text-[var(--accent)]" /> Moderation
+                            </Link>
+                            <Link href="/admin/opportunities" onClick={() => setProfileOpen(false)} role="menuitem" className="flex items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium text-[var(--text-secondary)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]">
+                              <ShieldCheck className="h-4 w-4 text-[var(--accent)]" /> Manage Opportunities
+                            </Link>
+                          </>
+                        )}
+                      </div>
+                      <div className="border-t border-[var(--border)] pt-1">
+                        <button
+                          type="button"
+                          role="menuitem"
+                          onClick={() => {
+                            setProfileOpen(false);
+                            void handleSignOut();
+                          }}
+                          className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-[13px] font-medium text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/30"
+                        >
+                          <LogOut className="h-4 w-4" /> Sign out
+                        </button>
+                      </div>
+                    </div>
+                  )}
                 </div>
               ) : (
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5">
                   <button
                     type="button"
                     onClick={() => openAuth('signin')}
-                    className="inline-flex h-9 shrink-0 items-center rounded-full px-2.5 text-[13px] font-medium text-[#4B5563] transition hover:text-[#0F1115] dark:text-[#D1D5DB] dark:hover:text-[#F3F4F6]"
+                    className="inline-flex h-8 shrink-0 items-center rounded-lg px-2.5 text-[13px] font-medium text-[var(--text-secondary)] transition hover:bg-[var(--surface-2)] hover:text-[var(--text)]"
                   >
                     Log in
                   </button>
                   <button
                     type="button"
                     onClick={() => openAuth('signup')}
-                    className="inline-flex h-9 shrink-0 items-center rounded-full bg-[#0F1115] px-3.5 text-[13px] font-semibold text-[#F3F4F6] transition hover:bg-[#2A2F36] dark:bg-[#F3F4F6] dark:text-[#0F1115] dark:hover:bg-white"
+                    className="tactile-btn inline-flex h-8 shrink-0 items-center rounded-lg bg-[var(--primary)] px-3.5 text-[13px] font-semibold text-[var(--primary-fg)] transition hover:opacity-90"
                   >
                     Sign up
                   </button>
@@ -394,13 +588,17 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
             </div>
           </div>
 
-          <nav className="flex items-center gap-1 overflow-x-auto border-t border-[#D1D5DB]/70 px-4 py-2 lg:hidden dark:border-[#2A2F36]/90" aria-label="Workspace navigation">
+          <nav className="mask-scroll-x flex items-center gap-1.5 overflow-x-auto border-t border-[var(--border)] px-4 py-2 lg:hidden" aria-label="Workspace navigation">
             {NAV_ITEMS.map(({ href, label, tab }) => (
               <Link
                 key={`${href}-${label}`}
                 href={href}
                 aria-current={isTabActive(active, tab) ? 'page' : undefined}
-                className={`whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-semibold transition ${isTabActive(active, tab) ? 'bg-[#0F1115] text-[#F3F4F6] dark:bg-[#F3F4F6] dark:text-[#0F1115]' : 'text-[#4B5563] hover:bg-white dark:text-[#9CA3AF] dark:hover:bg-white/[0.04]'}`}
+                className={`whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                  isTabActive(active, tab)
+                    ? 'bg-[var(--primary)] text-[var(--primary-fg)]'
+                    : 'text-[var(--text-muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]'
+                }`}
               >
                 {label}
               </Link>
@@ -408,13 +606,64 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
           </nav>
         </header>
 
-        <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+        <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
           {children}
         </main>
 
-        <footer className="border-t border-[#D5DAE0] px-4 py-6 text-center text-xs text-[#4B5563] dark:border-[#2A2F36] dark:text-[#9CA3AF]">
-          DEVVAULT · Personal workspace powered by your authenticated vault
+        <footer className="border-t border-[var(--border)] px-4 py-6 text-center text-xs text-[var(--text-muted)]">
+          DEVVAULT · Personal developer ecosystem powered by your authenticated vault
         </footer>
+
+        {quickJumpOpen && (
+          <div
+            className="fixed inset-0 z-[70] flex min-h-[100svh] items-start justify-center bg-[var(--overlay)] p-4 pt-20 backdrop-blur-sm"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Quick navigation"
+          >
+            <div className="absolute inset-0" onClick={() => setQuickJumpOpen(false)} />
+            <div className="modal-pop relative z-10 w-full max-w-lg overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-float">
+              <div className="flex items-center gap-2.5 border-b border-[var(--border)] px-4 py-3">
+                <Search className="h-4 w-4 text-[var(--text-muted)]" />
+                <input
+                  type="text"
+                  autoFocus
+                  value={quickQuery}
+                  onChange={(e) => setQuickQuery(e.target.value)}
+                  placeholder="Jump to a DevVault page..."
+                  className="w-full bg-transparent text-sm text-[var(--text)] placeholder:text-[var(--placeholder)] focus:outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={() => setQuickJumpOpen(false)}
+                  aria-label="Close"
+                  className="rounded-lg p-1 text-[var(--text-muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+              <div className="max-h-80 overflow-y-auto p-2">
+                {filteredRoutes.map((route) => (
+                  <Link
+                    key={route.href}
+                    href={route.href}
+                    onClick={() => setQuickJumpOpen(false)}
+                    className="flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 transition hover:bg-[var(--surface-2)]"
+                  >
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-[var(--text)]">{route.title}</p>
+                      <p className="truncate text-xs text-[var(--text-muted)]">{route.desc}</p>
+                    </div>
+                    <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[var(--text-muted)]" />
+                  </Link>
+                ))}
+                {filteredRoutes.length === 0 && (
+                  <p className="px-3 py-6 text-center text-xs text-[var(--text-muted)]">No matching pages.</p>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
 
         <ToastStack
           toasts={toasts}

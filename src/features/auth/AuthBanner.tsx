@@ -1,4 +1,5 @@
-import { LogIn, LogOut, ShieldCheck, UserPlus } from 'lucide-react';
+import Link from 'next/link';
+import { LayoutDashboard, LogIn, LogOut, ShieldCheck, UserPlus } from 'lucide-react';
 import { PublicUser } from '@/types/devvault';
 import { GoogleIcon } from '@/features/auth/GoogleIcon';
 import { SkillLevelPicker } from '@/features/auth/SkillLevelPicker';
@@ -32,96 +33,100 @@ export function AuthBanner({
   onSkillLevelChange,
 }: AuthBannerProps) {
   return (
-    <section aria-label="Account and progress sync" className="px-4 py-3 sm:px-6 lg:px-8">
+    <section aria-label="Account and progress sync" className="px-4 py-6 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
         {!user ? (
-          <div className="spatial-panel rounded-[28px] p-5 sm:p-7">
-            <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
+          <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-card sm:p-7">
+            <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
               <div className="flex items-start gap-4">
-                <span className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#202831] text-[#F3F4F6] ring-1 ring-[#4B5563]/20 dark:bg-[#E8EBEF] dark:text-[#141920] sm:flex">
-                  <ShieldCheck className="h-6 w-6" />
+                <span className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--accent-soft)] text-[var(--accent)] sm:flex">
+                  <ShieldCheck className="h-5 w-5" />
                 </span>
                 <div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0F1115] px-3 py-0.5 text-xs font-bold text-[#2A2F36] dark:bg-[#F3F4F6]/20 dark:text-[#D1D5DB]">
+                  <span className="inline-flex items-center rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--accent)]">
                     Personal Account Sync
                   </span>
-                  <h2 className="mt-2 text-balance text-lg font-extrabold tracking-tight text-ink-950 dark:text-white sm:text-xl">
+                  <h2 className="mt-2 text-balance font-display text-lg font-bold tracking-tight text-[var(--text)] sm:text-xl">
                     Save your bookmarks and roadmap progress
                   </h2>
-                  <p className="mt-1 max-w-2xl text-sm font-medium leading-relaxed text-ink-600 dark:text-slate-300">
-                    Create a free DevVault profile to keep your saved resources, custom links,
-                    and completed roadmap milestones together.
+                  <p className="mt-1 max-w-2xl text-sm leading-relaxed text-[var(--text-muted)]">
+                    Create a free DevVault profile to sync saved resources, book reading status, and completed roadmap stages across devices.
                   </p>
                 </div>
               </div>
 
-              <div className="flex flex-col gap-3 sm:min-w-[230px] sm:shrink-0">
+              <div className="flex flex-col gap-3 sm:min-w-[240px] sm:shrink-0">
                 <SkillLevelPicker value={skillLevel} onChange={onSkillLevelChange} />
-                <div className="flex flex-wrap items-center gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => onOpenAuth('signin')}
-                  className="tactile-btn inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-slate-900/10 bg-white/90 px-4 py-2.5 text-sm font-semibold text-ink-900 shadow-sm hover:border-[#9CA3AF] dark:border-[#4B5563]/40 hover:text-[#2A2F36] dark:border-white/15 dark:bg-slate-800/80 dark:text-white"
-                >
-                  <LogIn className="h-4 w-4" />
-                  <span>Sign In</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onOpenAuth('signup')}
-                  className="tactile-btn inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#0F1115] px-5 py-2.5 text-sm font-semibold text-white shadow-none hover:bg-[#E5E7EB] dark:bg-[#2A2F36]"
-                >
-                  <UserPlus className="h-4 w-4" />
-                  <span>Create Free Account</span>
-                </button>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => onOpenAuth('signin')}
+                    className="tactile-btn inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-xs font-semibold text-[var(--text)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)]"
+                  >
+                    <LogIn className="h-3.5 w-3.5" />
+                    <span>Sign In</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onOpenAuth('signup')}
+                    className="tactile-btn inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-[var(--primary)] px-4 py-2 text-xs font-semibold text-[var(--primary-fg)] hover:opacity-90"
+                  >
+                    <UserPlus className="h-3.5 w-3.5" />
+                    <span>Create Free Account</span>
+                  </button>
                 </div>
               </div>
             </div>
           </div>
         ) : (
-          <div className="spatial-panel flex flex-col justify-between gap-4 rounded-[28px] p-5 sm:flex-row sm:items-center sm:px-7">
+          <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-card sm:flex-row sm:items-center sm:px-6">
             <div className="flex items-center gap-3.5">
               {user.avatarUrl ? (
                 <img
                   src={user.avatarUrl}
                   alt=""
                   referrerPolicy="no-referrer"
-                  className="h-11 w-11 shrink-0 rounded-2xl object-cover shadow-sm"
+                  className="h-11 w-11 shrink-0 rounded-xl object-cover"
                 />
               ) : (
                 <span
-                  className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-sm font-extrabold text-white shadow-sm ${user.avatarColor}`}
+                  className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-sm font-bold text-white ${user.avatarColor}`}
                 >
                   {getInitials(user.name)}
                 </span>
               )}
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <p className="truncate text-base font-extrabold text-ink-950 dark:text-white">
-                    {user.name}
-                  </p>
-                  <span className="rounded-full bg-[#0F1115] px-2.5 py-0.5 text-xs font-bold text-[#2A2F36] dark:bg-[#F3F4F6]/20 dark:text-[#D1D5DB]">
+                  <p className="truncate text-base font-bold text-[var(--text)]">{user.name}</p>
+                  <span className="rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-2 py-0.5 text-[11px] font-semibold text-[var(--text-secondary)]">
                     {user.focusRole}
                   </span>
                 </div>
-                <p className="truncate text-xs font-medium text-ink-600 tabular-nums dark:text-slate-300">
-                  {user.email} • {savedCount} saved • {completedStagesCount} roadmap stages done
+                <p className="truncate text-xs font-medium tabular-nums text-[var(--text-muted)]">
+                  {user.email} · {savedCount} saved · {completedStagesCount} roadmap stages done
                 </p>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-end gap-3">
+            <div className="flex flex-wrap items-center justify-end gap-2.5">
               <SkillLevelPicker value={skillLevel} onChange={onSkillLevelChange} />
               {user.googleLinked && (
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0F1115] px-3 py-1.5 text-xs font-semibold text-[#2A2F36] ring-1 ring-[#D1D5DB] dark:bg-[#2A2F36]/40 dark:text-[#D1D5DB] dark:ring-[#9CA3AF]/30">
+                <span className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-secondary)]">
                   <GoogleIcon className="h-3.5 w-3.5" />
-                  Google connected
+                  Google
                 </span>
               )}
+              <Link
+                href="/dashboard"
+                className="tactile-btn inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-[var(--primary)] px-3.5 py-2 text-xs font-semibold text-[var(--primary-fg)] hover:opacity-90"
+              >
+                <LayoutDashboard className="h-3.5 w-3.5" />
+                <span>Dashboard</span>
+              </Link>
               <button
                 type="button"
                 onClick={onSignOut}
-                className="tactile-btn inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-slate-900/10 bg-white/90 px-4 py-2 text-xs font-semibold text-ink-700 shadow-sm hover:border-rose-300 hover:bg-rose-50 hover:text-rose-700 dark:border-white/15 dark:bg-slate-800/80 dark:text-slate-200 dark:hover:bg-rose-950/50 dark:hover:text-rose-300"
+                className="tactile-btn inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2 text-xs font-semibold text-[var(--text-secondary)] hover:border-rose-300 hover:bg-rose-50 hover:text-rose-700 dark:hover:border-rose-500/40 dark:hover:bg-rose-950/40 dark:hover:text-rose-300"
               >
                 <LogOut className="h-3.5 w-3.5" />
                 <span>Sign Out</span>
@@ -133,4 +138,3 @@ export function AuthBanner({
     </section>
   );
 }
-

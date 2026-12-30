@@ -36,9 +36,7 @@ export function CommandSearchModal({
     const q = query.trim().toLowerCase();
     if (!q) return ROADMAPS.slice(0, 3);
     return ROADMAPS.filter(
-      (rm) =>
-        rm.name.toLowerCase().includes(q) ||
-        rm.tagline.toLowerCase().includes(q)
+      (rm) => rm.name.toLowerCase().includes(q) || rm.tagline.toLowerCase().includes(q)
     );
   }, [query]);
 
@@ -46,40 +44,38 @@ export function CommandSearchModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex min-h-[100svh] items-start justify-center overflow-x-hidden bg-[#03050d]/70 p-2 pt-[max(1rem,env(safe-area-inset-top))] backdrop-blur-md sm:p-4 sm:pt-24"
+      className="fixed inset-0 z-50 flex min-h-[100svh] items-start justify-center overflow-x-hidden bg-[var(--overlay)] p-2 pt-[max(1rem,env(safe-area-inset-top))] backdrop-blur-sm sm:p-4 sm:pt-20"
       role="dialog"
       aria-modal="true"
       aria-label="Quick search"
       data-command-search="true"
     >
       <div className="absolute inset-0" onClick={onClose} />
-      <div className="command-search-modal modal-pop relative z-10 box-border min-w-0 w-full max-w-2xl max-h-[calc(100svh-2rem)] overflow-hidden rounded-[28px] border shadow-[0_30px_100px_-35px_rgba(0,0,0,0.9)] sm:max-h-[calc(100svh-8rem)]">
-        {/* Search Header */}
-        <div className="flex min-w-0 items-center gap-2 border-b border-[#DDDDDD] px-3 py-3 dark:border-[#333333] sm:gap-3 sm:px-5 sm:py-4">
-          <Search className="h-5 w-5 text-[#333333] dark:text-[#D0D0D0]" />
+      <div className="command-search-modal modal-pop relative z-10 box-border w-full max-w-2xl min-w-0 max-h-[calc(100svh-2rem)] overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-float sm:max-h-[calc(100svh-8rem)]">
+        <div className="flex min-w-0 items-center gap-2.5 border-b border-[var(--border)] px-4 py-3.5 sm:px-5">
+          <Search className="h-4 w-4 shrink-0 text-[var(--text-muted)]" />
           <input
             type="text"
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Forgiving search: ts, k8s, handbook, regex, rust..."
-            className="min-w-0 flex-1 bg-transparent text-sm font-medium text-[#000000] placeholder:text-[#777777] focus:outline-none dark:text-[#FFFFFF] dark:placeholder:text-[#A0A0A0] sm:text-base"
+            placeholder="Search resources, repos, handbooks, or roadmaps (e.g. ts, k8s, rust)..."
+            className="min-w-0 flex-1 bg-transparent text-sm font-medium text-[var(--text)] placeholder:text-[var(--placeholder)] focus:outline-none"
           />
           <button
             type="button"
             onClick={onClose}
-            className="rounded-full p-1 text-[#555555] hover:bg-[#F0F0F0] hover:text-[#000000] dark:text-[#A0A0A0] dark:hover:bg-[#222222] dark:hover:text-[#FFFFFF]"
+            className="rounded-lg p-1 text-[var(--text-muted)] transition hover:bg-[var(--surface-2)] hover:text-[var(--text)]"
             aria-label="Close quick search"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        {/* Results */}
         <div className="command-search-results min-w-0 overflow-y-auto overflow-x-hidden p-3 sm:p-4">
           {matchedRoadmaps.length > 0 && (
             <div className="mb-4">
-              <p className="px-2 text-xs font-bold uppercase tracking-wider text-ink-400">
+              <p className="px-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--text-muted)]">
                 Roadmaps
               </p>
               <div className="mt-1.5 space-y-1">
@@ -91,20 +87,16 @@ export function CommandSearchModal({
                       onSelectRoadmap(rm.id);
                       onClose();
                     }}
-                    className="command-roadmap-result flex min-w-0 w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left transition-colors"
+                    className="flex w-full min-w-0 items-center justify-between gap-3 rounded-xl px-3 py-2 text-left transition hover:bg-[var(--surface-2)]"
                   >
                     <div className="flex min-w-0 items-center gap-2.5">
-                      <Compass className="h-4 w-4 text-[#333333] dark:text-[#D0D0D0]" />
+                      <Compass className="h-4 w-4 shrink-0 text-[var(--accent)]" />
                       <div className="min-w-0">
-                        <p className="text-sm font-bold text-[#000000] dark:text-[#FFFFFF]">
-                          {rm.name}
-                        </p>
-                        <p className="text-xs font-medium text-[#555555] dark:text-[#A0A0A0]">
-                          {rm.tagline}
-                        </p>
+                        <p className="truncate text-sm font-semibold text-[var(--text)]">{rm.name}</p>
+                        <p className="truncate text-xs text-[var(--text-muted)]">{rm.tagline}</p>
                       </div>
                     </div>
-                    <span className="shrink-0 whitespace-nowrap text-xs font-semibold text-[#333333] dark:text-[#D0D0D0]">
+                    <span className="shrink-0 whitespace-nowrap text-xs font-medium text-[var(--accent)]">
                       View track
                     </span>
                   </button>
@@ -114,11 +106,11 @@ export function CommandSearchModal({
           )}
 
           <div>
-            <p className="px-2 text-xs font-bold uppercase tracking-wider text-[#555555] dark:text-[#A0A0A0]">
+            <p className="px-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--text-muted)]">
               Resources ({matchedResources.length})
             </p>
             {matchedResources.length === 0 ? (
-              <p className="px-3 py-6 text-center text-sm font-medium text-[#555555] dark:text-[#A0A0A0]">
+              <p className="px-3 py-8 text-center text-sm text-[var(--text-muted)]">
                 No resources matched &ldquo;{query}&rdquo;.
               </p>
             ) : (
@@ -128,7 +120,7 @@ export function CommandSearchModal({
                   return (
                     <div
                       key={item.id}
-                      className="command-resource-result flex min-w-0 items-center justify-between gap-2 rounded-xl px-3 py-2.5 transition-colors sm:gap-3"
+                      className="flex min-w-0 items-center justify-between gap-2 rounded-xl px-3 py-2 transition hover:bg-[var(--surface-2)] sm:gap-3"
                     >
                       <button
                         type="button"
@@ -138,20 +130,24 @@ export function CommandSearchModal({
                         }}
                         className="min-w-0 flex-1 text-left"
                       >
-                        <p className="truncate text-sm font-bold text-[#000000] dark:text-[#FFFFFF]">
+                        <p className="truncate text-sm font-semibold text-[var(--text)]">
                           {String(item.title ?? '').trim() || 'Untitled resource'}
                         </p>
-                        <p className="truncate text-xs font-medium text-[#555555] dark:text-[#A0A0A0]">
-                          {item.language} • {item.subtitle}
+                        <p className="truncate text-xs text-[var(--text-muted)]">
+                          {item.language} · {item.subtitle}
                         </p>
                       </button>
 
-                      <div className="flex shrink-0 items-center gap-1.5">
+                      <div className="flex shrink-0 items-center gap-1">
                         <button
                           type="button"
                           onClick={() => onToggleSave(item.id)}
-                          className={`rounded-full p-1.5 ${isSaved ? 'bg-[#000000] text-[#FFFFFF] dark:bg-[#FFFFFF] dark:text-[#000000]' : 'text-[#555555] hover:bg-[#F0F0F0] dark:text-[#A0A0A0] dark:hover:bg-[#222222]'}`}
-                          aria-label="Toggle bookmark"
+                          className={`rounded-lg p-1.5 transition ${
+                            isSaved
+                              ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
+                              : 'text-[var(--text-muted)] hover:bg-[var(--surface)] hover:text-[var(--text)]'
+                          }`}
+                          aria-label={isSaved ? 'Remove bookmark' : 'Bookmark resource'}
                         >
                           <Bookmark className={`h-3.5 w-3.5 ${isSaved ? 'fill-current' : ''}`} />
                         </button>
@@ -160,7 +156,7 @@ export function CommandSearchModal({
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={() => onVisitResource(item)}
-                          className="rounded-full p-1.5 text-[#555555] hover:bg-[#F0F0F0] hover:text-[#000000] dark:text-[#A0A0A0] dark:hover:bg-[#222222] dark:hover:text-[#FFFFFF]"
+                          className="rounded-lg p-1.5 text-[var(--text-muted)] transition hover:bg-[var(--surface)] hover:text-[var(--text)]"
                           aria-label={`Open ${item.title}`}
                         >
                           <ArrowUpRight className="h-4 w-4" />
@@ -177,4 +173,3 @@ export function CommandSearchModal({
     </div>
   );
 }
-

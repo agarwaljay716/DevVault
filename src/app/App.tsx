@@ -879,7 +879,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-[100svh] bg-[#FFFFFF] text-[#000000] transition-colors dark:bg-[#000000] dark:text-[#FFFFFF]">
+    <div className="min-h-[100svh] bg-[var(--bg)] text-[var(--text)] transition-colors">
       <Navbar
         user={currentUser}
         theme={theme}
@@ -921,7 +921,7 @@ export function App() {
           onSelectCategory={jumpToExplorerCategory}
         />
 
-        <Suspense fallback={<div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8"><div className="h-40 animate-pulse rounded-3xl bg-[#E9EDF1] dark:bg-[#191D23]" /></div>}>
+        <Suspense fallback={<div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8"><div className="skeleton h-40 rounded-3xl" /></div>}>
           <CategoryGrid onSelect={jumpToExplorerCategory} />
         </Suspense>
 
@@ -1060,7 +1060,7 @@ export function App() {
       />
 
       {isAdminPanelOpen && isAdmin && (
-        <Suspense fallback={<div className="fixed inset-0 z-[60] grid place-items-center bg-ink-950/40 text-sm font-semibold text-white">Loading resource admin...</div>}>
+        <Suspense fallback={<div className="fixed inset-0 z-[60] grid place-items-center bg-[var(--overlay)] text-sm font-semibold text-white">Loading resource admin...</div>}>
           <AdminPanel
             onClose={() => setIsAdminPanelOpen(false)}
             onChanged={() => setResourceReloadKey((key) => key + 1)}
