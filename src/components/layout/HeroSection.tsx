@@ -1,6 +1,5 @@
-﻿import { ArrowRight, BookOpen, Compass, FolderGit2, Wrench } from 'lucide-react';
+import { ArrowRight, BookOpen, Check, Command, FileCode2, FolderGit2, GitBranch, Play, Sparkles, Terminal } from 'lucide-react';
 import { DevResource } from '@/types/devvault';
-import { ResourceTile } from '@/components/common/ResourceTile';
 
 interface HeroSectionProps {
   totalResources: number;
@@ -10,157 +9,35 @@ interface HeroSectionProps {
   onSelectCategory: (category: DevResource['category']) => void;
 }
 
-const PREVIEW_ITEMS = [
-  { label: 'Developer tools', icon: Wrench, count: 'Utilities and workflows' },
-  { label: 'GitHub repositories', icon: FolderGit2, count: 'Open-source references' },
-  { label: 'Courses and docs', icon: BookOpen, count: 'Guides and official docs' },
-  { label: 'Roadmaps', icon: Compass, count: 'Step-by-step paths' },
+const codeLines = [
+  ['01', 'const', ' vault =', ' await', ' devvault.connect();'],
+  ['02', '', 'const resources =', ' await', ' vault.search({'],
+  ['03', '', '  query:', ' "system design"', ',' ],
+  ['04', '', '  level:', ' "intermediate"', ',' ],
+  ['05', '', '});', '', ''],
 ];
 
-export function HeroSection({
-  totalResources,
-  featuredResources,
-  onExplore,
-  onDiscoverCollections,
-  onSelectCategory: _onSelectCategory,
-}: HeroSectionProps) {
-  const featured = (featuredResources.length ? featuredResources : []).slice(0, 4);
-
-  return (
-    <section
-      id="top"
-      className="relative border-b border-[var(--border)] bg-[var(--bg)] px-4 pb-12 pt-8 text-[var(--text)] sm:px-6 sm:pb-16 sm:pt-12 lg:px-8 lg:pb-20"
-    >
-      <div className="mx-auto grid max-w-7xl items-start gap-12 lg:grid-cols-12 lg:gap-12">
-        <div className="lg:col-span-6">
-          <p className="text-sm font-medium text-[var(--text-muted)]">A curated developer resource library</p>
-
-          <h1 className="mt-4 max-w-3xl text-balance font-display text-4xl font-semibold leading-[1.08] tracking-[-0.02em] text-[var(--text)] sm:text-5xl lg:text-6xl">
-            Find the right tools, references, and roadmaps.
-          </h1>
-
-          <p className="mt-6 max-w-xl text-base leading-7 text-[var(--text-secondary)] sm:text-lg">
-            DevVault brings together developer tools, GitHub repositories, courses, handbooks, and learning paths in one searchable library.
-          </p>
-
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <button
-              type="button"
-              onClick={onExplore}
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[var(--primary)] px-5 py-3 text-sm font-medium text-[var(--primary-fg)] transition-colors duration-150 hover:opacity-90"
-            >
-              Browse resources
-              <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
-            </button>
-            <button
-              type="button"
-              onClick={onDiscoverCollections}
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-[var(--border)] bg-[var(--surface)] px-5 py-3 text-sm font-medium text-[var(--text)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)]"
-            >
-              View collections
-            </button>
-          </div>
-
-          <dl className="mt-10 grid grid-cols-3 gap-6 border-t border-[var(--border)] pt-6">
-            <div>
-              <dt className="text-sm text-[var(--text-muted)]">Resources</dt>
-              <dd className="mt-2 font-display text-2xl font-semibold tabular-nums text-[var(--text)]">{totalResources}+</dd>
-            </div>
-            <div>
-              <dt className="text-sm text-[var(--text-muted)]">Categories</dt>
-              <dd className="mt-2 font-display text-2xl font-semibold tabular-nums text-[var(--text)]">7</dd>
-            </div>
-            <div>
-              <dt className="text-sm text-[var(--text-muted)]">Access</dt>
-              <dd className="mt-2 font-display text-2xl font-semibold text-[var(--text)]">Free</dd>
-            </div>
-          </dl>
-        </div>
-
-        <div className="lg:col-span-6">
-          <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-card">
-            <div className="flex items-center justify-between border-b border-[var(--border)] px-5 py-4">
-              <div>
-                <p className="text-sm font-medium text-[var(--text)]">Library index</p>
-                <p className="mt-1 text-sm text-[var(--text-muted)]">A sample of what you can find in DevVault</p>
-              </div>
-              <span className="rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1 text-xs font-medium tabular-nums text-[var(--text-secondary)]">
-                {totalResources}+ entries
-              </span>
-            </div>
-
-            <div className="divide-y divide-[var(--border)]">
-              {PREVIEW_ITEMS.map(({ label, icon: Icon, count }) => (
-                <button
-                  key={label}
-                  type="button"
-                  onClick={onExplore}
-                  className="flex w-full items-center gap-4 px-5 py-4 text-left transition-colors duration-150 hover:bg-[var(--surface-2)]"
-                >
-                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--bg-secondary)] text-[var(--accent)]">
-                    <Icon className="h-5 w-5" strokeWidth={1.75} />
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-sm font-medium text-[var(--text)]">{label}</span>
-                    <span className="mt-1 block text-sm text-[var(--text-muted)]">{count}</span>
-                  </span>
-                  <ArrowRight className="h-4 w-4 shrink-0 text-[var(--text-muted)]" strokeWidth={1.75} />
-                </button>
-              ))}
-            </div>
-
-            <div className="border-t border-[var(--border)] bg-[var(--bg-secondary)] px-5 py-4">
-              <div className="flex flex-wrap gap-2">
-                {['TypeScript', 'Python', 'System design', 'Books', 'Interview prep'].map((tag) => (
-                  <span key={tag} className="rounded-md border border-[var(--border)] bg-[var(--surface)] px-2 py-1 text-xs text-[var(--text-secondary)]">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
+export function HeroSection({ totalResources, featuredResources, onExplore, onDiscoverCollections }: HeroSectionProps) {
+  const featured = featuredResources.slice(0, 3);
+  return <section id="top" className="patch-hero">
+    <div className="patch-hero-glow patch-hero-glow-one" /><div className="patch-hero-glow patch-hero-glow-two" />
+    <div className="patch-hero-inner">
+      <div className="patch-hero-copy">
+        <div className="patch-kicker"><span className="pulse-dot" /> THE DEVELOPER KNOWLEDGE BASE</div>
+        <h1>Build with clarity.<br /><span>Ship what matters.</span></h1>
+        <p>DevVault gives you a focused command center for the tools, code, books, and roadmaps that move your engineering work forward.</p>
+        <div className="patch-hero-actions"><button onClick={onExplore} className="patch-button patch-button-lime">Explore the vault <ArrowRight size={16} /></button><button onClick={onDiscoverCollections} className="patch-button patch-button-ghost"><Play size={14} /> See how it works</button></div>
+        <div className="patch-proof"><div className="avatar-stack"><span>JS</span><span>TS</span><span>AI</span></div><span>Trusted by curious developers</span><i /> <strong>{totalResources}+ resources indexed</strong></div>
+      </div>
+      <div className="patch-workspace-wrap">
+        <div className="patch-workspace-orbit" /><div className="patch-workspace">
+          <div className="workspace-topbar"><div className="traffic-lights"><i /><i /><i /></div><span><FolderGit2 size={13} /> devvault / personal-workspace</span><span className="workspace-branch"><GitBranch size={12} /> main</span></div>
+          <div className="workspace-body"><aside className="workspace-files"><small>EXPLORER</small><p><FolderGit2 size={13} /> devvault</p><p className="file-active"><FileCode2 size={13} /> resources.ts</p><p><FileCode2 size={13} /> roadmaps.ts</p><p><BookOpen size={13} /> library.md</p><div className="file-divider" /><small>RECENT</small><p><Command size={13} /> system-design</p><p><Terminal size={13} /> interview-prep</p></aside><div className="workspace-editor"><div className="editor-tabs"><span className="active"><FileCode2 size={12} /> resources.ts</span><span>roadmaps.ts</span></div><div className="code-block">{codeLines.map(([line, first, second, third, fourth]) => <div key={line}><em>{line}</em><code><b>{first}</b><span>{second}</span><strong>{third}</strong><mark>{fourth}</mark></code></div>)}<div className="typing-caret" /></div><div className="editor-status"><span><Check size={12} /> Ready</span><span>UTF-8</span><span>Ln 24, Col 18</span></div></div></div>
+          <div className="workspace-agent"><div className="agent-heading"><span className="agent-spark"><Sparkles size={14} /></span><div><strong>DevVault agent</strong><small>Knowledge assistant</small></div><span className="agent-live">LIVE</span></div><div className="agent-message"><span className="agent-avatar">✦</span><p>I found 12 resources that match your system design track. Want me to organize them into a learning path?</p></div><div className="agent-result"><div><span className="result-icon"><Check size={13} /></span><span><strong>12 resources matched</strong><small>Docs · Repos · Books</small></span></div><ArrowRight size={14} /></div><button className="agent-input">Ask your vault anything... <span>↵</span></button></div>
         </div>
       </div>
-
-      <div className="mx-auto mt-12 max-w-7xl border-t border-[var(--border)] pt-8">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="text-sm font-medium text-[var(--text)]">Featured resources</p>
-            <p className="mt-2 max-w-2xl text-sm text-[var(--text-muted)]">
-              A small selection from the catalog.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={onExplore}
-            className="inline-flex items-center gap-2 text-sm font-medium text-[var(--accent)] transition-colors duration-150 hover:text-[var(--text)]"
-          >
-            Browse all resources
-            <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
-          </button>
-        </div>
-
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {featured.map((item) => (
-            <ResourceTile
-              key={item.id}
-              onClick={onExplore}
-              className="group rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 text-left transition-colors duration-150 hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)]"
-              badge={
-                <span className="inline-flex items-center gap-2 rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-2 py-1 text-xs font-medium text-[var(--text-secondary)]">
-                  <Compass className="h-3 w-3 text-[var(--accent)]" strokeWidth={1.75} />
-                  {item.category.replace('-', ' ')}
-                </span>
-              }
-              icon={<ArrowRight className="h-4 w-4 text-[var(--text-muted)] transition-colors duration-150 group-hover:text-[var(--text)]" strokeWidth={1.75} />}
-              title={String(item.title ?? '').trim() || String(item.subtitle ?? '').trim() || 'Untitled resource'}
-              description={String(item.subtitle ?? '')}
-              titleClassName="mt-4 line-clamp-2 text-sm font-medium leading-6 text-[var(--text)]"
-              descriptionClassName="mt-2 line-clamp-2 text-sm leading-6 text-[var(--text-muted)]"
-            />
-          ))}
-        </div>
-      </div>
-    </section>
-  );
+    </div>
+    <div className="patch-logo-row"><span>Everything you need to keep moving</span><div><b>TOOLS</b><b>REPOSITORIES</b><b>BOOKS</b><b>ROADMAPS</b><b>COMMUNITY</b></div></div>
+    {featured.length > 0 && <div className="patch-featured-row">{featured.map((item, index) => <div key={item.id} className="patch-feature-card"><span className={`feature-number n${index}`}>0{index + 1}</span><div><small>{item.category.replace('-', ' ')}</small><strong>{item.title}</strong></div><ArrowRight size={15} /></div>)}</div>}
+  </section>;
 }

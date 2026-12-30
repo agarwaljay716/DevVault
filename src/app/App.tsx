@@ -879,7 +879,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-[100svh] bg-[var(--bg)] text-[var(--text)] transition-colors">
+    <div className="patch-site min-h-[100svh] bg-[var(--bg)] text-[var(--text)] transition-colors">
       <Navbar
         user={currentUser}
         theme={theme}
