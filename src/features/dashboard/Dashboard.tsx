@@ -285,7 +285,7 @@ function DashboardContent() {
  if (error || !data || !derived) {
  return (
  <div className="mx-auto max-w-xl px-6 py-16 text-center">
- <span className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-red-500/10 text-red-500"><RefreshCw className="h-5 w-5" /></span>
+ <span className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)]"><RefreshCw className="h-5 w-5" /></span>
  <h1 className="mt-5 text-2xl font-semibold text-[var(--text)]">Could not load your dashboard</h1>
  <p className="mt-3 text-sm text-[var(--text-muted)]">{error ?? 'Please try again.'}</p>
  <button onClick={() => { notify('Retrying dashboard', undefined, 'info'); setReloadKey((k) => k + 1); }} className="mt-6 inline-flex h-10 items-center rounded-xl bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-fg)]">Retry</button>
@@ -296,10 +296,10 @@ function DashboardContent() {
  const name = userDisplayName(session.user);
 
  const statCards = [
- { icon: Bookmark, iconClass: 'bg-blue-500/10 text-blue-600 dark:text-blue-400', value: String(data.stats.bookmarks), label: 'Saved resources', delta: `${data.recentViews.length} recently viewed` },
- { icon: FolderKanban, iconClass: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400', value: String(data.stats.collections), label: 'Collections', delta: `${derived.totalCollectionItems} total items` },
- { icon: BarChart3, iconClass: 'bg-violet-500/10 text-violet-600 dark:text-violet-400', value: String(data.stats.completedTopics), label: 'Topics completed', delta: `${derived.overallRoadmapPct}% roadmap progress` },
- { icon: BriefcaseBusiness, iconClass: 'bg-amber-500/10 text-amber-600 dark:text-amber-400', value: String(data.stats.activeRoadmaps), label: 'Active roadmaps', delta: `${data.stats.savedProjects} saved projects` },
+ { icon: Bookmark, iconClass: 'bg-[var(--accent-soft)] text-[var(--accent)]', value: String(data.stats.bookmarks), label: 'Saved resources', delta: `${data.recentViews.length} recently viewed` },
+ { icon: FolderKanban, iconClass: 'bg-[var(--accent-soft)] text-[var(--accent)]', value: String(data.stats.collections), label: 'Collections', delta: `${derived.totalCollectionItems} total items` },
+ { icon: BarChart3, iconClass: 'bg-[var(--accent-soft)] text-[var(--accent)]', value: String(data.stats.completedTopics), label: 'Topics completed', delta: `${derived.overallRoadmapPct}% roadmap progress` },
+ { icon: BriefcaseBusiness, iconClass: 'bg-[var(--accent-soft)] text-[var(--accent)]', value: String(data.stats.activeRoadmaps), label: 'Active roadmaps', delta: `${data.stats.savedProjects} saved projects` },
  ] as const;
  const overviewLabels = ['Saved', 'Books', 'Roadmaps', 'Projects', 'Collections', 'Topics'];
  const overviewValues = [data.stats.bookmarks, data.stats.savedBooks, data.stats.activeRoadmaps, data.stats.savedProjects, data.stats.collections, data.stats.completedTopics];
@@ -315,16 +315,16 @@ function DashboardContent() {
  const useRoadmapBreakdown = breakdownView === 'roadmaps' || !hasBookData;
  const donutSegments = useRoadmapBreakdown
  ? [
- { label: 'Topics completed', value: derived.completedTopics, color: '#16a34a' },
- { label: 'Topics remaining', value: Math.max(0, derived.totalTopics - derived.completedTopics), color: '#f59e0b' },
- { label: 'Active roadmaps', value: data.stats.activeRoadmaps, color: '#6366f1' },
+ { label: 'Topics completed', value: derived.completedTopics, color: 'var(--accent)' },
+ { label: 'Topics remaining', value: Math.max(0, derived.totalTopics - derived.completedTopics), color: 'var(--text-muted)' },
+ { label: 'Active roadmaps', value: data.stats.activeRoadmaps, color: 'var(--border-strong)' },
  ].filter((s) => s.value > 0)
  : [
- { label: 'Completed', value: derived.booksCompleted, color: '#16a34a' },
- { label: 'Reading', value: derived.booksReading, color: '#6366f1' },
- { label: 'Not started', value: derived.booksNotStarted, color: '#cbd5e1' },
+ { label: 'Completed', value: derived.booksCompleted, color: 'var(--accent)' },
+ { label: 'Reading', value: derived.booksReading, color: 'var(--text-muted)' },
+ { label: 'Not started', value: derived.booksNotStarted, color: 'var(--border-strong)' },
  ].filter((s) => s.value > 0);
- const safeDonut = donutSegments.length > 0 ? donutSegments : [{ label: 'No data yet', value: 1, color: '#d4d4d8' }];
+ const safeDonut = donutSegments.length > 0 ? donutSegments : [{ label: 'No data yet', value: 1, color: 'var(--border-strong)' }];
 
  const nextActions = [
  data.stats.activeRoadmaps > 0 ? { title: `${data.stats.activeRoadmaps} active roadmap${data.stats.activeRoadmaps === 1 ? '' : 's'} in progress`, subtitle: 'Continue where you left off', href: '/#roadmaps', icon: BarChart3 } : null,
@@ -451,7 +451,7 @@ function DashboardContent() {
  <span className="font-medium text-[var(--text-secondary)]">Books finished</span>
  <span className="rounded-md bg-[var(--surface-2)] px-2 py-0.5 text-[11px] font-semibold tabular-nums text-[var(--text)]">{booksFinishedPct}%</span>
  </div>
- <div className="h-2 overflow-hidden rounded-full bg-[var(--surface-2)]"><motion.div initial={{ width: 0 }} animate={{ width: `${Math.max(0, Math.min(100, booksFinishedPct))}%` }} transition={{ duration: 0.7, delay: 0.08, ease: [0.22, 1, 0.36, 1] }} className="h-full rounded-full bg-emerald-500" /></div>
+ <div className="h-2 overflow-hidden rounded-full bg-[var(--surface-2)]"><motion.div initial={{ width: 0 }} animate={{ width: `${Math.max(0, Math.min(100, booksFinishedPct))}%` }} transition={{ duration: 0.7, delay: 0.08, ease: [0.22, 1, 0.36, 1] }} className="h-full rounded-full bg-[var(--accent)]" /></div>
  <p className="mt-1.5 text-[11px] text-[var(--text-muted)]">{derived.booksCompleted} completed / {data.savedBooks.length} saved books</p>
  </div>
  </div>
@@ -463,7 +463,7 @@ function DashboardContent() {
  <h2 className="text-[18px] font-semibold tracking-[-0.02em] text-[var(--text)]">Recommended next</h2>
  <p className="mt-1 text-[12px] text-[var(--text-muted)]">Small next steps, meaningful progress</p>
  </div>
- <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400"><AlertTriangle className="h-4 w-4" /></span>
+ <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]"><AlertTriangle className="h-4 w-4" /></span>
  </div>
  <div className="mt-5 space-y-3">
  {nextActions.length > 0 ? nextActions.map((item) => {

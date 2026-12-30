@@ -509,7 +509,7 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
  {session.user.avatarUrl ? (
  <img src={session.user.avatarUrl} alt="" referrerPolicy="no-referrer" className="h-5 w-5 rounded-full object-cover" />
  ) : (
- <span className={`flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-bold text-white ${session.user.avatarColor}`}>
+ <span className={`flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-bold text-[var(--primary-fg)] ${session.user.avatarColor}`}>
  {session.user.name.split(' ').filter(Boolean).slice(0, 2).map((p) => p[0]?.toUpperCase() ?? '').join('')}
  </span>
  )}
@@ -557,7 +557,7 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
  setProfileOpen(false);
  void handleSignOut();
  }}
- className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-[13px] font-medium text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/30"
+ className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-[13px] font-medium text-[var(--text-secondary)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]"
  >
  <LogOut className="h-4 w-4" /> Sign out
  </button>

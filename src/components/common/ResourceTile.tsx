@@ -1,37 +1,64 @@
 ﻿import type { ReactNode } from 'react';
 
 interface ResourceTileProps {
- title: string;
- description?: string;
- badge?: ReactNode;
- icon?: ReactNode;
- onClick?: () => void;
- className?: string;
- titleClassName?: string;
- descriptionClassName?: string;
+  title: string;
+  description?: string;
+  eyebrow?: string;
+  badge?: ReactNode;
+  icon?: ReactNode;
+  trailing?: ReactNode;
+  onClick?: () => void;
+  className?: string;
+  titleClassName?: string;
+  descriptionClassName?: string;
 }
 
 export function ResourceTile({
- title,
- description,
- badge,
- icon,
- onClick,
- className = '',
- titleClassName = '',
- descriptionClassName = '',
+  title,
+  description,
+  eyebrow,
+  badge,
+  icon,
+  trailing,
+  onClick,
+  className = '',
+  titleClassName = '',
+  descriptionClassName = '',
 }: ResourceTileProps) {
- const safeTitle = String(title ?? '').trim() || 'Untitled resource';
- return (
- <button type="button" onClick={onClick} className={className}>
- {(badge || icon) && (
- <div className="flex items-center justify-between gap-3">
- <div>{badge}</div>
- <div>{icon}</div>
- </div>
- )}
- <p className={titleClassName}>{safeTitle}</p>
- {description ? <p className={descriptionClassName}>{description}</p> : null}
- </button>
- );
+  const safeTitle = String(title ?? '').trim() || 'Untitled resource';
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={`group flex h-full w-full flex-col rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 text-left transition duration-200 ease-out hover:-translate-y-0.5 hover:border-[var(--border-strong)] hover:shadow-card ${className}`}
+    >
+      {(badge || icon || eyebrow) && (
+        <span className="flex w-full items-start justify-between gap-3">
+          <span className="flex min-w-0 flex-wrap items-center gap-2">
+            {badge ?? (eyebrow ? <span className="text-xs font-medium text-[var(--accent)]">{eyebrow}</span> : null)}
+          </span>
+          {icon ? (
+            <span className="shrink-0 text-[var(--text-muted)] transition-colors duration-150 group-hover:text-[var(--text)]">
+              {icon}
+            </span>
+          ) : null}
+        </span>
+      )}
+      <span className="mt-4 block w-full">
+        <span className={`block font-display text-base font-semibold leading-6 text-[var(--text)] ${titleClassName}`}>
+          {safeTitle}
+        </span>
+        {description ? (
+          <span className={`mt-2 block text-sm leading-6 text-[var(--text-muted)] ${descriptionClassName}`}>
+            {description}
+          </span>
+        ) : null}
+      </span>
+      {trailing ? (
+        <span className="mt-auto flex w-full items-center gap-2 pt-4 text-sm font-medium text-[var(--text)] transition-colors duration-150 group-hover:text-[var(--accent)]">
+          {trailing}
+        </span>
+      ) : null}
+    </button>
+  );
 }

@@ -879,7 +879,7 @@ export function App() {
  };
 
  return (
- <div className="patch-site min-h-[100svh] bg-[var(--bg)] text-[var(--text)] transition-colors lg:pl-[280px]">
+ <div className="min-h-[100svh] bg-[var(--bg)] text-[var(--text)] transition-colors lg:pl-[280px]">
  <Navbar
  user={currentUser}
  theme={theme}
@@ -909,6 +909,7 @@ export function App() {
  <main className="pb-24 lg:pb-0">
  <HeroSection
  totalResources={allResources.length}
+ resources={allResources}
  featuredResources={featuredResources}
  onExplore={() => {
  const el = document.getElementById('explorer');
@@ -919,6 +920,7 @@ export function App() {
  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
  }}
  onSelectCategory={jumpToExplorerCategory}
+ onSelectResource={handleOpenResourceDetails}
  />
 
  <Suspense fallback={<div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8"><div className="skeleton h-40 rounded-3xl" /></div>}>

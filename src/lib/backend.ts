@@ -143,7 +143,7 @@ export function toPublicUser(user: User, profile?: ProfileRow | null): PublicUse
  'Developer',
  email: user.email ?? '',
  focusRole: profile?.focus_role || metadata.focus_role || 'Full-Stack Developer',
- avatarColor: profile?.avatar_color || 'bg-[#0F1115]',
+ avatarColor: profile?.avatar_color || 'bg-[var(--primary)]',
  avatarUrl: safeAvatarUrl(profile?.avatar_url ?? metadata.avatar_url ?? metadata.picture),
  googleLinked: providers.has('google') || Boolean(profile?.google_id),
  skillLevel: profile?.skill_level ?? 'Not sure yet',
@@ -310,8 +310,8 @@ export async function fetchPublishedResources(options: ResourceSearchOptions | s
  author: row.author ?? undefined,
  stars: row.stars ?? undefined,
  lastUpdated: row.last_updated ?? undefined,
- accentBg: 'bg-[#F3F4F6]',
- accentText: 'text-[#2A2F36]',
+ accentBg: 'bg-[var(--surface-2)]',
+ accentText: 'text-[var(--text-secondary)]',
  } satisfies DevResource;
  }));
  return { resources, totalCount: rows[0]?.total_count ?? resources.length };
@@ -346,8 +346,8 @@ export async function fetchPublishedBooks(searchText = ''): Promise<DevResource[
  coverImageUrl: book.cover_image_url ?? undefined,
  downloadable: book.download_allowed && Boolean(book.file_url),
  tableOfContents: book.table_of_contents,
- accentBg: 'bg-[#F3F4F6]',
- accentText: 'text-[#2A2F36]',
+ accentBg: 'bg-[var(--surface-2)]',
+ accentText: 'text-[var(--text-secondary)]',
  } satisfies DevResource));
 }
 

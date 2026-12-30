@@ -1,43 +1,191 @@
-import { ArrowRight, BookOpen, Check, Command, FileCode2, FolderGit2, GitBranch, Play, Sparkles, Terminal } from 'lucide-react';
-import { DevResource } from '@/types/devvault';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ResourceTile } from '@/components/common/ResourceTile';
+import { DevResource, ResourceCategory } from '@/types/devvault';
 
 interface HeroSectionProps {
- totalResources: number;
- featuredResources: DevResource[];
- onExplore: () => void;
- onDiscoverCollections: () => void;
- onSelectCategory: (category: DevResource['category']) => void;
+  totalResources: number;
+  resources: DevResource[];
+  featuredResources: DevResource[];
+  onExplore: () => void;
+  onDiscoverCollections: () => void;
+  onSelectCategory: (category: ResourceCategory) => void;
+  onSelectResource: (resource: DevResource) => void;
 }
 
-const codeLines = [
- ['01', 'const', ' vault =', ' await', ' devvault.connect();'],
- ['02', '', 'const resources =', ' await', ' vault.search({'],
- ['03', '', ' query:', ' "system design"', ',' ],
- ['04', '', ' level:', ' "intermediate"', ',' ],
- ['05', '', '});', '', ''],
+const CATEGORY_LABELS: Record<ResourceCategory, string> = {
+  'course-docs': 'Courses and docs',
+  'github-repo': 'GitHub repositories',
+  'dev-tool': 'Developer tools',
+  handbook: 'Books and notes',
+  roadmap: 'Roadmaps',
+  dsa: 'DSA and algorithms',
+  'web-dev': 'Web development',
+  'ai-ml': 'AI and ML',
+  'iot-embedded': 'IoT and embedded',
+};
+
+const CATEGORY_ORDER: ResourceCategory[] = [
+  'course-docs',
+  'github-repo',
+  'dev-tool',
+  'handbook',
+  'roadmap',
+  'dsa',
+  'web-dev',
+  'ai-ml',
+  'iot-embedded',
 ];
 
-export function HeroSection({ totalResources, featuredResources, onExplore, onDiscoverCollections }: HeroSectionProps) {
- const featured = featuredResources.slice(0, 3);
- return <section id="top" className="patch-hero">
- <div className="patch-hero-glow patch-hero-glow-one" /><div className="patch-hero-glow patch-hero-glow-two" />
- <div className="patch-hero-inner">
- <div className="patch-hero-copy">
- <div className="patch-kicker"><span className="pulse-dot" /> THE DEVELOPER KNOWLEDGE BASE</div>
- <h1>Build with clarity.<br /><span>Ship what matters.</span></h1>
- <p>DevVault gives you a focused command center for the tools, code, books, and roadmaps that move your engineering work forward.</p>
- <div className="patch-hero-actions"><button onClick={onExplore} className="patch-button patch-button-lime">Explore the vault <ArrowRight size={16} /></button><button onClick={onDiscoverCollections} className="patch-button patch-button-ghost"><Play size={14} /> See how it works</button></div>
- <div className="patch-proof"><div className="avatar-stack"><span>JS</span><span>TS</span><span>AI</span></div><span>Trusted by curious developers</span><i /> <strong>{totalResources}+ resources indexed</strong></div>
- </div>
- <div className="patch-workspace-wrap">
- <div className="patch-workspace-orbit" /><div className="patch-workspace">
- <div className="workspace-topbar"><div className="traffic-lights"><i /><i /><i /></div><span><FolderGit2 size={13} /> devvault / personal-workspace</span><span className="workspace-branch"><GitBranch size={12} /> main</span></div>
- <div className="workspace-body"><aside className="workspace-files"><small>EXPLORER</small><p><FolderGit2 size={13} /> devvault</p><p className="file-active"><FileCode2 size={13} /> resources.ts</p><p><FileCode2 size={13} /> roadmaps.ts</p><p><BookOpen size={13} /> library.md</p><div className="file-divider" /><small>RECENT</small><p><Command size={13} /> system-design</p><p><Terminal size={13} /> interview-prep</p></aside><div className="workspace-editor"><div className="editor-tabs"><span className="active"><FileCode2 size={12} /> resources.ts</span><span>roadmaps.ts</span></div><div className="code-block">{codeLines.map(([line, first, second, third, fourth]) => <div key={line}><em>{line}</em><code><b>{first}</b><span>{second}</span><strong>{third}</strong><mark>{fourth}</mark></code></div>)}<div className="typing-caret" /></div><div className="editor-status"><span><Check size={12} /> Ready</span><span>UTF-8</span><span>Ln 24, Col 18</span></div></div></div>
- <div className="workspace-agent"><div className="agent-heading"><span className="agent-spark"><Sparkles size={14} /></span><div><strong>DevVault agent</strong><small>Knowledge assistant</small></div><span className="agent-live">LIVE</span></div><div className="agent-message"><span className="agent-avatar">✦</span><p>I found 12 resources that match your system design track. Want me to organize them into a learning path?</p></div><div className="agent-result"><div><span className="result-icon"><Check size={13} /></span><span><strong>12 resources matched</strong><small>Docs · Repos · Books</small></span></div><ArrowRight size={14} /></div><button className="agent-input">Ask your vault anything... <span>↵</span></button></div>
- </div>
- </div>
- </div>
- <div className="patch-logo-row"><span>Everything you need to keep moving</span><div><b>TOOLS</b><b>REPOSITORIES</b><b>BOOKS</b><b>ROADMAPS</b><b>COMMUNITY</b></div></div>
- {featured.length > 0 && <div className="patch-featured-row">{featured.map((item, index) => <div key={item.id} className="patch-feature-card"><span className={`feature-number n${index}`}>0{index + 1}</span><div><small>{item.category.replace('-', ' ')}</small><strong>{String(item.title ?? '').trim() || 'Untitled resource'}</strong></div><ArrowRight size={15} /></div>)}</div>}
- </section>;
+export function HeroSection({
+  totalResources,
+  resources,
+  featuredResources,
+  onExplore,
+  onDiscoverCollections,
+  onSelectCategory,
+  onSelectResource,
+}: HeroSectionProps) {
+  const counts = CATEGORY_ORDER.map((category) => ({
+    category,
+    label: CATEGORY_LABELS[category],
+    count: resources.filter((item) => item.category === category).length,
+  }));
+  const activeCategories = counts.filter((item) => item.count > 0);
+  const featured = featuredResources.slice(0, 3);
+  const total = Math.max(totalResources, 1);
+  const featuredCount = featuredResources.length;
+
+  return (
+    <section
+      id="top"
+      className="border-b border-[var(--border)] bg-[var(--bg)] px-4 pb-16 pt-14 sm:px-6 lg:px-8 lg:pb-24 lg:pt-20"
+    >
+      <div className="mx-auto max-w-7xl">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-center">
+          <div>
+            <p className="text-sm font-medium text-[var(--accent)]">Developer resource library</p>
+            <h1 className="mt-4 max-w-xl text-balance font-display text-4xl font-semibold leading-[1.05] tracking-[-0.03em] text-[var(--text)] sm:text-5xl">
+              The resources you keep looking up, kept in one place.
+            </h1>
+            <p className="mt-5 max-w-lg text-base leading-7 text-[var(--text-secondary)]">
+              DevVault collects tools, repositories, courses, books, and roadmaps into one searchable
+              library, with a personal vault for the things you want to revisit.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <button
+                type="button"
+                onClick={onExplore}
+                className="tactile-btn inline-flex h-11 items-center gap-2 rounded-lg bg-[var(--primary)] px-5 text-sm font-medium text-[var(--primary-fg)] hover:opacity-90"
+              >
+                Browse resources
+                <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
+              </button>
+              <button
+                type="button"
+                onClick={onDiscoverCollections}
+                className="tactile-btn inline-flex h-11 items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-5 text-sm font-medium text-[var(--text)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)]"
+              >
+                See how it works
+              </button>
+            </div>
+
+            <dl className="mt-10 grid max-w-md grid-cols-3 gap-4 border-t border-[var(--border)] pt-6">
+              <div>
+                <dt className="text-sm text-[var(--text-muted)]">Resources</dt>
+                <dd className="mt-1 font-display text-2xl font-semibold tabular-nums text-[var(--text)]">
+                  {totalResources}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-sm text-[var(--text-muted)]">Categories</dt>
+                <dd className="mt-1 font-display text-2xl font-semibold tabular-nums text-[var(--text)]">
+                  {activeCategories.length}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-sm text-[var(--text-muted)]">Featured</dt>
+                <dd className="mt-1 font-display text-2xl font-semibold tabular-nums text-[var(--text)]">
+                  {featuredCount}
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-card sm:p-6">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <p className="text-sm font-medium text-[var(--text)]">Library index</p>
+                <p className="mt-1 text-sm text-[var(--text-muted)]">
+                  {totalResources} resources across {activeCategories.length} categories
+                </p>
+              </div>
+              <span className="text-xs tabular-nums text-[var(--text-muted)]">Live catalog</span>
+            </div>
+
+            <div
+              className="mt-5 flex h-2.5 w-full overflow-hidden rounded-full bg-[var(--surface-2)]"
+              role="img"
+              aria-label="Share of resources by category"
+            >
+              {activeCategories.map((item, index) => (
+                <span
+                  key={item.category}
+                  className="h-full bg-[var(--accent)]"
+                  style={{
+                    width: `${(item.count / total) * 100}%`,
+                    opacity: Math.max(0.28, 1 - index * 0.1),
+                  }}
+                />
+              ))}
+            </div>
+
+            <div className="mt-5 grid gap-2 sm:grid-cols-2">
+              {activeCategories.map((item) => (
+                <button
+                  key={item.category}
+                  type="button"
+                  onClick={() => onSelectCategory(item.category)}
+                  className="flex items-center justify-between gap-3 rounded-lg border border-transparent px-3 py-2 text-left transition-colors duration-150 hover:border-[var(--border)] hover:bg-[var(--surface-2)]"
+                >
+                  <span className="min-w-0 truncate text-sm text-[var(--text-secondary)]">{item.label}</span>
+                  <span className="shrink-0 text-sm font-medium tabular-nums text-[var(--text)]">
+                    {item.count}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {featured.length > 0 && (
+          <div className="mt-14">
+            <div className="flex items-end justify-between gap-4">
+              <h2 className="font-display text-xl font-semibold text-[var(--text)]">Featured resources</h2>
+              <button
+                type="button"
+                onClick={onExplore}
+                className="inline-flex items-center gap-1 text-sm font-medium text-[var(--text-secondary)] transition-colors duration-150 hover:text-[var(--text)]"
+              >
+                View all
+                <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
+              </button>
+            </div>
+            <div className="mt-4 grid gap-4 md:grid-cols-3">
+              {featured.map((item) => (
+                <ResourceTile
+                  key={item.id}
+                  title={item.title}
+                  description={item.subtitle}
+                  eyebrow={CATEGORY_LABELS[item.category]}
+                  icon={<ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />}
+                  trailing="Open details"
+                  onClick={() => onSelectResource(item)}
+                />
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+  );
 }
