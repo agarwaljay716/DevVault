@@ -470,6 +470,24 @@
 @media (max-width: 600px) { .patch-hero { min-height: 0; padding: 56px 16px 34px; }.patch-hero h1 { font-size: 47px; }.patch-hero-copy > p { font-size: 14px; }.workspace-files { display: none; }.workspace-body { display: block; min-height: 295px; }.workspace-agent { right: 10px; bottom: 32px; width: 190px; }.patch-logo-row { display: block; line-height: 2; }.patch-logo-row div { justify-content: start; margin-top: 10px; }.patch-featured-row { grid-template-columns: 1fr; }.patch-proof { font-size: 9px; } }
 @media (prefers-reduced-motion: reduce) { .patch-workspace, .pulse-dot, .typing-caret { animation: none; }.patch-button:hover { transform: none; } }
 
+/* Reference composition alignment: centered nav, lower hero stage, editorial split sections. */
+.patch-site > header > div { position: relative; }
+.patch-site > header nav { position: absolute; left: 50%; transform: translateX(-50%); }
+.patch-site > header .bg-\[var\(--primary\)\] { background: #f3f2ed; color: #10120d; border-radius: 5px; }
+.patch-hero { min-height: 900px; padding-top: 178px; padding-bottom: 58px; }
+.patch-hero-inner { align-items: start; }
+.patch-hero-copy { padding-top: 9px; }
+.patch-workspace-wrap { margin-top: 92px; }
+.patch-site #categories { padding-top: 135px; padding-bottom: 135px; background: #101111 !important; }
+.patch-site #categories > div { display: grid; grid-template-columns: .75fr 1.25fr; gap: 75px; align-items: start; }
+.patch-site #categories > div > div:first-child { position: sticky; top: 120px; }
+.patch-site #categories h2 { max-width: 420px; font-size: clamp(44px, 5vw, 70px); line-height: .98; letter-spacing: -.07em; }
+.patch-site #categories > div > p { max-width: 320px; font-size: 14px; line-height: 1.7; }
+.patch-site #categories > div > div:last-child { margin-top: 0; }
+.patch-site #categories button { min-height: 170px; border-radius: 4px; background: #171918; transition: transform .22s ease, border-color .22s ease, background .22s ease; }
+.patch-site #categories button:hover { background: #202420; border-color: #737b70; transform: translateY(-3px); }
+@media (max-width: 900px) { .patch-hero { padding-top: 60px; }.patch-workspace-wrap { margin-top: 0; }.patch-site #categories > div { display: block; }.patch-site #categories > div > div:first-child { position: static; margin-bottom: 34px; } }
+
 /* ---------- Scrollbars ---------- */
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: transparent; }
