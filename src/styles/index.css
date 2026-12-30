@@ -646,3 +646,9 @@ html:not(.dark) [class~="text-[#6B7280]"] { color: var(--text-muted); }
 html:not(.dark) [class~="border-[#D5DAE0]"],
 html:not(.dark) [class~="border-[#D1D5DB]"],
 html:not(.dark) [class~="border-[#E5E7EB]"] { border-color: var(--border); }
+
+/* Dashboard v2: neutralize legacy shell chrome so new Tailwind dashboard owns layout */
+.phase2-dashboard-shell { padding: 0 !important; background: var(--bg) !important; background-image: none !important; }
+.phase2-dashboard-shell > main { display: block; width: 100%; min-height: 100svh; margin: 0; padding: 0; max-width: none; }
+.phase2-dashboard-shell .dashboard-frame { min-height: 100svh; border: 0; border-radius: 0; box-shadow: none; background: transparent; overflow: visible; }
+.phase2-dashboard-shell .dashboard-frame::before { display: none !important; }
