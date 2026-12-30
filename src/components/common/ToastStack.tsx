@@ -1,4 +1,4 @@
-﻿import { CheckCircle2, Info, X } from 'lucide-react';
+import { CheckCircle2, Info, X } from 'lucide-react';
 import { ToastItem } from '@/types/devvault';
 
 interface ToastStackProps {

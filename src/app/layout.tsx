@@ -68,9 +68,10 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
  const nonce = (await headers()).get('x-nonce') ?? undefined;
 
  return (
- <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+ <html lang="en" dir="ltr" className="scroll-smooth" suppressHydrationWarning>
  <head>
  <meta charSet="utf-8" />
+        <meta httpEquiv="Content-Language" content="en" />
  <script
  nonce={nonce}
  dangerouslySetInnerHTML={{

@@ -1,4 +1,4 @@
-﻿import { Fragment, useEffect, useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { BookOpen, Bookmark, Download, ExternalLink, Filter, Search, X } from 'lucide-react';
 import Image from 'next/image';

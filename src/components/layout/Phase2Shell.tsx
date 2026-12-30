@@ -413,7 +413,7 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
  <button type="button" onClick={() => setQuickJumpOpen(true)}>
  <Sparkles className="h-3.5 w-3.5" />
  Quick jump
- <kbd className="ml-auto text-[10px] font-medium opacity-75">⌘K</kbd>
+ <kbd className="ml-auto text-[10px] font-medium opacity-75">Ctrl K</kbd>
  </button>
  </div>
  <Link href="/profile" className="phase2-universal-profile">
@@ -525,11 +525,11 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
  onClick={() => setQuickJumpOpen(true)}
  className="group inline-flex h-9 items-center justify-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-2.5 text-[var(--text-muted)] transition hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)] hover:text-[var(--text)] sm:px-3"
  aria-label="Quick navigation"
- title="Quick navigation (Ctrl/⌘K)"
+ title="Quick navigation (Ctrl/Ctrl K)"
  >
  <Search className="h-4 w-4 transition-transform duration-200 group-hover:scale-110" />
  <span className="hidden text-xs font-medium md:inline">Search</span>
- <kbd className="hidden items-center rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-1.5 py-0.5 text-[10px] font-medium md:inline-flex">⌘K</kbd>
+ <kbd className="hidden items-center rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-1.5 py-0.5 text-[10px] font-medium md:inline-flex">Ctrl K</kbd>
  </button>
 
  <button

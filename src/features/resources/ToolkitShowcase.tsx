@@ -1,4 +1,4 @@
-﻿import { ArrowUpRight, BookOpen, Boxes, FolderLock, FolderGit2, LibraryBig, Wrench } from 'lucide-react';
+import { ArrowUpRight, BookOpen, Boxes, FolderLock, FolderGit2, LibraryBig, Wrench } from 'lucide-react';
 import { ResourceTile } from '@/components/common/ResourceTile';
 import { Reveal } from '@/components/motion/Reveal';
 import { staggerDelay } from '@/lib/motion';

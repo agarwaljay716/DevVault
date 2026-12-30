@@ -1,4 +1,4 @@
-﻿import { ArrowUpRight, Bookmark, CheckCircle2, Download, X } from 'lucide-react';
+import { ArrowUpRight, Bookmark, CheckCircle2, Download, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useModalA11y } from '@/hooks/useModalA11y';

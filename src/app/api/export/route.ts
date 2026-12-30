@@ -1,4 +1,4 @@
-﻿import { NextRequest } from 'next/server';
+import { NextRequest } from 'next/server';
 import { enforceRateLimit, isResponse, requireRequestUser, safeApiError } from '@/lib/server-api';
 import { safeExternalUrl } from '@/utils/security';
 

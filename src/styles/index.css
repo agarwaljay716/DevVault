@@ -4,6 +4,7 @@
 
 @layer base {
   :root {
+    color-scheme: light;
     --space-1: 4px;
     --space-2: 8px;
     --space-3: 12px;
@@ -50,6 +51,7 @@
   }
 
   .dark {
+    color-scheme: dark;
     /* Midnight glass dark mode */
     --bg: #070A17;
     --bg-secondary: #0B1022;
@@ -84,15 +86,19 @@
   }
 
   html {
-    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: 'Plus Jakarta Sans', 'Inter', 'Segoe UI', 'Noto Sans', 'Noto Sans Arabic', 'Noto Sans Hebrew', 'Noto Sans Devanagari', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
     scroll-behavior: smooth;
     overflow-x: clip;
     background-color: var(--bg);
     color: var(--text);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   body {
     background-color: var(--bg);
+    overflow-wrap: break-word;
     background-image:
       radial-gradient(760px 520px at 8% 4%, rgba(129, 140, 248, 0.2), transparent 62%),
       radial-gradient(700px 500px at 88% 0%, rgba(196, 181, 253, 0.26), transparent 64%),
@@ -218,8 +224,14 @@
     text-wrap: balance;
   }
 
-  blockquote {
-    hanging-punctuation: first last;
+
+
+  /* International text resilience: keep multilingual/user content readable */
+  :where(p, li, dd, dt, blockquote, figcaption, h1, h2, h3, h4, h5, h6, a, span, label, td, th) {
+    overflow-wrap: break-word;
+  }
+  :where(input, textarea, [contenteditable='true']) {
+    unicode-bidi: plaintext;
   }
 }
 

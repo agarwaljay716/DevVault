@@ -1,4 +1,4 @@
-﻿import { Bookmark, BookOpen, Compass, Home, Route } from 'lucide-react';
+import { Bookmark, BookOpen, Compass, Home, Route } from 'lucide-react';
 
 export type MobileSection = 'home' | 'explorer' | 'books' | 'roadmaps';
 

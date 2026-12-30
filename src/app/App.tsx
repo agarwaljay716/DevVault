@@ -1,4 +1,4 @@
-﻿import { lazy, MouseEvent, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, MouseEvent, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { AuthBanner } from '@/features/auth/AuthBanner';
 import { Reveal } from '@/components/motion/Reveal';

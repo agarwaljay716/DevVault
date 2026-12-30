@@ -1,4 +1,4 @@
-﻿import Link from 'next/link';
+import Link from 'next/link';
 import { ArrowRight, Bookmark } from 'lucide-react';
 import { ResourceCategory } from '@/types/devvault';
 
