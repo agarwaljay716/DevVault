@@ -21,17 +21,46 @@ export function requireSupabase() {
 }
 
 export function phase2ErrorMessage(error: unknown): string {
- const raw = error instanceof Error ? error.message : typeof error === 'string' ? error : '';
- if (/42P01|PGRST205|42703|Could not find the table|column .* does not exist/i.test(raw)) {
- return 'Phase 2 database tables are not available yet. Apply the Phase 2 migrations in Supabase, then retry.';
+ const asObject =
+  typeof error === 'object' && error !== null ? (error as Record<string, unknown>) : null;
+ const raw =
+  error instanceof Error
+   ? error.message
+   : typeof error === 'string'
+    ? error
+    : typeof asObject?.message === 'string'
+     ? asObject.message
+     : typeof asObject?.error_description === 'string'
+      ? asObject.error_description
+      : typeof asObject?.details === 'string'
+       ? asObject.details
+       : '';
+ const code =
+  typeof asObject?.code === 'string'
+   ? asObject.code
+   : typeof (asObject?.cause as Record<string, unknown> | undefined)?.code === 'string'
+    ? String((asObject?.cause as Record<string, unknown>).code)
+    : '';
+ const details = typeof asObject?.details === 'string' ? asObject.details : '';
+ const hint = typeof asObject?.hint === 'string' ? asObject.hint : '';
+ const combined = [code, raw, details, hint].filter(Boolean).join(' | ');
+
+ if (/42P01|PGRST205|Could not find the table|relation .* does not exist/i.test(combined)) {
+  return 'Database table is not available yet. Apply the latest Supabase migrations, then retry.';
  }
- if (/42501|permission denied|row-level security/i.test(raw)) {
- return 'You do not have permission to perform this action.';
+ if (/42703|PGRST204|column .* does not exist|Could not find the .* column|schema cache/i.test(combined)) {
+  return 'Database schema is missing a required column. Apply the latest Supabase migration, then retry.';
  }
- if (/23505|duplicate key|already exists/i.test(raw)) {
- return 'That entry already exists.';
+ if (/42501|permission denied|row-level security/i.test(combined)) {
+  return 'You do not have permission to perform this action.';
  }
- return raw || 'Something went wrong. Please try again.';
+ if (/23505|duplicate key|already exists/i.test(combined)) {
+  return 'That entry already exists.';
+ }
+ if (/JWT|token|auth session/i.test(combined)) {
+  return 'Your session expired. Please sign in again and retry.';
+ }
+ return raw || details || hint || 'Something went wrong. Please try again.';
 }
 
 export async function getPhase2Session(): Promise<Phase2Session | null> {

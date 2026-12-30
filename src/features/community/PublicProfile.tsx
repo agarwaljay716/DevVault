@@ -43,14 +43,18 @@ function Content({ userId }: { userId: string }) {
  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--primary)] text-[var(--primary-fg)]"><UserCircle2 className="h-7 w-7" /></div>
  <div>
  <h1 className="font-display text-3xl font-bold tracking-tight text-[var(--text)]">{profile.display_name || 'Developer'}</h1>
- {(profile.role || profile.age) && (
  <p className="mt-1 text-sm font-medium text-[var(--text-secondary)]">
- {[profile.role, typeof profile.age === 'number' ? `${profile.age} years old` : null].filter(Boolean).join(' · ')}
+ {[profile.username ? `@${profile.username}` : null, profile.role || null].filter(Boolean).join(' · ') || 'Developer profile'}
+ </p>
+ {profile.headline && <p className="mt-1 text-sm text-[var(--text-muted)]">{profile.headline}</p>}
+ {(profile.college || profile.course || profile.branch || profile.location) && (
+ <p className="mt-2 text-sm text-[var(--text-muted)]">
+ {[ [profile.course, profile.branch].filter(Boolean).join(' · '), profile.college, profile.location].filter(Boolean).join(' · ')}
  </p>
  )}
- {profile.headline && <p className="mt-1 text-sm text-[var(--text-muted)]">{profile.headline}</p>}
  <div className="mt-3 flex flex-wrap gap-3">
  {profile.github_url && <a href={profile.github_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-[var(--text)] underline-offset-4 hover:underline dark:text-[var(--text)]"><Github className="h-4 w-4" />GitHub</a>}
+ {profile.linkedin_url && <a href={profile.linkedin_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-[var(--text)] underline-offset-4 hover:underline dark:text-[var(--text)]"><Globe className="h-4 w-4" />LinkedIn</a>}
  {profile.portfolio_url && <a href={profile.portfolio_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-[var(--text)] underline-offset-4 hover:underline dark:text-[var(--text)]"><Globe className="h-4 w-4" />Portfolio</a>}
  </div>
  </div>
