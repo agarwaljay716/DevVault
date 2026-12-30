@@ -1,6 +1,9 @@
 import { useMemo, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Bookmark, Compass, Search, X } from 'lucide-react';
 import { ROADMAPS } from '@/data/roadmaps';
+import { useModalA11y } from '@/hooks/useModalA11y';
+import { DURATION, EASE_OUT } from '@/lib/motion';
 import { DevResource } from '@/types/devvault';
 import { matchesForgivingQuery } from '@/utils/fuzzySearch';
 
@@ -40,23 +43,41 @@ export function CommandSearchModal({
  );
  }, [query]);
 
- if (!isOpen) return null;
+ const dialogRef = useModalA11y<HTMLDivElement>(isOpen, onClose);
 
  return (
+ <AnimatePresence>
+ {isOpen && (
  <div
- className="fixed inset-0 z-50 flex min-h-[100svh] items-start justify-center overflow-x-hidden bg-[var(--overlay)] p-2 pt-[max(1rem,env(safe-area-inset-top))] backdrop-blur-sm sm:p-4 sm:pt-20"
+ className="fixed inset-0 z-50 flex min-h-[100svh] items-start justify-center overflow-x-hidden p-2 pt-[max(1rem,env(safe-area-inset-top))] sm:p-4 sm:pt-20"
  role="dialog"
  aria-modal="true"
  aria-label="Quick search"
  data-command-search="true"
  >
- <div className="absolute inset-0" onClick={onClose} />
- <div className="command-search-modal modal-pop relative z-10 box-border w-full max-w-2xl min-w-0 max-h-[calc(100svh-2rem)] overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-float sm:max-h-[calc(100svh-8rem)]">
+ <motion.div
+ aria-hidden="true"
+ className="absolute inset-0 bg-[var(--overlay)] backdrop-blur-sm"
+ initial={{ opacity: 0 }}
+ animate={{ opacity: 1 }}
+ exit={{ opacity: 0 }}
+ transition={{ duration: DURATION.base, ease: EASE_OUT }}
+ onClick={onClose}
+ />
+ <motion.div
+ ref={dialogRef}
+ tabIndex={-1}
+ initial={{ opacity: 0, scale: 0.97, y: 8 }}
+ animate={{ opacity: 1, scale: 1, y: 0 }}
+ exit={{ opacity: 0, scale: 0.97, y: 8 }}
+ transition={{ duration: DURATION.modal, ease: EASE_OUT }}
+ className="command-search-modal relative z-10 box-border w-full max-w-2xl min-w-0 max-h-[calc(100svh-2rem)] overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-float outline-none sm:max-h-[calc(100svh-8rem)]"
+ >
  <div className="flex min-w-0 items-center gap-3 border-b border-[var(--border)] px-4 py-4 sm:px-5">
  <Search className="h-4 w-4 shrink-0 text-[var(--text-muted)]" />
  <input
  type="text"
- autoFocus
+ data-autofocus
  value={query}
  onChange={(e) => setQuery(e.target.value)}
  placeholder="Search resources, repos, handbooks, or roadmaps (e.g. ts, k8s, rust)..."
@@ -169,7 +190,9 @@ export function CommandSearchModal({
  )}
  </div>
  </div>
+ </motion.div>
  </div>
- </div>
+ )}
+ </AnimatePresence>
  );
 }

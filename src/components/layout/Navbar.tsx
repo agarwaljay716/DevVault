@@ -28,6 +28,7 @@ import {
  UserCircle2,
  X,
 } from 'lucide-react';
+import { EASE_OUT } from '@/lib/motion';
 import { PublicUser, ResolvedTheme, ThemeMode } from '@/types/devvault';
 
 interface NavbarProps {
@@ -264,7 +265,7 @@ export function Navbar({
  initial={{ height: 0, opacity: 0 }}
  animate={{ height: 'auto', opacity: 1 }}
  exit={{ height: 0, opacity: 0 }}
- transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+ transition={{ duration: 0.2, ease: EASE_OUT }}
  className="overflow-hidden"
  >
  <div className="mt-1 space-y-1">
@@ -355,7 +356,7 @@ export function Navbar({
  initial={{ opacity: 0, y: 6, scale: 0.98 }}
  animate={{ opacity: 1, y: 0, scale: 1 }}
  exit={{ opacity: 0, y: 6, scale: 0.98 }}
- transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+ transition={{ duration: 0.16, ease: EASE_OUT }}
  className="absolute bottom-full left-0 right-0 z-50 mb-2 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-2 shadow-float"
  role="menu"
  >

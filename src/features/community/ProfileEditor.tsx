@@ -53,7 +53,7 @@ function Content() {
  </div>
 
  {loading || !profile ? (
- <div className="flex min-h-[220px] items-center justify-center rounded-[24px] border border-[var(--border)] bg-white dark:border-[var(--border)] dark:bg-[var(--surface)]"><Loader2 className="h-5 w-5 animate-spin text-[var(--text-muted)]" /></div>
+ <div className="flex min-h-[220px] items-center justify-center rounded-[24px] border border-[var(--border)] bg-white dark:border-[var(--border)] dark:bg-[var(--surface)]"><Loader2 className="h-5 w-5 text-[var(--text-muted)]" /></div>
  ) : (
  <form onSubmit={save} className="space-y-5 rounded-[24px] border border-[var(--border)] bg-white p-5 dark:border-[var(--border)] dark:bg-[var(--surface)] sm:p-6">
  <div className="grid gap-4 sm:grid-cols-2">
@@ -96,7 +96,7 @@ function Content() {
  </div>
  {error && <p className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700 dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-300">{error}</p>}
  <button type="submit" disabled={saving} className="inline-flex items-center gap-2 rounded-full bg-[var(--primary)] px-5 py-3 text-sm font-semibold text-white hover:bg-[var(--surface-2)] disabled:opacity-60 dark:bg-[var(--surface-2)] dark:text-[var(--text)]">
- {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />} Save profile
+ {saving ? <Loader2 className="h-4 w-4" /> : <Save className="h-4 w-4" />} Save profile
  </button>
  </form>
  )}

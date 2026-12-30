@@ -31,6 +31,7 @@ import {
  X,
 } from "lucide-react";
 import { Phase2Shell, usePhase2, userDisplayName } from "@/components/layout/Phase2Shell";
+import { EASE_OUT } from '@/lib/motion';
 import { loadDashboardData } from "@/lib/dashboard";
 import { phase2ErrorMessage } from "@/lib/phase2-data";
 import { DashboardData } from "@/types/phase2";
@@ -47,7 +48,7 @@ function sum(nums: number[]) { return nums.reduce((a, b) => a + b, 0); }
 
 function StatCard({ icon: Icon, iconClass, value, label, delta }: { icon: typeof Users; iconClass: string; value: string; label: string; delta: string }) {
  return (
- <motion.article initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }} className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[0_4px_14px_rgba(15,23,42,0.04)]">
+ <motion.article initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, ease: EASE_OUT }} className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-card">
  <div className="flex items-start justify-between gap-3">
  <span className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${iconClass}`}><Icon className="h-[18px] w-[18px]" /></span>
  <span className="rounded-full bg-[var(--surface-2)] px-2 py-1 text-xs font-medium text-[var(--text-muted)]">{delta}</span>
@@ -83,7 +84,7 @@ function StatCard({ icon: Icon, iconClass, value, label, delta }: { icon: typeof
  </motion.div>
  )}
  </AnimatePresence>
- <motion.div initial={{ height: 0 }} animate={{ height: `${pct}%` }} transition={{ duration: 0.55, delay: index * 0.05, ease: [0.22, 1, 0.36, 1] }} className={`w-full max-w-[42px] rounded-t-lg rounded-b-[4px] transition-colors duration-200 ${isActive ? 'bg-[var(--primary)] shadow-[0_6px_14px_rgba(0,0,0,0.08)]' : 'bg-[var(--primary)]/20 hover:bg-[var(--primary)]/40'}`} />
+ <motion.div initial={{ height: 0 }} animate={{ height: `${pct}%` }} transition={{ duration: 0.4, delay: index * 0.05, ease: EASE_OUT }} className={`w-full max-w-[42px] rounded-t-lg rounded-b-[4px] transition-colors duration-200 ${isActive ? 'bg-[var(--primary)] shadow-[0_6px_14px_rgba(0,0,0,0.08)]' : 'bg-[var(--primary)]/20 hover:bg-[var(--primary)]/40'}`} />
  <span className={`h-5 text-xs ${isActive ? 'font-medium text-[var(--text)]' : 'text-[var(--text-muted)]'}`}>{labels[index]}</span>
  </div>
  );
@@ -136,7 +137,7 @@ function DashboardSidebar({ name, avatarUrl, mobileOpen, collapsed, onClose, onT
  const { signOut } = usePhase2();
  const [profileOpen, setProfileOpen] = useState(false);
  return (
- <motion.aside initial={false} animate={{ width: collapsed ? 84 : 260 }} transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }} className={`relative z-30 flex min-h-full shrink-0 flex-col border-r border-[var(--border)] bg-[var(--surface)] ${mobileOpen ? 'fixed inset-y-0 left-0 z-50 flex w-[280px] shadow-2xl' : 'hidden lg:flex'} ${collapsed ? 'overflow-x-hidden' : ''}`}>
+ <motion.aside initial={false} animate={{ width: collapsed ? 84 : 260 }} transition={{ duration: 0.22, ease: EASE_OUT }} className={`relative z-30 flex min-h-full shrink-0 flex-col border-r border-[var(--border)] bg-[var(--surface)] ${mobileOpen ? 'fixed inset-y-0 left-0 z-50 flex w-[280px] shadow-2xl' : 'hidden lg:flex'} ${collapsed ? 'overflow-x-hidden' : ''}`}>
  <div className={`flex items-center ${collapsed ? 'justify-center px-3' : 'justify-between px-5'} pb-5 pt-6`}>
  <Link href="/" className="flex min-w-0 items-center gap-3" aria-label="DevVault home">
  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--primary)] text-[var(--primary-fg)] shadow-sm">
@@ -259,10 +260,67 @@ function DashboardContent() {
 
  if (sessionLoading || (session && loading && !data)) {
  return (
- <div className="min-h-[70vh] animate-pulse p-6 lg:p-8">
- <div className="mb-6 h-10 w-64 rounded-xl bg-[var(--surface-2)]" />
- <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{[0,1,2,3].map((i) => <div key={i} className="h-28 rounded-2xl bg-[var(--surface-2)]" />)}</div>
- <div className="mt-6 grid gap-4 xl:grid-cols-3"><div className="h-80 rounded-2xl bg-[var(--surface-2)] xl:col-span-2" /><div className="h-80 rounded-2xl bg-[var(--surface-2)]" /></div>
+ <div className="min-h-[70vh] px-4 py-6 sm:px-6 lg:px-8 lg:py-8" aria-label="Loading dashboard" aria-busy="true">
+ <div className="mx-auto max-w-[1400px]">
+ <div aria-hidden="true" className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+ <div>
+ <div className="skeleton h-4 w-28 rounded" />
+ <div className="skeleton mt-3 h-9 w-64 rounded-lg" />
+ <div className="skeleton mt-3 h-4 w-80 max-w-full rounded" />
+ </div>
+ <div className="skeleton h-10 w-36 rounded-xl" />
+ </div>
+ <div aria-hidden="true" className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+ {[0, 1, 2, 3].map((i) => (
+ <div key={i} className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+ <div className="flex items-center justify-between">
+ <div className="skeleton h-9 w-9 rounded-xl" />
+ <div className="skeleton h-4 w-14 rounded" />
+ </div>
+ <div className="skeleton mt-5 h-8 w-20 rounded" />
+ <div className="skeleton mt-2 h-4 w-28 rounded" />
+ </div>
+ ))}
+ </div>
+ <div aria-hidden="true" className="mt-6 grid gap-4 xl:grid-cols-3">
+ <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 xl:col-span-2">
+ <div className="flex items-start justify-between gap-4">
+ <div>
+ <div className="skeleton h-6 w-40 rounded" />
+ <div className="skeleton mt-2 h-4 w-48 rounded" />
+ </div>
+ <div className="skeleton h-9 w-24 rounded-lg" />
+ </div>
+ <div className="mt-6 flex h-56 items-end gap-3">
+ {[45, 70, 55, 85, 62, 40].map((height, i) => (
+ <div key={i} className="skeleton w-full rounded-t-lg" style={{ height: `${height}%` }} />
+ ))}
+ </div>
+ </div>
+ <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+ <div className="flex items-start justify-between gap-4">
+ <div>
+ <div className="skeleton h-6 w-36 rounded" />
+ <div className="skeleton mt-2 h-4 w-32 rounded" />
+ </div>
+ <div className="skeleton h-9 w-20 rounded-lg" />
+ </div>
+ <div className="skeleton mx-auto mt-6 h-40 w-40 rounded-full" />
+ <div className="skeleton mt-5 h-12 w-full rounded-xl" />
+ </div>
+ </div>
+ <div aria-hidden="true" className="mt-6 grid gap-4 xl:grid-cols-2">
+ {[0, 1].map((i) => (
+ <div key={i} className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+ <div className="skeleton h-6 w-44 rounded" />
+ <div className="skeleton mt-2 h-4 w-52 rounded" />
+ <div className="skeleton mt-6 h-10 w-28 rounded" />
+ <div className="skeleton mt-6 h-2 w-full rounded-full" />
+ <div className="skeleton mt-4 h-2 w-full rounded-full" />
+ </div>
+ ))}
+ </div>
+ </div>
  </div>
  );
  }
@@ -386,7 +444,7 @@ function DashboardContent() {
  </section>
 
  <div className="mt-6 grid gap-4 xl:grid-cols-3">
- <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[0_4px_14px_rgba(15,23,42,0.04)] xl:col-span-2">
+ <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-card xl:col-span-2">
  <div className="flex items-start justify-between gap-4">
  <div>
  <h2 className="text-xl font-semibold tracking-[-0.02em] text-[var(--text)]">Learning activity</h2>
@@ -401,7 +459,7 @@ function DashboardContent() {
  <p className="mt-3 text-xs text-[var(--text-muted)]">Source: {showRoadmapChart ? 'Roadmap completion % per roadmap (from your tracked roadmaps).' : 'Live counts from your DevVault dashboard data.'}</p>
  </section>
 
- <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[0_4px_14px_rgba(15,23,42,0.04)]">
+ <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-card">
  <div className="flex items-start justify-between gap-4">
  <div>
  <h2 className="text-xl font-semibold tracking-[-0.02em] text-[var(--text)]">Vault breakdown</h2>
@@ -420,7 +478,7 @@ function DashboardContent() {
  </div>
 
  <div className="mt-6 grid gap-4 xl:grid-cols-2">
- <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[0_4px_14px_rgba(15,23,42,0.04)]">
+ <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-card">
  <div className="flex items-start justify-between gap-4">
  <div>
  <h2 className="text-xl font-semibold tracking-[-0.02em] text-[var(--text)]">Resource utilization</h2>
@@ -443,7 +501,7 @@ function DashboardContent() {
  <span className="font-medium text-[var(--text-secondary)]">Roadmap completion</span>
  <span className="rounded-md bg-[var(--surface-2)] px-2 py-1 text-xs font-semibold tabular-nums text-[var(--text)]">{derived.overallRoadmapPct}%</span>
  </div>
- <div className="h-2 overflow-hidden rounded-full bg-[var(--surface-2)]"><motion.div initial={{ width: 0 }} animate={{ width: `${Math.max(0, Math.min(100, derived.overallRoadmapPct))}%` }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }} className="h-full rounded-full bg-[var(--primary)]" /></div>
+ <div className="h-2 overflow-hidden rounded-full bg-[var(--surface-2)]"><motion.div initial={{ width: 0 }} animate={{ width: `${Math.max(0, Math.min(100, derived.overallRoadmapPct))}%` }} transition={{ duration: 0.4, ease: EASE_OUT }} className="h-full rounded-full bg-[var(--primary)]" /></div>
  <p className="mt-2 text-xs text-[var(--text-muted)]">{derived.completedTopics} completed / {derived.totalTopics} total topics</p>
  </div>
  <div>
@@ -451,13 +509,13 @@ function DashboardContent() {
  <span className="font-medium text-[var(--text-secondary)]">Books finished</span>
  <span className="rounded-md bg-[var(--surface-2)] px-2 py-1 text-xs font-semibold tabular-nums text-[var(--text)]">{booksFinishedPct}%</span>
  </div>
- <div className="h-2 overflow-hidden rounded-full bg-[var(--surface-2)]"><motion.div initial={{ width: 0 }} animate={{ width: `${Math.max(0, Math.min(100, booksFinishedPct))}%` }} transition={{ duration: 0.7, delay: 0.08, ease: [0.22, 1, 0.36, 1] }} className="h-full rounded-full bg-[var(--accent)]" /></div>
+ <div className="h-2 overflow-hidden rounded-full bg-[var(--surface-2)]"><motion.div initial={{ width: 0 }} animate={{ width: `${Math.max(0, Math.min(100, booksFinishedPct))}%` }} transition={{ duration: 0.4, delay: 0.05, ease: EASE_OUT }} className="h-full rounded-full bg-[var(--accent)]" /></div>
  <p className="mt-2 text-xs text-[var(--text-muted)]">{derived.booksCompleted} completed / {data.savedBooks.length} saved books</p>
  </div>
  </div>
  </section>
 
- <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[0_4px_14px_rgba(15,23,42,0.04)]">
+ <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-card">
  <div className="flex items-start justify-between gap-4">
  <div>
  <h2 className="text-xl font-semibold tracking-[-0.02em] text-[var(--text)]">Recommended next</h2>
@@ -486,7 +544,7 @@ function DashboardContent() {
  </div>
 
  {recommended.length > 0 && (
- <section className="mt-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[0_4px_14px_rgba(15,23,42,0.04)]">
+ <section className="mt-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-card">
  <div className="flex items-start justify-between gap-4">
  <div>
  <h2 className="text-xl font-semibold tracking-[-0.02em] text-[var(--text)]">Continue learning</h2>

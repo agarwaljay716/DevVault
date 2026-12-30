@@ -75,7 +75,7 @@ function Content() {
  <select value={status} onChange={e=>setStatus(e.target.value as any)} className={field}><option value="PUBLISHED">Publish now</option><option value="DRAFT">Save as draft</option></select>
  </label>
  {error && <p className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
- <button type="submit" disabled={saving} className="inline-flex items-center gap-2 rounded-full bg-[var(--primary)] px-5 py-3 text-sm font-semibold text-white disabled:opacity-60 dark:bg-[var(--surface-2)] dark:text-[var(--text)]">{saving ? <Loader2 className="h-4 w-4 animate-spin" /> : null}{saving ? 'Saving...' : 'Save project'}</button>
+ <button type="submit" disabled={saving} className="inline-flex items-center gap-2 rounded-full bg-[var(--primary)] px-5 py-3 text-sm font-semibold text-white disabled:opacity-60 dark:bg-[var(--surface-2)] dark:text-[var(--text)]">{saving ? <Loader2 className="h-4 w-4" /> : null}{saving ? 'Saving...' : 'Save project'}</button>
  </form>
  </div>
  );

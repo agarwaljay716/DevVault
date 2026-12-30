@@ -57,7 +57,7 @@ function Content() {
  <button className="rounded-full bg-[var(--primary)] px-5 py-3 text-sm font-semibold text-white dark:bg-[var(--surface-2)] dark:text-[var(--text)]">Create</button>
  </form>
  <div className="space-y-3">
- {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : items.map(o => (
+ {loading ? <Loader2 className="h-5 w-5" /> : items.map(o => (
  <div key={o.id} className="rounded-xl border border-[var(--border)] bg-white p-4 dark:border-[var(--border)] dark:bg-[var(--surface)]">
  <div className="flex items-start justify-between gap-3"><div><p className="font-medium text-[var(--text)]">{o.title}</p><p className="text-xs text-[var(--text-muted)]">{o.organization} · {o.category}</p></div></div>
  <div className="mt-3 flex gap-2">

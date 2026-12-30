@@ -1,5 +1,8 @@
 import { FormEvent, useState } from 'react';
+import { motion } from 'framer-motion';
 import { KeyRound, Mail, X } from 'lucide-react';
+import { useModalA11y } from '@/hooks/useModalA11y';
+import { DURATION, EASE_OUT } from '@/lib/motion';
 import { MIN_PASSWORD_LENGTH } from '@/utils/password';
 
 type RecoveryMode = 'request' | 'update';
@@ -25,6 +28,7 @@ export function PasswordRecoveryModal({
  const [submitting, setSubmitting] = useState(false);
  const [sent, setSent] = useState(false);
  const [error, setError] = useState('');
+ const dialogRef = useModalA11y<HTMLElement>(true, onClose);
 
  const handleSubmit = async (event: FormEvent) => {
  event.preventDefault();
@@ -65,18 +69,28 @@ export function PasswordRecoveryModal({
 
  return (
  <div
- className="fixed inset-0 z-[70] flex min-h-[100svh] items-center justify-center bg-[var(--overlay)] p-4 backdrop-blur-sm"
+ className="fixed inset-0 z-[70] flex min-h-[100svh] items-center justify-center p-4"
  role="dialog"
  aria-modal="true"
  aria-label={title}
  >
- <button
+ <motion.button
  type="button"
- className="absolute inset-0 h-full w-full cursor-default"
+ initial={{ opacity: 0 }}
+ animate={{ opacity: 1 }}
+ transition={{ duration: DURATION.base, ease: EASE_OUT }}
+ className="absolute inset-0 h-full w-full cursor-default bg-[var(--overlay)] backdrop-blur-sm"
  onClick={onClose}
  aria-label="Close password recovery"
  />
- <section className="modal-pop relative z-10 w-full max-w-md overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-float">
+ <motion.section
+ ref={dialogRef}
+ tabIndex={-1}
+ initial={{ opacity: 0, scale: 0.97, y: 8 }}
+ animate={{ opacity: 1, scale: 1, y: 0 }}
+ transition={{ duration: DURATION.modal, ease: EASE_OUT }}
+ className="relative z-10 w-full max-w-md overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-float outline-none"
+ >
  <header className="flex items-start justify-between gap-4 border-b border-[var(--border)] bg-[var(--bg-secondary)] px-6 py-5">
  <div>
  <h2 className="font-display text-lg font-bold text-[var(--text)]">{title}</h2>
@@ -180,7 +194,7 @@ export function PasswordRecoveryModal({
  </button>
  </form>
  )}
- </section>
+ </motion.section>
  </div>
  );
 }

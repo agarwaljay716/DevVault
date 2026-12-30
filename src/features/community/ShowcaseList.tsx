@@ -27,7 +27,7 @@ function Content() {
  <Link href="/showcase/new" className="inline-flex items-center gap-2 rounded-full bg-[var(--primary)] px-4 py-2 text-sm font-semibold text-[var(--primary-fg)] transition hover:opacity-90"><Plus className="h-4 w-4" /> Share project</Link>
  </div>
  </div>
- {loading ? <div className="flex min-h-[220px] items-center justify-center"><Loader2 className="h-5 w-5 animate-spin text-[var(--accent)]" /></div>
+ {loading ? <div className="flex min-h-[220px] items-center justify-center"><Loader2 className="h-5 w-5 text-[var(--accent)]" /></div>
  : error ? <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>
  : items.length === 0 ? <div className="rounded-[24px] border border-dashed border-[var(--border-strong)] bg-[var(--surface)] p-8 text-center text-sm text-[var(--text-muted)]">No public projects yet. Be the first to share one.</div>
  : <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{items.map((p) => (

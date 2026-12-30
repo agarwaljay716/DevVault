@@ -151,7 +151,7 @@ function Content() {
  disabled={saving}
  className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-sm font-semibold text-[var(--text)] hover:bg-[var(--surface-2)]"
  >
- {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />} Save
+ {saving ? <Loader2 className="h-4 w-4" /> : <Save className="h-4 w-4" />} Save
  </button>
  <button
  type="button"

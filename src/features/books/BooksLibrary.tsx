@@ -1,6 +1,10 @@
 ﻿import { Fragment, useEffect, useMemo, useState } from 'react';
+import { motion } from 'framer-motion';
 import { BookOpen, Bookmark, Download, ExternalLink, Filter, Search, X } from 'lucide-react';
 import Image from 'next/image';
+import { Reveal } from '@/components/motion/Reveal';
+import { useModalA11y } from '@/hooks/useModalA11y';
+import { DURATION, EASE_OUT, staggerDelay } from '@/lib/motion';
 import { BookReadingStatus, DevResource } from '@/types/devvault';
 import { rankResource } from '@/data/resources';
 
@@ -60,6 +64,7 @@ export function BooksLibrary({ books, onVisit, savedIds = [], onToggleBookmark, 
  const [bookmarkedOnly, setBookmarkedOnly] = useState(false);
  const [selected, setSelected] = useState<DevResource | null>(null);
  const [visibleCount, setVisibleCount] = useState(12);
+ const dialogRef = useModalA11y<HTMLDivElement>(Boolean(selected), () => setSelected(null));
  const rankedBooks = useMemo(() => books.map(rankResource), [books]);
 
  const formats = useMemo(() => ['All Formats', ...Array.from(new Set(rankedBooks.map((book) => book.format.split(' · ')[0])))], [rankedBooks]);
@@ -87,7 +92,7 @@ export function BooksLibrary({ books, onVisit, savedIds = [], onToggleBookmark, 
  return (
  <section id="books" className="border-y border-[var(--border)] bg-[var(--bg-secondary)] px-4 py-16 sm:px-6 lg:px-8">
  <div className="mx-auto max-w-7xl">
- <div className="max-w-3xl">
+ <Reveal className="max-w-3xl">
  <p className="text-sm font-medium text-[var(--accent)]">Books and notes</p>
  <h2 className="mt-2 max-w-3xl font-display text-3xl font-semibold tracking-[-0.02em] text-[var(--text)] sm:text-4xl">
  Technical books and reference material.
@@ -99,7 +104,7 @@ export function BooksLibrary({ books, onVisit, savedIds = [], onToggleBookmark, 
  <BookOpen className="h-4 w-4 text-[var(--accent)]" strokeWidth={1.75} />
  <span className="tabular-nums">{books.length} books and PDFs</span>
  </div>
- </div>
+ </Reveal>
 
  <div className="mt-8 grid gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:grid-cols-2 lg:grid-cols-[minmax(220px,1.5fr)_repeat(4,minmax(0,1fr))]">
  <label className="flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--input-bg)] px-3">
@@ -153,7 +158,8 @@ export function BooksLibrary({ books, onVisit, savedIds = [], onToggleBookmark, 
  <span className="text-sm tabular-nums text-[var(--text-muted)]">{sectionedBooks.filter((item) => item.level === book.level).length} items</span>
  </div>
  )}
- <article className="group flex min-h-[340px] flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] transition-colors duration-150 hover:border-[var(--border-strong)]">
+ <Reveal className="h-full" delay={staggerDelay(index % 6)}>
+ <article className="group flex h-full min-h-[340px] flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] transition duration-200 ease-out hover:-translate-y-0.5 hover:border-[var(--border-strong)] hover:shadow-card">
  <button type="button" onClick={() => setSelected(book)} className="flex flex-1 flex-col text-left">
  <div className="relative flex h-36 w-full items-end overflow-hidden bg-[var(--bg-secondary)] p-4">
  {book.coverImageUrl ? (
@@ -203,6 +209,7 @@ export function BooksLibrary({ books, onVisit, savedIds = [], onToggleBookmark, 
  )}
  </div>
  </article>
+ </Reveal>
  </Fragment>
  );
  })}
@@ -220,9 +227,23 @@ export function BooksLibrary({ books, onVisit, savedIds = [], onToggleBookmark, 
  </div>
 
  {selected && (
- <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--overlay)] p-4" role="dialog" aria-modal="true" aria-label={selected.title}>
- <div className="absolute inset-0" onClick={() => setSelected(null)} />
- <div className="relative z-10 max-h-[92svh] w-full max-w-3xl overflow-y-auto rounded-xl border border-[var(--border)] bg-[var(--surface)] shadow-float">
+ <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label={selected.title}>
+ <motion.div
+ aria-hidden="true"
+ className="absolute inset-0 bg-[var(--overlay)] backdrop-blur-sm"
+ initial={{ opacity: 0 }}
+ animate={{ opacity: 1 }}
+ transition={{ duration: DURATION.base, ease: EASE_OUT }}
+ onClick={() => setSelected(null)}
+ />
+ <motion.div
+ ref={dialogRef}
+ tabIndex={-1}
+ initial={{ opacity: 0, scale: 0.97, y: 8 }}
+ animate={{ opacity: 1, scale: 1, y: 0 }}
+ transition={{ duration: DURATION.modal, ease: EASE_OUT }}
+ className="relative z-10 max-h-[92svh] w-full max-w-3xl overflow-y-auto rounded-xl border border-[var(--border)] bg-[var(--surface)] shadow-float outline-none"
+ >
  <button type="button" onClick={() => setSelected(null)} className="absolute right-4 top-4 z-10 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-2 text-[var(--text-muted)] hover:text-[var(--text)]" aria-label="Close book details">
  <X className="h-4 w-4" strokeWidth={1.75} />
  </button>
@@ -261,7 +282,7 @@ export function BooksLibrary({ books, onVisit, savedIds = [], onToggleBookmark, 
  )}
  </div>
  </div>
- </div>
+ </motion.div>
  </div>
  )}
  </section>

@@ -1,5 +1,8 @@
 ﻿import { ArrowUpRight, Bookmark, CheckCircle2, Download, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
+import { useModalA11y } from '@/hooks/useModalA11y';
+import { DURATION, EASE_OUT } from '@/lib/motion';
 import { DevResource } from '@/types/devvault';
 
 interface ResourceModalProps {
@@ -19,6 +22,7 @@ export function ResourceModal({
 }: ResourceModalProps) {
  const [pdfLoadError, setPdfLoadError] = useState(false);
  useEffect(() => setPdfLoadError(false), [resource?.url]);
+ const dialogRef = useModalA11y<HTMLDivElement>(Boolean(resource), onClose);
  if (!resource) return null;
 
  const isPdf = /\.pdf(?:$|[?#])/i.test(resource.url) || /\bpdf\b/i.test(resource.format);
@@ -31,13 +35,27 @@ export function ResourceModal({
 
  return (
  <div
- className="fixed inset-0 z-50 flex min-h-[100svh] items-center justify-center bg-[var(--overlay)] p-4 backdrop-blur-sm"
+ className="fixed inset-0 z-50 flex min-h-[100svh] items-center justify-center p-4"
  role="dialog"
  aria-modal="true"
  aria-label={resource.title}
  >
- <div className="absolute inset-0" onClick={onClose} />
- <div className="modal-pop relative z-10 max-h-[92svh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-float">
+ <motion.div
+ aria-hidden="true"
+ className="absolute inset-0 bg-[var(--overlay)] backdrop-blur-sm"
+ initial={{ opacity: 0 }}
+ animate={{ opacity: 1 }}
+ transition={{ duration: DURATION.base, ease: EASE_OUT }}
+ onClick={onClose}
+ />
+ <motion.div
+ ref={dialogRef}
+ tabIndex={-1}
+ initial={{ opacity: 0, scale: 0.97, y: 8 }}
+ animate={{ opacity: 1, scale: 1, y: 0 }}
+ transition={{ duration: DURATION.modal, ease: EASE_OUT }}
+ className="relative z-10 max-h-[92svh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-float outline-none"
+ >
  <div className="border-b border-[var(--border)] bg-[var(--bg-secondary)] px-6 py-5">
  <div className="flex items-start justify-between gap-4">
  <div>
@@ -177,7 +195,7 @@ export function ResourceModal({
  </a>
  </div>
  </div>
- </div>
+ </motion.div>
  </div>
  );
 }

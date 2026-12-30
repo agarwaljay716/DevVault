@@ -1,5 +1,8 @@
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ResourceTile } from '@/components/common/ResourceTile';
+import { Reveal } from '@/components/motion/Reveal';
+import { DURATION, EASE_OUT, staggerDelay } from '@/lib/motion';
 import { DevResource, ResourceCategory } from '@/types/devvault';
 
 interface HeroSectionProps {
@@ -54,6 +57,13 @@ export function HeroSection({
   const featured = featuredResources.slice(0, 3);
   const total = Math.max(totalResources, 1);
   const featuredCount = featuredResources.length;
+  const prefersReducedMotion = useReducedMotion();
+  const entrance = prefersReducedMotion
+    ? {}
+    : {
+        initial: { opacity: 0, y: 12 },
+        animate: { opacity: 1, y: 0 },
+      };
 
   return (
     <section
@@ -62,7 +72,7 @@ export function HeroSection({
     >
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-center">
-          <div>
+          <motion.div {...entrance} transition={{ duration: DURATION.reveal, ease: EASE_OUT }}>
             <p className="text-sm font-medium text-[var(--accent)]">Developer resource library</p>
             <h1 className="mt-4 max-w-xl text-balance font-display text-4xl font-semibold leading-[1.05] tracking-[-0.03em] text-[var(--text)]">
               The resources you keep looking up, kept in one place.
@@ -109,9 +119,13 @@ export function HeroSection({
                 </dd>
               </div>
             </dl>
-          </div>
+          </motion.div>
 
-          <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-card sm:p-6">
+          <motion.div
+            {...entrance}
+            transition={{ duration: DURATION.reveal, delay: 0.08, ease: EASE_OUT }}
+            className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-card sm:p-6"
+          >
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
                 <p className="text-sm font-medium text-[var(--text)]">Library index</p>
@@ -154,7 +168,7 @@ export function HeroSection({
                 </button>
               ))}
             </div>
-          </div>
+          </motion.div>
         </div>
 
         {featured.length > 0 && (
@@ -171,16 +185,17 @@ export function HeroSection({
               </button>
             </div>
             <div className="mt-4 grid gap-4 md:grid-cols-3">
-              {featured.map((item) => (
-                <ResourceTile
-                  key={item.id}
-                  title={item.title}
-                  description={item.subtitle}
-                  eyebrow={CATEGORY_LABELS[item.category]}
-                  icon={<ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />}
-                  trailing="Open details"
-                  onClick={() => onSelectResource(item)}
-                />
+              {featured.map((item, index) => (
+                <Reveal key={item.id} className="h-full" delay={staggerDelay(index)}>
+                  <ResourceTile
+                    title={item.title}
+                    description={item.subtitle}
+                    eyebrow={CATEGORY_LABELS[item.category]}
+                    icon={<ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />}
+                    trailing="Open details"
+                    onClick={() => onSelectResource(item)}
+                  />
+                </Reveal>
               ))}
             </div>
           </div>

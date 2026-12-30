@@ -1,6 +1,9 @@
 import { FormEvent, useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Check, Eye, EyeOff, Github, Lock, Mail, User, X } from 'lucide-react';
 import { GoogleIcon } from '@/features/auth/GoogleIcon';
+import { useModalA11y } from '@/hooks/useModalA11y';
+import { DURATION, EASE_OUT } from '@/lib/motion';
 import { isValidNewPassword, MIN_PASSWORD_LENGTH, passwordStrengthHint } from '@/utils/password';
 
 interface AuthModalProps {
@@ -63,7 +66,7 @@ export function AuthModal({
  }
  }, [isOpen, initialMode, initialError]);
 
- if (!isOpen) return null;
+ const dialogRef = useModalA11y<HTMLDivElement>(isOpen, onClose);
 
  const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
  const nameValid = name.trim().length >= 2;
@@ -155,14 +158,32 @@ export function AuthModal({
  'w-full rounded-xl border border-[var(--border)] bg-[var(--input-bg)] py-3 pl-10 pr-10 text-sm text-[var(--input-text)] placeholder:text-[var(--placeholder)] focus:border-[var(--focus)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-soft)]';
 
  return (
+ <AnimatePresence>
+ {isOpen && (
  <div
- className="fixed inset-0 z-50 flex min-h-[100svh] items-center justify-center bg-[var(--overlay)] p-3 backdrop-blur-sm sm:p-6"
+ className="fixed inset-0 z-50 flex min-h-[100svh] items-center justify-center p-3 sm:p-6"
  role="dialog"
  aria-modal="true"
  aria-label={mode === 'signup' ? 'Create DevVault account' : 'Sign in to DevVault'}
  >
- <div className="absolute inset-0" onClick={onClose} />
- <div className="modal-pop relative z-10 grid w-full max-w-4xl overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-float lg:grid-cols-[1.08fr_0.92fr]">
+ <motion.div
+ aria-hidden="true"
+ className="absolute inset-0 bg-[var(--overlay)] backdrop-blur-sm"
+ initial={{ opacity: 0 }}
+ animate={{ opacity: 1 }}
+ exit={{ opacity: 0 }}
+ transition={{ duration: DURATION.base, ease: EASE_OUT }}
+ onClick={onClose}
+ />
+ <motion.div
+ ref={dialogRef}
+ tabIndex={-1}
+ initial={{ opacity: 0, scale: 0.97, y: 8 }}
+ animate={{ opacity: 1, scale: 1, y: 0 }}
+ exit={{ opacity: 0, scale: 0.97, y: 8 }}
+ transition={{ duration: DURATION.modal, ease: EASE_OUT }}
+ className="relative z-10 grid w-full max-w-4xl overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-float outline-none lg:grid-cols-[1.08fr_0.92fr]"
+ >
  <div className="relative p-6 sm:p-8 lg:p-10">
  <button
  type="button"
@@ -174,10 +195,10 @@ export function AuthModal({
  </button>
 
  <p className="text-xs font-semibold text-[var(--accent)]">
- {mode === 'signup' ? 'CREATE YOUR ACCOUNT' : 'WELCOME BACK'}
+ {mode === 'signup' ? 'Create your account' : 'Welcome back'}
  </p>
- <h3 className="mt-3 font-display text-2xl font-bold tracking-tight text-[var(--text)] sm:text-3xl">
- {mode === 'signup' ? 'Join DEVVAULT' : 'Sign in to DEVVAULT'}
+ <h3 className="mt-3 font-display text-2xl font-semibold tracking-tight text-[var(--text)] sm:text-3xl">
+ {mode === 'signup' ? 'Join DevVault' : 'Sign in to DevVault'}
  </h3>
  <p className="mt-2 text-sm text-[var(--text-muted)]">
  {mode === 'signup'
@@ -331,15 +352,28 @@ export function AuthModal({
  ))}
  </select>
  </div>
- <label className="flex items-start gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-3 text-xs text-[var(--text-secondary)] sm:mt-6">
- <input
- type="checkbox"
- checked={syncGuest}
- onChange={(e) => setSyncGuest(e.target.checked)}
- className="mt-1 h-4 w-4 rounded border-[var(--border)] accent-[var(--accent)]"
+ <div className="flex items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-3 text-xs text-[var(--text-secondary)] sm:mt-6">
+ <span id="auth-sync-guest-label">Sync guest bookmarks after sign-in</span>
+ <button
+ type="button"
+ role="switch"
+ aria-checked={syncGuest}
+ aria-labelledby="auth-sync-guest-label"
+ onClick={() => setSyncGuest((value) => !value)}
+ className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border transition-colors duration-200 ease-out ${
+ syncGuest ? 'border-[var(--accent)] bg-[var(--accent)]' : 'border-[var(--border-strong)] bg-[var(--surface)]'
+ }`}
+ >
+ <motion.span
+ aria-hidden="true"
+ animate={{ x: syncGuest ? 18 : 0 }}
+ transition={{ duration: DURATION.base, ease: EASE_OUT }}
+ className={`absolute left-1 h-4 w-4 rounded-full shadow-sm transition-colors duration-200 ${
+ syncGuest ? 'bg-[var(--accent-fg)]' : 'bg-[var(--text-muted)]'
+ }`}
  />
- <span>Sync guest bookmarks after sign-in</span>
- </label>
+ </button>
+ </div>
  </div>
  )}
 
@@ -427,7 +461,7 @@ export function AuthModal({
 
  <div className="my-auto space-y-4">
  <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-card">
- <p className="font-mono text-xs font-semibold text-[var(--accent)]">VAULT ARCHITECTURE</p>
+ <p className="font-mono text-xs font-semibold text-[var(--accent)]">Vault architecture</p>
  <p className="mt-2 font-display text-lg font-bold text-[var(--text)]">
  One workspace for tools, repos, courses &amp; career prep.
  </p>
@@ -451,7 +485,9 @@ export function AuthModal({
  Protected with Supabase Auth &amp; row-level security.
  </p>
  </div>
+ </motion.div>
  </div>
- </div>
+ )}
+ </AnimatePresence>
  );
 }

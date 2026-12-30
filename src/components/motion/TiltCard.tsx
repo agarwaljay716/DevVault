@@ -20,7 +20,7 @@ export function TiltCard({ children, className = '', intensity = 6 }: TiltCardPr
  const rotateY = useSpring(0, { stiffness: 170, damping: 20, mass: 0.4 });
  const glareX = useMotionValue(50);
  const glareY = useMotionValue(50);
- const glare = useMotionTemplate`radial-gradient(520px circle at ${glareX}% ${glareY}%, rgba(125, 211, 252, 0.18), transparent 46%)`;
+ const glare = useMotionTemplate`radial-gradient(520px circle at ${glareX}% ${glareY}%, rgba(127, 163, 194, 0.16), transparent 46%)`;
 
  const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
  if (prefersReducedMotion || event.pointerType !== 'mouse' || !ref.current) return;

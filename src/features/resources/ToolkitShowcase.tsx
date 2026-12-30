@@ -1,5 +1,7 @@
 ﻿import { ArrowUpRight, BookOpen, Boxes, FolderLock, FolderGit2, LibraryBig, Wrench } from 'lucide-react';
 import { ResourceTile } from '@/components/common/ResourceTile';
+import { Reveal } from '@/components/motion/Reveal';
+import { staggerDelay } from '@/lib/motion';
 import { ResourceCategory } from '@/types/devvault';
 
 interface ToolkitShowcaseProps {
@@ -39,7 +41,7 @@ export function ToolkitShowcase({ onJumpToCategory, onJumpToRoadmaps }: ToolkitS
   return (
     <section id="showcase" className="border-t border-[var(--border)] bg-[var(--bg-secondary)] px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
       <div className="mx-auto max-w-7xl">
-        <div className="max-w-2xl">
+        <Reveal className="max-w-2xl">
           <p className="text-sm font-medium text-[var(--accent)]">How the library is organized</p>
           <h2 className="mt-2 font-display text-3xl font-semibold tracking-[-0.02em] text-[var(--text)] sm:text-4xl">
             One place for the resources you keep looking up.
@@ -47,32 +49,33 @@ export function ToolkitShowcase({ onJumpToCategory, onJumpToRoadmaps }: ToolkitS
           <p className="mt-3 max-w-xl text-base leading-7 text-[var(--text-muted)]">
             DevVault groups tools, references, learning material, and roadmaps so they are easier to find and revisit.
           </p>
-        </div>
+        </Reveal>
 
         <div className="mt-10 grid gap-4 lg:grid-cols-12">
-          {cards.map((card) => {
+          {cards.map((card, index) => {
             const Icon = card.icon;
             return (
-              <ResourceTile
-                key={card.title}
-                title={card.title}
-                description={card.description}
-                eyebrow={card.note}
-                badge={
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--bg-secondary)] text-[var(--accent)]">
-                    <Icon className="h-5 w-5" strokeWidth={1.75} />
-                  </span>
-                }
-                trailing={
-                  <>
-                    <span>Explore</span>
-                    <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
-                  </>
-                }
-                onClick={() => handle(card)}
-                className={`${card.size} min-h-[200px] p-6`}
-                titleClassName="text-xl"
-              />
+              <Reveal key={card.title} className={`h-full ${card.size}`} delay={staggerDelay(index)}>
+                <ResourceTile
+                  title={card.title}
+                  description={card.description}
+                  eyebrow={card.note}
+                  badge={
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--bg-secondary)] text-[var(--accent)]">
+                      <Icon className="h-5 w-5" strokeWidth={1.75} />
+                    </span>
+                  }
+                  trailing={
+                    <>
+                      <span>Explore</span>
+                      <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
+                    </>
+                  }
+                  onClick={() => handle(card)}
+                  className="min-h-[200px] p-6"
+                  titleClassName="text-xl"
+                />
+              </Reveal>
             );
           })}
         </div>

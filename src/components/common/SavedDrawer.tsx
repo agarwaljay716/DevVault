@@ -1,5 +1,8 @@
 ﻿import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Bookmark, Check, Copy, Download, Trash2, X } from 'lucide-react';
+import { useModalA11y } from '@/hooks/useModalA11y';
+import { DURATION, EASE_OUT } from '@/lib/motion';
 import { DevResource } from '@/types/devvault';
 
 interface SavedDrawerProps {
@@ -23,8 +26,7 @@ export function SavedDrawer({
 }: SavedDrawerProps) {
  const [copied, setCopied] = useState(false);
  const [collapsingId, setCollapsingId] = useState<string | null>(null);
-
- if (!isOpen) return null;
+ const dialogRef = useModalA11y<HTMLElement>(isOpen, onClose);
 
  const handleDeleteWithCollapse = (id: string) => {
  setCollapsingId(id);
@@ -65,14 +67,32 @@ export function SavedDrawer({
  };
 
  return (
+ <AnimatePresence>
+ {isOpen && (
  <div
- className="fixed inset-0 z-50 flex min-h-[100svh] justify-end bg-[var(--overlay)] backdrop-blur-sm"
+ className="fixed inset-0 z-50 flex min-h-[100svh] justify-end"
  role="dialog"
  aria-modal="true"
  aria-label="Saved resources vault"
  >
- <div className="absolute inset-0" onClick={onClose} />
- <aside className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-[var(--border)] bg-[var(--surface)] text-[var(--text)] shadow-float">
+ <motion.div
+ aria-hidden="true"
+ className="absolute inset-0 bg-[var(--overlay)] backdrop-blur-sm"
+ initial={{ opacity: 0 }}
+ animate={{ opacity: 1 }}
+ exit={{ opacity: 0 }}
+ transition={{ duration: DURATION.base, ease: EASE_OUT }}
+ onClick={onClose}
+ />
+ <motion.aside
+ ref={dialogRef}
+ tabIndex={-1}
+ initial={{ opacity: 0, x: 24 }}
+ animate={{ opacity: 1, x: 0 }}
+ exit={{ opacity: 0, x: 24 }}
+ transition={{ duration: DURATION.modal, ease: EASE_OUT }}
+ className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-[var(--border)] bg-[var(--surface)] text-[var(--text)] shadow-float outline-none"
+ >
  <div className="flex items-center justify-between border-b border-[var(--border)] px-5 py-4">
  <div className="flex items-center gap-3">
  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]">
@@ -201,7 +221,9 @@ export function SavedDrawer({
  </div>
  )}
  </div>
- </aside>
+ </motion.aside>
  </div>
+ )}
+ </AnimatePresence>
  );
 }

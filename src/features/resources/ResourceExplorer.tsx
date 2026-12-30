@@ -24,6 +24,8 @@ import {
  ResourceCategory,
  SortOption,
 } from '@/types/devvault';
+import { Reveal } from '@/components/motion/Reveal';
+import { staggerDelay } from '@/lib/motion';
 
 interface ResourceExplorerProps {
  isLoading?: boolean;
@@ -125,7 +127,7 @@ export function ResourceExplorer({
  return (
  <section id="explorer" className="bg-[var(--bg)] px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
  <div className="mx-auto max-w-7xl">
- <div className="max-w-2xl">
+ <Reveal className="max-w-2xl">
  <p className="text-sm font-medium text-[var(--accent)]">Library</p>
  <h2 className="mt-2 text-balance font-display text-3xl font-semibold tracking-[-0.02em] text-[var(--text)] sm:text-4xl">
  Browse resources
@@ -133,7 +135,7 @@ export function ResourceExplorer({
  <p className="mt-3 text-sm leading-6 text-[var(--text-muted)] sm:text-base">
  Search by topic, stack, or format. Filters stay simple so you can get to the right resource quickly.
  </p>
- </div>
+ </Reveal>
 
  <div className="mt-8">
  <div className="scrollbar-none flex gap-2 overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--surface)] p-2">
@@ -259,14 +261,30 @@ export function ResourceExplorer({
  {isLoading ? (
  <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3" aria-label="Loading resources" aria-busy="true">
  {SKELETON_CARDS.map((_, index) => (
- <div key={index} className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
- <div className="skeleton h-6 w-24 rounded-md" />
- <div className="skeleton mt-4 h-5 w-4/5 rounded-md" />
+ <div key={index} aria-hidden="true" className="flex h-full flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
+ <div>
+ <div className="flex items-start justify-between gap-3">
+ <div className="flex flex-wrap gap-2">
+ <div className="skeleton h-7 w-28 rounded-md" />
+ <div className="skeleton h-7 w-16 rounded-md" />
+ </div>
+ <div className="skeleton h-8 w-8 shrink-0 rounded-lg" />
+ </div>
+ <div className="skeleton mt-4 h-6 w-4/5 rounded-md" />
  <div className="skeleton mt-2 h-4 w-full rounded-md" />
  <div className="skeleton mt-2 h-4 w-2/3 rounded-md" />
- <div className="mt-6 flex gap-2">
- <div className="skeleton h-8 w-20 rounded-md" />
- <div className="skeleton h-8 w-16 rounded-md" />
+ <div className="mt-4 flex flex-wrap gap-2">
+ <div className="skeleton h-7 w-20 rounded-md" />
+ <div className="skeleton h-7 w-16 rounded-md" />
+ <div className="skeleton h-7 w-24 rounded-md" />
+ </div>
+ </div>
+ <div className="mt-6 flex items-center justify-between border-t border-[var(--border)] pt-4">
+ <div className="skeleton h-4 w-24 rounded-md" />
+ <div className="flex gap-2">
+ <div className="skeleton h-9 w-16 rounded-lg" />
+ <div className="skeleton h-9 w-20 rounded-lg" />
+ </div>
  </div>
  </div>
  ))}
@@ -302,7 +320,8 @@ export function ResourceExplorer({
  </span>
  </div>
  )}
- <article className="group flex h-full flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 transition-colors duration-150 hover:border-[var(--border-strong)]">
+ <Reveal className="h-full" delay={staggerDelay(index % 6)}>
+ <article className="group flex h-full flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 transition duration-200 ease-out hover:-translate-y-0.5 hover:border-[var(--border-strong)] hover:shadow-card">
  <div>
  <div className="flex items-start justify-between gap-3">
  <div className="flex flex-wrap items-center gap-2">
@@ -356,6 +375,7 @@ export function ResourceExplorer({
  </div>
  </div>
  </article>
+ </Reveal>
  </Fragment>
  );
  })}

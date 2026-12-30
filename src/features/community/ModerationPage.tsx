@@ -38,7 +38,7 @@ function Content() {
  return (
  <div className="mx-auto max-w-5xl">
  <div className="mb-6"><p className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-white px-3 py-1 text-xs font-semibold text-[var(--text-muted)] dark:border-[var(--border)] dark:bg-[var(--surface)] dark:text-[var(--text-muted)]"><ShieldCheck className="h-4 w-4" /> Admin</p><h1 className="mt-4 font-display text-3xl font-bold text-[var(--text)]">Moderation Reports</h1></div>
- {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : error ? <p className="text-sm text-red-600">{error}</p> : reports.length === 0 ? <p className="text-sm text-[var(--text-muted)]">No reports.</p> : (
+ {loading ? <Loader2 className="h-5 w-5" /> : error ? <p className="text-sm text-red-600">{error}</p> : reports.length === 0 ? <p className="text-sm text-[var(--text-muted)]">No reports.</p> : (
  <div className="space-y-3">{reports.map((r) => (
  <div key={r.id} className="rounded-xl border border-[var(--border)] bg-white p-4 dark:border-[var(--border)] dark:bg-[var(--surface)]">
  <div className="flex flex-wrap items-center justify-between gap-2"><p className="text-sm font-medium text-[var(--text)]">{r.reason}</p><span className="text-xs text-[var(--text-muted)]">{r.status}</span></div>

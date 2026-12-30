@@ -1,6 +1,7 @@
 ﻿import { lazy, MouseEvent, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { AuthBanner } from '@/features/auth/AuthBanner';
+import { Reveal } from '@/components/motion/Reveal';
 import { HeroSection } from '@/components/layout/HeroSection';
 import { MobileNav, type MobileSection } from '@/components/layout/MobileNav';
 import { Navbar } from '@/components/layout/Navbar';
@@ -927,6 +928,7 @@ export function App() {
  <CategoryGrid onSelect={jumpToExplorerCategory} />
  </Suspense>
 
+ <Reveal>
  <AuthBanner
  user={currentUser}
  savedCount={vaultData.savedIds.length}
@@ -936,6 +938,7 @@ export function App() {
  skillLevel={skillLevel}
  onSkillLevelChange={handleSkillLevelChange}
  />
+ </Reveal>
 
  <ResourceExplorer
  isLoading={remoteCatalogPending && remoteResources.length === 0}

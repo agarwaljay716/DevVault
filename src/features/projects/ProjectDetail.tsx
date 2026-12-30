@@ -200,7 +200,7 @@ function DetailContent({ projectId }: { projectId: string }) {
  : 'bg-[var(--primary)] text-[var(--primary-fg)] hover:opacity-90'
  }`}
  >
- {bookmarkPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Bookmark className={`h-4 w-4 ${isBookmarked ? 'fill-current' : ''}`} />}
+ {bookmarkPending ? <Loader2 className="h-4 w-4" /> : <Bookmark className={`h-4 w-4 ${isBookmarked ? 'fill-current' : ''}`} />}
  {isBookmarked ? 'Bookmarked' : 'Bookmark'}
  </button>
  </div>

@@ -94,7 +94,7 @@ function Content({ slug }: { slug: string }) {
 
  return (
  <div className="mx-auto max-w-4xl">
- {loading ? <div className="flex min-h-[220px] items-center justify-center"><Loader2 className="h-5 w-5 animate-spin text-[var(--text-muted)]" /></div>
+ {loading ? <div className="flex min-h-[220px] items-center justify-center"><Loader2 className="h-5 w-5 text-[var(--text-muted)]" /></div>
  : error ? <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>
  : !project ? <div className="rounded-[24px] border border-[var(--border)] bg-white p-8 text-center dark:border-[var(--border)] dark:bg-[var(--surface)]"><h1 className="font-display text-2xl font-bold text-[var(--text)]">Project not found</h1><p className="mt-2 text-sm text-[var(--text-muted)]">It may be private, removed, or unpublished.</p><Link href="/showcase" className="mt-4 inline-block text-sm font-medium underline">Back to showcase</Link></div>
  : (

@@ -4,6 +4,7 @@ import { ROADMAPS } from '@/data/roadmaps';
 import { OdometerNumber } from '@/components/common/OdometerNumber';
 import { Reveal } from '@/components/motion/Reveal';
 import { TiltCard } from '@/components/motion/TiltCard';
+import { staggerDelay } from '@/lib/motion';
 
 interface RoadmapSectionProps {
  selectedRoadmapId: string;
@@ -182,13 +183,13 @@ export function RoadmapSection({
  </div>
 
  <div className="spatial-stage mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
- {activeRoadmap.stages.map((stage) => {
+ {activeRoadmap.stages.map((stage, index) => {
  const isDone = completedStages.includes(stage.id);
  return (
+ <Reveal key={stage.id} className="h-full" delay={staggerDelay(index % 4)}>
  <TiltCard
- key={stage.id}
  intensity={2}
- className={`flex flex-col rounded-2xl border bg-[var(--surface)] p-5 shadow-card ${
+ className={`flex h-full flex-col rounded-2xl border bg-[var(--surface)] p-5 shadow-card ${
  isDone ? 'border-[var(--accent)]/50' : 'border-[var(--border)]'
  }`}
  >
@@ -281,6 +282,7 @@ export function RoadmapSection({
  </div>
  </div>
  </TiltCard>
+ </Reveal>
  );
  })}
  </div>

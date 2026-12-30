@@ -19,6 +19,7 @@ import {
  X,
 } from 'lucide-react';
 import { AuthModal } from '@/features/auth/AuthModal';
+import { useModalA11y } from '@/hooks/useModalA11y';
 import { ToastStack } from '@/components/common/ToastStack';
 import { checkAdminAccess } from '@/lib/backend';
 import { getPhase2Session, phase2ErrorMessage } from '@/lib/phase2-data';
@@ -146,6 +147,7 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
  const [profileOpen, setProfileOpen] = useState(false);
  const [quickJumpOpen, setQuickJumpOpen] = useState(false);
  const [quickQuery, setQuickQuery] = useState('');
+ const quickJumpRef = useModalA11y<HTMLDivElement>(quickJumpOpen, () => setQuickJumpOpen(false));
  const navRef = useRef<HTMLDivElement>(null);
  const profileRef = useRef<HTMLDivElement>(null);
  const closeTimerRef = useRef<number | null>(null);
@@ -610,23 +612,23 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
  </main>
 
  <footer className="border-t border-[var(--border)] px-4 py-6 text-center text-xs text-[var(--text-muted)]">
- DEVVAULT · Personal developer ecosystem powered by your authenticated vault
+ DevVault · Personal developer ecosystem powered by your authenticated vault
  </footer>
 
  {quickJumpOpen && (
  <div
- className="fixed inset-0 z-[70] flex min-h-[100svh] items-start justify-center bg-[var(--overlay)] p-4 pt-20 backdrop-blur-sm"
+ className="fixed inset-0 z-[70] flex min-h-[100svh] items-start justify-center p-4 pt-20"
  role="dialog"
  aria-modal="true"
  aria-label="Quick navigation"
  >
- <div className="absolute inset-0" onClick={() => setQuickJumpOpen(false)} />
- <div className="modal-pop relative z-10 w-full max-w-lg overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-float">
+ <div className="absolute inset-0 bg-[var(--overlay)] backdrop-blur-sm" onClick={() => setQuickJumpOpen(false)} />
+ <div ref={quickJumpRef} tabIndex={-1} className="modal-pop relative z-10 w-full max-w-lg overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-float outline-none">
  <div className="flex items-center gap-3 border-b border-[var(--border)] px-4 py-3">
  <Search className="h-4 w-4 text-[var(--text-muted)]" />
  <input
  type="text"
- autoFocus
+ data-autofocus
  value={quickQuery}
  onChange={(e) => setQuickQuery(e.target.value)}
  placeholder="Jump to a DevVault page..."
