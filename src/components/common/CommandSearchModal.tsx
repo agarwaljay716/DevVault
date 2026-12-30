@@ -157,7 +157,7 @@ export function CommandSearchModal({
  rel="noopener noreferrer"
  onClick={() => onVisitResource(item)}
  className="rounded-lg p-1.5 text-[var(--text-muted)] transition hover:bg-[var(--surface)] hover:text-[var(--text)]"
- aria-label={`Open ${item.title}`}
+ aria-label={`Open ${String(item.title ?? '').trim() || 'Untitled resource'}`}
  >
  <ArrowUpRight className="h-4 w-4" />
  </a>

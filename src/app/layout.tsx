@@ -3,7 +3,7 @@ import { headers } from 'next/headers';
 import type { ReactNode } from 'react';
 import '@/styles/index.css';
 
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://dev-vault-solve-x7.vercel.app').replace(/\/$/, '');
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://dev-vault-black-five.vercel.app').replace(/\/$/, '');
 const title = 'DevVault - Developer resource library';
 const description =
  'DevVault is a curated library of developer tools, repositories, courses, books, roadmaps, and references.';
@@ -50,8 +50,8 @@ export const viewport: Viewport = {
  width: 'device-width',
  initialScale: 1,
  themeColor: [
- { media: '(prefers-color-scheme: light)', color: '#FAFAFA' },
- { media: '(prefers-color-scheme: dark)', color: '#09090B' },
+ { media: '(prefers-color-scheme: light)', color: '#FAFBFC' },
+ { media: '(prefers-color-scheme: dark)', color: '#0A0B0D' },
  ],
 };
 
@@ -74,7 +74,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
  <script
  nonce={nonce}
  dangerouslySetInnerHTML={{
- __html: `(function(){try{var m=localStorage.getItem('devvault_theme_v1');m=m?JSON.parse(m):'system';var d=m==='dark'||(m==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);var r=document.documentElement;r.classList.toggle('dark',d);r.dataset.theme=d?'dark':'light';r.style.colorScheme=d?'dark':'light';r.style.backgroundColor=d?'#12161B':'#F7F8FA';}catch(e){}})();`,
+ __html: `(function(){try{var m=localStorage.getItem('devvault_theme_v1');m=m?JSON.parse(m):'system';var d=m==='dark'||(m==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);var r=document.documentElement;r.classList.toggle('dark',d);r.dataset.theme=d?'dark':'light';r.style.colorScheme=d?'dark':'light';r.style.backgroundColor=d?'#0A0B0D':'#FAFBFC';}catch(e){}})();`,
  }}
  />
  <link rel="alternate icon" href="/favicon.svg" />

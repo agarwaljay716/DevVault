@@ -157,7 +157,7 @@ export function BooksLibrary({ books, onVisit, savedIds = [], onToggleBookmark, 
  <button type="button" onClick={() => setSelected(book)} className="flex flex-1 flex-col text-left">
  <div className="relative flex h-36 w-full items-end overflow-hidden bg-[var(--bg-secondary)] p-4">
  {book.coverImageUrl ? (
- <Image src={book.coverImageUrl} alt={title} fill sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw" unoptimized className="absolute inset-0 h-full w-full object-cover opacity-85" />
+ <Image src={book.coverImageUrl} alt={`Cover of ${title}`} fill sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw" className="absolute inset-0 h-full w-full object-cover opacity-85" />
  ) : (
  <div className="absolute inset-0 bg-[var(--surface-2)]" />
  )}

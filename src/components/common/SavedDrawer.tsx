@@ -38,7 +38,7 @@ export function SavedDrawer({
  const md = [
  '# My DevVault Bookmarks',
  '',
- ...savedResources.map((r) => `- [${r.title}](${r.url}) — *${r.language}* (${r.subtitle})`),
+ ...savedResources.map((r) => `- [${String(r.title ?? '').trim() || 'Untitled resource'}](${r.url}) — *${r.language}* (${r.subtitle})`),
  ].join('\n');
 
  try {
@@ -175,7 +175,7 @@ export function SavedDrawer({
  type="button"
  onClick={() => handleDeleteWithCollapse(item.id)}
  className="shrink-0 rounded-lg p-1 text-[var(--text-muted)] hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/40 dark:hover:text-rose-400"
- aria-label={`Remove ${item.title}`}
+ aria-label={`Remove ${String(item.title ?? '').trim() || 'Untitled resource'}`}
  >
  <Trash2 className="h-4 w-4" />
  </button>

@@ -38,6 +38,6 @@ export function HeroSection({ totalResources, featuredResources, onExplore, onDi
  </div>
  </div>
  <div className="patch-logo-row"><span>Everything you need to keep moving</span><div><b>TOOLS</b><b>REPOSITORIES</b><b>BOOKS</b><b>ROADMAPS</b><b>COMMUNITY</b></div></div>
- {featured.length > 0 && <div className="patch-featured-row">{featured.map((item, index) => <div key={item.id} className="patch-feature-card"><span className={`feature-number n${index}`}>0{index + 1}</span><div><small>{item.category.replace('-', ' ')}</small><strong>{item.title}</strong></div><ArrowRight size={15} /></div>)}</div>}
+ {featured.length > 0 && <div className="patch-featured-row">{featured.map((item, index) => <div key={item.id} className="patch-feature-card"><span className={`feature-number n${index}`}>0{index + 1}</span><div><small>{item.category.replace('-', ' ')}</small><strong>{String(item.title ?? '').trim() || 'Untitled resource'}</strong></div><ArrowRight size={15} /></div>)}</div>}
  </section>;
 }
