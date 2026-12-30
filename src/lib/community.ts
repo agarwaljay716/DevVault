@@ -74,22 +74,35 @@ export async function upsertMyDeveloperProfile(
  role: (profile.role ?? '').trim().slice(0, 60),
  };
 
- const save = async (payload: Record<string, unknown>) =>
-  client.from('developer_profiles').upsert(payload, { onConflict: 'user_id' }).select('*').single();
+ const isMissingColumnError = (msg: string) =>
+  /(age|role)/i.test(msg) && /(column|schema cache|does not exist|could not find|not find the .* column)/i.test(msg);
+
+ const readBack = async (): Promise<DeveloperProfile | null> => {
+  const { data } = await client.from('developer_profiles').select('*').eq('user_id', profile.user_id).maybeSingle();
+  return (data as DeveloperProfile | null) ?? null;
+ };
+
+ const save = async (payload: Record<string, unknown>) => {
+  // Prefer returning the saved row; fall back to plain upsert for RLS/returning quirks.
+  const withSelect = await client.from('developer_profiles').upsert(payload, { onConflict: 'user_id' }).select('*').maybeSingle();
+  if (!withSelect.error) return { data: (withSelect.data as DeveloperProfile | null) ?? (await readBack()), error: null as any };
+  const plain = await client.from('developer_profiles').upsert(payload, { onConflict: 'user_id' });
+  if (!plain.error) return { data: await readBack(), error: null as any };
+  return { data: null, error: plain.error ?? withSelect.error };
+ };
 
  const first = await save(basePayload);
  if (!first.error) {
-  return { saved: (first.data as DeveloperProfile) ?? (basePayload as DeveloperProfile), persistedExtendedFields: true };
+  return { saved: first.data ?? (basePayload as DeveloperProfile), persistedExtendedFields: true };
  }
 
  const message = phase2ErrorMessage(first.error);
- const missingColumn = /age|role|column/i.test(message) && /schema cache|does not exist|could not find/i.test(message);
- if (missingColumn) {
+ if (isMissingColumnError(message)) {
   const { age: _age, role: _role, ...fallback } = basePayload;
   const retry = await save(fallback);
   if (retry.error) throw new Error(phase2ErrorMessage(retry.error));
   return {
-   saved: { ...((retry.data as DeveloperProfile) ?? (fallback as DeveloperProfile)), age: null, role: '' },
+   saved: { ...(retry.data ?? (fallback as DeveloperProfile)), age: null, role: '' },
    persistedExtendedFields: false,
   };
  }
