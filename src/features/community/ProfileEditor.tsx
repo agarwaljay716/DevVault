@@ -42,18 +42,25 @@ function Content() {
   headline: profile.headline.trim(),
   bio: profile.bio.trim(),
  };
- await upsertMyDeveloperProfile(nextProfile);
- setProfile(nextProfile);
+ const result = await upsertMyDeveloperProfile(nextProfile);
+ const savedProfile = { ...nextProfile, ...result.saved };
+ setProfile(savedProfile);
  // Best-effort: keep auth display name in sync so the name updates across the app.
  try {
   const { supabase } = await import('@/lib/supabase');
-  if (supabase && nextProfile.display_name) {
-   await supabase.auth.updateUser({ data: { full_name: nextProfile.display_name, name: nextProfile.display_name } });
+  if (supabase && savedProfile.display_name) {
+   await supabase.auth.updateUser({ data: { full_name: savedProfile.display_name, name: savedProfile.display_name } });
   }
  } catch {
   // Profile was saved; auth metadata sync is non-blocking.
  }
- notify('Profile saved', nextProfile.is_public ? 'Your public profile is visible.' : 'Your profile remains private.', 'success');
+ notify(
+  'Profile saved',
+  result.persistedExtendedFields
+   ? (savedProfile.is_public ? 'Your details were saved and your public profile is visible.' : 'Your details were saved to your profile.')
+   : 'Your profile was saved. Age/role need the profile database columns before they can be stored.',
+  result.persistedExtendedFields ? 'success' : 'warning',
+ );
  } catch (err) { setError(err instanceof Error ? err.message : 'Could not save profile.'); }
  finally { setSaving(false); }
  };

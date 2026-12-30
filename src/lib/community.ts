@@ -55,7 +55,9 @@ export async function getMyDeveloperProfile(userId: string): Promise<DeveloperPr
  return (data as DeveloperProfile | null) ?? emptyProfile(userId);
 }
 
-export async function upsertMyDeveloperProfile(profile: DeveloperProfile): Promise<void> {
+export async function upsertMyDeveloperProfile(
+ profile: DeveloperProfile,
+): Promise<{ saved: DeveloperProfile; persistedExtendedFields: boolean }> {
  const client = requireSupabase();
  const basePayload = {
  ...profile,
@@ -65,21 +67,34 @@ export async function upsertMyDeveloperProfile(profile: DeveloperProfile): Promi
  skills: profile.skills.slice(0, 30),
  interests: profile.interests.slice(0, 20),
  career_goals: profile.career_goals.slice(0, 20),
- age: typeof profile.age === 'number' && Number.isFinite(profile.age) ? Math.max(10, Math.min(120, Math.round(profile.age))) : null,
+ age:
+  typeof profile.age === 'number' && Number.isFinite(profile.age)
+   ? Math.max(10, Math.min(120, Math.round(profile.age)))
+   : null,
  role: (profile.role ?? '').trim().slice(0, 60),
  };
- const { error } = await client.from('developer_profiles').upsert(basePayload, { onConflict: 'user_id' });
- if (error) {
-  const message = phase2ErrorMessage(error);
-  const missingColumn = /age|role|column/i.test(message) && /schema cache|does not exist|could not find/i.test(message);
-  if (missingColumn) {
-   const { age: _age, role: _role, ...fallback } = basePayload;
-   const retry = await client.from('developer_profiles').upsert(fallback, { onConflict: 'user_id' });
-   if (retry.error) throw new Error(phase2ErrorMessage(retry.error));
-   return;
-  }
-  throw new Error(message);
+
+ const save = async (payload: Record<string, unknown>) =>
+  client.from('developer_profiles').upsert(payload, { onConflict: 'user_id' }).select('*').single();
+
+ const first = await save(basePayload);
+ if (!first.error) {
+  return { saved: (first.data as DeveloperProfile) ?? (basePayload as DeveloperProfile), persistedExtendedFields: true };
  }
+
+ const message = phase2ErrorMessage(first.error);
+ const missingColumn = /age|role|column/i.test(message) && /schema cache|does not exist|could not find/i.test(message);
+ if (missingColumn) {
+  const { age: _age, role: _role, ...fallback } = basePayload;
+  const retry = await save(fallback);
+  if (retry.error) throw new Error(phase2ErrorMessage(retry.error));
+  return {
+   saved: { ...((retry.data as DeveloperProfile) ?? (fallback as DeveloperProfile)), age: null, role: '' },
+   persistedExtendedFields: false,
+  };
+ }
+
+ throw new Error(message);
 }
 
 export async function listPublishedShowcase(): Promise<ShowcaseProject[]> {
