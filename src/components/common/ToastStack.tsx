@@ -23,7 +23,7 @@ export function ToastStack({ toasts, onDismiss }: ToastStackProps) {
  {toast.tone === 'info' ? (
  <Info className="mt-1 h-4 w-4 shrink-0 text-[var(--accent)]" />
  ) : (
- <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-emerald-500" />
+ <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[var(--success)]" />
  )}
  <div className="min-w-0">
  <p className="text-xs font-semibold text-[var(--text)]">{toast.title}</p>

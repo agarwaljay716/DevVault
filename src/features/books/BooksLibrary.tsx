@@ -2,6 +2,7 @@
 import { motion } from 'framer-motion';
 import { BookOpen, Bookmark, Download, ExternalLink, Filter, Search, X } from 'lucide-react';
 import Image from 'next/image';
+import { EmptyState } from '@/components/common/EmptyState';
 import { Reveal } from '@/components/motion/Reveal';
 import { useModalA11y } from '@/hooks/useModalA11y';
 import { DURATION, EASE_OUT, staggerDelay } from '@/lib/motion';
@@ -215,7 +216,27 @@ export function BooksLibrary({ books, onVisit, savedIds = [], onToggleBookmark, 
  })}
  </div>
  ) : (
- <div className="mt-8 rounded-xl border border-dashed border-[var(--border-strong)] bg-[var(--surface)] p-10 text-center text-sm text-[var(--text-muted)]">No books match these filters.</div>
+ <EmptyState
+ className="mt-8"
+ icon={BookOpen}
+ title="No books match these filters"
+ description="Try a different title, category, level, or format to see more of the library."
+ action={
+ <button
+ type="button"
+ onClick={() => {
+ setQuery('');
+ setCategory('All Categories');
+ setLevel('All Levels');
+ setFormat('All Formats');
+ setBookmarkedOnly(false);
+ }}
+ className="inline-flex h-10 items-center gap-2 rounded-lg bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-fg)] transition hover:opacity-90"
+ >
+ Reset filters
+ </button>
+ }
+ />
  )}
 
  {visible.length < filtered.length && (
@@ -242,7 +263,7 @@ export function BooksLibrary({ books, onVisit, savedIds = [], onToggleBookmark, 
  initial={{ opacity: 0, scale: 0.97, y: 8 }}
  animate={{ opacity: 1, scale: 1, y: 0 }}
  transition={{ duration: DURATION.modal, ease: EASE_OUT }}
- className="relative z-10 max-h-[92svh] w-full max-w-3xl overflow-y-auto rounded-xl border border-[var(--border)] bg-[var(--surface)] shadow-float outline-none"
+ className="relative z-10 max-h-[92svh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-float outline-none"
  >
  <button type="button" onClick={() => setSelected(null)} className="absolute right-4 top-4 z-10 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-2 text-[var(--text-muted)] hover:text-[var(--text)]" aria-label="Close book details">
  <X className="h-4 w-4" strokeWidth={1.75} />

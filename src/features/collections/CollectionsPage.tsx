@@ -18,6 +18,7 @@ import {
  Trash2,
  X,
 } from 'lucide-react';
+import { EmptyState } from '@/components/common/EmptyState';
 import { Phase2Shell, usePhase2 } from '@/components/layout/Phase2Shell';
 import {
  addCollectionItem,
@@ -150,7 +151,7 @@ function CollectionFormDialog({
  <p className="mt-1 text-right text-xs text-[var(--text-muted)]">{description.length}/500</p>
  </div>
  {error && (
- <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700 dark:border-rose-500/30 dark:bg-rose-950/30 dark:text-rose-300">
+ <p role="alert" className="rounded-xl border border-[var(--danger-border)] bg-[var(--danger-soft)] px-3 py-2 text-xs text-[var(--danger)]">
  {error}
  </p>
  )}
@@ -259,7 +260,7 @@ function AddItemDialog({
  </div>
 
  {error && (
- <p role="alert" className="mt-3 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700 dark:border-rose-500/30 dark:bg-rose-950/30 dark:text-rose-300">
+ <p role="alert" className="mt-3 rounded-xl border border-[var(--danger-border)] bg-[var(--danger-soft)] px-3 py-2 text-xs text-[var(--danger)]">
  {error}
  </p>
  )}
@@ -268,9 +269,12 @@ function AddItemDialog({
  {loading ? (
  Array.from({ length: 4 }).map((_, index) => <div key={index} className="skeleton h-14 rounded-xl" />)
  ) : results.length === 0 ? (
- <p className="rounded-xl border border-dashed border-[var(--border-strong)] p-5 text-center text-xs text-[var(--text-muted)]">
- No matching published {itemType === 'BOOK' ? 'books' : 'resources'} found.
- </p>
+ <EmptyState
+ compact
+ icon={Search}
+ title="No matching items"
+ description={`No published ${itemType === 'BOOK' ? 'books' : 'resources'} match this search. Try a shorter title.`}
+ />
  ) : (
  results.map((entry) => {
  const alreadyAdded = existingKeys.has(`${itemType}:${entry.id}`);
@@ -428,7 +432,7 @@ function CollectionsContent() {
  </span>
  <h1 className="mt-5 font-display text-3xl font-bold tracking-tight text-[var(--text)]">Your collections</h1>
  <p className="mt-3 text-sm leading-relaxed text-[var(--text-muted)]">
- Sign in to create private collections of DEVVAULT resources and books. Only you can view and edit your collections.
+ Sign in to create private collections of DevVault resources and books. Only you can view and edit your collections.
  </p>
  <div className="mt-7 flex flex-wrap justify-center gap-3">
  <button
@@ -518,24 +522,26 @@ function CollectionsContent() {
  ))}
  </div>
  ) : collections.length === 0 ? (
- <div className="rounded-2xl border border-dashed border-[var(--border-strong)] bg-[var(--surface)] p-10 text-center">
- <FolderHeart className="mx-auto h-8 w-8 text-[var(--accent)]" />
- <h2 className="mt-4 font-display text-xl font-semibold text-[var(--text)]">
- {query ? 'No matching collections' : 'No collections yet'}
- </h2>
- <p className="mt-2 text-sm text-[var(--text-muted)]">
- {query ? 'Try a different search term.' : 'Create your first collection, then add resources and books from the DEVVAULT catalog.'}
- </p>
- {!query && (
+ <EmptyState
+ icon={query ? Search : FolderHeart}
+ title={query ? 'No matching collections' : 'No collections yet'}
+ description={
+ query
+ ? 'No collection name or description matches this search. Try a different term.'
+ : 'Create your first collection, then add resources and books from the DevVault catalog.'
+ }
+ action={
+ !query ? (
  <button
  type="button"
  onClick={() => setFormState({ open: true, initial: null })}
- className="mt-5 inline-flex h-10 items-center gap-2 rounded-xl bg-[var(--primary)] px-5 text-sm font-semibold text-[var(--primary-fg)]"
+ className="inline-flex h-10 items-center gap-2 rounded-xl bg-[var(--primary)] px-5 text-sm font-semibold text-[var(--primary-fg)] transition hover:opacity-90"
  >
  <Plus className="h-4 w-4" /> Create collection
  </button>
- )}
- </div>
+ ) : undefined
+ }
+ />
  ) : (
  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
  {collections.map((collection) => (
@@ -587,7 +593,7 @@ function CollectionsContent() {
  <button
  type="button"
  onClick={() => setDeleteTarget(collection)}
- className="inline-flex h-8 items-center gap-2 rounded-lg border border-[var(--border)] px-3 text-xs font-medium text-[var(--text-muted)] transition hover:border-rose-300 hover:bg-rose-50 hover:text-rose-700 dark:hover:border-rose-500/40 dark:hover:bg-rose-950/30 dark:hover:text-rose-300"
+ className="inline-flex h-8 items-center gap-2 rounded-lg border border-[var(--border)] px-3 text-xs font-medium text-[var(--text-muted)] transition hover:border-[var(--danger-border)] hover:bg-[var(--danger-soft)] hover:text-[var(--danger)]"
  >
  <Trash2 className="h-4 w-4" /> Delete
  </button>
@@ -621,9 +627,21 @@ function CollectionsContent() {
  </button>
  </div>
  {detail.items.length === 0 ? (
- <p className="rounded-xl border border-dashed border-[var(--border-strong)] p-8 text-center text-xs text-[var(--text-muted)]">
- This collection is empty. Use &ldquo;Add item&rdquo; to include published resources or books.
- </p>
+ <EmptyState
+ compact
+ icon={FolderPlus}
+ title="This collection is empty"
+ description="Add published resources or books to start organizing this collection."
+ action={
+ <button
+ type="button"
+ onClick={() => setAddOpen(true)}
+ className="inline-flex h-9 items-center gap-2 rounded-lg bg-[var(--primary)] px-4 text-xs font-semibold text-[var(--primary-fg)] transition hover:opacity-90"
+ >
+ <Plus className="h-4 w-4" /> Add item
+ </button>
+ }
+ />
  ) : (
  <div className="max-h-[45vh] space-y-2 overflow-y-auto pr-1">
  {detail.items.map((item) => (
@@ -657,7 +675,7 @@ function CollectionsContent() {
  <button
  type="button"
  onClick={() => void handleRemoveItem(item.item_type, item.item_id)}
- className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] hover:border-rose-300 hover:text-rose-600"
+ className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] hover:border-[var(--danger-border)] hover:text-[var(--danger)]"
  aria-label={`Remove ${item.entry?.title ?? item.item_id}`}
  >
  <Trash2 className="h-4 w-4" />
@@ -709,7 +727,7 @@ function CollectionsContent() {
  type="button"
  disabled={deleting}
  onClick={() => void handleDelete()}
- className="inline-flex h-10 items-center gap-2 rounded-xl bg-rose-600 px-5 text-sm font-semibold text-white hover:bg-rose-700 disabled:opacity-50"
+ className="inline-flex h-10 items-center gap-2 rounded-xl bg-[var(--danger-solid)] px-5 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-50"
  >
  <Trash2 className="h-4 w-4" /> {deleting ? 'Deleting…' : 'Delete collection'}
  </button>

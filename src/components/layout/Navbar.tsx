@@ -168,7 +168,7 @@ export function Navbar({
  const base =
  'group relative flex w-full items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-all duration-200 ease-out';
  const active = item.active
- ? 'bg-[var(--primary)]/[0.08] text-[var(--text)] shadow-[inset_0_0_0_1px_rgba(128,128,128,0.08)] dark:bg-white/[0.08]'
+ ? 'bg-[var(--primary)]/[0.08] text-[var(--text)] shadow-[inset_0_0_0_1px_rgba(128,128,128,0.08)] dark:bg-[var(--surface)]/[0.08]'
  : 'text-[var(--text-muted)] hover:bg-[var(--surface-2)]/80 hover:text-[var(--text)]';
  const content = (
  <>
@@ -356,18 +356,18 @@ export function Navbar({
  initial={{ opacity: 0, y: 6, scale: 0.98 }}
  animate={{ opacity: 1, y: 0, scale: 1 }}
  exit={{ opacity: 0, y: 6, scale: 0.98 }}
- transition={{ duration: 0.16, ease: EASE_OUT }}
+ transition={{ duration: 0.15, ease: EASE_OUT }}
  className="absolute bottom-full left-0 right-0 z-50 mb-2 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-2 shadow-float"
  role="menu"
  >
- <Link href="/dashboard" onClick={() => { setProfileOpen(false); setMobileOpen(false); }} role="menuitem" className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)]">
+ <Link href="/dashboard" onClick={() => { setProfileOpen(false); setMobileOpen(false); }} role="menuitem" className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)]">
  <LayoutDashboard className="h-4 w-4" strokeWidth={1.75} /> Dashboard
  </Link>
- <Link href="/profile" onClick={() => { setProfileOpen(false); setMobileOpen(false); }} role="menuitem" className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)]">
+ <Link href="/profile" onClick={() => { setProfileOpen(false); setMobileOpen(false); }} role="menuitem" className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)]">
  <UserCircle2 className="h-4 w-4" strokeWidth={1.75} /> Profile
  </Link>
  <div className="my-1 h-px bg-[var(--border)]" />
- <button type="button" role="menuitem" onClick={() => { setProfileOpen(false); setMobileOpen(false); onSignOut(); }} className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-sm text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)]">
+ <button type="button" role="menuitem" onClick={() => { setProfileOpen(false); setMobileOpen(false); onSignOut(); }} className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)]">
  <LogOut className="h-4 w-4" strokeWidth={1.75} /> Sign out
  </button>
  </motion.div>
@@ -431,7 +431,7 @@ export function Navbar({
  initial={{ opacity: 0 }}
  animate={{ opacity: 1 }}
  exit={{ opacity: 0 }}
- transition={{ duration: 0.2 }}
+ transition={{ duration: 0.2, ease: EASE_OUT }}
  onClick={() => setMobileOpen(false)}
  />
  <motion.aside

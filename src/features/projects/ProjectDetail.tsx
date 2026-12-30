@@ -25,12 +25,12 @@ import { ProjectDifficulty } from '@/types/phase2';
 
 function difficultyClass(difficulty: ProjectDifficulty): string {
  if (difficulty === 'BEGINNER') {
- return 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-950/40 dark:text-emerald-300';
+ return 'border-[var(--success-border)] bg-[var(--success-soft)] text-[var(--success)]   ';
  }
  if (difficulty === 'INTERMEDIATE') {
- return 'border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-500/30 dark:bg-amber-950/40 dark:text-amber-300';
+ return 'border-[var(--warning-border)] bg-[var(--warning-soft)] text-[var(--warning)]   ';
  }
- return 'border-violet-200 bg-violet-50 text-violet-700 dark:border-violet-500/30 dark:bg-violet-950/40 dark:text-violet-300';
+ return 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)] ';
 }
 
 function Section({ title, icon, children }: { title: string; icon: React.ReactNode; children: React.ReactNode }) {
@@ -333,7 +333,7 @@ function DetailContent({ projectId }: { projectId: string }) {
  </Section>
 
  <div className="grid gap-6 lg:grid-cols-2">
- <Section title="Related DEVVAULT resources" icon={<BookOpen className="h-4 w-4" />}>
+ <Section title="Related DevVault resources" icon={<BookOpen className="h-4 w-4" />}>
  {relatedResources.length === 0 ? (
  <p className="text-sm text-[var(--text-muted)]">
  No related resources linked yet. Explore the full catalog for supporting materials.

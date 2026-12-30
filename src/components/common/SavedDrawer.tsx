@@ -1,6 +1,7 @@
 ﻿import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Bookmark, Check, Copy, Download, Trash2, X } from 'lucide-react';
+import { EmptyState } from '@/components/common/EmptyState';
 import { useModalA11y } from '@/hooks/useModalA11y';
 import { DURATION, EASE_OUT } from '@/lib/motion';
 import { DevResource } from '@/types/devvault';
@@ -126,7 +127,7 @@ export function SavedDrawer({
  >
  {copied ? (
  <>
- <Check className="h-4 w-4 text-emerald-500" />
+ <Check className="h-4 w-4 text-[var(--success)]" />
  <span>Copied MD</span>
  </>
  ) : (
@@ -149,7 +150,7 @@ export function SavedDrawer({
  <button
  type="button"
  onClick={onClearAll}
- className="whitespace-nowrap text-xs font-semibold text-rose-600 hover:text-rose-700 dark:text-rose-400"
+ className="whitespace-nowrap text-xs font-semibold text-[var(--danger)] hover:text-[var(--danger)]"
  >
  Clear all
  </button>
@@ -158,15 +159,21 @@ export function SavedDrawer({
 
  <div className="flex-1 overflow-y-auto p-5">
  {savedResources.length === 0 ? (
- <div className="flex h-full flex-col items-center justify-center text-center">
- <span className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] text-[var(--text-muted)]">
- <Bookmark className="h-6 w-6" />
- </span>
- <h3 className="mt-4 text-base font-bold text-[var(--text)]">Your vault is empty</h3>
- <p className="mt-2 max-w-xs text-sm text-[var(--text-muted)]">
- Bookmark any roadmap, handbook, GitHub repo, or dev tool to save it here.
- </p>
- </div>
+ <EmptyState
+ icon={Bookmark}
+ title="Your vault is empty"
+ description="Bookmark any roadmap, handbook, GitHub repo, or dev tool to save it here."
+ className="h-full justify-center"
+ action={
+ <button
+ type="button"
+ onClick={onClose}
+ className="inline-flex h-10 items-center justify-center rounded-xl bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-fg)] transition hover:opacity-90"
+ >
+ Browse resources
+ </button>
+ }
+ />
  ) : (
  <div className="space-y-3">
  {savedResources.map((item) => {
@@ -194,7 +201,7 @@ export function SavedDrawer({
  <button
  type="button"
  onClick={() => handleDeleteWithCollapse(item.id)}
- className="shrink-0 rounded-lg p-1 text-[var(--text-muted)] hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/40 dark:hover:text-rose-400"
+ className="shrink-0 rounded-lg p-1 text-[var(--text-muted)] hover:bg-[var(--danger-soft)] hover:text-[var(--danger)]"
  aria-label={`Remove ${String(item.title ?? '').trim() || 'Untitled resource'}`}
  >
  <Trash2 className="h-4 w-4" />

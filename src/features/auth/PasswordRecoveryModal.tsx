@@ -131,7 +131,7 @@ export function PasswordRecoveryModal({
  {error && (
  <p
  role="alert"
- className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs font-semibold text-rose-700 dark:border-rose-500/30 dark:bg-rose-950/30 dark:text-rose-300"
+ className="rounded-xl border border-[var(--danger-border)] bg-[var(--danger-soft)] p-3 text-xs font-semibold text-[var(--danger)]"
  >
  {error}
  </p>

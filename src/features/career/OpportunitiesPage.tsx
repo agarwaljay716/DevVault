@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { EmptyState } from '@/components/common/EmptyState';
 import { Phase2Shell } from '@/components/layout/Phase2Shell';
 import { requireSupabase, phase2ErrorMessage } from '@/lib/phase2-data';
 import { BadgeCheck, Briefcase, ExternalLink, MapPin } from 'lucide-react';
@@ -53,7 +54,7 @@ function Content() {
  </p>
  <h1 className="mt-2 font-display text-3xl font-bold tracking-tight text-[var(--text)]">Opportunity Board</h1>
  <p className="mt-2 text-sm text-[var(--text-muted)]">
- Curated internships, hackathons, and student programs managed by DEVVAULT admins.
+ Curated internships, hackathons, and student programs managed by DevVault admins.
  </p>
  </div>
 
@@ -62,13 +63,15 @@ function Content() {
  {Array.from({ length: 4 }).map((_, i) => <div key={i} className="skeleton h-48 rounded-2xl" />)}
  </div>
  ) : error ? (
- <p className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700 dark:border-rose-500/30 dark:bg-rose-950/30 dark:text-rose-300">
+ <p className="rounded-xl border border-[var(--danger-border)] bg-[var(--danger-soft)] px-4 py-3 text-sm text-[var(--danger)]">
  {error}
  </p>
  ) : items.length === 0 ? (
- <div className="rounded-2xl border border-dashed border-[var(--border-strong)] bg-[var(--surface)] p-10 text-center text-sm text-[var(--text-muted)]">
- No opportunities published yet. Admins can add verified listings.
- </div>
+ <EmptyState
+ icon={Briefcase}
+ title="No opportunities published yet"
+ description="Verified internships, hackathons, and student programs will appear here once an admin publishes them."
+ />
  ) : (
  <div className="grid gap-4 md:grid-cols-2">
  {items.map((o) => (
@@ -82,7 +85,7 @@ function Content() {
  {o.category.replace(/_/g, ' ')}
  </span>
  {o.is_verified && (
- <span className="inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50 px-2 py-1 font-semibold text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-950/30 dark:text-emerald-300">
+ <span className="inline-flex items-center gap-1 rounded-md border border-[var(--success-border)] bg-[var(--success-soft)] px-2 py-1 font-semibold text-[var(--success)]">
  <BadgeCheck className="h-3 w-3" /> Verified
  </span>
  )}

@@ -26,7 +26,7 @@ function Content() {
  const [error, setError] = useState<string | null>(null);
 
  if (!sessionLoading && !session) {
- return <div className="mx-auto max-w-3xl px-4 py-10"><div className="rounded-[24px] border border-[var(--border)] bg-white p-8 text-center dark:border-[var(--border)] dark:bg-[var(--surface)]"><h1 className="font-display text-2xl font-bold text-[var(--text)]">Sign in to share a project</h1><button onClick={() => openAuth('signin')} className="mt-5 rounded-full bg-[var(--primary)] px-5 py-3 text-sm font-semibold text-white dark:bg-[var(--surface-2)] dark:text-[var(--text)]">Sign in</button></div></div>;
+ return <div className="mx-auto max-w-3xl px-4 py-10"><div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-8 text-center"><h1 className="font-display text-2xl font-bold text-[var(--text)]">Sign in to share a project</h1><button onClick={() => openAuth('signin')} className="mt-5 rounded-full bg-[var(--primary)] px-5 py-3 text-sm font-semibold text-[var(--primary-fg)]">Sign in</button></div></div>;
  }
 
  const submit = async (e: React.FormEvent) => {
@@ -46,15 +46,15 @@ function Content() {
  finally { setSaving(false); }
  };
 
- const field = "mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-3 text-sm dark:border-[var(--border)] dark:bg-[var(--bg)] dark:text-[var(--text)]";
+ const field = "mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-3 text-sm  dark:bg-[var(--bg)] dark:text-[var(--text)]";
  return (
  <div className="mx-auto max-w-4xl">
  <div className="mb-8">
- <p className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-white px-3 py-1 text-xs font-semibold text-[var(--text-muted)] dark:border-[var(--border)] dark:bg-[var(--surface)] dark:text-[var(--text-muted)]"><Rocket className="h-4 w-4" /> Project Showcase</p>
+ <p className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-xs font-semibold text-[var(--text-muted)] dark:text-[var(--text-muted)]"><Rocket className="h-4 w-4" /> Project Showcase</p>
  <h1 className="mt-4 font-display text-3xl font-bold tracking-tight text-[var(--text)]">Share your project</h1>
  <p className="mt-2 text-sm text-[var(--text-muted)]">Publish a real project you built. No fake repos or misleading claims.</p>
  </div>
- <form onSubmit={submit} className="space-y-4 rounded-[24px] border border-[var(--border)] bg-white p-5 dark:border-[var(--border)] dark:bg-[var(--surface)] sm:p-6">
+ <form onSubmit={submit} className="space-y-4 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6">
  <label className="block text-sm font-medium text-[var(--text)]">Title *<input value={title} onChange={e=>setTitle(e.target.value)} required minLength={3} maxLength={140} className={field} /></label>
  <label className="block text-sm font-medium text-[var(--text)]">Description *<textarea value={description} onChange={e=>setDescription(e.target.value)} required rows={4} maxLength={3000} className={field} /></label>
  <label className="block text-sm font-medium text-[var(--text)]">Problem solved<textarea value={problemSolved} onChange={e=>setProblemSolved(e.target.value)} rows={3} maxLength={2000} className={field} /></label>
@@ -74,8 +74,8 @@ function Content() {
  <label className="block text-sm font-medium text-[var(--text)]">Visibility
  <select value={status} onChange={e=>setStatus(e.target.value as any)} className={field}><option value="PUBLISHED">Publish now</option><option value="DRAFT">Save as draft</option></select>
  </label>
- {error && <p className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
- <button type="submit" disabled={saving} className="inline-flex items-center gap-2 rounded-full bg-[var(--primary)] px-5 py-3 text-sm font-semibold text-white disabled:opacity-60 dark:bg-[var(--surface-2)] dark:text-[var(--text)]">{saving ? <Loader2 className="h-4 w-4" /> : null}{saving ? 'Saving...' : 'Save project'}</button>
+ {error && <p className="rounded-xl border border-[var(--danger-border)] bg-[var(--danger-soft)] px-3 py-2 text-sm text-[var(--danger)]">{error}</p>}
+ <button type="submit" disabled={saving} className="inline-flex items-center gap-2 rounded-full bg-[var(--primary)] px-5 py-3 text-sm font-semibold text-[var(--primary-fg)] disabled:opacity-60">{saving ? <Loader2 className="h-4 w-4" /> : null}{saving ? 'Saving...' : 'Save project'}</button>
  </form>
  </div>
  );

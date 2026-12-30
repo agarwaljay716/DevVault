@@ -124,7 +124,7 @@ export function HeroSection({
           <motion.div
             {...entrance}
             transition={{ duration: DURATION.reveal, delay: 0.08, ease: EASE_OUT }}
-            className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-card sm:p-6"
+            className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-card sm:p-6"
           >
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>

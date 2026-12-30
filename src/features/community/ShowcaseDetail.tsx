@@ -95,44 +95,44 @@ function Content({ slug }: { slug: string }) {
  return (
  <div className="mx-auto max-w-4xl">
  {loading ? <div className="flex min-h-[220px] items-center justify-center"><Loader2 className="h-5 w-5 text-[var(--text-muted)]" /></div>
- : error ? <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>
- : !project ? <div className="rounded-[24px] border border-[var(--border)] bg-white p-8 text-center dark:border-[var(--border)] dark:bg-[var(--surface)]"><h1 className="font-display text-2xl font-bold text-[var(--text)]">Project not found</h1><p className="mt-2 text-sm text-[var(--text-muted)]">It may be private, removed, or unpublished.</p><Link href="/showcase" className="mt-4 inline-block text-sm font-medium underline">Back to showcase</Link></div>
+ : error ? <p className="rounded-xl border border-[var(--danger-border)] bg-[var(--danger-soft)] px-4 py-3 text-sm text-[var(--danger)]">{error}</p>
+ : !project ? <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-8 text-center"><h1 className="font-display text-2xl font-bold text-[var(--text)]">Project not found</h1><p className="mt-2 text-sm text-[var(--text-muted)]">It may be private, removed, or unpublished.</p><Link href="/showcase" className="mt-4 inline-block text-sm font-medium underline">Back to showcase</Link></div>
  : (
  <div className="space-y-6">
- <article className="rounded-[24px] border border-[var(--border)] bg-white p-6 dark:border-[var(--border)] dark:bg-[var(--surface)] sm:p-8">
+ <article className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8">
  <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--text-muted)]">
  <span className="rounded-full bg-[var(--surface-2)] px-3 py-1 font-semibold dark:bg-[var(--surface-2)]">{project.category}</span>
  {project.difficulty && <span>{project.difficulty}</span>}
- {project.status !== 'PUBLISHED' && <span className="rounded-full bg-amber-100 px-3 py-1 font-semibold text-amber-800 dark:bg-amber-950/30 dark:text-amber-300">{project.status}</span>}
+ {project.status !== 'PUBLISHED' && <span className="rounded-full bg-[var(--warning-soft)] px-3 py-1 font-semibold text-[var(--warning)]">{project.status}</span>}
  </div>
  <h1 className="mt-4 font-display text-3xl font-bold tracking-tight text-[var(--text)]">{project.title}</h1>
  <p className="mt-4 text-sm leading-relaxed text-[var(--text-muted)]">{project.description}</p>
  {project.problem_solved && <div className="mt-6"><h2 className="text-sm font-semibold text-[var(--text)]">Problem solved</h2><p className="mt-2 text-sm text-[var(--text-muted)]">{project.problem_solved}</p></div>}
- {project.technologies?.length > 0 && <div className="mt-6"><h2 className="text-sm font-semibold text-[var(--text)]">Tech stack</h2><div className="mt-2 flex flex-wrap gap-2">{project.technologies.map(t => <span key={t} className="rounded-full border border-[var(--border)] px-3 py-1 text-xs text-[var(--text-secondary)] dark:border-[var(--border)] dark:text-[var(--text-secondary)]">{t}</span>)}</div></div>}
+ {project.technologies?.length > 0 && <div className="mt-6"><h2 className="text-sm font-semibold text-[var(--text)]">Tech stack</h2><div className="mt-2 flex flex-wrap gap-2">{project.technologies.map(t => <span key={t} className="rounded-full border border-[var(--border)] px-3 py-1 text-xs text-[var(--text-secondary)]">{t}</span>)}</div></div>}
  {project.key_features?.length > 0 && <div className="mt-6"><h2 className="text-sm font-semibold text-[var(--text)]">Key features</h2><ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-[var(--text-muted)]">{project.key_features.map((f,i)=><li key={i}>{f}</li>)}</ul></div>}
  {project.learning_outcomes?.length > 0 && <div className="mt-6"><h2 className="text-sm font-semibold text-[var(--text)]">Learning outcomes</h2><ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-[var(--text-muted)]">{project.learning_outcomes.map((f,i)=><li key={i}>{f}</li>)}</ul></div>}
  <div className="mt-8 flex flex-wrap gap-3">
- <button type="button" onClick={() => void toggleLike()} disabled={busy} className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium ${liked ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-fg)]' : 'border-[var(--border)] text-[var(--text)] dark:border-[var(--border)] dark:text-[var(--text)]'}`}><Heart className={`h-4 w-4 ${liked ? 'fill-current' : ''}`} />{likes}</button>
- {project.repo_url && <a href={project.repo_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-4 py-2 text-sm font-medium text-[var(--text)] dark:border-[var(--border)] dark:text-[var(--text)]"><Github className="h-4 w-4" />Repository</a>}
- {project.demo_url && <a href={project.demo_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-4 py-2 text-sm font-medium text-[var(--text)] dark:border-[var(--border)] dark:text-[var(--text)]"><ExternalLink className="h-4 w-4" />Live demo</a>}
- <Link href={`/u/${project.owner_id}`} className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-4 py-2 text-sm font-medium text-[var(--text)] dark:border-[var(--border)] dark:text-[var(--text)]">Creator profile</Link>
- <button type="button" onClick={() => void report()} className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-4 py-2 text-sm font-medium text-[var(--text-muted)] dark:border-[var(--border)] dark:text-[var(--text-muted)]"><Flag className="h-4 w-4" />Report</button>
+ <button type="button" onClick={() => void toggleLike()} disabled={busy} className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium ${liked ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-fg)]' : 'border-[var(--border)] text-[var(--text)]'}`}><Heart className={`h-4 w-4 ${liked ? 'fill-current' : ''}`} />{likes}</button>
+ {project.repo_url && <a href={project.repo_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-4 py-2 text-sm font-medium text-[var(--text)]"><Github className="h-4 w-4" />Repository</a>}
+ {project.demo_url && <a href={project.demo_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-4 py-2 text-sm font-medium text-[var(--text)]"><ExternalLink className="h-4 w-4" />Live demo</a>}
+ <Link href={`/u/${project.owner_id}`} className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-4 py-2 text-sm font-medium text-[var(--text)]">Creator profile</Link>
+ <button type="button" onClick={() => void report()} className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-4 py-2 text-sm font-medium text-[var(--text-muted)] dark:text-[var(--text-muted)]"><Flag className="h-4 w-4" />Report</button>
  </div>
  </article>
 
- <section className="rounded-[24px] border border-[var(--border)] bg-white p-6 dark:border-[var(--border)] dark:bg-[var(--surface)]">
+ <section className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6">
  <h2 className="text-lg font-semibold text-[var(--text)]">Comments</h2>
  <div className="mt-4 space-y-3">
  {comments.length === 0 ? <p className="text-sm text-[var(--text-muted)]">No comments yet.</p> : comments.map((c) => (
- <div key={c.id} className="rounded-xl border border-[var(--border)] px-4 py-3 dark:border-[var(--border)]">
+ <div key={c.id} className="rounded-xl border border-[var(--border)] px-4 py-3">
  <p className="text-sm text-[var(--text-secondary)]">{c.body}</p>
  <p className="mt-1 text-xs text-[var(--text-muted)]">{new Date(c.created_at).toLocaleString()}</p>
  </div>
  ))}
  </div>
  <form onSubmit={submitComment} className="mt-4 flex gap-2">
- <input value={commentBody} onChange={(e) => setCommentBody(e.target.value)} maxLength={2000} placeholder={session ? 'Write a constructive comment...' : 'Sign in to comment'} className="min-w-0 flex-1 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-3 text-sm dark:border-[var(--border)] dark:bg-[var(--bg)] dark:text-[var(--text)]" />
- <button type="submit" disabled={busy} className="inline-flex items-center gap-2 rounded-xl bg-[var(--primary)] px-4 py-3 text-sm font-semibold text-white disabled:opacity-60 dark:bg-[var(--surface-2)] dark:text-[var(--text)]"><Send className="h-4 w-4" />Post</button>
+ <input value={commentBody} onChange={(e) => setCommentBody(e.target.value)} maxLength={2000} placeholder={session ? 'Write a constructive comment...' : 'Sign in to comment'} className="min-w-0 flex-1 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-3 text-sm dark:bg-[var(--bg)] dark:text-[var(--text)]" />
+ <button type="submit" disabled={busy} className="inline-flex items-center gap-2 rounded-xl bg-[var(--primary)] px-4 py-3 text-sm font-semibold text-[var(--primary-fg)] disabled:opacity-60"><Send className="h-4 w-4" />Post</button>
  </form>
  </section>
  </div>

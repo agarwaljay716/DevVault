@@ -210,7 +210,7 @@ export function AuthModal({
  {error && (
  <div
  role="alert"
- className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-semibold text-rose-700 dark:border-rose-500/30 dark:bg-rose-950/40 dark:text-rose-300"
+ className="rounded-xl border border-[var(--danger-border)] bg-[var(--danger-soft)] px-4 py-3 text-xs font-semibold text-[var(--danger)]"
  >
  {error}
  </div>
@@ -240,7 +240,7 @@ export function AuthModal({
  className={inputCls}
  autoComplete="name"
  />
- {nameValid && <Check className="absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-emerald-500" />}
+ {nameValid && <Check className="absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--success)]" />}
  </div>
  </div>
  )}

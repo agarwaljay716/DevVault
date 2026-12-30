@@ -117,7 +117,7 @@ function formToPayload(form: ProjectFormState): Record<string, unknown> | null {
  };
 }
 
-const inputClass = 'mt-1 h-10 w-full rounded-xl border border-[var(--border)] bg-white px-3 text-sm text-[var(--text)] outline-none focus:border-[var(--border-strong)] dark:border-[var(--border)] dark:bg-[var(--surface-2)] dark:text-[var(--text)]';
+const inputClass = 'mt-1 h-10 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 text-sm text-[var(--text)] outline-none focus:border-[var(--border-strong)]  dark:bg-[var(--surface-2)] dark:text-[var(--text)]';
 const labelClass = 'block text-xs font-bold text-[var(--text-muted)]';
 
 export function ProjectsAdminPanel({ accessToken, metadata, onChanged, notify }: AdminPanelProps) {
@@ -219,14 +219,14 @@ export function ProjectsAdminPanel({ accessToken, metadata, onChanged, notify }:
  };
 
  return (
- <section className="rounded-[24px] border border-[var(--border)] bg-white p-5 dark:border-[var(--border)] dark:bg-[var(--surface)] sm:p-6">
+ <section className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6">
  <div className="flex flex-wrap items-center justify-between gap-3">
  <div className="flex items-center gap-2">
  <ShieldCheck className="h-5 w-5 text-[var(--text)]" />
  <h2 className="font-display text-lg font-semibold text-[var(--text)]">Project Hub management</h2>
  <span className="text-xs text-[var(--text-muted)]">(Admin only)</span>
  </div>
- <div className="inline-flex rounded-full border border-[var(--border)] p-1 dark:border-[var(--border)]">
+ <div className="inline-flex rounded-full border border-[var(--border)] p-1">
  {(['projects', 'categories', 'technologies'] as const).map((item) => (
  <button
  key={item}
@@ -240,7 +240,7 @@ export function ProjectsAdminPanel({ accessToken, metadata, onChanged, notify }:
  </div>
  </div>
 
- {error && <p role="alert" className="mt-4 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2 text-xs text-[var(--text)] dark:border-[var(--border)] dark:bg-[var(--surface-2)] dark:text-[var(--text)]">{error}</p>}
+ {error && <p role="alert" className="mt-4 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2 text-xs text-[var(--text)] dark:bg-[var(--surface-2)] dark:text-[var(--text)]">{error}</p>}
 
  {tab === 'projects' && (
  <div className="mt-5 space-y-5">
@@ -255,7 +255,7 @@ export function ProjectsAdminPanel({ accessToken, metadata, onChanged, notify }:
  </div>
 
  {formState && (
- <form onSubmit={(event) => void handleSaveProject(event)} className="space-y-4 rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-5 dark:border-[var(--border)] dark:bg-[var(--surface)]">
+ <form onSubmit={(event) => void handleSaveProject(event)} className="space-y-4 rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-5">
  <h3 className="font-display text-base font-semibold text-[var(--text)]">
  {formState.id ? `Edit ${formState.title}` : 'Create project'}
  </h3>
@@ -295,7 +295,7 @@ export function ProjectsAdminPanel({ accessToken, metadata, onChanged, notify }:
  Published
  </label>
  <div className="flex justify-end gap-2">
- <button type="button" onClick={() => setFormState(null)} className="h-9 rounded-full border border-[var(--border)] px-4 text-xs font-semibold text-[var(--text-muted)] dark:border-[var(--border)] dark:text-[var(--text-muted)]">Cancel</button>
+ <button type="button" onClick={() => setFormState(null)} className="h-9 rounded-full border border-[var(--border)] px-4 text-xs font-semibold text-[var(--text-muted)] dark:text-[var(--text-muted)]">Cancel</button>
  <button type="submit" disabled={saving} className="h-9 rounded-full bg-[var(--primary)] px-4 text-xs font-semibold text-[var(--primary-fg)] disabled:opacity-50 dark:bg-[var(--surface-2)] dark:text-[var(--text)]">
  {saving ? 'Saving…' : 'Save project'}
  </button>
@@ -305,7 +305,7 @@ export function ProjectsAdminPanel({ accessToken, metadata, onChanged, notify }:
 
  <div className="space-y-2">
  {items.map((project) => (
- <div key={project.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--border)]/80 bg-[var(--bg)] px-4 py-3 dark:border-[var(--border)] dark:bg-[var(--surface)]">
+ <div key={project.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--border)]/80 bg-[var(--bg)] px-4 py-3">
  <div className="min-w-0">
  <p className="truncate text-sm font-semibold text-[var(--text)]">{project.title}</p>
  <p className="mt-1 text-xs text-[var(--text-muted)]">
@@ -313,13 +313,13 @@ export function ProjectsAdminPanel({ accessToken, metadata, onChanged, notify }:
  </p>
  </div>
  <div className="flex items-center gap-2">
- <button type="button" onClick={() => void handleTogglePublish(project)} className="rounded-full border border-[var(--border)] px-3 py-2 text-xs font-semibold text-[var(--text)] dark:border-[var(--border)] dark:text-[var(--text)]">
+ <button type="button" onClick={() => void handleTogglePublish(project)} className="rounded-full border border-[var(--border)] px-3 py-2 text-xs font-semibold text-[var(--text)]">
  {project.is_published ? 'Unpublish' : 'Publish'}
  </button>
- <button type="button" onClick={() => setFormState(projectToForm(project))} className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border)] text-[var(--text-muted)] dark:border-[var(--border)] dark:text-[var(--text-muted)]" aria-label={`Edit ${project.title}`}>
+ <button type="button" onClick={() => setFormState(projectToForm(project))} className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border)] text-[var(--text-muted)] dark:text-[var(--text-muted)]" aria-label={`Edit ${project.title}`}>
  <Pencil className="h-4 w-4" />
  </button>
- <button type="button" onClick={() => void handleDelete('project', project.id)} className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border)] text-[var(--text-muted)] dark:border-[var(--border)] dark:text-[var(--text-muted)]" aria-label={`Delete ${project.title}`}>
+ <button type="button" onClick={() => void handleDelete('project', project.id)} className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border)] text-[var(--text-muted)] dark:text-[var(--text-muted)]" aria-label={`Delete ${project.title}`}>
  <Trash2 className="h-4 w-4" />
  </button>
  </div>
@@ -331,7 +331,7 @@ export function ProjectsAdminPanel({ accessToken, metadata, onChanged, notify }:
 
  {tab === 'categories' && (
  <div className="mt-5 space-y-5">
- <div className="flex flex-wrap items-end gap-3 rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-4 dark:border-[var(--border)] dark:bg-[var(--surface)]">
+ <div className="flex flex-wrap items-end gap-3 rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-4">
  <div className="w-40"><label className={labelClass}>Slug</label><input className={inputClass} value={categoryForm.slug} onChange={(e) => setCategoryForm({ ...categoryForm, slug: e.target.value })} placeholder="web-development" /></div>
  <div className="w-48"><label className={labelClass}>Name</label><input className={inputClass} value={categoryForm.name} onChange={(e) => setCategoryForm({ ...categoryForm, name: e.target.value })} placeholder="Web Development" /></div>
  <div className="min-w-[180px] flex-1"><label className={labelClass}>Description</label><input className={inputClass} value={categoryForm.description} onChange={(e) => setCategoryForm({ ...categoryForm, description: e.target.value })} /></div>
@@ -345,16 +345,16 @@ export function ProjectsAdminPanel({ accessToken, metadata, onChanged, notify }:
  </div>
  <div className="grid gap-2 sm:grid-cols-2">
  {categories.map((category) => (
- <div key={category.slug} className="flex items-center justify-between gap-2 rounded-xl border border-[var(--border)]/80 bg-[var(--bg)] px-4 py-3 dark:border-[var(--border)] dark:bg-[var(--surface)]">
+ <div key={category.slug} className="flex items-center justify-between gap-2 rounded-xl border border-[var(--border)]/80 bg-[var(--bg)] px-4 py-3">
  <div className="min-w-0">
  <p className="truncate text-xs font-semibold text-[var(--text)]">{category.name} {!category.is_active && '(inactive)'}</p>
  <p className="truncate text-xs text-[var(--text-muted)]">{category.slug} · {category.description}</p>
  </div>
  <div className="flex shrink-0 items-center gap-2">
- <button type="button" onClick={() => setCategoryForm({ slug: category.slug, name: category.name, description: category.description, sort_order: category.sort_order, is_active: category.is_active })} className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border)] text-[var(--text-muted)] dark:border-[var(--border)] dark:text-[var(--text-muted)]" aria-label={`Edit ${category.name}`}>
+ <button type="button" onClick={() => setCategoryForm({ slug: category.slug, name: category.name, description: category.description, sort_order: category.sort_order, is_active: category.is_active })} className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border)] text-[var(--text-muted)] dark:text-[var(--text-muted)]" aria-label={`Edit ${category.name}`}>
  <Pencil className="h-4 w-4" />
  </button>
- <button type="button" onClick={() => void handleDelete('category', category.slug)} className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border)] text-[var(--text-muted)] dark:border-[var(--border)] dark:text-[var(--text-muted)]" aria-label={`Delete ${category.name}`}>
+ <button type="button" onClick={() => void handleDelete('category', category.slug)} className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border)] text-[var(--text-muted)] dark:text-[var(--text-muted)]" aria-label={`Delete ${category.name}`}>
  <Trash2 className="h-4 w-4" />
  </button>
  </div>
@@ -366,7 +366,7 @@ export function ProjectsAdminPanel({ accessToken, metadata, onChanged, notify }:
 
  {tab === 'technologies' && (
  <div className="mt-5 space-y-5">
- <div className="flex flex-wrap items-end gap-3 rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-4 dark:border-[var(--border)] dark:bg-[var(--surface)]">
+ <div className="flex flex-wrap items-end gap-3 rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-4">
  <div className="w-44"><label className={labelClass}>Slug</label><input className={inputClass} value={technologyForm.slug} onChange={(e) => setTechnologyForm({ ...technologyForm, slug: e.target.value })} placeholder="typescript" /></div>
  <div className="w-44"><label className={labelClass}>Name</label><input className={inputClass} value={technologyForm.name} onChange={(e) => setTechnologyForm({ ...technologyForm, name: e.target.value })} placeholder="TypeScript" /></div>
  <div className="w-24"><label className={labelClass}>Order</label><input type="number" className={inputClass} value={technologyForm.sort_order} onChange={(e) => setTechnologyForm({ ...technologyForm, sort_order: Number(e.target.value) })} /></div>
@@ -379,11 +379,11 @@ export function ProjectsAdminPanel({ accessToken, metadata, onChanged, notify }:
  </div>
  <div className="flex flex-wrap gap-2">
  {technologies.map((technology) => (
- <div key={technology.slug} className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-xs font-semibold text-[var(--text)] dark:border-[var(--border)] dark:bg-[var(--surface)] dark:text-[var(--text)]">
+ <div key={technology.slug} className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-xs font-semibold text-[var(--text)]">
  <button type="button" onClick={() => setTechnologyForm({ slug: technology.slug, name: technology.name, sort_order: technology.sort_order, is_active: technology.is_active })}>
  {technology.name}{!technology.is_active && ' (inactive)'}
  </button>
- <button type="button" onClick={() => void handleDelete('technology', technology.slug)} className="text-[var(--text-muted)] hover:text-[var(--text)] dark:text-[var(--text-muted)] dark:hover:text-white" aria-label={`Delete ${technology.name}`}>
+ <button type="button" onClick={() => void handleDelete('technology', technology.slug)} className="text-[var(--text-muted)] hover:text-[var(--text)] dark:text-[var(--text-muted)]" aria-label={`Delete ${technology.name}`}>
  <Trash2 className="h-3 w-3" />
  </button>
  </div>

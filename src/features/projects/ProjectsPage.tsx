@@ -12,6 +12,7 @@ import {
  ShieldCheck,
  SlidersHorizontal,
 } from 'lucide-react';
+import { EmptyState } from '@/components/common/EmptyState';
 import { Phase2Shell, usePhase2 } from '@/components/layout/Phase2Shell';
 import { phase2ErrorMessage, recordRecentView } from '@/lib/phase2-data';
 import { listProjects, setProjectBookmark, type ProjectFilters, type ProjectSort } from '@/lib/projects';
@@ -34,12 +35,12 @@ const SORTS: { value: ProjectSort; label: string }[] = [
 
 function difficultyClass(difficulty: ProjectDifficulty): string {
  if (difficulty === 'BEGINNER') {
- return 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-950/40 dark:text-emerald-300';
+ return 'border-[var(--success-border)] bg-[var(--success-soft)] text-[var(--success)]   ';
  }
  if (difficulty === 'INTERMEDIATE') {
- return 'border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-500/30 dark:bg-amber-950/40 dark:text-amber-300';
+ return 'border-[var(--warning-border)] bg-[var(--warning-soft)] text-[var(--warning)]   ';
  }
- return 'border-violet-200 bg-violet-50 text-violet-700 dark:border-violet-500/30 dark:bg-violet-950/40 dark:text-violet-300';
+ return 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)] ';
 }
 
 function ProjectCard({
@@ -190,7 +191,7 @@ function ProjectsContent() {
  Project Hub
  </h1>
  <p className="mt-2 max-w-2xl text-sm text-[var(--text-muted)]">
- Explore {metadata.categories.length || 12} curated categories with structured objectives, prerequisites, features, milestones, and linked DEVVAULT learning resources.
+ Explore {metadata.categories.length || 12} curated categories with structured objectives, prerequisites, features, milestones, and linked DevVault learning resources.
  </p>
  </div>
  {isAdmin && session && (
@@ -292,22 +293,22 @@ function ProjectsContent() {
  {Array.from({ length: 6 }).map((_, index) => <div key={index} className="skeleton h-72 rounded-2xl" />)}
  </div>
  ) : projects.length === 0 ? (
- <div className="rounded-2xl border border-dashed border-[var(--border-strong)] bg-[var(--surface)] p-10 text-center">
- <BookOpen className="mx-auto h-8 w-8 text-[var(--accent)]" />
- <h2 className="mt-4 font-display text-xl font-semibold text-[var(--text)]">No projects match your filters</h2>
- <p className="mt-2 text-sm text-[var(--text-muted)]">
- Try a different search or clear filters to see all published blueprints.
- </p>
- {hasFilters && (
+ <EmptyState
+ icon={BookOpen}
+ title="No projects match your filters"
+ description="Try a different search or clear filters to see all published blueprints."
+ action={
+ hasFilters ? (
  <button
  type="button"
  onClick={clearFilters}
- className="mt-5 inline-flex h-10 items-center rounded-xl bg-[var(--primary)] px-5 text-sm font-semibold text-[var(--primary-fg)]"
+ className="inline-flex h-10 items-center rounded-xl bg-[var(--primary)] px-5 text-sm font-semibold text-[var(--primary-fg)] transition hover:opacity-90"
  >
  Clear filters
  </button>
- )}
- </div>
+ ) : undefined
+ }
+ />
  ) : (
  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
  {projects.map((project) => (

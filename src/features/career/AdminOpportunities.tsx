@@ -37,16 +37,16 @@ function Content() {
  setItems((arr) => arr.map(x => x.id===id ? { ...x, [key]: value } : x));
  };
 
- if (!sessionLoading && !session) return <div className="mx-auto max-w-3xl py-12"><p className="text-sm text-[var(--text-muted)]">Sign in to manage opportunities.</p><button onClick={()=>openAuth('signin')} className="mt-4 rounded-full bg-[var(--primary)] px-5 py-3 text-sm font-semibold text-white dark:bg-[var(--surface-2)] dark:text-[var(--text)]">Sign in</button></div>;
+ if (!sessionLoading && !session) return <div className="mx-auto max-w-3xl py-12"><p className="text-sm text-[var(--text-muted)]">Sign in to manage opportunities.</p><button onClick={()=>openAuth('signin')} className="mt-4 rounded-full bg-[var(--primary)] px-5 py-3 text-sm font-semibold text-[var(--primary-fg)]">Sign in</button></div>;
  if (!sessionLoading && session && !isAdmin) return <div className="mx-auto max-w-3xl py-12 text-sm text-[var(--text-muted)]">Administrator access is required.</div>;
- const input = "mt-1 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2 text-sm dark:border-[var(--border)] dark:bg-[var(--bg)] dark:text-[var(--text)]";
+ const input = "mt-1 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2 text-sm  dark:bg-[var(--bg)] dark:text-[var(--text)]";
  return (
  <div className="mx-auto max-w-6xl">
  <h1 className="font-display text-3xl font-bold text-[var(--text)]">Manage Opportunities</h1>
  <p className="mt-2 text-sm text-[var(--text-muted)]">Admin-only. Add real, verified opportunities only.</p>
- {error && <p className="mt-3 text-sm text-red-600">{error}</p>}
+ {error && <p className="mt-3 text-sm text-[var(--danger)]">{error}</p>}
  <div className="mt-6 grid gap-6 lg:grid-cols-[420px_minmax(0,1fr)]">
- <form onSubmit={create} className="space-y-3 rounded-[24px] border border-[var(--border)] bg-white p-5 dark:border-[var(--border)] dark:bg-[var(--surface)]">
+ <form onSubmit={create} className="space-y-3 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5">
  {(['title','organization','location','application_url','deadline'] as const).map(k => <label key={k} className="block text-sm font-medium capitalize">{k.replace('_',' ')}<input value={(form as any)[k]} onChange={e=>setForm({...form,[k]:e.target.value})} className={input} type={k==='deadline'?'date':'text'} /></label>)}
  <label className="block text-sm font-medium">Category<select value={form.category} onChange={e=>setForm({...form,category:e.target.value})} className={input}>{['INTERNSHIP','HACKATHON','COMPETITION','OPEN_SOURCE','STUDENT_PROGRAM','EVENT','SCHOLARSHIP'].map(c=><option key={c} value={c}>{c}</option>)}</select></label>
  <label className="block text-sm font-medium">Description<textarea value={form.description} onChange={e=>setForm({...form,description:e.target.value})} className={input} rows={3} /></label>
@@ -54,15 +54,15 @@ function Content() {
  <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={form.is_remote} onChange={e=>setForm({...form,is_remote:e.target.checked})} />Remote</label>
  <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={form.is_verified} onChange={e=>setForm({...form,is_verified:e.target.checked})} />Verified</label>
  <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={form.is_published} onChange={e=>setForm({...form,is_published:e.target.checked})} />Published</label>
- <button className="rounded-full bg-[var(--primary)] px-5 py-3 text-sm font-semibold text-white dark:bg-[var(--surface-2)] dark:text-[var(--text)]">Create</button>
+ <button className="rounded-full bg-[var(--primary)] px-5 py-3 text-sm font-semibold text-[var(--primary-fg)]">Create</button>
  </form>
  <div className="space-y-3">
  {loading ? <Loader2 className="h-5 w-5" /> : items.map(o => (
- <div key={o.id} className="rounded-xl border border-[var(--border)] bg-white p-4 dark:border-[var(--border)] dark:bg-[var(--surface)]">
+ <div key={o.id} className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
  <div className="flex items-start justify-between gap-3"><div><p className="font-medium text-[var(--text)]">{o.title}</p><p className="text-xs text-[var(--text-muted)]">{o.organization} · {o.category}</p></div></div>
  <div className="mt-3 flex gap-2">
- <button onClick={() => void toggle(o.id,'is_published',!o.is_published)} className="rounded-full border border-[var(--border)] px-3 py-1 text-xs dark:border-[var(--border)] dark:text-[var(--text-secondary)]">{o.is_published ? 'Unpublish':'Publish'}</button>
- <button onClick={() => void toggle(o.id,'is_verified',!o.is_verified)} className="rounded-full border border-[var(--border)] px-3 py-1 text-xs dark:border-[var(--border)] dark:text-[var(--text-secondary)]">{o.is_verified ? 'Unverify':'Verify'}</button>
+ <button onClick={() => void toggle(o.id,'is_published',!o.is_published)} className="rounded-full border border-[var(--border)] px-3 py-1 text-xs dark:text-[var(--text-secondary)]">{o.is_published ? 'Unpublish':'Publish'}</button>
+ <button onClick={() => void toggle(o.id,'is_verified',!o.is_verified)} className="rounded-full border border-[var(--border)] px-3 py-1 text-xs dark:text-[var(--text-secondary)]">{o.is_verified ? 'Unverify':'Verify'}</button>
  </div>
  </div>
  ))}

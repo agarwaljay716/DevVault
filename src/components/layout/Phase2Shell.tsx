@@ -432,7 +432,7 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
  onMouseLeave={scheduleCloseMenu}
  >
  <div
- className="modal-pop rounded-xl border border-[var(--border)] bg-[var(--surface)] p-2 shadow-float"
+ className="modal-pop rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-2 shadow-float"
  role="menu"
  aria-label={group.label}
  >
@@ -525,7 +525,7 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
  {profileOpen && (
  <div
  role="menu"
- className="modal-pop absolute right-0 top-full z-50 mt-2 w-56 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-2 shadow-float"
+ className="modal-pop absolute right-0 top-full z-50 mt-2 w-56 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-2 shadow-float"
  >
  <div className="border-b border-[var(--border)] px-3 py-2">
  <p className="truncate text-xs font-semibold text-[var(--text)]">{session.user.name}</p>
@@ -649,7 +649,7 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
  key={route.href}
  href={route.href}
  onClick={() => setQuickJumpOpen(false)}
- className="flex items-center justify-between gap-3 rounded-xl px-3 py-3 transition hover:bg-[var(--surface-2)]"
+ className="flex items-center justify-between gap-3 rounded-lg px-3 py-3 transition hover:bg-[var(--surface-2)]"
  >
  <div className="min-w-0">
  <p className="text-sm font-semibold text-[var(--text)]">{route.title}</p>

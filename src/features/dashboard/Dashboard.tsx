@@ -30,6 +30,7 @@ import {
  Users,
  X,
 } from "lucide-react";
+import { EmptyState } from "@/components/common/EmptyState";
 import { Phase2Shell, usePhase2, userDisplayName } from "@/components/layout/Phase2Shell";
 import { EASE_OUT } from '@/lib/motion';
 import { loadDashboardData } from "@/lib/dashboard";
@@ -50,7 +51,7 @@ function StatCard({ icon: Icon, iconClass, value, label, delta }: { icon: typeof
  return (
  <motion.article initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, ease: EASE_OUT }} className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-card">
  <div className="flex items-start justify-between gap-3">
- <span className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${iconClass}`}><Icon className="h-[18px] w-[18px]" /></span>
+ <span className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${iconClass}`}><Icon className="h-[18px] w-[18px]" /></span>
  <span className="rounded-full bg-[var(--surface-2)] px-2 py-1 text-xs font-medium text-[var(--text-muted)]">{delta}</span>
  </div>
  <div className="mt-4">
@@ -143,7 +144,7 @@ function DashboardSidebar({ name, avatarUrl, mobileOpen, collapsed, onClose, onT
  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--primary)] text-[var(--primary-fg)] shadow-sm">
  <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4" stroke="currentColor" strokeWidth="1.75"><path d="M12 3 4.5 7.2v9.6L12 21l7.5-4.2V7.2L12 3Z" /><path d="M12 21v-9" /><path d="m19.5 7.2-7.5 4.8-7.5-4.8" /></svg>
  </span>
- {!collapsed && <span className="truncate font-display text-sm font-semibold text-[var(--text)]">DEVVAULT</span>}
+ {!collapsed && <span className="truncate font-display text-sm font-semibold text-[var(--text)]">DevVault</span>}
  </Link>
  {!collapsed && (
  <div className="flex items-center gap-1">
@@ -159,7 +160,7 @@ function DashboardSidebar({ name, avatarUrl, mobileOpen, collapsed, onClose, onT
  </div>
  ) : (
  <div className="px-4 pb-4">
- <button type="button" className="flex w-full items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--bg)]/60 px-3 py-3 text-left transition hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)]/40">
+ <button type="button" className="flex w-full items-center gap-3 rounded-2xl border border-[var(--border)] bg-[var(--bg)]/60 px-3 py-3 text-left transition hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)]/60">
  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--surface-2)] text-[var(--text)]"><Sparkles className="h-4 w-4" /></span>
  <span className="min-w-0 flex-1">
  <span className="block text-xs font-semibold text-[var(--text-muted)]">Workspace</span>
@@ -211,7 +212,7 @@ function DashboardSidebar({ name, avatarUrl, mobileOpen, collapsed, onClose, onT
  </button>
  <AnimatePresence>
  {profileOpen && !collapsed && (
- <motion.div initial={{ opacity: 0, y: 6, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 6, scale: 0.98 }} transition={{ duration: 0.16 }} className="absolute bottom-full left-0 right-0 z-20 mb-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-2 shadow-lg" role="menu">
+ <motion.div initial={{ opacity: 0, y: 6, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 6, scale: 0.98 }} transition={{ duration: 0.15, ease: EASE_OUT }} className="absolute bottom-full left-0 right-0 z-20 mb-2 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-2 shadow-lg" role="menu">
  <Link href="/profile" onClick={() => { setProfileOpen(false); onClose(); }} role="menuitem" className="block rounded-lg px-3 py-2 text-sm text-[var(--text-secondary)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]">My profile</Link>
  <Link href="/profile" onClick={() => { setProfileOpen(false); onClose(); }} role="menuitem" className="block rounded-lg px-3 py-2 text-sm text-[var(--text-secondary)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]">Account settings</Link>
  <button type="button" role="menuitem" onClick={() => { setProfileOpen(false); void signOut(); }} className="block w-full rounded-lg px-3 py-2 text-left text-sm text-[var(--text-secondary)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]">Sign out</button>
@@ -444,7 +445,7 @@ function DashboardContent() {
  </section>
 
  <div className="mt-6 grid gap-4 xl:grid-cols-3">
- <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-card xl:col-span-2">
+ <section className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-card xl:col-span-2">
  <div className="flex items-start justify-between gap-4">
  <div>
  <h2 className="text-xl font-semibold tracking-[-0.02em] text-[var(--text)]">Learning activity</h2>
@@ -459,7 +460,7 @@ function DashboardContent() {
  <p className="mt-3 text-xs text-[var(--text-muted)]">Source: {showRoadmapChart ? 'Roadmap completion % per roadmap (from your tracked roadmaps).' : 'Live counts from your DevVault dashboard data.'}</p>
  </section>
 
- <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-card">
+ <section className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-card">
  <div className="flex items-start justify-between gap-4">
  <div>
  <h2 className="text-xl font-semibold tracking-[-0.02em] text-[var(--text)]">Vault breakdown</h2>
@@ -478,7 +479,7 @@ function DashboardContent() {
  </div>
 
  <div className="mt-6 grid gap-4 xl:grid-cols-2">
- <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-card">
+ <section className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-card">
  <div className="flex items-start justify-between gap-4">
  <div>
  <h2 className="text-xl font-semibold tracking-[-0.02em] text-[var(--text)]">Resource utilization</h2>
@@ -515,7 +516,7 @@ function DashboardContent() {
  </div>
  </section>
 
- <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-card">
+ <section className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-card">
  <div className="flex items-start justify-between gap-4">
  <div>
  <h2 className="text-xl font-semibold tracking-[-0.02em] text-[var(--text)]">Recommended next</h2>
@@ -537,14 +538,24 @@ function DashboardContent() {
  </Link>
  );
  }) : (
- <div className="rounded-xl border border-dashed border-[var(--border)] px-4 py-8 text-center text-sm text-[var(--text-muted)]">No activity yet. Save a resource or start a roadmap to get personalized next steps.</div>
+ <EmptyState
+ compact
+ icon={Sparkles}
+ title="No activity yet"
+ description="Save a resource or start a roadmap to get personalized next steps."
+ action={
+ <Link href="/#explorer" className="inline-flex h-9 items-center rounded-lg bg-[var(--primary)] px-4 text-xs font-semibold text-[var(--primary-fg)] transition hover:opacity-90">
+ Browse resources
+ </Link>
+ }
+ />
  )}
  </div>
  </section>
  </div>
 
  {recommended.length > 0 && (
- <section className="mt-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-card">
+ <section className="mt-6 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-card">
  <div className="flex items-start justify-between gap-4">
  <div>
  <h2 className="text-xl font-semibold tracking-[-0.02em] text-[var(--text)]">Continue learning</h2>

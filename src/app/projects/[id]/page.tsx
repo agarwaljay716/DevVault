@@ -17,8 +17,8 @@ export async function generateMetadata({ params }: ProjectDetailPageProps): Prom
  const { id } = await params;
  const name = safeDecode(id).replace(/^proj-/, '').replace(/-/g, ' ');
  return {
- title: `${name} | Project Hub | DEVVAULT`,
- description: `View the DEVVAULT project blueprint, including problem statement, objectives, milestones, implementation steps, and learning resources.`,
+ title: `${name} | Project Hub | DevVault`,
+ description: `View the DevVault project blueprint, including problem statement, objectives, milestones, implementation steps, and learning resources.`,
  };
 }
 

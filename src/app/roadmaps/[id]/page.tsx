@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  const local = ROADMAPS.find((roadmap) => roadmap.id === id);
  const remote = local ? null : await getCachedRoadmap(id);
  const roadmap = local ?? remote;
- return roadmap ? { title: `${roadmap.name} roadmap | DEVVAULT`, description: roadmap.tagline } : {};
+ return roadmap ? { title: `${roadmap.name} roadmap | DevVault`, description: roadmap.tagline } : {};
 }
 
 export default async function RoadmapPage({ params }: Props) {

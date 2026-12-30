@@ -24,6 +24,7 @@ import {
  ResourceCategory,
  SortOption,
 } from '@/types/devvault';
+import { EmptyState } from '@/components/common/EmptyState';
 import { Reveal } from '@/components/motion/Reveal';
 import { staggerDelay } from '@/lib/motion';
 
@@ -138,7 +139,7 @@ export function ResourceExplorer({
  </Reveal>
 
  <div className="mt-8">
- <div className="scrollbar-none flex gap-2 overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--surface)] p-2">
+ <div className="scrollbar-none flex gap-2 overflow-x-auto rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-2">
  {CATEGORY_TABS.map((tab) => {
  const isActive = activeCategory === tab.id;
  const Icon = tab.icon;
@@ -160,7 +161,7 @@ export function ResourceExplorer({
  </div>
  </div>
 
- <div className="mt-4 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
+ <div className="mt-4 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-4">
  <div className="grid gap-3 md:grid-cols-12 md:items-center">
  <div className="relative md:col-span-5">
  <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" strokeWidth={1.75} />
@@ -290,14 +291,18 @@ export function ResourceExplorer({
  ))}
  </div>
  ) : resources.length === 0 ? (
- <div className="mt-8 rounded-xl border border-dashed border-[var(--border-strong)] bg-[var(--surface)] px-6 py-12 text-center">
- <p className="text-base font-medium text-[var(--text)]">No matching resources</p>
- <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-[var(--text-muted)]">Try a different search, clear a filter, or broaden the category.</p>
- <button type="button" onClick={onResetFilters} className="mt-6 inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-[var(--primary)] px-4 py-2 text-sm font-medium text-[var(--primary-fg)] transition-colors duration-150 hover:opacity-90">
+ <EmptyState
+ className="mt-8"
+ icon={Search}
+ title="No matching resources"
+ description="Try a different search, clear a filter, or broaden the category."
+ action={
+ <button type="button" onClick={onResetFilters} className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-[var(--primary)] px-4 py-2 text-sm font-medium text-[var(--primary-fg)] transition-colors duration-150 hover:opacity-90">
  <RotateCcw className="h-4 w-4" strokeWidth={1.75} />
  <span>Reset filters</span>
  </button>
- </div>
+ }
+ />
  ) : (
  <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
  {sectionedResources.map((item, index) => {

@@ -38,7 +38,7 @@ function Content() {
  </p>
  <h1 className="mt-2 font-display text-3xl font-bold tracking-tight text-[var(--text)]">Interview Prep</h1>
  <p className="mt-2 text-sm text-[var(--text-muted)]">
- Practice with original DEVVAULT engineering questions.
+ Practice with original DevVault engineering questions.
  </p>
  </div>
 
@@ -87,12 +87,12 @@ function Content() {
  isPicked
  ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
  : 'border-[var(--border)] bg-[var(--bg-secondary)] hover:border-[var(--border-strong)]'
- } ${show && correct ? 'border-emerald-400 bg-emerald-50 dark:border-emerald-500/40 dark:bg-emerald-950/30' : ''}`}
+ } ${show && correct ? 'border-[var(--success)] bg-[var(--success-soft)] ' : ''}`}
  >
  <span className="flex items-center justify-between gap-3">
  <span className="font-medium text-[var(--text)]">{opt}</span>
- {show && correct && <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />}
- {show && isPicked && !correct && <XCircle className="h-4 w-4 text-rose-500" />}
+ {show && correct && <CheckCircle2 className="h-4 w-4 text-[var(--success)]" />}
+ {show && isPicked && !correct && <XCircle className="h-4 w-4 text-[var(--danger)]" />}
  </span>
  </button>
  );
