@@ -76,8 +76,8 @@ export function Navbar({ user, theme, resolvedTheme, activeSection, savedCount, 
 
   return (
     <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--bg)]/95 backdrop-blur-sm">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
-        <div className="flex min-w-0 items-center gap-8 lg:gap-10">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <div className="flex min-w-0 items-center gap-6 xl:gap-8">
           <button type="button" onClick={() => go('home')} className="group flex shrink-0 items-center gap-2.5 text-[var(--text)]" aria-label="DevVault home">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text)]">
               <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4" stroke="currentColor" strokeWidth="1.75">
@@ -89,7 +89,7 @@ export function Navbar({ user, theme, resolvedTheme, activeSection, savedCount, 
             <span className="font-display text-sm font-semibold tracking-[0.02em] text-[var(--text)]">DevVault</span>
           </button>
 
-          <nav ref={navRef} className="hidden items-center gap-1 xl:gap-2 lg:flex" aria-label="Primary">
+          <nav ref={navRef} className="hidden items-center gap-1 xl:flex xl:gap-1 2xl:gap-2" aria-label="Primary">
             <button type="button" onClick={() => go('home')} className={`${navLinkBase} ${activeSection === 'home' ? 'bg-[var(--surface-2)] text-[var(--text)]' : 'text-[var(--text-muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]'}`}>Home</button>
             {user && <Link href="/dashboard" className={`${navLinkBase} text-[var(--text-muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]`}>Dashboard</Link>}
             {groups.map((group) => (
@@ -114,8 +114,8 @@ export function Navbar({ user, theme, resolvedTheme, activeSection, savedCount, 
           </nav>
         </div>
 
-        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-          <button type="button" onClick={onOpenSearch} className="hidden h-9 w-44 items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 text-left text-sm text-[var(--text-muted)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:text-[var(--text)] md:flex xl:w-52" aria-label="Search resources" aria-keyshortcuts={searchShortcutAria} title={`Search resources (${searchShortcut})`}>
+        <div className="flex shrink-0 items-center gap-2">
+          <button type="button" onClick={onOpenSearch} className="hidden h-9 w-40 items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 text-left text-sm text-[var(--text-muted)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:text-[var(--text)] md:flex xl:w-48" aria-label="Search resources" aria-keyshortcuts={searchShortcutAria} title={`Search resources (${searchShortcut})`}>
             <Search className="h-4 w-4 shrink-0" strokeWidth={1.75} />
             <span className="flex-1 truncate">Search</span>
             <kbd className="rounded border border-[var(--border)] bg-[var(--surface-2)] px-1.5 py-0.5 font-mono text-[10px] leading-none text-[var(--text-muted)]">{searchShortcut}</kbd>
@@ -156,12 +156,12 @@ export function Navbar({ user, theme, resolvedTheme, activeSection, savedCount, 
           {isAdmin && <button type="button" onClick={onOpenAdmin} className="hidden h-9 shrink-0 items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 text-sm text-[var(--text-secondary)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)] hover:text-[var(--text)] xl:inline-flex" aria-label="Admin panel"><ShieldCheck className="h-4 w-4 text-[var(--accent)]" strokeWidth={1.75} /><span>Admin</span></button>}
 
           {!user ? (
-            <div className="hidden items-center gap-2 lg:flex">
+            <div className="hidden items-center gap-2 xl:flex">
               <button type="button" onClick={() => onOpenAuth('signin')} className="h-9 rounded-lg px-3 text-sm font-medium text-[var(--text-secondary)] transition-colors duration-150 hover:bg-[var(--surface-2)] hover:text-[var(--text)]">Log in</button>
               <button type="button" onClick={() => onOpenAuth('signup')} className="inline-flex h-9 items-center rounded-lg bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-fg)] transition-colors duration-150 hover:opacity-90">Sign up</button>
             </div>
           ) : (
-            <div className="relative hidden lg:block" ref={profileRef}>
+            <div className="relative hidden xl:block" ref={profileRef}>
               <button type="button" onClick={() => setProfileOpen((v) => !v)} className="inline-flex h-9 items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] py-1 pl-1 pr-3 text-sm text-[var(--text)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)]" aria-haspopup="menu" aria-expanded={profileOpen}>
                 {user.avatarUrl ? <img src={user.avatarUrl} alt="" referrerPolicy="no-referrer" className="h-6 w-6 rounded-full object-cover" /> : <span className={`flex h-6 w-6 items-center justify-center rounded-full text-[10px] font-medium text-white ${user.avatarColor}`}>{user.name.split(' ').filter(Boolean).slice(0, 2).map((p) => p[0]?.toUpperCase() ?? '').join('')}</span>}
                 <span className="max-w-[96px] truncate font-medium">{user.name.split(' ')[0]}</span>
@@ -187,12 +187,12 @@ export function Navbar({ user, theme, resolvedTheme, activeSection, savedCount, 
             </div>
           )}
 
-          <button type="button" onClick={() => setMobileOpen((v) => !v)} className={`${iconBtn} lg:hidden`} aria-label="Toggle menu" aria-expanded={mobileOpen}>{mobileOpen ? <X className="h-4 w-4" strokeWidth={1.75} /> : <Menu className="h-4 w-4" strokeWidth={1.75} />}</button>
+          <button type="button" onClick={() => setMobileOpen((v) => !v)} className={`${iconBtn} xl:hidden`} aria-label="Toggle menu" aria-expanded={mobileOpen}>{mobileOpen ? <X className="h-4 w-4" strokeWidth={1.75} /> : <Menu className="h-4 w-4" strokeWidth={1.75} />}</button>
         </div>
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-[var(--border)] bg-[var(--surface)] lg:hidden">
+        <div className="border-t border-[var(--border)] bg-[var(--surface)] xl:hidden">
           <div className="max-h-[75vh] overflow-y-auto px-4 py-4">
             <button type="button" onClick={() => go('home')} className="block w-full rounded-lg px-3 py-2 text-left text-sm font-medium text-[var(--text)] hover:bg-[var(--surface-2)]">Home</button>
             {user && <Link href="/dashboard" onClick={() => setMobileOpen(false)} className="block rounded-lg px-3 py-2 text-sm font-medium text-[var(--text)] hover:bg-[var(--surface-2)]">Dashboard</Link>}
