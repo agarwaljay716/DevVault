@@ -76,9 +76,9 @@ export function Navbar({ user, theme, resolvedTheme, activeSection, savedCount, 
 
   return (
     <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--bg)]/95 backdrop-blur-sm">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        <div className="flex min-w-0 items-center gap-6">
-          <button type="button" onClick={() => go('home')} className="group flex shrink-0 items-center gap-2 text-[var(--text)]" aria-label="DevVault home">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
+        <div className="flex min-w-0 items-center gap-8 lg:gap-10">
+          <button type="button" onClick={() => go('home')} className="group flex shrink-0 items-center gap-2.5 text-[var(--text)]" aria-label="DevVault home">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text)]">
               <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4" stroke="currentColor" strokeWidth="1.75">
                 <path d="M12 3 4.5 7.2v9.6L12 21l7.5-4.2V7.2L12 3Z" />
@@ -89,7 +89,7 @@ export function Navbar({ user, theme, resolvedTheme, activeSection, savedCount, 
             <span className="font-display text-sm font-semibold tracking-[0.02em] text-[var(--text)]">DevVault</span>
           </button>
 
-          <nav ref={navRef} className="hidden items-center gap-1 lg:flex" aria-label="Primary">
+          <nav ref={navRef} className="hidden items-center gap-1 xl:gap-2 lg:flex" aria-label="Primary">
             <button type="button" onClick={() => go('home')} className={`${navLinkBase} ${activeSection === 'home' ? 'bg-[var(--surface-2)] text-[var(--text)]' : 'text-[var(--text-muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]'}`}>Home</button>
             {user && <Link href="/dashboard" className={`${navLinkBase} text-[var(--text-muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]`}>Dashboard</Link>}
             {groups.map((group) => (
@@ -114,11 +114,11 @@ export function Navbar({ user, theme, resolvedTheme, activeSection, savedCount, 
           </nav>
         </div>
 
-        <div className="flex shrink-0 items-center gap-2">
-          <button type="button" onClick={onOpenSearch} className="hidden h-9 w-48 items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 text-left text-sm text-[var(--text-muted)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:text-[var(--text)] md:flex" aria-label="Search resources" aria-keyshortcuts={searchShortcutAria} title={`Search resources (${searchShortcut})`}>
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <button type="button" onClick={onOpenSearch} className="hidden h-9 w-44 items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 text-left text-sm text-[var(--text-muted)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:text-[var(--text)] md:flex xl:w-52" aria-label="Search resources" aria-keyshortcuts={searchShortcutAria} title={`Search resources (${searchShortcut})`}>
             <Search className="h-4 w-4 shrink-0" strokeWidth={1.75} />
             <span className="flex-1 truncate">Search</span>
-            <kbd className="rounded border border-[var(--border)] bg-[var(--surface-2)] px-2 py-1 font-mono text-[10px] text-[var(--text-muted)]">{searchShortcut}</kbd>
+            <kbd className="rounded border border-[var(--border)] bg-[var(--surface-2)] px-1.5 py-0.5 font-mono text-[10px] leading-none text-[var(--text-muted)]">{searchShortcut}</kbd>
           </button>
           <button type="button" onClick={onOpenSearch} className={`${iconBtn} md:hidden`} aria-label="Search resources" aria-keyshortcuts={searchShortcutAria}><Search className="h-4 w-4" strokeWidth={1.75} /></button>
           <button type="button" onClick={onToggleTheme} className="inline-flex h-9 shrink-0 items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 text-sm text-[var(--text-secondary)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]" aria-label={`Theme: ${themeLabel}. Click to switch.`} title={`Theme: ${themeLabel}`}>
@@ -130,7 +130,7 @@ export function Navbar({ user, theme, resolvedTheme, activeSection, savedCount, 
             <button type="button" onClick={() => setBookmarkOpen((v) => !v)} className="inline-flex h-9 shrink-0 items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 text-sm text-[var(--text-secondary)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]" aria-label={user ? `Saved resources (${savedCount})` : 'Saved resources'} aria-haspopup="menu" aria-expanded={bookmarkOpen}>
               <Bookmark className={`h-4 w-4 ${savedCount > 0 ? 'fill-[var(--accent)] text-[var(--accent)]' : ''}`} strokeWidth={1.75} />
               <span className="hidden xl:inline">Saved</span>
-              {savedCount > 0 && <span className="rounded bg-[var(--surface-2)] px-2 py-1 font-mono text-[10px] tabular-nums text-[var(--text)]">{savedCount}</span>}
+              {savedCount > 0 && <span className="rounded bg-[var(--surface-2)] px-1.5 py-0.5 font-mono text-[10px] leading-none tabular-nums text-[var(--text)]">{savedCount}</span>}
             </button>
             {bookmarkOpen && (
               <div role="menu" aria-label="Saved resources" className="absolute right-0 top-full z-50 mt-2 w-72 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-float">
