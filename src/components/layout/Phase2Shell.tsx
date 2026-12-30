@@ -663,9 +663,7 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
  {children}
  </main>
 
- <footer className="border-t border-[var(--border)] px-4 py-6 text-center text-xs text-[var(--text-muted)]">
- DevVault · Personal developer ecosystem powered by your authenticated vault
- </footer>
+
 
  {quickJumpOpen && (
  <div
