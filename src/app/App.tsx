@@ -4,6 +4,7 @@ import { AuthBanner } from '@/features/auth/AuthBanner';
 import { Reveal } from '@/components/motion/Reveal';
 import { HeroSection } from '@/components/layout/HeroSection';
 import { MobileNav, type MobileSection } from '@/components/layout/MobileNav';
+import { AmbientBackdrop } from '@/components/layout/AmbientBackdrop';
 import { Navbar } from '@/components/layout/Navbar';
 import { ToastStack } from '@/components/common/ToastStack';
 
@@ -880,7 +881,9 @@ export function App() {
  };
 
  return (
- <div className="min-h-[100svh] bg-[var(--bg)] text-[var(--text)] transition-colors lg:pl-[280px]">
+ <div className="dv-home-shell relative isolate min-h-[100svh] bg-[var(--bg)] text-[var(--text)] transition-colors lg:pl-[296px]">
+      <AmbientBackdrop />
+      <div className="relative z-[1]">
  <Navbar
  user={currentUser}
  theme={theme}
@@ -1077,6 +1080,7 @@ export function App() {
  toasts={toasts}
  onDismiss={(id) => setToasts((prev) => prev.filter((t) => t.id !== id))}
  />
+ </div>
  </div>
  );
 }

@@ -31,6 +31,7 @@ import {
  X,
 } from "lucide-react";
 import { EmptyState } from "@/components/common/EmptyState";
+import { AmbientBackdrop } from "@/components/layout/AmbientBackdrop";
 import { Phase2Shell, usePhase2, userDisplayName } from "@/components/layout/Phase2Shell";
 import { EASE_OUT } from '@/lib/motion';
 import { loadDashboardData } from "@/lib/dashboard";
@@ -49,7 +50,7 @@ function sum(nums: number[]) { return nums.reduce((a, b) => a + b, 0); }
 
 function StatCard({ icon: Icon, iconClass, value, label, delta }: { icon: typeof Users; iconClass: string; value: string; label: string; delta: string }) {
  return (
- <motion.article initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, ease: EASE_OUT }} className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-card">
+ <motion.article initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, ease: EASE_OUT }} className="group rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-card transition-all duration-200 hover:-translate-y-1 hover:border-[var(--border-strong)] hover:shadow-float">
  <div className="flex items-start justify-between gap-3">
  <span className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${iconClass}`}><Icon className="h-[18px] w-[18px]" /></span>
  <span className="rounded-full bg-[var(--surface-2)] px-2 py-1 text-xs font-medium text-[var(--text-muted)]">{delta}</span>
@@ -138,13 +139,13 @@ function DashboardSidebar({ name, avatarUrl, mobileOpen, collapsed, onClose, onT
  const { signOut } = usePhase2();
  const [profileOpen, setProfileOpen] = useState(false);
  return (
- <motion.aside initial={false} animate={{ width: collapsed ? 84 : 260 }} transition={{ duration: 0.22, ease: EASE_OUT }} className={`relative z-30 flex min-h-full shrink-0 flex-col border-r border-[var(--border)] bg-[var(--surface)] ${mobileOpen ? 'fixed inset-y-0 left-0 z-50 flex w-[280px] shadow-2xl' : 'hidden lg:flex'} ${collapsed ? 'overflow-x-hidden' : ''}`}>
+ <motion.aside initial={false} animate={{ width: collapsed ? 84 : 260 }} transition={{ duration: 0.22, ease: EASE_OUT }} className={`dv-glass relative z-30 flex shrink-0 flex-col overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] lg:sticky lg:top-4 lg:h-[calc(100svh-32px)] ${mobileOpen ? 'fixed inset-y-4 left-4 z-50 flex w-[280px] shadow-2xl' : 'hidden lg:flex'} ${collapsed ? 'overflow-x-hidden' : ''}`}>
  <div className={`flex items-center ${collapsed ? 'justify-center px-3' : 'justify-between px-5'} pb-5 pt-6`}>
  <Link href="/" className="flex min-w-0 items-center gap-3" aria-label="DevVault home">
- <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--primary)] text-[var(--primary-fg)] shadow-sm">
+ <span className="dv-gradient-mark flex h-9 w-9 shrink-0 items-center justify-center rounded-xl">
  <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4" stroke="currentColor" strokeWidth="1.75"><path d="M12 3 4.5 7.2v9.6L12 21l7.5-4.2V7.2L12 3Z" /><path d="M12 21v-9" /><path d="m19.5 7.2-7.5 4.8-7.5-4.8" /></svg>
  </span>
- {!collapsed && <span className="truncate font-display text-sm font-semibold text-[var(--text)]">DevVault</span>}
+ {!collapsed && <span className="truncate font-display text-sm font-semibold text-[var(--text)] dv-gradient-text">DevVault</span>}
  </Link>
  {!collapsed && (
  <div className="flex items-center gap-1">
@@ -160,8 +161,8 @@ function DashboardSidebar({ name, avatarUrl, mobileOpen, collapsed, onClose, onT
  </div>
  ) : (
  <div className="px-4 pb-4">
- <button type="button" className="flex w-full items-center gap-3 rounded-2xl border border-[var(--border)] bg-[var(--bg)]/60 px-3 py-3 text-left transition hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)]/60">
- <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--surface-2)] text-[var(--text)]"><Sparkles className="h-4 w-4" /></span>
+ <button type="button" className="flex w-full items-center gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface-2)]/50 px-3 py-3 text-left transition hover:-translate-y-0.5 hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)]">
+ <span className="dv-gradient-mark flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"><Sparkles className="h-4 w-4" /></span>
  <span className="min-w-0 flex-1">
  <span className="block text-xs font-semibold text-[var(--text-muted)]">Workspace</span>
  <span className="block truncate text-sm font-semibold text-[var(--text)]">Developer Hub</span>
@@ -179,9 +180,10 @@ function DashboardSidebar({ name, avatarUrl, mobileOpen, collapsed, onClose, onT
  {group.items.map(({ label, href, icon: Icon }) => {
  const active = label === 'Dashboard';
  return (
- <Link key={`${group.label}-${label}`} href={href} onClick={onClose} title={label} className={`group flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition-all duration-150 ${active ? 'bg-[var(--primary)] text-[var(--primary-fg)] shadow-sm' : 'text-[var(--text-muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]'} ${collapsed ? 'justify-center px-0' : ''}`}>
- <Icon className={`h-[17px] w-[17px] shrink-0 ${active ? '' : 'text-[var(--text-muted)] group-hover:text-[var(--text)]'}`} />
- {!collapsed && <span className="truncate">{label}</span>}
+ <Link key={`${group.label}-${label}`} href={href} onClick={onClose} title={label} className={`group relative flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition-all duration-150 ${active ? 'text-white' : 'text-[var(--text-muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]'} ${collapsed ? 'justify-center px-0' : ''}`}>
+ {active && <motion.span layoutId="dv-dashboard-active" className="dv-side-active absolute inset-0 rounded-xl" transition={{ type: 'spring', stiffness: 420, damping: 36 }} />}
+ <Icon className={`relative z-10 h-[17px] w-[17px] shrink-0 ${active ? 'text-[#C7D2FE]' : 'text-[var(--text-muted)] group-hover:text-[var(--text)]'}`} />
+ {!collapsed && <span className="relative z-10 truncate">{label}</span>}
  </Link>
  );
  })}
@@ -199,7 +201,7 @@ function DashboardSidebar({ name, avatarUrl, mobileOpen, collapsed, onClose, onT
  )}
  <div className="relative">
  <button type="button" onClick={() => setProfileOpen((v) => !v)} className={`flex w-full items-center gap-3 rounded-xl px-2 py-2 text-left transition hover:bg-[var(--surface-2)] ${collapsed ? 'justify-center px-0' : ''}`} aria-expanded={profileOpen} aria-haspopup="menu">
- {avatarUrl ? <img src={avatarUrl} alt="" className="h-9 w-9 shrink-0 rounded-full object-cover ring-1 ring-[var(--border)]" referrerPolicy="no-referrer" /> : <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--primary)] text-xs font-semibold text-[var(--primary-fg)]">{name.slice(0, 2).toUpperCase()}</span>}
+ {avatarUrl ? <img src={avatarUrl} alt="" className="h-9 w-9 shrink-0 rounded-full object-cover ring-1 ring-[var(--border)]" referrerPolicy="no-referrer" /> : <span className="dv-gradient-mark flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-semibold">{name.slice(0, 2).toUpperCase()}</span>}
  {!collapsed && (
  <>
  <span className="min-w-0 flex-1">
@@ -396,13 +398,14 @@ function DashboardContent() {
  const recommended = data.roadmapProgress.filter((item) => item.completionPercent > 0 || item.totalTopics > 0).slice(0, 3);
  const booksFinishedPct = data.savedBooks.length > 0 ? Math.round((derived.booksCompleted / data.savedBooks.length) * 100) : 0;
  return (
- <div className="min-h-[100svh] bg-[var(--bg)] text-[var(--text)]">
- <div className="flex min-h-[100svh]">
+ <div className="dv-dashboard-root relative isolate min-h-[100svh] bg-[var(--bg)] text-[var(--text)]">
+ <AmbientBackdrop />
+ <div className="relative z-[1] flex min-h-[100svh] gap-3 p-3 sm:gap-4 sm:p-4">
  <DashboardSidebar name={name} avatarUrl={session.user.avatarUrl} mobileOpen={mobileOpen} collapsed={sidebarCollapsed} onClose={() => setMobileOpen(false)} onToggleCollapse={() => setSidebarCollapsed((v) => !v)} />
  {mobileOpen && <button type="button" aria-label="Close navigation overlay" className="fixed inset-0 z-40 bg-black/30 backdrop-blur-[1px] lg:hidden" onClick={() => setMobileOpen(false)} />}
 
  <div className="min-w-0 flex-1">
- <header className="sticky top-0 z-20 flex h-[72px] items-center justify-between gap-4 border-b border-[var(--border)] bg-[var(--bg)]/90 px-4 backdrop-blur-md sm:px-6 lg:px-8">
+ <header className="dv-glass sticky top-3 z-20 flex h-[68px] sm:top-4 items-center justify-between gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)]/75 px-4 backdrop-blur-xl sm:px-6 lg:px-8">
  <div className="flex min-w-0 items-center gap-3">
  <button type="button" className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] lg:hidden" onClick={() => setMobileOpen(true)} aria-label="Open navigation"><Menu className="h-4 w-4" /></button>
  <div className="min-w-0 truncate text-sm">
@@ -420,20 +423,20 @@ function DashboardContent() {
  <Bell className="h-4 w-4" />
  <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-[var(--accent)]" />
  </button>
- <Link href="/profile" className="hidden h-10 w-10 items-center justify-center rounded-full bg-[var(--primary)] text-xs font-semibold text-[var(--primary-fg)] sm:inline-flex" aria-label="Open profile">
+ <Link href="/profile" className="dv-gradient-mark hidden h-10 w-10 items-center justify-center rounded-full text-xs font-semibold sm:inline-flex" aria-label="Open profile">
  {name.slice(0, 2).toUpperCase()}
  </Link>
  </div>
  </header>
 
- <div className="mx-auto max-w-[1400px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+ <div className="mx-auto max-w-[1400px] px-1 py-6 sm:px-2 lg:px-2 lg:py-7">
  <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
  <div>
  <p className="text-xs font-semibold text-[var(--text-muted)]">DevVault / Dashboard</p>
- <h1 className="mt-2 text-3xl font-semibold tracking-[-0.04em] text-[var(--text)] sm:text-3xl">Platform overview</h1>
+ <h1 className="mt-2 font-display text-3xl font-semibold tracking-[-0.04em] text-[var(--text)] sm:text-3xl"><span className="dv-gradient-text">Platform overview</span></h1>
  <p className="mt-2 text-sm text-[var(--text-muted)]">Monitor your learning, resources, and developer progress.</p>
  </div>
- <Link href="/projects" className="inline-flex h-10 shrink-0 items-center gap-2 self-start rounded-xl bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-fg)] shadow-sm transition hover:opacity-90">
+ <Link href="/projects" className="dv-gradient-primary dv-shine tactile-btn inline-flex h-10 shrink-0 items-center gap-2 self-start rounded-xl px-4 text-sm font-semibold">
  <Sparkles className="h-4 w-4" /> Open project hub
  </Link>
  </div>
@@ -502,7 +505,7 @@ function DashboardContent() {
  <span className="font-medium text-[var(--text-secondary)]">Roadmap completion</span>
  <span className="rounded-md bg-[var(--surface-2)] px-2 py-1 text-xs font-semibold tabular-nums text-[var(--text)]">{derived.overallRoadmapPct}%</span>
  </div>
- <div className="h-2 overflow-hidden rounded-full bg-[var(--surface-2)]"><motion.div initial={{ width: 0 }} animate={{ width: `${Math.max(0, Math.min(100, derived.overallRoadmapPct))}%` }} transition={{ duration: 0.4, ease: EASE_OUT }} className="h-full rounded-full bg-[var(--primary)]" /></div>
+ <div className="h-2 overflow-hidden rounded-full bg-[var(--surface-2)]"><motion.div initial={{ width: 0 }} animate={{ width: `${Math.max(0, Math.min(100, derived.overallRoadmapPct))}%` }} transition={{ duration: 0.4, ease: EASE_OUT }} className="dv-gradient-primary h-full rounded-full" /></div>
  <p className="mt-2 text-xs text-[var(--text-muted)]">{derived.completedTopics} completed / {derived.totalTopics} total topics</p>
  </div>
  <div>
@@ -544,7 +547,7 @@ function DashboardContent() {
  title="No activity yet"
  description="Save a resource or start a roadmap to get personalized next steps."
  action={
- <Link href="/#explorer" className="inline-flex h-9 items-center rounded-lg bg-[var(--primary)] px-4 text-xs font-semibold text-[var(--primary-fg)] transition hover:opacity-90">
+ <Link href="/#explorer" className="dv-gradient-primary inline-flex h-9 items-center rounded-xl px-4 text-xs font-semibold">
  Browse resources
  </Link>
  }
@@ -572,7 +575,7 @@ function DashboardContent() {
  </div>
  <p className="mt-3 truncate text-sm font-semibold text-[var(--text)]">{roadmap.name}</p>
  <p className="mt-1 text-xs text-[var(--text-muted)]">{roadmap.completedTopics} of {roadmap.totalTopics} topics complete</p>
- <div className="mt-3 h-2 overflow-hidden rounded-full bg-[var(--surface-2)]"><div className="h-full rounded-full bg-[var(--primary)]" style={{ width: `${Math.max(0, Math.min(100, roadmap.completionPercent))}%` }} /></div>
+ <div className="mt-3 h-2 overflow-hidden rounded-full bg-[var(--surface-2)]"><div className="dv-gradient-primary h-full rounded-full" style={{ width: `${Math.max(0, Math.min(100, roadmap.completionPercent))}%` }} /></div>
  </Link>
  ))}
  </div>

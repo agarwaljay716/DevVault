@@ -168,16 +168,16 @@ export function Navbar({
  const base =
  'group relative flex w-full items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-all duration-200 ease-out';
  const active = item.active
- ? 'bg-[var(--primary)]/[0.08] text-[var(--text)] shadow-[inset_0_0_0_1px_rgba(128,128,128,0.08)] dark:bg-[var(--surface)]/[0.08]'
- : 'text-[var(--text-muted)] hover:bg-[var(--surface-2)]/80 hover:text-[var(--text)]';
+ ? 'text-white'
+ : 'text-[var(--text-muted)] hover:translate-x-0.5 hover:bg-[var(--surface-2)]/80 hover:text-[var(--text)]';
  const content = (
  <>
- <span className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition-all duration-200 ${item.active ? 'bg-[var(--primary)] text-[var(--primary-fg)] shadow-sm' : 'bg-[var(--surface-2)]/70 text-[var(--text-muted)] group-hover:bg-[var(--surface-2)] group-hover:text-[var(--text)]'}`}>
+ {item.active && <motion.span layoutId="home-sidebar-active" className="dv-side-active absolute inset-0 rounded-xl" transition={{ type: 'spring', stiffness: 420, damping: 36 }} />}
+ <span className={`relative z-10 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition-all duration-200 ${item.active ? 'dv-gradient-mark text-white' : 'bg-[var(--surface-2)]/70 text-[var(--text-muted)] group-hover:bg-[var(--surface-2)] group-hover:text-[var(--text)]'}`}>
  <Icon className="h-[15px] w-[15px]" strokeWidth={1.75} />
  </span>
- <span className="min-w-0 flex-1 truncate">{item.label}</span>
- {item.badge && <span className="rounded-md bg-[var(--surface-2)] px-2 py-1 font-mono text-xs text-[var(--text-muted)]">{item.badge}</span>}
- {item.active && <motion.span layoutId="sidebar-active-dot" className="absolute right-2 h-2 w-2 rounded-full bg-[var(--accent)]" />}
+ <span className="relative z-10 min-w-0 flex-1 truncate">{item.label}</span>
+ {item.badge && <span className="relative z-10 rounded-md bg-[var(--surface-2)] px-2 py-1 font-mono text-xs text-[var(--text-muted)]">{item.badge}</span>}
  </>
  );
 
@@ -200,7 +200,7 @@ export function Navbar({
  {/* Brand */}
  <div className="flex items-center justify-between px-4 pb-4 pt-5">
  <button type="button" onClick={() => go('home')} className="group flex items-center gap-3 text-left" aria-label="DevVault home">
- <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-[linear-gradient(180deg,var(--surface),var(--surface-2))] text-[var(--text)] shadow-sm transition-transform duration-200 group-hover:scale-[1.03]">
+ <span className="dv-gradient-mark relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-transform duration-200 group-hover:scale-105">
  <svg viewBox="0 0 24 24" fill="none" className="h-[18px] w-[18px]" stroke="currentColor" strokeWidth="1.75">
  <path d="M12 3 4.5 7.2v9.6L12 21l7.5-4.2V7.2L12 3Z" />
  <path d="M12 21v-9" />
@@ -208,7 +208,7 @@ export function Navbar({
  </svg>
  </span>
  <div className="min-w-0">
- <p className="font-display text-sm font-semibold text-[var(--text)]">DevVault</p>
+ <p className="font-display text-sm font-semibold text-[var(--text)] dv-gradient-text">DevVault</p>
  <p className="text-xs text-[var(--text-muted)]">Developer workspace</p>
  </div>
  </button>
@@ -376,7 +376,7 @@ export function Navbar({
  </div>
  ) : (
  <div className="grid gap-2">
- <button type="button" onClick={() => { setMobileOpen(false); onOpenAuth('signup'); }} className="inline-flex h-10 items-center justify-center rounded-xl bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-fg)] transition-all duration-200 hover:opacity-90 active:scale-[0.99]">
+ <button type="button" onClick={() => { setMobileOpen(false); onOpenAuth('signup'); }} className="dv-gradient-primary dv-shine tactile-btn inline-flex h-10 items-center justify-center rounded-xl px-4 text-sm font-semibold">
  Sign up
  </button>
  <button type="button" onClick={() => { setMobileOpen(false); onOpenAuth('signin'); }} className="inline-flex h-10 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 text-sm font-medium text-[var(--text-secondary)] transition-all duration-200 hover:bg-[var(--surface-2)] hover:text-[var(--text)]">
@@ -391,13 +391,13 @@ export function Navbar({
  return (
  <>
  {/* Desktop sidebar */}
- <aside className="fixed inset-y-0 left-0 z-40 hidden w-[280px] border-r border-[var(--border)] bg-[color-mix(in_srgb,var(--bg)_88%,var(--surface))] backdrop-blur-xl lg:flex lg:flex-col">
- <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-[radial-gradient(ellipse_at_top_left,rgba(128,128,128,0.08),transparent_70%)]" />
+ <aside className="dv-glass fixed inset-y-4 left-4 z-40 hidden w-[264px] overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] lg:flex lg:flex-col">
+ <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-[radial-gradient(ellipse_at_top_left,rgba(124,140,255,0.16),transparent_70%)]" />
  <SidebarContent />
  </aside>
 
  {/* Mobile top bar */}
- <div className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--bg)]/90 backdrop-blur-xl lg:hidden">
+ <div className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--surface)]/80 backdrop-blur-xl lg:hidden">
  <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
  <button type="button" onClick={() => go('home')} className="flex items-center gap-3" aria-label="DevVault home">
  <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text)]">

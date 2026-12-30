@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Sparkles } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ResourceTile } from '@/components/common/ResourceTile';
 import { Reveal } from '@/components/motion/Reveal';
@@ -68,13 +68,13 @@ export function HeroSection({
   return (
     <section
       id="top"
-      className="border-b border-[var(--border)] bg-[var(--bg)] px-4 pb-16 pt-14 sm:px-6 lg:px-8 lg:pb-24 lg:pt-20"
+      className="relative border-b border-[var(--border)] bg-transparent px-4 pb-16 pt-14 sm:px-6 lg:px-8 lg:pb-24 lg:pt-20"
     >
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-center">
           <motion.div {...entrance} transition={{ duration: DURATION.reveal, ease: EASE_OUT }}>
-            <p className="text-sm font-medium text-[var(--accent)]">Developer resource library</p>
-            <h1 className="mt-4 max-w-xl text-balance font-display text-4xl font-semibold leading-[1.05] tracking-[-0.03em] text-[var(--text)]">
+            <p className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface-2)]/60 px-3 py-1.5 text-xs font-medium text-[var(--accent)] backdrop-blur-sm"><Sparkles className="h-3.5 w-3.5" /> Developer resource library</p>
+            <h1 className="dv-gradient-text mt-4 max-w-xl text-balance font-display text-4xl font-semibold leading-[1.05] tracking-[-0.03em] text-[var(--text)]">
               The resources you keep looking up, kept in one place.
             </h1>
             <p className="mt-5 max-w-lg text-base leading-7 text-[var(--text-secondary)]">
@@ -85,7 +85,7 @@ export function HeroSection({
               <button
                 type="button"
                 onClick={onExplore}
-                className="tactile-btn inline-flex h-11 items-center gap-2 rounded-lg bg-[var(--primary)] px-5 text-sm font-medium text-[var(--primary-fg)] hover:opacity-90"
+                className="dv-gradient-primary dv-shine tactile-btn inline-flex h-11 items-center gap-2 rounded-xl px-5 text-sm font-semibold"
               >
                 Browse resources
                 <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
@@ -93,7 +93,7 @@ export function HeroSection({
               <button
                 type="button"
                 onClick={onDiscoverCollections}
-                className="tactile-btn inline-flex h-11 items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-5 text-sm font-medium text-[var(--text)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)]"
+                className="dv-glass tactile-btn inline-flex h-11 items-center gap-2 rounded-xl px-5 text-sm font-medium text-[var(--text)] hover:border-[var(--border-strong)]"
               >
                 See how it works
               </button>
@@ -124,7 +124,7 @@ export function HeroSection({
           <motion.div
             {...entrance}
             transition={{ duration: DURATION.reveal, delay: 0.08, ease: EASE_OUT }}
-            className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-card sm:p-6"
+            className="dv-glass rounded-3xl p-5 shadow-card sm:p-6"
           >
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
@@ -144,10 +144,14 @@ export function HeroSection({
               {activeCategories.map((item, index) => (
                 <span
                   key={item.category}
-                  className="h-full bg-[var(--accent)]"
+                  className="h-full"
                   style={{
                     width: `${(item.count / total) * 100}%`,
-                    opacity: Math.max(0.28, 1 - index * 0.1),
+                    opacity: Math.max(0.35, 1 - index * 0.08),
+                    backgroundImage:
+                      index % 2 === 0
+                        ? 'linear-gradient(90deg, #6C7BFF, #A855F7)'
+                        : 'linear-gradient(90deg, #38BDF8, #6C7BFF)',
                   }}
                 />
               ))}

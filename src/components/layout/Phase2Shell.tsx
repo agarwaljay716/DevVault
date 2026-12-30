@@ -2,14 +2,23 @@
 
 import { createContext, MouseEvent, ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
+import { motion } from 'framer-motion';
 import {
  ArrowRight,
+ Binary,
+ Briefcase,
  ChevronDown,
+ FileText,
  FolderHeart,
+ FolderKanban,
+ Globe2,
  LayoutDashboard,
  LogOut,
+ MessageSquareText,
+ MessagesSquare,
  Monitor,
  Moon,
+ Rocket,
  Search,
  ShieldCheck,
  Sparkles,
@@ -21,6 +30,8 @@ import {
 import { AuthModal } from '@/features/auth/AuthModal';
 import { useModalA11y } from '@/hooks/useModalA11y';
 import { ToastStack } from '@/components/common/ToastStack';
+import { AmbientBackdrop } from '@/components/layout/AmbientBackdrop';
+import { EASE_OUT } from '@/lib/motion';
 import { checkAdminAccess } from '@/lib/backend';
 import { getPhase2Session, phase2ErrorMessage } from '@/lib/phase2-data';
 import { isSupabaseConfigured, supabase } from '@/lib/supabase';
@@ -79,7 +90,10 @@ const NAV_ITEMS: { href: string; label: string; tab: Phase2Tab }[] = [
  { href: '/discussions', label: 'Community', tab: 'community' },
 ];
 
-type NavGroup = { label: string; items: { href: string; label: string; tab: Phase2Tab }[] };
+type NavGroup = {
+ label: string;
+ items: { href: string; label: string; tab: Phase2Tab; icon: typeof LayoutDashboard }[];
+};
 
 function isTabActive(active: Phase2Tab, tab: Phase2Tab): boolean {
  if (active === tab) return true;
@@ -90,36 +104,23 @@ function isTabActive(active: Phase2Tab, tab: Phase2Tab): boolean {
 }
 
 const NAV_GROUPS: NavGroup[] = [
- {
- label: 'Workspace',
- items: [
- { href: '/dashboard', label: 'Dashboard', tab: 'dashboard' },
- { href: '/collections', label: 'Collections', tab: 'collections' },
- ],
- },
- {
- label: 'Build',
- items: [
- { href: '/projects', label: 'Project Hub', tab: 'projects' },
- { href: '/showcase', label: 'Project Showcase', tab: 'showcase' },
- ],
- },
- {
- label: 'Career',
- items: [
- { href: '/career/dsa', label: 'DSA Tracker', tab: 'career-dsa' },
- { href: '/career/interview', label: 'Interview Prep', tab: 'career-interview' },
- { href: '/career/resume', label: 'Resume Builder', tab: 'career-resume' },
- { href: '/career/opportunities', label: 'Opportunities', tab: 'career-opportunities' },
- ],
- },
- {
- label: 'Community',
- items: [
- { href: '/discussions', label: 'Discussions', tab: 'community' },
- { href: '/profile', label: 'Developer Profile', tab: 'profile' },
- ],
- },
+ { label: 'Pages', items: [
+   { href: '/dashboard', label: 'Dashboard', tab: 'dashboard', icon: LayoutDashboard },
+   { href: '/collections', label: 'Collections', tab: 'collections', icon: FolderHeart },
+   { href: '/projects', label: 'Projects', tab: 'projects', icon: FolderKanban },
+   { href: '/showcase', label: 'Showcase', tab: 'showcase', icon: Rocket },
+ ] },
+ { label: 'Career', items: [
+   { href: '/career/dsa', label: 'DSA Tracker', tab: 'career-dsa', icon: Binary },
+   { href: '/career/interview', label: 'Interview Prep', tab: 'career-interview', icon: MessageSquareText },
+   { href: '/career/resume', label: 'Resume Builder', tab: 'career-resume', icon: FileText },
+   { href: '/career/opportunities', label: 'Opportunities', tab: 'career-opportunities', icon: Briefcase },
+ ] },
+ { label: 'Community', items: [
+   { href: '/discussions', label: 'Discussions', tab: 'community', icon: MessagesSquare },
+   { href: '/profile', label: 'Developer Profile', tab: 'profile', icon: UserCircle2 },
+   { href: '/', label: 'Resource Library', tab: 'none', icon: Globe2 },
+ ] },
 ];
 
 const QUICK_ROUTES = [
@@ -358,28 +359,82 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
 
  return (
  <Phase2Context.Provider value={contextValue}>
- <div className={`flex min-h-screen flex-col bg-[var(--bg)] text-[var(--text)] ${active === 'dashboard' ? 'phase2-dashboard-shell' : 'phase2-product-shell'}`}>
+ <div className={`relative isolate flex min-h-screen flex-col bg-[var(--bg)] text-[var(--text)] ${active === 'dashboard' ? 'phase2-dashboard-shell' : 'phase2-product-shell'}`}>
+ <AmbientBackdrop />
  {active !== 'dashboard' && (
  <aside className="phase2-universal-sidebar" aria-label="DevVault workspace navigation">
- <Link href="/" className="phase2-universal-brand" aria-label="DevVault home"><span><Vault className="h-4 w-4" strokeWidth={1.75} /></span><strong>DevVault</strong></Link>
- <div className="phase2-universal-workspace"><Sparkles className="h-4 w-4" /><span><small>Workspace</small><b>Developer Hub</b></span><ChevronDown className="h-4 w-4" /></div>
- {NAV_GROUPS.map((group) => <div key={group.label} className="phase2-universal-group"><p>{group.label}</p>{group.items.map((item) => <Link key={item.href} href={item.href} className={isTabActive(active, item.tab) ? 'active' : ''} aria-current={isTabActive(active, item.tab) ? 'page' : undefined}><LayoutDashboard className="h-4 w-4" /><span>{item.label}</span></Link>)}</div>)}
+ <Link href="/" className="phase2-universal-brand" aria-label="DevVault home">
+ <span><Vault className="h-4 w-4" strokeWidth={1.75} /></span>
+ <strong>DevVault</strong>
+ </Link>
+ <div className="phase2-universal-workspace">
+ <Sparkles className="h-4 w-4 text-[var(--accent)]" />
+ <span><small>Workspace</small><b>Developer Hub</b></span>
+ <ChevronDown className="h-4 w-4" />
+ </div>
+ {NAV_GROUPS.map((group, groupIndex) => (
+ <div key={group.label} className="phase2-universal-group">
+ <p>{group.label}</p>
+ <nav className="space-y-1" aria-label={`${group.label} navigation`}>
+ {group.items.map((item, itemIndex) => {
+ const activeItem = isTabActive(active, item.tab);
+ const Icon = item.icon;
+ return (
+ <motion.div
+ key={`${group.label}-${item.label}`}
+ initial={{ opacity: 0, x: -10 }}
+ animate={{ opacity: 1, x: 0 }}
+ transition={{ duration: 0.32, delay: 0.035 * (groupIndex * 2 + itemIndex), ease: EASE_OUT }}
+ >
+ <Link
+ href={item.href}
+ className={`relative ${activeItem ? 'active' : ''}`}
+ aria-current={activeItem ? 'page' : undefined}
+ >
+ {activeItem && (
+ <motion.span
+ layoutId="dv-sidebar-active"
+ className="dv-side-active absolute inset-0 rounded-xl"
+ transition={{ type: 'spring', stiffness: 420, damping: 36 }}
+ />
+ )}
+ <Icon className="relative z-10 h-4 w-4" strokeWidth={1.75} />
+ <span className="relative z-10">{item.label}</span>
+ </Link>
+ </motion.div>
+ );
+ })}
+ </nav>
+ </div>
+ ))}
  <div className="phase2-universal-spacer" />
- <Link href="/profile" className="phase2-universal-profile"><span>{session?.user.name.slice(0, 2).toUpperCase() ?? 'DV'}</span><b>{session?.user.name ?? 'Developer'}</b><ChevronDown className="h-4 w-4" /></Link>
+ <div className="phase2-universal-tip">
+ <p>Jump to any page instantly with the command palette.</p>
+ <button type="button" onClick={() => setQuickJumpOpen(true)}>
+ <Sparkles className="h-3.5 w-3.5" />
+ Quick jump
+ <kbd className="ml-auto text-[10px] font-medium opacity-75">⌘K</kbd>
+ </button>
+ </div>
+ <Link href="/profile" className="phase2-universal-profile">
+ <span>{session?.user.name.slice(0, 2).toUpperCase() ?? 'DV'}</span>
+ <b>{session?.user.name ?? 'Developer'}</b>
+ <ChevronDown className="h-4 w-4" />
+ </Link>
  </aside>
  )}
  <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur-xl">
  <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
  <div className="flex min-w-0 items-center gap-6">
  <Link href="/" className="group flex shrink-0 items-center gap-3 text-[var(--text)]" aria-label="DevVault home">
- <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] shadow-sm transition group-hover:border-[var(--border-strong)]">
+ <span className="dv-gradient-mark flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition group-hover:scale-105">
  <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4" stroke="currentColor" strokeWidth="1.75">
  <path d="M12 3 4.5 7.2v9.6L12 21l7.5-4.2V7.2L12 3Z" />
  <path d="M12 21v-9" />
  <path d="m19.5 7.2-7.5 4.8-7.5-4.8" />
  </svg>
  </span>
- <span className="font-display text-sm font-semibold">DevVault</span>
+ <span className="font-display text-sm font-semibold dv-gradient-text">DevVault</span>
  </Link>
 
  <nav ref={navRef} className="hidden items-center gap-1 2xl:flex" aria-label="Primary">
@@ -468,11 +523,13 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
  <button
  type="button"
  onClick={() => setQuickJumpOpen(true)}
- className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] transition hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]"
+ className="group inline-flex h-9 items-center justify-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-2.5 text-[var(--text-muted)] transition hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)] hover:text-[var(--text)] sm:px-3"
  aria-label="Quick navigation"
  title="Quick navigation (Ctrl/⌘K)"
  >
- <Search className="h-4 w-4" />
+ <Search className="h-4 w-4 transition-transform duration-200 group-hover:scale-110" />
+ <span className="hidden text-xs font-medium md:inline">Search</span>
+ <kbd className="hidden items-center rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-1.5 py-0.5 text-[10px] font-medium md:inline-flex">⌘K</kbd>
  </button>
 
  <button
@@ -580,7 +637,7 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
  <button
  type="button"
  onClick={() => openAuth('signup')}
- className="tactile-btn inline-flex h-8 shrink-0 items-center rounded-lg bg-[var(--primary)] px-4 text-sm font-semibold text-[var(--primary-fg)] transition hover:opacity-90"
+ className="dv-gradient-primary dv-shine tactile-btn inline-flex h-9 shrink-0 items-center rounded-xl px-4 text-sm font-semibold"
  >
  Sign up
  </button>
@@ -597,7 +654,7 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
  aria-current={isTabActive(active, tab) ? 'page' : undefined}
  className={`whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold transition ${
  isTabActive(active, tab)
- ? 'bg-[var(--primary)] text-[var(--primary-fg)]'
+ ? 'dv-gradient-primary text-white'
  : 'text-[var(--text-muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]'
  }`}
  >
