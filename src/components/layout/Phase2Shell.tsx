@@ -465,21 +465,9 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
               <button
                 type="button"
                 onClick={() => setQuickJumpOpen(true)}
-                className="hidden h-8 w-44 items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 text-left text-[13px] text-[var(--text-muted)] transition hover:border-[var(--border-strong)] hover:text-[var(--text)] xl:flex"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] transition hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]"
                 aria-label="Quick navigation"
-              >
-                <Search className="h-3.5 w-3.5 shrink-0" />
-                <span className="flex-1 truncate">Jump to...</span>
-                <kbd className="rounded border border-[var(--border)] bg-[var(--surface-2)] px-1.5 py-0.5 font-mono text-[10px] font-medium">
-                  ⌘K
-                </kbd>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setQuickJumpOpen(true)}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] xl:hidden"
-                aria-label="Quick navigation"
+                title="Quick navigation (Ctrl/⌘K)"
               >
                 <Search className="h-4 w-4" />
               </button>
@@ -491,12 +479,11 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
                   const order: ThemeMode[] = ['light', 'dark', 'system'];
                   setTheme(order[(order.indexOf(theme) + 1) % order.length]);
                 }}
-                className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 text-xs font-medium text-[var(--text-secondary)] transition hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]"
+                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] transition hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]"
                 aria-label={`Theme: ${themeLabel}. Click to switch.`}
                 title={`Theme: ${themeLabel}`}
               >
                 <ThemeIcon className="h-3.5 w-3.5" />
-                <span className="hidden 2xl:inline">{themeLabel}</span>
               </button>
 
               {isAdmin && (
