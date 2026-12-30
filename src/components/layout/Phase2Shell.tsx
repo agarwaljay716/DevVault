@@ -32,6 +32,7 @@ import { useModalA11y } from '@/hooks/useModalA11y';
 import { ToastStack } from '@/components/common/ToastStack';
 import { AmbientBackdrop } from '@/components/layout/AmbientBackdrop';
 import { EASE_OUT } from '@/lib/motion';
+import { UserAvatar } from '@/components/common/UserAvatar';
 import { checkAdminAccess } from '@/lib/backend';
 import { getPhase2Session, phase2ErrorMessage } from '@/lib/phase2-data';
 import { isSupabaseConfigured, supabase } from '@/lib/supabase';
@@ -417,8 +418,8 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
  </button>
  </div>
  <Link href="/profile" className="phase2-universal-profile">
- <span>{session?.user.name.slice(0, 2).toUpperCase() ?? 'DV'}</span>
- <b>{session?.user.name ?? 'Developer'}</b>
+ {session ? <UserAvatar name={session.user.name} avatarUrl={session.user.avatarUrl} id={session.user.id} email={session.user.email} size={30} /> : <span className="inline-flex h-[30px] w-[30px] items-center justify-center rounded-full bg-[var(--surface-2)] text-xs font-semibold">DV</span>}
+ <b>{session?.user.name ?? 'User'}</b>
  <ChevronDown className="h-4 w-4" />
  </Link>
  </aside>
@@ -566,15 +567,9 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
  aria-haspopup="menu"
  aria-expanded={profileOpen}
  >
- {session.user.avatarUrl ? (
- <img src={session.user.avatarUrl} alt="" referrerPolicy="no-referrer" className="h-5 w-5 rounded-full object-cover" />
- ) : (
- <span className={`flex h-5 w-5 items-center justify-center rounded-full text-xs font-bold text-[var(--primary-fg)] ${session.user.avatarColor}`}>
- {session.user.name.split(' ').filter(Boolean).slice(0, 2).map((p) => p[0]?.toUpperCase() ?? '').join('')}
- </span>
- )}
- <span className="hidden max-w-[90px] truncate font-medium sm:inline">
- {session.user.name.split(' ')[0]}
+ <UserAvatar name={session.user.name} avatarUrl={session.user.avatarUrl} id={session.user.id} email={session.user.email} size={20} className="h-5 w-5" textClassName="text-[9px]" />
+ <span className="hidden max-w-[140px] truncate font-medium sm:inline">
+ {session.user.name}
  </span>
  <ChevronDown className="h-4 w-4 text-[var(--text-muted)]" />
  </button>

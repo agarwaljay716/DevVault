@@ -3,6 +3,7 @@
 import { MouseEvent, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
+import { UserAvatar } from '@/components/common/UserAvatar';
 import {
  Bookmark,
  Briefcase,
@@ -336,13 +337,7 @@ export function Navbar({
  aria-haspopup="menu"
  aria-expanded={profileOpen}
  >
- {user.avatarUrl ? (
- <img src={user.avatarUrl} alt="" referrerPolicy="no-referrer" className="h-9 w-9 rounded-xl object-cover ring-1 ring-[var(--border)]" />
- ) : (
- <span className={`flex h-9 w-9 items-center justify-center rounded-xl text-xs font-semibold text-white ring-1 ring-white/10 ${user.avatarColor}`}>
- {user.name.split(' ').filter(Boolean).slice(0, 2).map((p) => p[0]?.toUpperCase() ?? '').join('')}
- </span>
- )}
+ <UserAvatar name={user.name} avatarUrl={user.avatarUrl} id={user.id} email={user.email} size={36} className="rounded-xl" />
  <div className="min-w-0 flex-1">
  <p className="truncate text-sm font-medium text-[var(--text)]">{user.name}</p>
  <p className="truncate text-xs text-[var(--text-muted)]">{user.email}</p>

@@ -5,7 +5,8 @@ import Link from 'next/link';
 import { Phase2Shell } from '@/components/layout/Phase2Shell';
 import type { DeveloperProfile, ShowcaseProject } from '@/lib/community';
 import { requireSupabase, phase2ErrorMessage } from '@/lib/phase2-data';
-import { Github, Globe, Loader2, UserCircle2 } from 'lucide-react';
+import { Github, Globe, Loader2 } from 'lucide-react';
+import { UserAvatar } from '@/components/common/UserAvatar';
 
 function Content({ userId }: { userId: string }) {
  const [profile, setProfile] = useState<DeveloperProfile | null>(null);
@@ -40,7 +41,7 @@ function Content({ userId }: { userId: string }) {
  <div className="space-y-6">
  <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6">
  <div className="flex items-start gap-4">
- <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--primary)] text-[var(--primary-fg)]"><UserCircle2 className="h-7 w-7" /></div>
+ <UserAvatar name={profile.display_name} avatarUrl={profile.avatar_url} id={profile.user_id} size={56} className="rounded-2xl" />
  <div>
  <h1 className="font-display text-3xl font-bold tracking-tight text-[var(--text)]">{profile.display_name || 'Developer'}</h1>
  <p className="mt-1 text-sm font-medium text-[var(--text-secondary)]">

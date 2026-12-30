@@ -31,6 +31,7 @@ import {
 } from "lucide-react";
 import { EmptyState } from "@/components/common/EmptyState";
 import { AmbientBackdrop } from "@/components/layout/AmbientBackdrop";
+import { UserAvatar } from "@/components/common/UserAvatar";
 import { Phase2Shell, usePhase2, userDisplayName } from "@/components/layout/Phase2Shell";
 import { EASE_OUT } from '@/lib/motion';
 import { loadDashboardData } from "@/lib/dashboard";
@@ -134,7 +135,7 @@ function DonutChart({ segments }: { segments: { label: string; value: number; co
  </div>
  );
 }
-function DashboardSidebar({ name, avatarUrl, mobileOpen, collapsed, onClose, onToggleCollapse }: { name: string; avatarUrl?: string | null; mobileOpen: boolean; collapsed: boolean; onClose: () => void; onToggleCollapse: () => void }) {
+function DashboardSidebar({ name, avatarUrl, userId, email, mobileOpen, collapsed, onClose, onToggleCollapse }: { name: string; avatarUrl?: string | null; userId?: string; email?: string; mobileOpen: boolean; collapsed: boolean; onClose: () => void; onToggleCollapse: () => void }) {
  const { signOut } = usePhase2();
  const [profileOpen, setProfileOpen] = useState(false);
  return (
@@ -200,7 +201,7 @@ function DashboardSidebar({ name, avatarUrl, mobileOpen, collapsed, onClose, onT
  )}
  <div className="relative">
  <button type="button" onClick={() => setProfileOpen((v) => !v)} className={`flex w-full items-center gap-3 rounded-xl px-2 py-2 text-left transition hover:bg-[var(--surface-2)] ${collapsed ? 'justify-center px-0' : ''}`} aria-expanded={profileOpen} aria-haspopup="menu">
- {avatarUrl ? <img src={avatarUrl} alt="" className="h-9 w-9 shrink-0 rounded-full object-cover ring-1 ring-[var(--border)]" referrerPolicy="no-referrer" /> : <span className="dv-gradient-mark flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-semibold">{name.slice(0, 2).toUpperCase()}</span>}
+ <UserAvatar name={name} avatarUrl={avatarUrl} id={userId} email={email} size={36} />
  {!collapsed && (
  <>
  <span className="min-w-0 flex-1">
@@ -400,7 +401,7 @@ function DashboardContent() {
  <div className="dv-dashboard-root relative isolate min-h-[100svh] bg-[var(--bg)] text-[var(--text)]">
  <AmbientBackdrop />
  <div className="relative z-[1] flex min-h-[100svh] gap-3 p-3 sm:gap-4 sm:p-4">
- <DashboardSidebar name={name} avatarUrl={session.user.avatarUrl} mobileOpen={mobileOpen} collapsed={sidebarCollapsed} onClose={() => setMobileOpen(false)} onToggleCollapse={() => setSidebarCollapsed((v) => !v)} />
+ <DashboardSidebar name={name} avatarUrl={session.user.avatarUrl} userId={session.user.id} email={session.user.email} mobileOpen={mobileOpen} collapsed={sidebarCollapsed} onClose={() => setMobileOpen(false)} onToggleCollapse={() => setSidebarCollapsed((v) => !v)} />
  {mobileOpen && <button type="button" aria-label="Close navigation overlay" className="fixed inset-0 z-40 bg-black/30 backdrop-blur-[1px] lg:hidden" onClick={() => setMobileOpen(false)} />}
 
  <div className="min-w-0 flex-1">
@@ -418,8 +419,8 @@ function DashboardContent() {
  <Search className="h-4 w-4 shrink-0" />
  <span className="text-sm">Search resources, roadmaps, projects...</span>
  </Link>
- <Link href="/profile" className="dv-gradient-mark hidden h-10 w-10 items-center justify-center rounded-full text-xs font-semibold sm:inline-flex" aria-label="Open profile">
- {name.slice(0, 2).toUpperCase()}
+ <Link href="/profile" className="hidden sm:inline-flex" aria-label="Open profile">
+ <UserAvatar name={name} avatarUrl={session.user.avatarUrl} id={session.user.id} email={session.user.email} size={40} />
  </Link>
  </div>
  </header>

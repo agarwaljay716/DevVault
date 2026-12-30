@@ -122,49 +122,84 @@ interface ProfileRow {
  skill_level?: SkillLevel | null;
 }
 
+interface DeveloperProfileRow {
+ display_name?: string | null;
+ role?: string | null;
+ avatar_url?: string | null;
+}
+
 function safeAvatarUrl(value: unknown): string | undefined {
  if (typeof value !== 'string' || !value.startsWith('https://')) return undefined;
  return value;
 }
 
-export function toPublicUser(user: User, profile?: ProfileRow | null): PublicUser {
+function cleanName(value: unknown): string | undefined {
+ if (typeof value !== 'string') return undefined;
+ const trimmed = value.trim();
+ return trimmed.length > 0 ? trimmed : undefined;
+}
+
+export function toPublicUser(
+ user: User,
+ profile?: ProfileRow | null,
+ developerProfile?: DeveloperProfileRow | null,
+): PublicUser {
  const metadata = user.user_metadata ?? {};
  const providers = new Set<string>([
- ...(user.app_metadata?.providers ?? []),
- ...(user.identities ?? []).map((identity) => identity.provider),
+  ...(user.app_metadata?.providers ?? []),
+  ...(user.identities ?? []).map((identity) => identity.provider),
  ]);
+ const emailPrefix = user.email?.split('@')[0]?.trim();
  return {
- id: user.id,
- name:
- profile?.display_name ||
- metadata.name ||
- metadata.full_name ||
- user.email?.split('@')[0] ||
- 'Developer',
- email: user.email ?? '',
- focusRole: profile?.focus_role || metadata.focus_role || 'Full-Stack Developer',
- avatarColor: profile?.avatar_color || 'bg-[var(--primary)]',
- avatarUrl: safeAvatarUrl(profile?.avatar_url ?? metadata.avatar_url ?? metadata.picture),
- googleLinked: providers.has('google') || Boolean(profile?.google_id),
- skillLevel: profile?.skill_level ?? 'Not sure yet',
- createdAt: user.created_at,
+  id: user.id,
+  name:
+   cleanName(developerProfile?.display_name) ||
+   cleanName(profile?.display_name) ||
+   cleanName(metadata.name) ||
+   cleanName(metadata.full_name) ||
+   cleanName(emailPrefix) ||
+   'User',
+  email: user.email ?? '',
+  focusRole:
+   cleanName(developerProfile?.role) ||
+   cleanName(profile?.focus_role) ||
+   cleanName(metadata.focus_role) ||
+   'Full-Stack Developer',
+  avatarColor: profile?.avatar_color || 'bg-[var(--primary)]',
+  avatarUrl: safeAvatarUrl(developerProfile?.avatar_url ?? profile?.avatar_url ?? metadata.avatar_url ?? metadata.picture),
+  googleLinked: providers.has('google') || Boolean(profile?.google_id),
+  skillLevel: profile?.skill_level ?? 'Not sure yet',
+  createdAt: user.created_at,
  };
 }
 
 export async function getPublicUser(session: Session): Promise<PublicUser> {
  if (!supabase) return toPublicUser(session.user);
- const { data, error } = await supabase
- .from('profiles')
- .select('display_name, focus_role, avatar_color, avatar_url, google_id, skill_level')
- .eq('id', session.user.id)
- .maybeSingle();
- if (!error) return toPublicUser(session.user, data as ProfileRow | null);
- const { data: legacyProfile } = await supabase
- .from('profiles')
- .select('display_name, focus_role, avatar_color')
- .eq('id', session.user.id)
- .maybeSingle();
- return toPublicUser(session.user, legacyProfile as ProfileRow | null);
+ const [profileRes, developerRes] = await Promise.all([
+  supabase
+   .from('profiles')
+   .select('display_name, focus_role, avatar_color, avatar_url, google_id, skill_level')
+   .eq('id', session.user.id)
+   .maybeSingle(),
+  supabase
+   .from('developer_profiles')
+   .select('display_name, role, avatar_url')
+   .eq('user_id', session.user.id)
+   .maybeSingle(),
+ ]);
+
+ let profile = !profileRes.error ? (profileRes.data as ProfileRow | null) : null;
+ if (profileRes.error) {
+  const { data: legacyProfile } = await supabase
+   .from('profiles')
+   .select('display_name, focus_role, avatar_color')
+   .eq('id', session.user.id)
+   .maybeSingle();
+  profile = (legacyProfile as ProfileRow | null) ?? null;
+ }
+
+ const developerProfile = !developerRes.error ? (developerRes.data as DeveloperProfileRow | null) : null;
+ return toPublicUser(session.user, profile, developerProfile);
 }
 
 export async function updateSkillLevel(userId: string, skillLevel: SkillLevel): Promise<void> {

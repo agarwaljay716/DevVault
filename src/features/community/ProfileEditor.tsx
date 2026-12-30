@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Github, Globe, GraduationCap, Linkedin, Loader2, MapPin, Pencil, Save, UserCircle2, X } from 'lucide-react';
 import { Phase2Shell, usePhase2 } from '@/components/layout/Phase2Shell';
 import { DeveloperProfile, PROFILE_ROLES, emptyProfile, getMyDeveloperProfile, upsertMyDeveloperProfile } from '@/lib/community';
+import { UserAvatar } from '@/components/common/UserAvatar';
 
 type FormState = {
   display_name: string;
@@ -146,13 +147,7 @@ function ProfileSummary({ profile, avatar }: { profile: DeveloperProfile; avatar
   return (
     <div className="space-y-5">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
-        {avatar ? (
-          <img src={avatar} alt="" className="h-20 w-20 rounded-2xl border border-[var(--border)] object-cover" referrerPolicy="no-referrer" />
-        ) : (
-          <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-[var(--primary)] text-xl font-semibold text-[var(--primary-fg)]">
-            {(profile.display_name || 'D').slice(0, 2).toUpperCase()}
-          </div>
-        )}
+        <UserAvatar name={profile.display_name || "User"} avatarUrl={avatar} id={profile.user_id} size={80} className="rounded-2xl" />
         <div className="min-w-0 flex-1">
           <h2 className="font-display text-2xl font-bold tracking-tight text-[var(--text)]">{profile.display_name || 'Your name'}</h2>
           <p className="mt-1 text-sm text-[var(--text-muted)]">
@@ -187,7 +182,7 @@ function ProfileSummary({ profile, avatar }: { profile: DeveloperProfile; avatar
 }
 
 function Content() {
-  const { session, sessionLoading, notify, openAuth } = usePhase2();
+  const { session, sessionLoading, notify, openAuth, refreshSession } = usePhase2();
   const [profile, setProfile] = useState<DeveloperProfile | null>(null);
   const [form, setForm] = useState<FormState | null>(null);
   const [loading, setLoading] = useState(true);
@@ -195,6 +190,7 @@ function Content() {
   const [editing, setEditing] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
+  const [avatarUploading, setAvatarUploading] = useState(false);
 
   useEffect(() => {
     if (sessionLoading) return;
@@ -219,6 +215,42 @@ function Content() {
     if (!profile || !form) return false;
     return JSON.stringify(toForm(profile)) !== JSON.stringify(form);
   }, [profile, form]);
+
+  const uploadAvatar = async (file: File | null) => {
+    if (!file || !session || !form) return;
+    const allowed = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+    if (!allowed.includes(file.type)) {
+      setFormError('Profile picture must be a JPG, PNG, WEBP, or GIF image.');
+      return;
+    }
+    if (file.size > 2 * 1024 * 1024) {
+      setFormError('Profile picture must be 2 MB or smaller.');
+      return;
+    }
+    setAvatarUploading(true);
+    setFormError(null);
+    try {
+      const { supabase } = await import('@/lib/supabase');
+      if (!supabase) throw new Error('Supabase is not configured.');
+      const ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
+      const path = `${session.user.id}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+      const { error: uploadError } = await supabase.storage.from('avatars').upload(path, file, {
+        upsert: true,
+        contentType: file.type,
+        cacheControl: '3600',
+      });
+      if (uploadError) throw uploadError;
+      const { data } = supabase.storage.from('avatars').getPublicUrl(path);
+      const publicUrl = data.publicUrl;
+      if (!publicUrl) throw new Error('Could not get uploaded image URL.');
+      setForm({ ...form, avatar_url: publicUrl });
+      notify('Photo uploaded', 'Click Save Changes to keep this profile picture.', 'success');
+    } catch (err) {
+      setFormError(err instanceof Error ? err.message : 'Could not upload profile picture.');
+    } finally {
+      setAvatarUploading(false);
+    }
+  };
 
   const closeEditor = () => {
     if (saving) return;
@@ -247,10 +279,13 @@ function Content() {
         const { supabase } = await import('@/lib/supabase');
         if (supabase && savedProfile.display_name) {
           await supabase.auth.updateUser({ data: { full_name: savedProfile.display_name, name: savedProfile.display_name } });
+          // Keep base profiles table in sync for navbar/session consumers (column grant allows display_name).
+          await supabase.from('profiles').update({ display_name: savedProfile.display_name }).eq('id', session.user.id);
         }
       } catch {
-        // Profile was saved; auth metadata sync is non-blocking.
+        // Profile was saved; metadata/base-profile sync is non-blocking.
       }
+      await refreshSession();
       notify(
         'Profile updated successfully.',
         result.persistedExtendedFields
@@ -337,7 +372,21 @@ function Content() {
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
                 <Field label="Portfolio URL"><input value={form.portfolio_url} onChange={e => setForm({ ...form, portfolio_url: e.target.value })} className={inputClass} placeholder="https://..." /></Field>
-                <Field label="Profile picture URL" hint="Use an https image URL (existing avatar field)."><input value={form.avatar_url} onChange={e => setForm({ ...form, avatar_url: e.target.value })} className={inputClass} placeholder="https://..." /></Field>
+                <Field label="Profile picture" hint="Upload an image (JPG/PNG/WEBP/GIF, max 2 MB) or paste an https image URL.">
+   <div className="space-y-3">
+     <div className="flex items-center gap-3">
+       <UserAvatar name={form.display_name || profile.display_name} avatarUrl={form.avatar_url || null} id={session?.user.id} email={session?.user.email} size={56} className="rounded-2xl" />
+       <div className="flex flex-wrap gap-2">
+         <label className="inline-flex h-9 cursor-pointer items-center rounded-lg border border-[var(--border)] px-3 text-xs font-semibold text-[var(--text)] hover:bg-[var(--surface-2)]">
+           {avatarUploading ? 'Uploading...' : 'Upload photo'}
+           <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" className="hidden" disabled={avatarUploading || saving} onChange={(e) => { const file = e.target.files?.[0] ?? null; void uploadAvatar(file); e.currentTarget.value = ''; }} />
+         </label>
+         {form.avatar_url ? <button type="button" onClick={() => setForm({ ...form, avatar_url: '' })} className="inline-flex h-9 items-center rounded-lg border border-[var(--border)] px-3 text-xs font-semibold text-[var(--text)] hover:bg-[var(--surface-2)]">Remove photo</button> : null}
+       </div>
+     </div>
+     <input value={form.avatar_url} onChange={e => setForm({ ...form, avatar_url: e.target.value })} className={inputClass} placeholder="https://... (image URL)" />
+   </div>
+ </Field>
               </div>
 
               <div className="grid gap-3 sm:grid-cols-2">
@@ -353,7 +402,7 @@ function Content() {
 
               <div className="flex flex-wrap items-center justify-end gap-3 border-t border-[var(--border)] pt-4">
                 <button type="button" onClick={closeEditor} disabled={saving} className="inline-flex h-10 items-center rounded-xl border border-[var(--border)] px-4 text-sm font-medium text-[var(--text)] hover:bg-[var(--surface-2)] disabled:opacity-60">Cancel</button>
-                <button type="submit" disabled={saving} className="inline-flex h-10 items-center gap-2 rounded-xl bg-[var(--primary)] px-5 text-sm font-semibold text-[var(--primary-fg)] hover:opacity-90 disabled:opacity-60">
+                <button type="submit" disabled={saving || avatarUploading} className="inline-flex h-10 items-center gap-2 rounded-xl bg-[var(--primary)] px-5 text-sm font-semibold text-[var(--primary-fg)] hover:opacity-90 disabled:opacity-60">
                   {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />} {saving ? 'Saving...' : 'Save Changes'}
                 </button>
               </div>
