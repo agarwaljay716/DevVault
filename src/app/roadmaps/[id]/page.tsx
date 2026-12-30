@@ -32,10 +32,10 @@ export default async function RoadmapPage({ params }: Props) {
  <ArrowLeft className="h-4 w-4" /> Back to DevVault
  </Link>
  <div className="mt-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-card sm:mt-8 sm:p-10">
- <p className="text-[11px] font-semibold text-[var(--accent)]">
+ <p className="text-xs font-semibold text-[var(--accent)]">
  Learning roadmap
  </p>
- <h1 className="mt-3 font-display text-3xl font-bold tracking-[-0.03em] text-[var(--text)] sm:text-5xl">
+ <h1 className="mt-3 font-display text-3xl font-bold tracking-[-0.03em] text-[var(--text)] sm:text-4xl">
  {roadmap.name}
  </h1>
  <p className="mt-4 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)]">
@@ -48,10 +48,10 @@ export default async function RoadmapPage({ params }: Props) {
  key={stage.id}
  className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-card transition hover:border-[var(--border-strong)] sm:p-6"
  >
- <p className="text-[11px] font-semibold text-[var(--accent)]">
+ <p className="text-xs font-semibold text-[var(--accent)]">
  Stage {stage.step_number ?? stage.stepNumber}
  </p>
- <h2 className="mt-1.5 font-display text-xl font-bold text-[var(--text)]">{stage.title}</h2>
+ <h2 className="mt-2 font-display text-xl font-bold text-[var(--text)]">{stage.title}</h2>
  <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
  {stage.summary ?? stage.description}
  </p>

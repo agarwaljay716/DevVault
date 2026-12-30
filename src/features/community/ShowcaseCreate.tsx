@@ -26,7 +26,7 @@ function Content() {
  const [error, setError] = useState<string | null>(null);
 
  if (!sessionLoading && !session) {
- return <div className="mx-auto max-w-3xl px-4 py-10"><div className="rounded-[24px] border border-[var(--border)] bg-white p-8 text-center dark:border-[var(--border)] dark:bg-[var(--surface)]"><h1 className="font-display text-2xl font-bold text-[var(--text)]">Sign in to share a project</h1><button onClick={() => openAuth('signin')} className="mt-5 rounded-full bg-[var(--primary)] px-5 py-2.5 text-sm font-semibold text-white dark:bg-[var(--surface-2)] dark:text-[var(--text)]">Sign in</button></div></div>;
+ return <div className="mx-auto max-w-3xl px-4 py-10"><div className="rounded-[24px] border border-[var(--border)] bg-white p-8 text-center dark:border-[var(--border)] dark:bg-[var(--surface)]"><h1 className="font-display text-2xl font-bold text-[var(--text)]">Sign in to share a project</h1><button onClick={() => openAuth('signin')} className="mt-5 rounded-full bg-[var(--primary)] px-5 py-3 text-sm font-semibold text-white dark:bg-[var(--surface-2)] dark:text-[var(--text)]">Sign in</button></div></div>;
  }
 
  const submit = async (e: React.FormEvent) => {
@@ -46,11 +46,11 @@ function Content() {
  finally { setSaving(false); }
  };
 
- const field = "mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2.5 text-sm dark:border-[var(--border)] dark:bg-[var(--bg)] dark:text-[var(--text)]";
+ const field = "mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-3 text-sm dark:border-[var(--border)] dark:bg-[var(--bg)] dark:text-[var(--text)]";
  return (
  <div className="mx-auto max-w-4xl">
  <div className="mb-8">
- <p className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-white px-3 py-1 text-xs font-semibold text-[var(--text-muted)] dark:border-[var(--border)] dark:bg-[var(--surface)] dark:text-[var(--text-muted)]"><Rocket className="h-3.5 w-3.5" /> Project Showcase</p>
+ <p className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-white px-3 py-1 text-xs font-semibold text-[var(--text-muted)] dark:border-[var(--border)] dark:bg-[var(--surface)] dark:text-[var(--text-muted)]"><Rocket className="h-4 w-4" /> Project Showcase</p>
  <h1 className="mt-4 font-display text-3xl font-bold tracking-tight text-[var(--text)]">Share your project</h1>
  <p className="mt-2 text-sm text-[var(--text-muted)]">Publish a real project you built. No fake repos or misleading claims.</p>
  </div>

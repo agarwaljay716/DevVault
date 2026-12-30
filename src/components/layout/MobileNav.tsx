@@ -31,7 +31,7 @@ export function MobileNav({ active, savedCount, onHome, onExplore, onBooks, onRo
 
  return (
  <nav
- className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--border)] bg-[var(--surface)]/95 pb-[max(env(safe-area-inset-bottom),0.5rem)] pt-1.5 backdrop-blur-xl lg:hidden"
+ className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--border)] bg-[var(--surface)]/95 pb-[max(env(safe-area-inset-bottom),0.5rem)] pt-2 backdrop-blur-xl lg:hidden"
  aria-label="Mobile navigation"
  >
  <div className="mx-auto grid max-w-lg grid-cols-5 gap-1 px-2">
@@ -45,7 +45,7 @@ export function MobileNav({ active, savedCount, onHome, onExplore, onBooks, onRo
  onClick={handlers[id]}
  aria-current={isActive ? 'page' : undefined}
  aria-label={isSaved ? `Saved, ${savedCount} items` : label}
- className={`relative flex min-h-[50px] flex-col items-center justify-center gap-1 rounded-xl px-1 text-[11px] font-medium transition-colors ${
+ className={`relative flex min-h-[50px] flex-col items-center justify-center gap-1 rounded-xl px-1 text-xs font-medium transition-colors ${
  isActive
  ? 'font-semibold text-[var(--text)]'
  : 'text-[var(--text-muted)] hover:text-[var(--text)]'
@@ -58,7 +58,7 @@ export function MobileNav({ active, savedCount, onHome, onExplore, onBooks, onRo
  >
  <Icon className={`h-4 w-4 ${isSaved && savedCount > 0 ? 'fill-[var(--accent)] text-[var(--accent)]' : ''}`} />
  {isSaved && savedCount > 0 && (
- <span className="absolute -right-1 -top-1 inline-flex min-w-[16px] items-center justify-center rounded-full bg-[var(--primary)] px-1 text-[10px] font-bold leading-4 text-[var(--primary-fg)]">
+ <span className="absolute -right-1 -top-1 inline-flex min-w-[16px] items-center justify-center rounded-full bg-[var(--primary)] px-1 text-xs font-bold leading-4 text-[var(--primary-fg)]">
  {savedCount > 99 ? '99+' : savedCount}
  </span>
  )}

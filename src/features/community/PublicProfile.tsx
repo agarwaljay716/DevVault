@@ -45,13 +45,13 @@ function Content({ userId }: { userId: string }) {
  <h1 className="font-display text-3xl font-bold tracking-tight text-[var(--text)]">{profile.display_name || 'Developer'}</h1>
  {profile.headline && <p className="mt-1 text-sm text-[var(--text-muted)]">{profile.headline}</p>}
  <div className="mt-3 flex flex-wrap gap-3">
- {profile.github_url && <a href={profile.github_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm text-[var(--text)] underline-offset-4 hover:underline dark:text-[var(--text)]"><Github className="h-4 w-4" />GitHub</a>}
- {profile.portfolio_url && <a href={profile.portfolio_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm text-[var(--text)] underline-offset-4 hover:underline dark:text-[var(--text)]"><Globe className="h-4 w-4" />Portfolio</a>}
+ {profile.github_url && <a href={profile.github_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-[var(--text)] underline-offset-4 hover:underline dark:text-[var(--text)]"><Github className="h-4 w-4" />GitHub</a>}
+ {profile.portfolio_url && <a href={profile.portfolio_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-[var(--text)] underline-offset-4 hover:underline dark:text-[var(--text)]"><Globe className="h-4 w-4" />Portfolio</a>}
  </div>
  </div>
  </div>
  {profile.bio && <p className="mt-5 text-sm leading-relaxed text-[var(--text-muted)]">{profile.bio}</p>}
- {profile.show_skills && profile.skills?.length > 0 && <div className="mt-5"><h2 className="text-sm font-semibold text-[var(--text)]">Skills</h2><div className="mt-2 flex flex-wrap gap-2">{profile.skills.map(s => <span key={s} className="rounded-full border border-[var(--border)] px-2.5 py-1 text-xs text-[var(--text-secondary)] dark:border-[var(--border)] dark:text-[var(--text-secondary)]">{s}</span>)}</div></div>}
+ {profile.show_skills && profile.skills?.length > 0 && <div className="mt-5"><h2 className="text-sm font-semibold text-[var(--text)]">Skills</h2><div className="mt-2 flex flex-wrap gap-2">{profile.skills.map(s => <span key={s} className="rounded-full border border-[var(--border)] px-3 py-1 text-xs text-[var(--text-secondary)] dark:border-[var(--border)] dark:text-[var(--text-secondary)]">{s}</span>)}</div></div>}
  {profile.interests?.length > 0 && <div className="mt-4"><h2 className="text-sm font-semibold text-[var(--text)]">Interests</h2><p className="mt-1 text-sm text-[var(--text-muted)]">{profile.interests.join(', ')}</p></div>}
  {profile.career_goals?.length > 0 && <div className="mt-4"><h2 className="text-sm font-semibold text-[var(--text)]">Career goals</h2><p className="mt-1 text-sm text-[var(--text-muted)]">{profile.career_goals.join(', ')}</p></div>}
  </div>

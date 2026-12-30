@@ -150,9 +150,9 @@ export function AuthModal({
  }
  };
 
- const iconCls = 'pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]';
+ const iconCls = 'pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]';
  const inputCls =
- 'w-full rounded-xl border border-[var(--border)] bg-[var(--input-bg)] py-2.5 pl-10 pr-10 text-sm text-[var(--input-text)] placeholder:text-[var(--placeholder)] focus:border-[var(--focus)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-soft)]';
+ 'w-full rounded-xl border border-[var(--border)] bg-[var(--input-bg)] py-3 pl-10 pr-10 text-sm text-[var(--input-text)] placeholder:text-[var(--placeholder)] focus:border-[var(--focus)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-soft)]';
 
  return (
  <div
@@ -173,7 +173,7 @@ export function AuthModal({
  <X className="h-4 w-4" />
  </button>
 
- <p className="text-[11px] font-semibold text-[var(--accent)]">
+ <p className="text-xs font-semibold text-[var(--accent)]">
  {mode === 'signup' ? 'CREATE YOUR ACCOUNT' : 'WELCOME BACK'}
  </p>
  <h3 className="mt-3 font-display text-2xl font-bold tracking-tight text-[var(--text)] sm:text-3xl">
@@ -189,7 +189,7 @@ export function AuthModal({
  {error && (
  <div
  role="alert"
- className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-semibold text-rose-700 dark:border-rose-500/30 dark:bg-rose-950/40 dark:text-rose-300"
+ className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-semibold text-rose-700 dark:border-rose-500/30 dark:bg-rose-950/40 dark:text-rose-300"
  >
  {error}
  </div>
@@ -197,7 +197,7 @@ export function AuthModal({
  {notice && (
  <div
  role="status"
- className="rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3.5 py-2.5 text-xs font-semibold text-[var(--text-secondary)]"
+ className="rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-4 py-3 text-xs font-semibold text-[var(--text-secondary)]"
  >
  {notice}
  </div>
@@ -205,7 +205,7 @@ export function AuthModal({
 
  {mode === 'signup' && (
  <div>
- <label htmlFor="auth-name" className="mb-1.5 block text-xs font-semibold text-[var(--text-secondary)]">
+ <label htmlFor="auth-name" className="mb-2 block text-xs font-semibold text-[var(--text-secondary)]">
  Full Name
  </label>
  <div className="relative">
@@ -225,7 +225,7 @@ export function AuthModal({
  )}
 
  <div>
- <label htmlFor="auth-email" className="mb-1.5 block text-xs font-semibold text-[var(--text-secondary)]">
+ <label htmlFor="auth-email" className="mb-2 block text-xs font-semibold text-[var(--text-secondary)]">
  Email Address
  </label>
  <div className="relative">
@@ -244,7 +244,7 @@ export function AuthModal({
 
  <div className={mode === 'signup' ? 'grid gap-3 sm:grid-cols-2' : ''}>
  <div>
- <div className="mb-1.5 flex items-center justify-between gap-3">
+ <div className="mb-2 flex items-center justify-between gap-3">
  <label htmlFor="auth-password" className="text-xs font-semibold text-[var(--text-secondary)]">
  Password
  </label>
@@ -284,7 +284,7 @@ export function AuthModal({
  <div>
  <label
  htmlFor="auth-confirm-password"
- className="mb-1.5 block text-xs font-semibold text-[var(--text-secondary)]"
+ className="mb-2 block text-xs font-semibold text-[var(--text-secondary)]"
  >
  Confirm Password
  </label>
@@ -315,14 +315,14 @@ export function AuthModal({
  {mode === 'signup' && (
  <div className="grid gap-3 sm:grid-cols-2">
  <div>
- <label htmlFor="auth-focus-role" className="mb-1.5 block text-xs font-semibold text-[var(--text-secondary)]">
+ <label htmlFor="auth-focus-role" className="mb-2 block text-xs font-semibold text-[var(--text-secondary)]">
  Focus area
  </label>
  <select
  id="auth-focus-role"
  value={focusRole}
  onChange={(e) => setFocusRole(e.target.value)}
- className="w-full rounded-xl border border-[var(--border)] bg-[var(--input-bg)] px-3 py-2.5 text-sm text-[var(--input-text)] focus:border-[var(--focus)] focus:outline-none"
+ className="w-full rounded-xl border border-[var(--border)] bg-[var(--input-bg)] px-3 py-3 text-sm text-[var(--input-text)] focus:border-[var(--focus)] focus:outline-none"
  >
  {FOCUS_ROLES.map((r) => (
  <option key={r} value={r}>
@@ -331,12 +331,12 @@ export function AuthModal({
  ))}
  </select>
  </div>
- <label className="flex items-start gap-2.5 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2.5 text-xs text-[var(--text-secondary)] sm:mt-6">
+ <label className="flex items-start gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-3 text-xs text-[var(--text-secondary)] sm:mt-6">
  <input
  type="checkbox"
  checked={syncGuest}
  onChange={(e) => setSyncGuest(e.target.checked)}
- className="mt-0.5 h-4 w-4 rounded border-[var(--border)] accent-[var(--accent)]"
+ className="mt-1 h-4 w-4 rounded border-[var(--border)] accent-[var(--accent)]"
  />
  <span>Sync guest bookmarks after sign-in</span>
  </label>
@@ -354,7 +354,7 @@ export function AuthModal({
 
  <div className="flex items-center gap-3" aria-hidden="true">
  <span className="h-px flex-1 bg-[var(--border)]" />
- <span className="text-[11px] font-semibold text-[var(--text-muted)]">or</span>
+ <span className="text-xs font-semibold text-[var(--text-muted)]">or</span>
  <span className="h-px flex-1 bg-[var(--border)]" />
  </div>
 
@@ -438,11 +438,11 @@ export function AuthModal({
  <div className="grid grid-cols-2 gap-3">
  <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
  <p className="text-xs font-semibold text-[var(--text)]">Synced Vault</p>
- <p className="mt-1 text-[11px] text-[var(--text-muted)]">Bookmarks &amp; notes anywhere</p>
+ <p className="mt-1 text-xs text-[var(--text-muted)]">Bookmarks &amp; notes anywhere</p>
  </div>
  <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
  <p className="text-xs font-semibold text-[var(--text)]">Roadmaps</p>
- <p className="mt-1 text-[11px] text-[var(--text-muted)]">Topic-by-topic tracking</p>
+ <p className="mt-1 text-xs text-[var(--text-muted)]">Topic-by-topic tracking</p>
  </div>
  </div>
  </div>

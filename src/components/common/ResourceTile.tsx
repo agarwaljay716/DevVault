@@ -26,16 +26,22 @@ export function ResourceTile({
   descriptionClassName = '',
 }: ResourceTileProps) {
   const safeTitle = String(title ?? '').trim() || 'Untitled resource';
+  const showEyebrowTop = !badge && Boolean(eyebrow);
+  const showEyebrowMeta = Boolean(badge) && Boolean(eyebrow);
+
   return (
     <button
       type="button"
       onClick={onClick}
       className={`group flex h-full w-full flex-col rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 text-left transition duration-200 ease-out hover:-translate-y-0.5 hover:border-[var(--border-strong)] hover:shadow-card ${className}`}
     >
-      {(badge || icon || eyebrow) && (
+      {(badge || icon || showEyebrowTop) && (
         <span className="flex w-full items-start justify-between gap-3">
-          <span className="flex min-w-0 flex-wrap items-center gap-2">
-            {badge ?? (eyebrow ? <span className="text-xs font-medium text-[var(--accent)]">{eyebrow}</span> : null)}
+          <span className="flex min-w-0 items-center gap-2">
+            {badge ?? null}
+            {showEyebrowTop ? (
+              <span className="text-xs font-medium text-[var(--accent)]">{eyebrow}</span>
+            ) : null}
           </span>
           {icon ? (
             <span className="shrink-0 text-[var(--text-muted)] transition-colors duration-150 group-hover:text-[var(--text)]">
@@ -45,7 +51,12 @@ export function ResourceTile({
         </span>
       )}
       <span className="mt-4 block w-full">
-        <span className={`block font-display text-base font-semibold leading-6 text-[var(--text)] ${titleClassName}`}>
+        {showEyebrowMeta ? (
+          <span className="block text-xs font-medium text-[var(--text-muted)]">{eyebrow}</span>
+        ) : null}
+        <span
+          className={`block font-display text-base font-semibold leading-6 text-[var(--text)] ${showEyebrowMeta ? 'mt-2' : ''} ${titleClassName}`}
+        >
           {safeTitle}
         </span>
         {description ? (

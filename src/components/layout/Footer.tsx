@@ -46,7 +46,7 @@ export function Footer({ savedCount, onJumpCategory, onOpenSaved }: FooterProps)
  <path d="M21 7l-9 5-9-5" />
  </svg>
  </span>
- <span className="font-display text-sm font-semibold tracking-[0.02em] text-[var(--text)]">DevVault</span>
+ <span className="font-display text-sm font-semibold text-[var(--text)]">DevVault</span>
  </div>
  <p className="mt-2 text-sm text-[var(--text-muted)]">A curated library of tools, repositories, courses, books, and roadmaps.</p>
  </div>

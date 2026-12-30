@@ -165,18 +165,18 @@ export function Navbar({
  const NavItem = ({ item }: { item: NavLeaf }) => {
  const Icon = item.icon;
  const base =
- 'group relative flex w-full items-center gap-3 rounded-xl px-3 py-2 text-[13px] font-medium transition-all duration-200 ease-out';
+ 'group relative flex w-full items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-all duration-200 ease-out';
  const active = item.active
  ? 'bg-[var(--primary)]/[0.08] text-[var(--text)] shadow-[inset_0_0_0_1px_rgba(128,128,128,0.08)] dark:bg-white/[0.08]'
  : 'text-[var(--text-muted)] hover:bg-[var(--surface-2)]/80 hover:text-[var(--text)]';
  const content = (
  <>
  <span className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition-all duration-200 ${item.active ? 'bg-[var(--primary)] text-[var(--primary-fg)] shadow-sm' : 'bg-[var(--surface-2)]/70 text-[var(--text-muted)] group-hover:bg-[var(--surface-2)] group-hover:text-[var(--text)]'}`}>
- <Icon className="h-[15px] w-[15px]" strokeWidth={1.8} />
+ <Icon className="h-[15px] w-[15px]" strokeWidth={1.75} />
  </span>
  <span className="min-w-0 flex-1 truncate">{item.label}</span>
- {item.badge && <span className="rounded-md bg-[var(--surface-2)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--text-muted)]">{item.badge}</span>}
- {item.active && <motion.span layoutId="sidebar-active-dot" className="absolute right-2 h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />}
+ {item.badge && <span className="rounded-md bg-[var(--surface-2)] px-2 py-1 font-mono text-xs text-[var(--text-muted)]">{item.badge}</span>}
+ {item.active && <motion.span layoutId="sidebar-active-dot" className="absolute right-2 h-2 w-2 rounded-full bg-[var(--accent)]" />}
  </>
  );
 
@@ -207,8 +207,8 @@ export function Navbar({
  </svg>
  </span>
  <div className="min-w-0">
- <p className="font-display text-[15px] font-semibold tracking-[0.01em] text-[var(--text)]">DevVault</p>
- <p className="text-[11px] text-[var(--text-muted)]">Developer workspace</p>
+ <p className="font-display text-sm font-semibold text-[var(--text)]">DevVault</p>
+ <p className="text-xs text-[var(--text-muted)]">Developer workspace</p>
  </div>
  </button>
  {mobile && (
@@ -223,12 +223,12 @@ export function Navbar({
  <button
  type="button"
  onClick={() => { setMobileOpen(false); onOpenSearch(); }}
- className="group flex w-full items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)]/70 px-3 py-2.5 text-left text-[13px] text-[var(--text-muted)] shadow-sm transition-all duration-200 hover:border-[var(--border-strong)] hover:bg-[var(--surface)] hover:text-[var(--text)]"
+ className="group flex w-full items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)]/70 px-3 py-3 text-left text-sm text-[var(--text-muted)] shadow-sm transition-all duration-200 hover:border-[var(--border-strong)] hover:bg-[var(--surface)] hover:text-[var(--text)]"
  aria-label="Search resources"
  >
  <Search className="h-4 w-4 shrink-0" strokeWidth={1.75} />
  <span className="flex-1 truncate">Search</span>
- <kbd className="hidden rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-1.5 py-0.5 font-mono text-[10px] leading-none text-[var(--text-muted)] sm:inline-block">{searchShortcut}</kbd>
+ <kbd className="hidden rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-2 py-1 font-mono text-xs leading-none text-[var(--text-muted)] sm:inline-block">{searchShortcut}</kbd>
  </button>
  </div>
 
@@ -250,12 +250,12 @@ export function Navbar({
  <button
  type="button"
  onClick={() => toggleGroup(group.id)}
- className="flex w-full items-center justify-between rounded-lg px-3 py-1.5 text-[11px] font-semibold text-[var(--text-muted)] transition-colors hover:text-[var(--text-secondary)]"
+ className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-xs font-semibold text-[var(--text-muted)] transition-colors hover:text-[var(--text-secondary)]"
  aria-expanded={!isCollapsed}
  aria-controls={`sidebar-group-${group.id}`}
  >
  <span>{group.label}</span>
- <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-200 ${isCollapsed ? '-rotate-90' : ''}`} />
+ <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${isCollapsed ? '-rotate-90' : ''}`} />
  </button>
  <AnimatePresence initial={false}>
  {!isCollapsed && (
@@ -288,36 +288,36 @@ export function Navbar({
  <button
  type="button"
  onClick={() => { setMobileOpen(false); if (!user && savedCount === 0) { onOpenAuth('signin'); return; } onOpenSaved(); }}
- className="group flex w-full items-center gap-3 rounded-xl px-3 py-2 text-[13px] font-medium text-[var(--text-muted)] transition-all duration-200 hover:bg-[var(--surface-2)]/80 hover:text-[var(--text)]"
+ className="group flex w-full items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-[var(--text-muted)] transition-all duration-200 hover:bg-[var(--surface-2)]/80 hover:text-[var(--text)]"
  >
  <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--surface-2)]/70 text-[var(--text-muted)] transition-colors group-hover:text-[var(--text)]">
- <Bookmark className={`h-[15px] w-[15px] ${savedCount > 0 ? 'fill-[var(--accent)] text-[var(--accent)]' : ''}`} strokeWidth={1.8} />
+ <Bookmark className={`h-[15px] w-[15px] ${savedCount > 0 ? 'fill-[var(--accent)] text-[var(--accent)]' : ''}`} strokeWidth={1.75} />
  </span>
  <span className="flex-1 truncate text-left">Saved</span>
- {savedCount > 0 && <span className="rounded-md bg-[var(--surface-2)] px-1.5 py-0.5 font-mono text-[10px] tabular-nums text-[var(--text)]">{savedCount}</span>}
+ {savedCount > 0 && <span className="rounded-md bg-[var(--surface-2)] px-2 py-1 font-mono text-xs tabular-nums text-[var(--text)]">{savedCount}</span>}
  </button>
 
  <button
  type="button"
  onClick={onToggleTheme}
- className="group flex w-full items-center gap-3 rounded-xl px-3 py-2 text-[13px] font-medium text-[var(--text-muted)] transition-all duration-200 hover:bg-[var(--surface-2)]/80 hover:text-[var(--text)]"
+ className="group flex w-full items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-[var(--text-muted)] transition-all duration-200 hover:bg-[var(--surface-2)]/80 hover:text-[var(--text)]"
  aria-label={`Theme: ${themeLabel}. Click to switch.`}
  >
  <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--surface-2)]/70 text-[var(--text-muted)] transition-colors group-hover:text-[var(--text)]">
- <ThemeIcon className="h-[15px] w-[15px]" strokeWidth={1.8} />
+ <ThemeIcon className="h-[15px] w-[15px]" strokeWidth={1.75} />
  </span>
  <span className="flex-1 truncate text-left">Theme</span>
- <span className="text-[11px] text-[var(--text-muted)]">{themeLabel}</span>
+ <span className="text-xs text-[var(--text-muted)]">{themeLabel}</span>
  </button>
 
  {isAdmin && (
  <button
  type="button"
  onClick={() => { setMobileOpen(false); onOpenAdmin(); }}
- className="group flex w-full items-center gap-3 rounded-xl px-3 py-2 text-[13px] font-medium text-[var(--text-muted)] transition-all duration-200 hover:bg-[var(--surface-2)]/80 hover:text-[var(--text)]"
+ className="group flex w-full items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-[var(--text-muted)] transition-all duration-200 hover:bg-[var(--surface-2)]/80 hover:text-[var(--text)]"
  >
  <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--surface-2)]/70 text-[var(--accent)]">
- <ShieldCheck className="h-[15px] w-[15px]" strokeWidth={1.8} />
+ <ShieldCheck className="h-[15px] w-[15px]" strokeWidth={1.75} />
  </span>
  <span className="flex-1 truncate text-left">Admin</span>
  </button>
@@ -343,8 +343,8 @@ export function Navbar({
  </span>
  )}
  <div className="min-w-0 flex-1">
- <p className="truncate text-[13px] font-medium text-[var(--text)]">{user.name}</p>
- <p className="truncate text-[11px] text-[var(--text-muted)]">{user.email}</p>
+ <p className="truncate text-sm font-medium text-[var(--text)]">{user.name}</p>
+ <p className="truncate text-xs text-[var(--text-muted)]">{user.email}</p>
  </div>
  <ChevronDown className={`h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform duration-200 ${profileOpen ? 'rotate-180' : ''}`} />
  </button>
@@ -356,17 +356,17 @@ export function Navbar({
  animate={{ opacity: 1, y: 0, scale: 1 }}
  exit={{ opacity: 0, y: 6, scale: 0.98 }}
  transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
- className="absolute bottom-full left-0 right-0 z-50 mb-2 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-1.5 shadow-float"
+ className="absolute bottom-full left-0 right-0 z-50 mb-2 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-2 shadow-float"
  role="menu"
  >
- <Link href="/dashboard" onClick={() => { setProfileOpen(false); setMobileOpen(false); }} role="menuitem" className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13px] text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)]">
+ <Link href="/dashboard" onClick={() => { setProfileOpen(false); setMobileOpen(false); }} role="menuitem" className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)]">
  <LayoutDashboard className="h-4 w-4" strokeWidth={1.75} /> Dashboard
  </Link>
- <Link href="/profile" onClick={() => { setProfileOpen(false); setMobileOpen(false); }} role="menuitem" className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13px] text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)]">
+ <Link href="/profile" onClick={() => { setProfileOpen(false); setMobileOpen(false); }} role="menuitem" className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)]">
  <UserCircle2 className="h-4 w-4" strokeWidth={1.75} /> Profile
  </Link>
  <div className="my-1 h-px bg-[var(--border)]" />
- <button type="button" role="menuitem" onClick={() => { setProfileOpen(false); setMobileOpen(false); onSignOut(); }} className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-[13px] text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)]">
+ <button type="button" role="menuitem" onClick={() => { setProfileOpen(false); setMobileOpen(false); onSignOut(); }} className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-sm text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)]">
  <LogOut className="h-4 w-4" strokeWidth={1.75} /> Sign out
  </button>
  </motion.div>
@@ -398,7 +398,7 @@ export function Navbar({
  {/* Mobile top bar */}
  <div className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--bg)]/90 backdrop-blur-xl lg:hidden">
  <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
- <button type="button" onClick={() => go('home')} className="flex items-center gap-2.5" aria-label="DevVault home">
+ <button type="button" onClick={() => go('home')} className="flex items-center gap-3" aria-label="DevVault home">
  <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text)]">
  <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4" stroke="currentColor" strokeWidth="1.75">
  <path d="M12 3 4.5 7.2v9.6L12 21l7.5-4.2V7.2L12 3Z" />
@@ -406,7 +406,7 @@ export function Navbar({
  <path d="m19.5 7.2-7.5 4.8-7.5-4.8" />
  </svg>
  </span>
- <span className="font-display text-sm font-semibold tracking-[0.01em] text-[var(--text)]">DevVault</span>
+ <span className="font-display text-sm font-semibold text-[var(--text)]">DevVault</span>
  </button>
  <div className="flex items-center gap-2">
  <button type="button" onClick={onOpenSearch} className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)]" aria-label="Search">

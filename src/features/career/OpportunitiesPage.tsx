@@ -48,11 +48,11 @@ function Content() {
  return (
  <div className="mx-auto max-w-6xl space-y-6">
  <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-card">
- <p className="inline-flex items-center gap-2 text-[11px] font-semibold text-[var(--accent)]">
- <Briefcase className="h-3.5 w-3.5" /> Career · Opportunities
+ <p className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--accent)]">
+ <Briefcase className="h-4 w-4" /> Career · Opportunities
  </p>
  <h1 className="mt-2 font-display text-3xl font-bold tracking-tight text-[var(--text)]">Opportunity Board</h1>
- <p className="mt-1.5 text-sm text-[var(--text-muted)]">
+ <p className="mt-2 text-sm text-[var(--text-muted)]">
  Curated internships, hackathons, and student programs managed by DEVVAULT admins.
  </p>
  </div>
@@ -77,28 +77,28 @@ function Content() {
  className="flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-card transition hover:border-[var(--border-strong)]"
  >
  <div>
- <div className="flex flex-wrap items-center gap-2 text-[11px] text-[var(--text-muted)]">
- <span className="rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-2 py-0.5 font-semibold text-[var(--text-secondary)]">
+ <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--text-muted)]">
+ <span className="rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-2 py-1 font-semibold text-[var(--text-secondary)]">
  {o.category.replace(/_/g, ' ')}
  </span>
  {o.is_verified && (
- <span className="inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 font-semibold text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-950/30 dark:text-emerald-300">
+ <span className="inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50 px-2 py-1 font-semibold text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-950/30 dark:text-emerald-300">
  <BadgeCheck className="h-3 w-3" /> Verified
  </span>
  )}
  {o.deadline && <span>Deadline: {o.deadline}</span>}
  </div>
  <h2 className="mt-3 font-display text-lg font-bold text-[var(--text)]">{o.title}</h2>
- <p className="mt-0.5 text-sm font-medium text-[var(--text-secondary)]">{o.organization}</p>
+ <p className="mt-1 text-sm font-medium text-[var(--text-secondary)]">{o.organization}</p>
  {o.description && (
  <p className="mt-3 text-sm leading-relaxed text-[var(--text-muted)]">{o.description}</p>
  )}
  </div>
 
- <div className="mt-4 border-t border-[var(--border)] pt-3.5">
+ <div className="mt-4 border-t border-[var(--border)] pt-4">
  <div className="flex flex-wrap gap-3 text-xs text-[var(--text-muted)]">
  <span className="inline-flex items-center gap-1">
- <MapPin className="h-3.5 w-3.5" />
+ <MapPin className="h-4 w-4" />
  {o.is_remote ? 'Remote' : o.location || 'Location not specified'}
  </span>
  {o.eligibility && <span>Eligibility: {o.eligibility}</span>}
@@ -108,9 +108,9 @@ function Content() {
  href={o.application_url}
  target="_blank"
  rel="noopener noreferrer"
- className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-[var(--primary)] px-3.5 py-2 text-xs font-semibold text-[var(--primary-fg)] transition hover:opacity-90"
+ className="mt-3 inline-flex items-center gap-2 rounded-lg bg-[var(--primary)] px-4 py-2 text-xs font-semibold text-[var(--primary-fg)] transition hover:opacity-90"
  >
- Apply / Learn more <ExternalLink className="h-3.5 w-3.5" />
+ Apply / Learn more <ExternalLink className="h-4 w-4" />
  </a>
  )}
  </div>

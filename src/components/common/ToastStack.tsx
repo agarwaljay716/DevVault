@@ -17,18 +17,18 @@ export function ToastStack({ toasts, onDismiss }: ToastStackProps) {
  {toasts.map((toast) => (
  <div
  key={toast.id}
- className="toast-in pointer-events-auto flex items-start justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3.5 text-[var(--text)] shadow-float backdrop-blur-xl"
+ className="toast-in pointer-events-auto flex items-start justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 text-[var(--text)] shadow-float backdrop-blur-xl"
  >
- <div className="flex items-start gap-2.5">
+ <div className="flex items-start gap-3">
  {toast.tone === 'info' ? (
- <Info className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" />
+ <Info className="mt-1 h-4 w-4 shrink-0 text-[var(--accent)]" />
  ) : (
- <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
+ <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-emerald-500" />
  )}
  <div className="min-w-0">
  <p className="text-xs font-semibold text-[var(--text)]">{toast.title}</p>
  {toast.subtitle && (
- <p className="mt-0.5 text-[11px] text-[var(--text-muted)]">{toast.subtitle}</p>
+ <p className="mt-1 text-xs text-[var(--text-muted)]">{toast.subtitle}</p>
  )}
  </div>
  </div>
@@ -39,7 +39,7 @@ export function ToastStack({ toasts, onDismiss }: ToastStackProps) {
  className="rounded-lg p-1 text-[var(--text-muted)] transition hover:bg-[var(--surface-2)] hover:text-[var(--text)]"
  aria-label="Dismiss notification"
  >
- <X className="h-3.5 w-3.5" />
+ <X className="h-4 w-4" />
  </button>
  </div>
  ))}

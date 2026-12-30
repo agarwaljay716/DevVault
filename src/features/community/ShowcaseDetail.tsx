@@ -101,14 +101,14 @@ function Content({ slug }: { slug: string }) {
  <div className="space-y-6">
  <article className="rounded-[24px] border border-[var(--border)] bg-white p-6 dark:border-[var(--border)] dark:bg-[var(--surface)] sm:p-8">
  <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--text-muted)]">
- <span className="rounded-full bg-[var(--surface-2)] px-2.5 py-1 font-semibold dark:bg-[var(--surface-2)]">{project.category}</span>
+ <span className="rounded-full bg-[var(--surface-2)] px-3 py-1 font-semibold dark:bg-[var(--surface-2)]">{project.category}</span>
  {project.difficulty && <span>{project.difficulty}</span>}
- {project.status !== 'PUBLISHED' && <span className="rounded-full bg-amber-100 px-2.5 py-1 font-semibold text-amber-800 dark:bg-amber-950/30 dark:text-amber-300">{project.status}</span>}
+ {project.status !== 'PUBLISHED' && <span className="rounded-full bg-amber-100 px-3 py-1 font-semibold text-amber-800 dark:bg-amber-950/30 dark:text-amber-300">{project.status}</span>}
  </div>
  <h1 className="mt-4 font-display text-3xl font-bold tracking-tight text-[var(--text)]">{project.title}</h1>
  <p className="mt-4 text-sm leading-relaxed text-[var(--text-muted)]">{project.description}</p>
  {project.problem_solved && <div className="mt-6"><h2 className="text-sm font-semibold text-[var(--text)]">Problem solved</h2><p className="mt-2 text-sm text-[var(--text-muted)]">{project.problem_solved}</p></div>}
- {project.technologies?.length > 0 && <div className="mt-6"><h2 className="text-sm font-semibold text-[var(--text)]">Tech stack</h2><div className="mt-2 flex flex-wrap gap-2">{project.technologies.map(t => <span key={t} className="rounded-full border border-[var(--border)] px-2.5 py-1 text-xs text-[var(--text-secondary)] dark:border-[var(--border)] dark:text-[var(--text-secondary)]">{t}</span>)}</div></div>}
+ {project.technologies?.length > 0 && <div className="mt-6"><h2 className="text-sm font-semibold text-[var(--text)]">Tech stack</h2><div className="mt-2 flex flex-wrap gap-2">{project.technologies.map(t => <span key={t} className="rounded-full border border-[var(--border)] px-3 py-1 text-xs text-[var(--text-secondary)] dark:border-[var(--border)] dark:text-[var(--text-secondary)]">{t}</span>)}</div></div>}
  {project.key_features?.length > 0 && <div className="mt-6"><h2 className="text-sm font-semibold text-[var(--text)]">Key features</h2><ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-[var(--text-muted)]">{project.key_features.map((f,i)=><li key={i}>{f}</li>)}</ul></div>}
  {project.learning_outcomes?.length > 0 && <div className="mt-6"><h2 className="text-sm font-semibold text-[var(--text)]">Learning outcomes</h2><ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-[var(--text-muted)]">{project.learning_outcomes.map((f,i)=><li key={i}>{f}</li>)}</ul></div>}
  <div className="mt-8 flex flex-wrap gap-3">
@@ -126,13 +126,13 @@ function Content({ slug }: { slug: string }) {
  {comments.length === 0 ? <p className="text-sm text-[var(--text-muted)]">No comments yet.</p> : comments.map((c) => (
  <div key={c.id} className="rounded-xl border border-[var(--border)] px-4 py-3 dark:border-[var(--border)]">
  <p className="text-sm text-[var(--text-secondary)]">{c.body}</p>
- <p className="mt-1 text-[11px] text-[var(--text-muted)]">{new Date(c.created_at).toLocaleString()}</p>
+ <p className="mt-1 text-xs text-[var(--text-muted)]">{new Date(c.created_at).toLocaleString()}</p>
  </div>
  ))}
  </div>
  <form onSubmit={submitComment} className="mt-4 flex gap-2">
- <input value={commentBody} onChange={(e) => setCommentBody(e.target.value)} maxLength={2000} placeholder={session ? 'Write a constructive comment...' : 'Sign in to comment'} className="min-w-0 flex-1 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2.5 text-sm dark:border-[var(--border)] dark:bg-[var(--bg)] dark:text-[var(--text)]" />
- <button type="submit" disabled={busy} className="inline-flex items-center gap-2 rounded-xl bg-[var(--primary)] px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-60 dark:bg-[var(--surface-2)] dark:text-[var(--text)]"><Send className="h-4 w-4" />Post</button>
+ <input value={commentBody} onChange={(e) => setCommentBody(e.target.value)} maxLength={2000} placeholder={session ? 'Write a constructive comment...' : 'Sign in to comment'} className="min-w-0 flex-1 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-3 text-sm dark:border-[var(--border)] dark:bg-[var(--bg)] dark:text-[var(--text)]" />
+ <button type="submit" disabled={busy} className="inline-flex items-center gap-2 rounded-xl bg-[var(--primary)] px-4 py-3 text-sm font-semibold text-white disabled:opacity-60 dark:bg-[var(--surface-2)] dark:text-[var(--text)]"><Send className="h-4 w-4" />Post</button>
  </form>
  </section>
  </div>

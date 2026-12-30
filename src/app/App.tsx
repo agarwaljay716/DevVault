@@ -594,7 +594,7 @@ export function App() {
  }
 
  if (!alreadyDone) {
- addToast('Milestone completed!', 'Your roadmap progress has been saved.');
+ addToast('Milestone completed', 'Your roadmap progress has been saved.');
  }
  };
 
@@ -795,7 +795,7 @@ export function App() {
  setCurrentUser(user);
  setVaultData(remoteVault);
  setIsAdmin(await checkAdminAccess());
- addToast('Account created!', 'Your bookmarks and roadmap progress are now synced.');
+ addToast('Account created', 'Your bookmarks and roadmap progress are now synced.');
  } catch (signupError) {
  return { ok: false as const, error: signupError instanceof Error ? signupError.message : 'Account created, but account data could not be loaded.' };
  }

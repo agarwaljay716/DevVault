@@ -77,7 +77,7 @@ function Dialog({
  type="button"
  onClick={onClose}
  aria-label="Close dialog"
- className="rounded-lg p-1.5 text-[var(--text-muted)] transition hover:bg-[var(--surface-2)] hover:text-[var(--text)]"
+ className="rounded-lg p-2 text-[var(--text-muted)] transition hover:bg-[var(--surface-2)] hover:text-[var(--text)]"
  >
  <X className="h-4 w-4" />
  </button>
@@ -131,7 +131,7 @@ function CollectionFormDialog({
  required
  autoFocus
  placeholder="e.g. Backend deep dive"
- className="input-shell mt-1.5"
+ className="input-shell mt-2"
  />
  </div>
  <div>
@@ -145,9 +145,9 @@ function CollectionFormDialog({
  maxLength={500}
  rows={3}
  placeholder="What is this collection for?"
- className="input-shell mt-1.5"
+ className="input-shell mt-2"
  />
- <p className="mt-1 text-right text-[11px] text-[var(--text-muted)]">{description.length}/500</p>
+ <p className="mt-1 text-right text-xs text-[var(--text-muted)]">{description.length}/500</p>
  </div>
  {error && (
  <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700 dark:border-rose-500/30 dark:bg-rose-950/30 dark:text-rose-300">
@@ -236,7 +236,7 @@ function AddItemDialog({
  key={type}
  type="button"
  onClick={() => setItemType(type)}
- className={`rounded-lg px-4 py-1.5 text-xs font-semibold transition ${
+ className={`rounded-lg px-4 py-2 text-xs font-semibold transition ${
  itemType === type
  ? 'bg-[var(--primary)] text-[var(--primary-fg)]'
  : 'text-[var(--text-muted)] hover:text-[var(--text)]'
@@ -277,17 +277,17 @@ function AddItemDialog({
  return (
  <div
  key={entry.id}
- className="flex items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--bg-secondary)] px-4 py-2.5"
+ className="flex items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--bg-secondary)] px-4 py-3"
  >
  <div className="min-w-0">
  <p className="truncate text-sm font-semibold text-[var(--text)]">{entry.title}</p>
- <p className="mt-0.5 truncate text-xs text-[var(--text-muted)]">{entry.subtitle || entry.metric}</p>
+ <p className="mt-1 truncate text-xs text-[var(--text-muted)]">{entry.subtitle || entry.metric}</p>
  </div>
  <button
  type="button"
  disabled={alreadyAdded || addingId === entry.id}
  onClick={() => void handleAdd(entry)}
- className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 text-xs font-semibold text-[var(--text)] transition hover:bg-[var(--surface-2)] disabled:opacity-45"
+ className="inline-flex h-8 shrink-0 items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 text-xs font-semibold text-[var(--text)] transition hover:bg-[var(--surface-2)] disabled:opacity-45"
  >
  {alreadyAdded ? (
  'Added'
@@ -295,7 +295,7 @@ function AddItemDialog({
  'Adding…'
  ) : (
  <>
- <Plus className="h-3.5 w-3.5" /> Add
+ <Plus className="h-4 w-4" /> Add
  </>
  )}
  </button>
@@ -454,8 +454,8 @@ function CollectionsContent() {
  <div className="space-y-8">
  <section className="flex flex-col justify-between gap-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-card sm:p-8 lg:flex-row lg:items-center">
  <div>
- <p className="inline-flex items-center gap-2 text-[11px] font-semibold text-[var(--accent)]">
- <FolderHeart className="h-3.5 w-3.5" /> Personal workspace
+ <p className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--accent)]">
+ <FolderHeart className="h-4 w-4" /> Personal workspace
  </p>
  <h1 className="mt-2 font-display text-3xl font-bold tracking-[-0.03em] text-[var(--text)] sm:text-4xl">
  Collections
@@ -475,7 +475,7 @@ function CollectionsContent() {
 
  <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
  <div className="relative flex-1">
- <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
+ <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
  <input
  value={query}
  onChange={(event) => setQuery(event.target.value)}
@@ -546,17 +546,17 @@ function CollectionsContent() {
  <div className="flex items-start justify-between gap-3">
  <div className="min-w-0">
  <h2 className="truncate font-display text-lg font-bold text-[var(--text)]">{collection.name}</h2>
- <p className="mt-1.5 line-clamp-2 min-h-[2.5rem] text-xs leading-relaxed text-[var(--text-muted)]">
+ <p className="mt-2 line-clamp-2 min-h-[2.5rem] text-xs leading-relaxed text-[var(--text-muted)]">
  {collection.description || 'No description added yet.'}
  </p>
  </div>
- <span className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-1 text-xs font-semibold tabular-nums text-[var(--text)]">
- <Layers className="h-3.5 w-3.5 text-[var(--accent)]" /> {collection.item_count}
+ <span className="inline-flex shrink-0 items-center gap-2 rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1 text-xs font-semibold tabular-nums text-[var(--text)]">
+ <Layers className="h-4 w-4 text-[var(--accent)]" /> {collection.item_count}
  </span>
  </div>
- <div className="mt-4 flex flex-wrap gap-3 text-[11px] text-[var(--text-muted)]">
+ <div className="mt-4 flex flex-wrap gap-3 text-xs text-[var(--text-muted)]">
  <span className="inline-flex items-center gap-1">
- <Calendar className="h-3.5 w-3.5" /> Created {formatDate(collection.created_at)}
+ <Calendar className="h-4 w-4" /> Created {formatDate(collection.created_at)}
  </span>
  <span>Updated {formatDate(collection.updated_at)}</span>
  </div>
@@ -573,23 +573,23 @@ function CollectionsContent() {
  setDetailLoading(false);
  }
  }}
- className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[var(--primary)] px-3.5 text-xs font-semibold text-[var(--primary-fg)] transition hover:opacity-90"
+ className="inline-flex h-8 items-center gap-2 rounded-lg bg-[var(--primary)] px-4 text-xs font-semibold text-[var(--primary-fg)] transition hover:opacity-90"
  >
- Open <ArrowRight className="h-3.5 w-3.5" />
+ Open <ArrowRight className="h-4 w-4" />
  </button>
  <button
  type="button"
  onClick={() => setFormState({ open: true, initial: collection })}
- className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border)] px-3 text-xs font-medium text-[var(--text-secondary)] transition hover:bg-[var(--surface-2)] hover:text-[var(--text)]"
+ className="inline-flex h-8 items-center gap-2 rounded-lg border border-[var(--border)] px-3 text-xs font-medium text-[var(--text-secondary)] transition hover:bg-[var(--surface-2)] hover:text-[var(--text)]"
  >
- <Pencil className="h-3.5 w-3.5" /> Edit
+ <Pencil className="h-4 w-4" /> Edit
  </button>
  <button
  type="button"
  onClick={() => setDeleteTarget(collection)}
- className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border)] px-3 text-xs font-medium text-[var(--text-muted)] transition hover:border-rose-300 hover:bg-rose-50 hover:text-rose-700 dark:hover:border-rose-500/40 dark:hover:bg-rose-950/30 dark:hover:text-rose-300"
+ className="inline-flex h-8 items-center gap-2 rounded-lg border border-[var(--border)] px-3 text-xs font-medium text-[var(--text-muted)] transition hover:border-rose-300 hover:bg-rose-50 hover:text-rose-700 dark:hover:border-rose-500/40 dark:hover:bg-rose-950/30 dark:hover:text-rose-300"
  >
- <Trash2 className="h-3.5 w-3.5" /> Delete
+ <Trash2 className="h-4 w-4" /> Delete
  </button>
  </div>
  </article>
@@ -615,9 +615,9 @@ function CollectionsContent() {
  <button
  type="button"
  onClick={() => setAddOpen(true)}
- className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--primary)] px-4 text-xs font-semibold text-[var(--primary-fg)]"
+ className="inline-flex h-9 items-center gap-2 rounded-lg bg-[var(--primary)] px-4 text-xs font-semibold text-[var(--primary-fg)]"
  >
- <Plus className="h-3.5 w-3.5" /> Add item
+ <Plus className="h-4 w-4" /> Add item
  </button>
  </div>
  {detail.items.length === 0 ? (
@@ -635,15 +635,15 @@ function CollectionsContent() {
  <p className="truncate text-sm font-semibold text-[var(--text)]">
  {item.entry?.title ?? item.item_id}
  </p>
- <p className="mt-0.5 flex items-center gap-2 truncate text-xs text-[var(--text-muted)]">
- <span className="inline-flex items-center gap-1 rounded border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 text-[10px] font-semibold uppercase">
+ <p className="mt-1 flex items-center gap-2 truncate text-xs text-[var(--text-muted)]">
+ <span className="inline-flex items-center gap-1 rounded border border-[var(--border)] bg-[var(--surface)] px-2 py-1 text-xs font-semibold">
  {item.item_type === 'BOOK' ? <BookOpen className="h-3 w-3" /> : <Layers className="h-3 w-3" />}
  {item.item_type === 'BOOK' ? 'Book' : 'Resource'}
  </span>
  {item.entry?.subtitle || 'Unavailable catalog item'}
  </p>
  </div>
- <div className="flex shrink-0 items-center gap-1.5">
+ <div className="flex shrink-0 items-center gap-2">
  {item.entry && (
  <Link
  href={catalogEntryHref(item.entry)}
@@ -651,7 +651,7 @@ function CollectionsContent() {
  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:text-[var(--text)]"
  aria-label={`Open ${item.entry.title}`}
  >
- <ArrowRight className="h-3.5 w-3.5" />
+ <ArrowRight className="h-4 w-4" />
  </Link>
  )}
  <button
@@ -660,7 +660,7 @@ function CollectionsContent() {
  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] hover:border-rose-300 hover:text-rose-600"
  aria-label={`Remove ${item.entry?.title ?? item.item_id}`}
  >
- <Trash2 className="h-3.5 w-3.5" />
+ <Trash2 className="h-4 w-4" />
  </button>
  </div>
  </div>

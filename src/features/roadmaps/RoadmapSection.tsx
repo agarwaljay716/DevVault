@@ -44,8 +44,8 @@ export function RoadmapSection({
  <div className="mx-auto max-w-7xl">
  <Reveal className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
  <div>
- <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-muted)]">
- <Compass className="h-3.5 w-3.5 text-[var(--accent)]" />
+ <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs font-medium text-[var(--text-muted)]">
+ <Compass className="h-4 w-4 text-[var(--accent)]" />
  <span>Interactive learning paths</span>
  </div>
  <h2 className="mt-4 max-w-2xl text-balance font-display text-3xl font-semibold tracking-[-0.03em] text-[var(--text)] sm:text-4xl">
@@ -91,11 +91,11 @@ export function RoadmapSection({
  }}
  />
  <div className="relative flex items-center justify-between">
- <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg)]/80 px-2.5 py-1 text-[11px] font-medium text-[var(--text-secondary)] backdrop-blur">
+ <span className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--bg)]/80 px-3 py-1 text-xs font-medium text-[var(--text-secondary)] backdrop-blur">
  <Route className="h-3 w-3 text-[var(--accent)]" />
  Learning path
  </span>
- <span className="font-mono text-[11px] font-medium text-[var(--text-muted)]">
+ <span className="font-mono text-xs font-medium text-[var(--text-muted)]">
  {activeRoadmap.totalHours}
  </span>
  </div>
@@ -110,7 +110,7 @@ export function RoadmapSection({
  d="M16 41 L36 20 L58 35 L80 16 L88 41"
  fill="none"
  stroke="var(--accent)"
- strokeWidth="1.6"
+ strokeWidth="1.75"
  strokeLinecap="round"
  strokeDasharray="4 4"
  opacity="0.9"
@@ -122,7 +122,7 @@ export function RoadmapSection({
  return (
  <span
  key={stage.id}
- className={`absolute grid h-6 w-6 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border text-[10px] font-semibold ${
+ className={`absolute grid h-6 w-6 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border text-xs font-semibold ${
  isDone
  ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-fg)]'
  : 'border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text-muted)]'
@@ -139,12 +139,12 @@ export function RoadmapSection({
 
  <div className="flex flex-col justify-between gap-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:flex-row sm:items-center sm:p-6 lg:col-span-8">
  <div>
- <div className="flex flex-wrap items-center gap-2.5">
- <span className="inline-block h-2.5 w-2.5 rounded-full bg-[var(--accent)]" />
+ <div className="flex flex-wrap items-center gap-3">
+ <span className="inline-block h-3 w-3 rounded-full bg-[var(--accent)]" />
  <h3 className="font-display text-xl font-bold text-[var(--text)] sm:text-2xl">
  {activeRoadmap.name} Roadmap
  </h3>
- <span className="rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-0.5 text-xs font-semibold text-[var(--text-secondary)]">
+ <span className="rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1 text-xs font-semibold text-[var(--text-secondary)]">
  {activeRoadmap.levelRange}
  </span>
  </div>
@@ -153,7 +153,7 @@ export function RoadmapSection({
  href={`/roadmaps/${encodeURIComponent(activeRoadmap.id)}`}
  className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent)] hover:underline"
  >
- Open dedicated roadmap view <ArrowUpRight className="h-3.5 w-3.5" />
+ Open dedicated roadmap view <ArrowUpRight className="h-4 w-4" />
  </Link>
  </div>
 
@@ -173,8 +173,8 @@ export function RoadmapSection({
  style={{ width: `${progressPercent}%` }}
  />
  </div>
- <p className="mt-2 flex items-center gap-1.5 text-xs tabular-nums text-[var(--text-muted)]">
- <Clock className="h-3.5 w-3.5" />
+ <p className="mt-2 flex items-center gap-2 text-xs tabular-nums text-[var(--text-muted)]">
+ <Clock className="h-4 w-4" />
  <span>Est. total: {activeRoadmap.totalHours}</span>
  </p>
  </div>
@@ -208,7 +208,7 @@ export function RoadmapSection({
  fill="none"
  className="h-4 w-4"
  stroke="currentColor"
- strokeWidth="3"
+ strokeWidth="1.75"
  strokeLinecap="round"
  strokeLinejoin="round"
  >
@@ -229,13 +229,13 @@ export function RoadmapSection({
  <button
  type="button"
  onClick={() => onToggleStage(stage.id)}
- className={`tactile-btn inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1 text-xs font-semibold ${
+ className={`tactile-btn inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-3 py-1 text-xs font-semibold ${
  isDone
  ? 'bg-[var(--accent)] text-[var(--accent-fg)]'
  : 'border border-[var(--border)] bg-[var(--surface-2)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text)]'
  }`}
  >
- <CheckCircle2 className="h-3.5 w-3.5" />
+ <CheckCircle2 className="h-4 w-4" />
  <span>{isDone ? 'Completed' : 'Mark done'}</span>
  </button>
  </div>
@@ -244,13 +244,13 @@ export function RoadmapSection({
 
  <ul className="mt-4 space-y-2">
  {stage.topics.map((topic) => (
- <li key={topic} className="flex items-start gap-2.5 text-xs font-medium text-[var(--text-secondary)]">
+ <li key={topic} className="flex items-start gap-3 text-xs font-medium text-[var(--text-secondary)]">
  <input
  type="checkbox"
  checked={topicProgress[stage.id]?.includes(topic) ?? false}
  onChange={() => onToggleTopic?.(stage.id, topic)}
  aria-label={`Mark ${topic} complete`}
- className="mt-0.5 h-3.5 w-3.5 accent-[var(--accent)]"
+ className="mt-1 h-4 w-4 accent-[var(--accent)]"
  />
  <span className={topicProgress[stage.id]?.includes(topic) ? 'text-[var(--text-muted)] line-through' : ''}>
  {topic}
@@ -260,7 +260,7 @@ export function RoadmapSection({
  </ul>
  </div>
 
- <div className="mt-5 border-t border-[var(--border)] pt-3.5">
+ <div className="mt-5 border-t border-[var(--border)] pt-4">
  <p className="mb-2 text-xs font-medium text-[var(--text-muted)]">
  Recommended links
  </p>
@@ -271,10 +271,10 @@ export function RoadmapSection({
  href={link.url}
  target="_blank"
  rel="noopener noreferrer"
- className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-1 text-xs font-medium text-[var(--text)] transition hover:border-[var(--border-strong)] hover:text-[var(--accent)]"
+ className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1 text-xs font-medium text-[var(--text)] transition hover:border-[var(--border-strong)] hover:text-[var(--accent)]"
  >
  <span>{link.title}</span>
- <span className="text-[11px] text-[var(--text-muted)]">({link.type})</span>
+ <span className="text-xs text-[var(--text-muted)]">({link.type})</span>
  <ArrowUpRight className="h-3 w-3" />
  </a>
  ))}

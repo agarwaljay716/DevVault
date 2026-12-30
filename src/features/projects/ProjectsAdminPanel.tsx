@@ -118,7 +118,7 @@ function formToPayload(form: ProjectFormState): Record<string, unknown> | null {
 }
 
 const inputClass = 'mt-1 h-10 w-full rounded-xl border border-[var(--border)] bg-white px-3 text-sm text-[var(--text)] outline-none focus:border-[var(--border-strong)] dark:border-[var(--border)] dark:bg-[var(--surface-2)] dark:text-[var(--text)]';
-const labelClass = 'block text-[11px] font-bold text-[var(--text-muted)]';
+const labelClass = 'block text-xs font-bold text-[var(--text-muted)]';
 
 export function ProjectsAdminPanel({ accessToken, metadata, onChanged, notify }: AdminPanelProps) {
  const [tab, setTab] = useState<AdminTab>('projects');
@@ -232,7 +232,7 @@ export function ProjectsAdminPanel({ accessToken, metadata, onChanged, notify }:
  key={item}
  type="button"
  onClick={() => setTab(item)}
- className={`rounded-full px-3 py-1.5 text-xs font-semibold capitalize transition ${ tab === item ? 'bg-[var(--primary)] text-[var(--primary-fg)] dark:bg-[var(--surface-2)]' : 'text-[var(--text-muted)]' }`}
+ className={`rounded-full px-3 py-2 text-xs font-semibold capitalize transition ${ tab === item ? 'bg-[var(--primary)] text-[var(--primary-fg)] dark:bg-[var(--surface-2)]' : 'text-[var(--text-muted)]' }`}
  >
  {item}
  </button>
@@ -248,9 +248,9 @@ export function ProjectsAdminPanel({ accessToken, metadata, onChanged, notify }:
  <button
  type="button"
  onClick={() => setFormState(emptyProjectForm(categories[0]?.slug ?? 'web-development'))}
- className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[var(--primary)] px-4 text-xs font-semibold text-[var(--primary-fg)] dark:bg-[var(--surface-2)] dark:text-[var(--text)]"
+ className="inline-flex h-9 items-center gap-2 rounded-full bg-[var(--primary)] px-4 text-xs font-semibold text-[var(--primary-fg)] dark:bg-[var(--surface-2)] dark:text-[var(--text)]"
  >
- <Plus className="h-3.5 w-3.5" /> New project
+ <Plus className="h-4 w-4" /> New project
  </button>
  </div>
 
@@ -308,19 +308,19 @@ export function ProjectsAdminPanel({ accessToken, metadata, onChanged, notify }:
  <div key={project.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--border)]/80 bg-[var(--bg)] px-4 py-3 dark:border-[var(--border)] dark:bg-[var(--surface)]">
  <div className="min-w-0">
  <p className="truncate text-sm font-semibold text-[var(--text)]">{project.title}</p>
- <p className="mt-0.5 text-[11px] text-[var(--text-muted)]">
+ <p className="mt-1 text-xs text-[var(--text-muted)]">
  {project.category_slug} · {project.difficulty.toLowerCase()} · {project.is_published ? 'Published' : 'Draft'}
  </p>
  </div>
  <div className="flex items-center gap-2">
- <button type="button" onClick={() => void handleTogglePublish(project)} className="rounded-full border border-[var(--border)] px-3 py-1.5 text-[11px] font-semibold text-[var(--text)] dark:border-[var(--border)] dark:text-[var(--text)]">
+ <button type="button" onClick={() => void handleTogglePublish(project)} className="rounded-full border border-[var(--border)] px-3 py-2 text-xs font-semibold text-[var(--text)] dark:border-[var(--border)] dark:text-[var(--text)]">
  {project.is_published ? 'Unpublish' : 'Publish'}
  </button>
  <button type="button" onClick={() => setFormState(projectToForm(project))} className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border)] text-[var(--text-muted)] dark:border-[var(--border)] dark:text-[var(--text-muted)]" aria-label={`Edit ${project.title}`}>
- <Pencil className="h-3.5 w-3.5" />
+ <Pencil className="h-4 w-4" />
  </button>
  <button type="button" onClick={() => void handleDelete('project', project.id)} className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border)] text-[var(--text-muted)] dark:border-[var(--border)] dark:text-[var(--text-muted)]" aria-label={`Delete ${project.title}`}>
- <Trash2 className="h-3.5 w-3.5" />
+ <Trash2 className="h-4 w-4" />
  </button>
  </div>
  </div>
@@ -339,23 +339,23 @@ export function ProjectsAdminPanel({ accessToken, metadata, onChanged, notify }:
  <label className="inline-flex items-center gap-2 pb-2 text-xs font-semibold text-[var(--text)]">
  <input type="checkbox" checked={categoryForm.is_active} onChange={(e) => setCategoryForm({ ...categoryForm, is_active: e.target.checked })} /> Active
  </label>
- <button type="button" disabled={saving} onClick={() => void handleSaveMetadata('category')} className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[var(--primary)] px-4 text-xs font-semibold text-[var(--primary-fg)] disabled:opacity-50 dark:bg-[var(--surface-2)] dark:text-[var(--text)]">
- <Plus className="h-3.5 w-3.5" /> Save category
+ <button type="button" disabled={saving} onClick={() => void handleSaveMetadata('category')} className="inline-flex h-10 items-center gap-2 rounded-full bg-[var(--primary)] px-4 text-xs font-semibold text-[var(--primary-fg)] disabled:opacity-50 dark:bg-[var(--surface-2)] dark:text-[var(--text)]">
+ <Plus className="h-4 w-4" /> Save category
  </button>
  </div>
  <div className="grid gap-2 sm:grid-cols-2">
  {categories.map((category) => (
- <div key={category.slug} className="flex items-center justify-between gap-2 rounded-xl border border-[var(--border)]/80 bg-[var(--bg)] px-3.5 py-2.5 dark:border-[var(--border)] dark:bg-[var(--surface)]">
+ <div key={category.slug} className="flex items-center justify-between gap-2 rounded-xl border border-[var(--border)]/80 bg-[var(--bg)] px-4 py-3 dark:border-[var(--border)] dark:bg-[var(--surface)]">
  <div className="min-w-0">
  <p className="truncate text-xs font-semibold text-[var(--text)]">{category.name} {!category.is_active && '(inactive)'}</p>
- <p className="truncate text-[11px] text-[var(--text-muted)]">{category.slug} · {category.description}</p>
+ <p className="truncate text-xs text-[var(--text-muted)]">{category.slug} · {category.description}</p>
  </div>
- <div className="flex shrink-0 items-center gap-1.5">
+ <div className="flex shrink-0 items-center gap-2">
  <button type="button" onClick={() => setCategoryForm({ slug: category.slug, name: category.name, description: category.description, sort_order: category.sort_order, is_active: category.is_active })} className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border)] text-[var(--text-muted)] dark:border-[var(--border)] dark:text-[var(--text-muted)]" aria-label={`Edit ${category.name}`}>
- <Pencil className="h-3.5 w-3.5" />
+ <Pencil className="h-4 w-4" />
  </button>
  <button type="button" onClick={() => void handleDelete('category', category.slug)} className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border)] text-[var(--text-muted)] dark:border-[var(--border)] dark:text-[var(--text-muted)]" aria-label={`Delete ${category.name}`}>
- <Trash2 className="h-3.5 w-3.5" />
+ <Trash2 className="h-4 w-4" />
  </button>
  </div>
  </div>
@@ -373,13 +373,13 @@ export function ProjectsAdminPanel({ accessToken, metadata, onChanged, notify }:
  <label className="inline-flex items-center gap-2 pb-2 text-xs font-semibold text-[var(--text)]">
  <input type="checkbox" checked={technologyForm.is_active} onChange={(e) => setTechnologyForm({ ...technologyForm, is_active: e.target.checked })} /> Active
  </label>
- <button type="button" disabled={saving} onClick={() => void handleSaveMetadata('technology')} className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[var(--primary)] px-4 text-xs font-semibold text-[var(--primary-fg)] disabled:opacity-50 dark:bg-[var(--surface-2)] dark:text-[var(--text)]">
- <Plus className="h-3.5 w-3.5" /> Save technology
+ <button type="button" disabled={saving} onClick={() => void handleSaveMetadata('technology')} className="inline-flex h-10 items-center gap-2 rounded-full bg-[var(--primary)] px-4 text-xs font-semibold text-[var(--primary-fg)] disabled:opacity-50 dark:bg-[var(--surface-2)] dark:text-[var(--text)]">
+ <Plus className="h-4 w-4" /> Save technology
  </button>
  </div>
  <div className="flex flex-wrap gap-2">
  {technologies.map((technology) => (
- <div key={technology.slug} className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 text-xs font-semibold text-[var(--text)] dark:border-[var(--border)] dark:bg-[var(--surface)] dark:text-[var(--text)]">
+ <div key={technology.slug} className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-xs font-semibold text-[var(--text)] dark:border-[var(--border)] dark:bg-[var(--surface)] dark:text-[var(--text)]">
  <button type="button" onClick={() => setTechnologyForm({ slug: technology.slug, name: technology.name, sort_order: technology.sort_order, is_active: technology.is_active })}>
  {technology.name}{!technology.is_active && ' (inactive)'}
  </button>

@@ -64,7 +64,7 @@ export function HeroSection({
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-center">
           <div>
             <p className="text-sm font-medium text-[var(--accent)]">Developer resource library</p>
-            <h1 className="mt-4 max-w-xl text-balance font-display text-4xl font-semibold leading-[1.05] tracking-[-0.03em] text-[var(--text)] sm:text-5xl">
+            <h1 className="mt-4 max-w-xl text-balance font-display text-4xl font-semibold leading-[1.05] tracking-[-0.03em] text-[var(--text)]">
               The resources you keep looking up, kept in one place.
             </h1>
             <p className="mt-5 max-w-lg text-base leading-7 text-[var(--text-secondary)]">
@@ -123,7 +123,7 @@ export function HeroSection({
             </div>
 
             <div
-              className="mt-5 flex h-2.5 w-full overflow-hidden rounded-full bg-[var(--surface-2)]"
+              className="mt-5 flex h-3 w-full overflow-hidden rounded-full bg-[var(--surface-2)]"
               role="img"
               aria-label="Share of resources by category"
             >

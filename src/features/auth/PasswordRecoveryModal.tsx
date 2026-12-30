@@ -90,7 +90,7 @@ export function PasswordRecoveryModal({
  type="button"
  onClick={onClose}
  aria-label="Close"
- className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-1.5 text-[var(--text-muted)] hover:text-[var(--text)]"
+ className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-2 text-[var(--text-muted)] hover:text-[var(--text)]"
  >
  <X className="h-4 w-4" />
  </button>
@@ -125,8 +125,8 @@ export function PasswordRecoveryModal({
  {mode === 'request' ? (
  <label className="block text-xs font-semibold text-[var(--text-secondary)]">
  Email address
- <span className="relative mt-1.5 block">
- <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
+ <span className="relative mt-2 block">
+ <Mail className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
  <input
  type="email"
  required
@@ -142,8 +142,8 @@ export function PasswordRecoveryModal({
  <>
  <label className="block text-xs font-semibold text-[var(--text-secondary)]">
  New password
- <span className="relative mt-1.5 block">
- <KeyRound className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
+ <span className="relative mt-2 block">
+ <KeyRound className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
  <input
  type="password"
  required
@@ -166,7 +166,7 @@ export function PasswordRecoveryModal({
  value={confirmPassword}
  onChange={(event) => setConfirmPassword(event.target.value)}
  placeholder="Enter it again"
- className="input-shell mt-1.5"
+ className="input-shell mt-2"
  />
  </label>
  </>

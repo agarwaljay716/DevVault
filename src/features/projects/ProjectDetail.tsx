@@ -36,7 +36,7 @@ function difficultyClass(difficulty: ProjectDifficulty): string {
 function Section({ title, icon, children }: { title: string; icon: React.ReactNode; children: React.ReactNode }) {
  return (
  <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-card sm:p-6">
- <div className="mb-4 flex items-center gap-2.5">
+ <div className="mb-4 flex items-center gap-3">
  <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface-2)] text-[var(--accent)]">
  {icon}
  </span>
@@ -53,7 +53,7 @@ function BulletList({ items, empty }: { items: string[]; empty: string }) {
  <ul className="space-y-2">
  {items.map((item, index) => (
  <li key={`${index}-${item}`} className="flex items-start gap-2 text-sm text-[var(--text-secondary)]">
- <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" />
+ <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[var(--accent)]" />
  <span>{item}</span>
  </li>
  ))}
@@ -165,10 +165,10 @@ function DetailContent({ projectId }: { projectId: string }) {
  <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
  <div className="max-w-3xl">
  <div className="flex flex-wrap gap-2">
- <span className="rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--text-secondary)]">
+ <span className="rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1 text-xs font-semibold text-[var(--text-secondary)]">
  {categoryName}
  </span>
- <span className={`rounded-md border px-2.5 py-0.5 text-[11px] font-semibold ${difficultyClass(project.difficulty)}`}>
+ <span className={`rounded-md border px-3 py-1 text-xs font-semibold ${difficultyClass(project.difficulty)}`}>
  {project.difficulty.toLowerCase()}
  </span>
  </div>
@@ -187,7 +187,7 @@ function DetailContent({ projectId }: { projectId: string }) {
  rel="noreferrer noopener"
  className="inline-flex h-10 items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 text-sm font-semibold text-[var(--text)] transition hover:bg-[var(--surface-2)]"
  >
- <GitBranch className="h-4 w-4" /> GitHub <ExternalLink className="h-3.5 w-3.5" />
+ <GitBranch className="h-4 w-4" /> GitHub <ExternalLink className="h-4 w-4" />
  </a>
  )}
  <button
@@ -208,17 +208,17 @@ function DetailContent({ projectId }: { projectId: string }) {
 
  <div className="mt-6 grid gap-3 sm:grid-cols-3">
  <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-secondary)] p-4">
- <p className="text-[11px] font-semibold text-[var(--text-muted)]">Difficulty</p>
+ <p className="text-xs font-semibold text-[var(--text-muted)]">Difficulty</p>
  <p className="mt-1 text-sm font-semibold text-[var(--text)]">
  {project.difficulty.charAt(0) + project.difficulty.slice(1).toLowerCase()}
  </p>
  </div>
  <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-secondary)] p-4">
- <p className="text-[11px] font-semibold text-[var(--text-muted)]">Implementation steps</p>
+ <p className="text-xs font-semibold text-[var(--text-muted)]">Implementation steps</p>
  <p className="mt-1 text-sm font-semibold text-[var(--text)]">{project.implementation_steps.length} planned steps</p>
  </div>
  <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-secondary)] p-4">
- <p className="text-[11px] font-semibold text-[var(--text-muted)]">Core features</p>
+ <p className="text-xs font-semibold text-[var(--text-muted)]">Core features</p>
  <p className="mt-1 text-sm font-semibold text-[var(--text)]">{project.core_features.length} core features</p>
  </div>
  </div>
@@ -253,7 +253,7 @@ function DetailContent({ projectId }: { projectId: string }) {
  <div className="flex flex-wrap gap-2">
  {project.technology_slugs.length > 0 ? (
  project.technology_slugs.map((slug) => (
- <span key={slug} className="rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-1 text-xs font-semibold text-[var(--text)]">
+ <span key={slug} className="rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1 text-xs font-semibold text-[var(--text)]">
  {technologyNames[slug] ?? slug}
  </span>
  ))
@@ -294,9 +294,9 @@ function DetailContent({ projectId }: { projectId: string }) {
  <p className="mt-1 text-sm leading-relaxed text-[var(--text-muted)]">{step.description}</p>
  )}
  {step.topics && step.topics.length > 0 && (
- <div className="mt-3 flex flex-wrap gap-1.5">
+ <div className="mt-3 flex flex-wrap gap-2">
  {step.topics.map((topic) => (
- <span key={topic} className="rounded-md border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-secondary)]">
+ <span key={topic} className="rounded-md border border-[var(--border)] bg-[var(--surface)] px-2 py-1 text-xs font-medium text-[var(--text-secondary)]">
  {topic}
  </span>
  ))}
@@ -317,7 +317,7 @@ function DetailContent({ projectId }: { projectId: string }) {
  <div className="grid gap-3 sm:grid-cols-2">
  {project.milestones.map((milestone, index) => (
  <div key={`${index}-${milestone.title}`} className="rounded-xl border border-[var(--border)] bg-[var(--bg-secondary)] p-4">
- <p className="text-[11px] font-semibold text-[var(--accent)]">
+ <p className="text-xs font-semibold text-[var(--accent)]">
  Milestone {index + 1}
  </p>
  <p className="mt-1 text-sm font-semibold text-[var(--text)]">{milestone.title}</p>

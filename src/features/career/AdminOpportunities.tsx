@@ -37,7 +37,7 @@ function Content() {
  setItems((arr) => arr.map(x => x.id===id ? { ...x, [key]: value } : x));
  };
 
- if (!sessionLoading && !session) return <div className="mx-auto max-w-3xl py-12"><p className="text-sm text-[var(--text-muted)]">Sign in to manage opportunities.</p><button onClick={()=>openAuth('signin')} className="mt-4 rounded-full bg-[var(--primary)] px-5 py-2.5 text-sm font-semibold text-white dark:bg-[var(--surface-2)] dark:text-[var(--text)]">Sign in</button></div>;
+ if (!sessionLoading && !session) return <div className="mx-auto max-w-3xl py-12"><p className="text-sm text-[var(--text-muted)]">Sign in to manage opportunities.</p><button onClick={()=>openAuth('signin')} className="mt-4 rounded-full bg-[var(--primary)] px-5 py-3 text-sm font-semibold text-white dark:bg-[var(--surface-2)] dark:text-[var(--text)]">Sign in</button></div>;
  if (!sessionLoading && session && !isAdmin) return <div className="mx-auto max-w-3xl py-12 text-sm text-[var(--text-muted)]">Administrator access is required.</div>;
  const input = "mt-1 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2 text-sm dark:border-[var(--border)] dark:bg-[var(--bg)] dark:text-[var(--text)]";
  return (
@@ -54,7 +54,7 @@ function Content() {
  <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={form.is_remote} onChange={e=>setForm({...form,is_remote:e.target.checked})} />Remote</label>
  <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={form.is_verified} onChange={e=>setForm({...form,is_verified:e.target.checked})} />Verified</label>
  <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={form.is_published} onChange={e=>setForm({...form,is_published:e.target.checked})} />Published</label>
- <button className="rounded-full bg-[var(--primary)] px-5 py-2.5 text-sm font-semibold text-white dark:bg-[var(--surface-2)] dark:text-[var(--text)]">Create</button>
+ <button className="rounded-full bg-[var(--primary)] px-5 py-3 text-sm font-semibold text-white dark:bg-[var(--surface-2)] dark:text-[var(--text)]">Create</button>
  </form>
  <div className="space-y-3">
  {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : items.map(o => (

@@ -27,7 +27,7 @@ function Content() {
  }, [session, sessionLoading]);
 
  if (!sessionLoading && !session) {
- return <div className="mx-auto max-w-3xl px-4 py-10"><div className="rounded-[24px] border border-[var(--border)] bg-white p-8 text-center dark:border-[var(--border)] dark:bg-[var(--surface)]"><h1 className="font-display text-2xl font-bold text-[var(--text)]">Sign in to manage your profile</h1><p className="mt-2 text-sm text-[var(--text-muted)]">Your developer profile is private until you make it public.</p><button onClick={() => openAuth('signin')} className="mt-5 rounded-full bg-[var(--primary)] px-5 py-2.5 text-sm font-semibold text-white dark:bg-[var(--surface-2)] dark:text-[var(--text)]">Sign in</button></div></div>;
+ return <div className="mx-auto max-w-3xl px-4 py-10"><div className="rounded-[24px] border border-[var(--border)] bg-white p-8 text-center dark:border-[var(--border)] dark:bg-[var(--surface)]"><h1 className="font-display text-2xl font-bold text-[var(--text)]">Sign in to manage your profile</h1><p className="mt-2 text-sm text-[var(--text-muted)]">Your developer profile is private until you make it public.</p><button onClick={() => openAuth('signin')} className="mt-5 rounded-full bg-[var(--primary)] px-5 py-3 text-sm font-semibold text-white dark:bg-[var(--surface-2)] dark:text-[var(--text)]">Sign in</button></div></div>;
  }
 
  const save = async (e: React.FormEvent) => {
@@ -45,7 +45,7 @@ function Content() {
  <div className="mx-auto max-w-4xl">
  <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
  <div>
- <p className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-white px-3 py-1 text-xs font-semibold text-[var(--text-muted)] dark:border-[var(--border)] dark:bg-[var(--surface)] dark:text-[var(--text-muted)]"><UserCircle2 className="h-3.5 w-3.5" /> Developer Profile</p>
+ <p className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-white px-3 py-1 text-xs font-semibold text-[var(--text-muted)] dark:border-[var(--border)] dark:bg-[var(--surface)] dark:text-[var(--text-muted)]"><UserCircle2 className="h-4 w-4" /> Developer Profile</p>
  <h1 className="mt-4 font-display text-3xl font-bold tracking-tight text-[var(--text)]">Your public developer identity</h1>
  <p className="mt-2 text-sm text-[var(--text-muted)]">Control what others see. Email and private data are never shown publicly.</p>
  </div>
@@ -58,32 +58,32 @@ function Content() {
  <form onSubmit={save} className="space-y-5 rounded-[24px] border border-[var(--border)] bg-white p-5 dark:border-[var(--border)] dark:bg-[var(--surface)] sm:p-6">
  <div className="grid gap-4 sm:grid-cols-2">
  <label className="block text-sm font-medium text-[var(--text)]">Display name
- <input value={profile.display_name} onChange={e => setProfile({ ...profile, display_name: e.target.value })} maxLength={80} className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2.5 text-sm dark:border-[var(--border)] dark:bg-[var(--bg)] dark:text-[var(--text)]" />
+ <input value={profile.display_name} onChange={e => setProfile({ ...profile, display_name: e.target.value })} maxLength={80} className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-3 text-sm dark:border-[var(--border)] dark:bg-[var(--bg)] dark:text-[var(--text)]" />
  </label>
  <label className="block text-sm font-medium text-[var(--text)]">Headline
- <input value={profile.headline} onChange={e => setProfile({ ...profile, headline: e.target.value })} maxLength={120} placeholder="e.g. Full-stack developer & CS student" className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2.5 text-sm dark:border-[var(--border)] dark:bg-[var(--bg)] dark:text-[var(--text)]" />
+ <input value={profile.headline} onChange={e => setProfile({ ...profile, headline: e.target.value })} maxLength={120} placeholder="e.g. Full-stack developer & CS student" className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-3 text-sm dark:border-[var(--border)] dark:bg-[var(--bg)] dark:text-[var(--text)]" />
  </label>
  </div>
  <label className="block text-sm font-medium text-[var(--text)]">Bio
- <textarea value={profile.bio} onChange={e => setProfile({ ...profile, bio: e.target.value })} maxLength={1000} rows={4} className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2.5 text-sm dark:border-[var(--border)] dark:bg-[var(--bg)] dark:text-[var(--text)]" />
+ <textarea value={profile.bio} onChange={e => setProfile({ ...profile, bio: e.target.value })} maxLength={1000} rows={4} className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-3 text-sm dark:border-[var(--border)] dark:bg-[var(--bg)] dark:text-[var(--text)]" />
  </label>
  <div className="grid gap-4 sm:grid-cols-2">
  <label className="block text-sm font-medium text-[var(--text)]">Skills (comma separated)
- <input value={fromList(profile.skills)} onChange={e => setProfile({ ...profile, skills: toList(e.target.value) })} className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2.5 text-sm dark:border-[var(--border)] dark:bg-[var(--bg)] dark:text-[var(--text)]" />
+ <input value={fromList(profile.skills)} onChange={e => setProfile({ ...profile, skills: toList(e.target.value) })} className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-3 text-sm dark:border-[var(--border)] dark:bg-[var(--bg)] dark:text-[var(--text)]" />
  </label>
  <label className="block text-sm font-medium text-[var(--text)]">Interests (comma separated)
- <input value={fromList(profile.interests)} onChange={e => setProfile({ ...profile, interests: toList(e.target.value) })} className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2.5 text-sm dark:border-[var(--border)] dark:bg-[var(--bg)] dark:text-[var(--text)]" />
+ <input value={fromList(profile.interests)} onChange={e => setProfile({ ...profile, interests: toList(e.target.value) })} className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-3 text-sm dark:border-[var(--border)] dark:bg-[var(--bg)] dark:text-[var(--text)]" />
  </label>
  </div>
  <label className="block text-sm font-medium text-[var(--text)]">Career goals (comma separated)
- <input value={fromList(profile.career_goals)} onChange={e => setProfile({ ...profile, career_goals: toList(e.target.value) })} className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2.5 text-sm dark:border-[var(--border)] dark:bg-[var(--bg)] dark:text-[var(--text)]" />
+ <input value={fromList(profile.career_goals)} onChange={e => setProfile({ ...profile, career_goals: toList(e.target.value) })} className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-3 text-sm dark:border-[var(--border)] dark:bg-[var(--bg)] dark:text-[var(--text)]" />
  </label>
  <div className="grid gap-4 sm:grid-cols-2">
  <label className="block text-sm font-medium text-[var(--text)]">GitHub URL
- <input value={profile.github_url ?? ''} onChange={e => setProfile({ ...profile, github_url: e.target.value || null })} placeholder="https://github.com/username" className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2.5 text-sm dark:border-[var(--border)] dark:bg-[var(--bg)] dark:text-[var(--text)]" />
+ <input value={profile.github_url ?? ''} onChange={e => setProfile({ ...profile, github_url: e.target.value || null })} placeholder="https://github.com/username" className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-3 text-sm dark:border-[var(--border)] dark:bg-[var(--bg)] dark:text-[var(--text)]" />
  </label>
  <label className="block text-sm font-medium text-[var(--text)]">Portfolio URL
- <input value={profile.portfolio_url ?? ''} onChange={e => setProfile({ ...profile, portfolio_url: e.target.value || null })} placeholder="https://..." className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2.5 text-sm dark:border-[var(--border)] dark:bg-[var(--bg)] dark:text-[var(--text)]" />
+ <input value={profile.portfolio_url ?? ''} onChange={e => setProfile({ ...profile, portfolio_url: e.target.value || null })} placeholder="https://..." className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-3 text-sm dark:border-[var(--border)] dark:bg-[var(--bg)] dark:text-[var(--text)]" />
  </label>
  </div>
  <div className="grid gap-3 sm:grid-cols-2">

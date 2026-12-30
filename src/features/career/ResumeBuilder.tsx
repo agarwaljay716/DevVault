@@ -136,11 +136,11 @@ function Content() {
  <div className="mx-auto max-w-7xl space-y-6">
  <div className="flex flex-wrap items-end justify-between gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-card print:hidden">
  <div>
- <p className="inline-flex items-center gap-2 text-[11px] font-semibold text-[var(--accent)]">
- <FileText className="h-3.5 w-3.5" /> Career · Resume
+ <p className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--accent)]">
+ <FileText className="h-4 w-4" /> Career · Resume
  </p>
  <h1 className="mt-2 font-display text-3xl font-bold text-[var(--text)]">Resume Builder</h1>
- <p className="mt-1.5 text-sm text-[var(--text-muted)]">
+ <p className="mt-2 text-sm text-[var(--text-muted)]">
  Private by default. Fill details, live preview, then print or save as PDF.
  </p>
  </div>
@@ -188,36 +188,36 @@ function Content() {
  ).map(([k, l]) => (
  <label key={k} className="block text-xs font-semibold text-[var(--text-secondary)]">
  {l}
- <input value={r[k]} onChange={set(k)} className="input-shell mt-1.5" />
+ <input value={r[k]} onChange={set(k)} className="input-shell mt-2" />
  </label>
  ))}
  <label className="block text-xs font-semibold text-[var(--text-secondary)]">
  Summary
- <textarea value={r.summary} onChange={set('summary')} rows={3} className="input-shell mt-1.5" />
+ <textarea value={r.summary} onChange={set('summary')} rows={3} className="input-shell mt-2" />
  </label>
  <label className="block text-xs font-semibold text-[var(--text-secondary)]">
  Education (one per line)
- <textarea value={r.education} onChange={set('education')} rows={3} className="input-shell mt-1.5" />
+ <textarea value={r.education} onChange={set('education')} rows={3} className="input-shell mt-2" />
  </label>
  <label className="block text-xs font-semibold text-[var(--text-secondary)]">
  Skills (comma separated)
- <textarea value={r.skills} onChange={set('skills')} rows={2} className="input-shell mt-1.5" />
+ <textarea value={r.skills} onChange={set('skills')} rows={2} className="input-shell mt-2" />
  </label>
  <label className="block text-xs font-semibold text-[var(--text-secondary)]">
  Projects (one per line)
- <textarea value={r.projects} onChange={set('projects')} rows={3} className="input-shell mt-1.5" />
+ <textarea value={r.projects} onChange={set('projects')} rows={3} className="input-shell mt-2" />
  </label>
  <label className="block text-xs font-semibold text-[var(--text-secondary)]">
  Experience (one per line)
- <textarea value={r.experience} onChange={set('experience')} rows={3} className="input-shell mt-1.5" />
+ <textarea value={r.experience} onChange={set('experience')} rows={3} className="input-shell mt-2" />
  </label>
  <label className="block text-xs font-semibold text-[var(--text-secondary)]">
  Certifications (one per line)
- <textarea value={r.certifications} onChange={set('certifications')} rows={2} className="input-shell mt-1.5" />
+ <textarea value={r.certifications} onChange={set('certifications')} rows={2} className="input-shell mt-2" />
  </label>
  <label className="block text-xs font-semibold text-[var(--text-secondary)]">
  Achievements (one per line)
- <textarea value={r.achievements} onChange={set('achievements')} rows={2} className="input-shell mt-1.5" />
+ <textarea value={r.achievements} onChange={set('achievements')} rows={2} className="input-shell mt-2" />
  </label>
  </div>
 
@@ -232,7 +232,7 @@ function Content() {
  {r.links && <p className="mt-1 text-sm text-[var(--accent)] print:text-zinc-700">{r.links}</p>}
  {r.summary && (
  <section className="mt-5">
- <h3 className="border-b border-[var(--border)] pb-1 text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
+ <h3 className="border-b border-[var(--border)] pb-1 text-xs font-bold text-[var(--text-muted)]">
  Summary
  </h3>
  <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">{r.summary}</p>
@@ -240,7 +240,7 @@ function Content() {
  )}
  {r.skills && (
  <section className="mt-5">
- <h3 className="border-b border-[var(--border)] pb-1 text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
+ <h3 className="border-b border-[var(--border)] pb-1 text-xs font-bold text-[var(--text-muted)]">
  Skills
  </h3>
  <p className="mt-2 text-sm text-[var(--text-secondary)]">{r.skills}</p>
@@ -248,7 +248,7 @@ function Content() {
  )}
  {r.education && (
  <section className="mt-5">
- <h3 className="border-b border-[var(--border)] pb-1 text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
+ <h3 className="border-b border-[var(--border)] pb-1 text-xs font-bold text-[var(--text-muted)]">
  Education
  </h3>
  <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-[var(--text-secondary)]">
@@ -258,7 +258,7 @@ function Content() {
  )}
  {r.projects && (
  <section className="mt-5">
- <h3 className="border-b border-[var(--border)] pb-1 text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
+ <h3 className="border-b border-[var(--border)] pb-1 text-xs font-bold text-[var(--text-muted)]">
  Projects
  </h3>
  <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-[var(--text-secondary)]">
@@ -268,7 +268,7 @@ function Content() {
  )}
  {r.experience && (
  <section className="mt-5">
- <h3 className="border-b border-[var(--border)] pb-1 text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
+ <h3 className="border-b border-[var(--border)] pb-1 text-xs font-bold text-[var(--text-muted)]">
  Experience
  </h3>
  <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-[var(--text-secondary)]">
@@ -278,7 +278,7 @@ function Content() {
  )}
  {r.certifications && (
  <section className="mt-5">
- <h3 className="border-b border-[var(--border)] pb-1 text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
+ <h3 className="border-b border-[var(--border)] pb-1 text-xs font-bold text-[var(--text-muted)]">
  Certifications
  </h3>
  <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-[var(--text-secondary)]">
@@ -288,7 +288,7 @@ function Content() {
  )}
  {r.achievements && (
  <section className="mt-5">
- <h3 className="border-b border-[var(--border)] pb-1 text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
+ <h3 className="border-b border-[var(--border)] pb-1 text-xs font-bold text-[var(--text-muted)]">
  Achievements
  </h3>
  <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-[var(--text-secondary)]">

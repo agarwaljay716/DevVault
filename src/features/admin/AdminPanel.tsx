@@ -283,7 +283,7 @@ export function AdminPanel({ onClose, onChanged }: AdminPanelProps) {
  <section className="admin-panel flex max-h-[92svh] w-full max-w-5xl flex-col overflow-hidden rounded-[28px] border border-[var(--border)] bg-white text-[var(--text)] shadow-[0_30px_100px_-35px_rgba(0,0,0,0.18)] dark:border-[var(--border)] dark:bg-[var(--surface)] dark:text-[var(--text)] dark:shadow-[0_30px_100px_-35px_rgba(0,0,0,0.9)]">
  <header className="flex items-center justify-between border-b border-slate-900/10 px-5 py-4 dark:border-white/10 sm:px-7">
  <div>
- <h2 className="text-xl font-extrabold text-[var(--text)]">Resource Admin</h2>
+ <h2 className="text-xl font-semibold text-[var(--text)]">Resource Admin</h2>
  <p className="mt-1 text-sm text-[var(--text-muted)]">Create, edit, publish, and remove resources.</p>
  </div>
  <button type="button" onClick={onClose} aria-label="Close admin panel" className="rounded-full border p-2 text-[var(--text-muted)] dark:border-white/15 dark:text-[var(--text-secondary)]"><X className="h-4 w-4" /></button>
@@ -296,7 +296,7 @@ export function AdminPanel({ onClose, onChanged }: AdminPanelProps) {
 
  {activeSection === 'books' ? <div className="min-h-0 flex-1 overflow-y-auto p-5 lg:p-7"><BooksAdminPanel onChanged={onChanged} /></div> : <div className="grid min-h-0 flex-1 gap-5 overflow-y-auto p-5 lg:grid-cols-[1.1fr_0.9fr] lg:p-7">
  <div>
- <h3 className="mb-3 text-sm font-extrabold text-[var(--text)]">Resources ({resources.length})</h3>
+ <h3 className="mb-3 text-sm font-semibold text-[var(--text)]">Resources ({resources.length})</h3>
  <label className="mb-3 flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 ">
  <Search aria-hidden="true" className="h-4 w-4 shrink-0 text-ink-400" />
  <input
@@ -308,7 +308,7 @@ export function AdminPanel({ onClose, onChanged }: AdminPanelProps) {
  }}
  placeholder="Search resources by name, category, tag…"
  aria-label="Search admin resources"
- className="min-w-0 flex-1 bg-transparent py-2.5 text-sm text-ink-900 outline-none placeholder:text-ink-400 dark:text-[var(--text)]"
+ className="min-w-0 flex-1 bg-transparent py-3 text-sm text-ink-900 outline-none placeholder:text-ink-400 dark:text-[var(--text)]"
  />
  </label>
  <select
@@ -318,7 +318,7 @@ export function AdminPanel({ onClose, onChanged }: AdminPanelProps) {
  setVisibleCount(RESOURCE_PAGE_SIZE);
  }}
  aria-label="Filter admin resources by difficulty"
- className="mb-3 w-full rounded-xl border border-[var(--border)] bg-white px-3 py-2.5 text-sm font-semibold text-[var(--text)] dark:border-white/10 dark:bg-[var(--surface)] dark:text-[var(--text)]"
+ className="mb-3 w-full rounded-xl border border-[var(--border)] bg-white px-3 py-3 text-sm font-semibold text-[var(--text)] dark:border-white/10 dark:bg-[var(--surface)] dark:text-[var(--text)]"
  >
  {LEVELS.map((level) => <option key={level}>{level}</option>)}
  </select>
@@ -328,7 +328,7 @@ export function AdminPanel({ onClose, onChanged }: AdminPanelProps) {
  <article key={resource.id} className="flex items-center justify-between gap-3 rounded-2xl border border-[var(--border)] p-3 dark:border-white/10">
  <div className="min-w-0">
  <p className="truncate text-sm font-bold text-[var(--text)]">{resource.title}</p>
- <p className="mt-0.5 text-xs text-[var(--text-muted)]">{resource.category} · {resource.status}</p>
+ <p className="mt-1 text-xs text-[var(--text-muted)]">{resource.category} · {resource.status}</p>
  </div>
  <div className="flex shrink-0 items-center gap-1">
  <button type="button" onClick={() => void setStatus(resource, resource.status === 'published' ? 'draft' : 'published')} title={resource.status === 'published' ? 'Unpublish' : 'Publish'} className="rounded-lg p-2 text-[var(--text-secondary)] hover:bg-[var(--primary)] dark:text-[var(--text-secondary)] dark:hover:bg-[var(--surface-2)] dark:bg-[var(--surface-2)]/40">{resource.status === 'published' ? <Check className="h-4 w-4" /> : <span className="text-xs font-bold">Publish</span>}</button>
@@ -359,21 +359,21 @@ export function AdminPanel({ onClose, onChanged }: AdminPanelProps) {
 
  <form id="admin-resource-form" onSubmit={(event) => void handleSave(event)} className="space-y-3 rounded-2xl bg-slate-100 p-4 dark:bg-[var(--surface)]">
  <div className="flex items-center justify-between gap-3">
- <h3 className="text-sm font-extrabold text-[var(--text)]">{form.id ? 'Edit resource' : 'Add resource'}</h3>
- <button type="button" onClick={resetForm} className="inline-flex items-center gap-1 text-xs font-bold text-[var(--text-secondary)]"><Plus className="h-3.5 w-3.5" />New</button>
+ <h3 className="text-sm font-semibold text-[var(--text)]">{form.id ? 'Edit resource' : 'Add resource'}</h3>
+ <button type="button" onClick={resetForm} className="inline-flex items-center gap-1 text-xs font-bold text-[var(--text-secondary)]"><Plus className="h-4 w-4" />New</button>
  </div>
  {error && <p role="alert" className="rounded-xl bg-[var(--surface-2)] p-3 text-xs font-semibold text-rose-700 dark:bg-rose-950/30 dark:text-rose-300">{error}</p>}
- <input required maxLength={180} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder="Resource title" className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] dark:placeholder:text-[var(--text-muted)] focus:border-[var(--border-strong)] focus:outline-none" />
- <input value={form.subtitle} onChange={(e) => setForm({ ...form, subtitle: e.target.value })} placeholder="Short summary" className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] dark:placeholder:text-[var(--text-muted)] focus:border-[var(--border-strong)] focus:outline-none" />
- <textarea value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} placeholder="Description" rows={3} className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] dark:placeholder:text-[var(--text-muted)] focus:border-[var(--border-strong)] focus:outline-none" />
+ <input required maxLength={180} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder="Resource title" className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-3 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] dark:placeholder:text-[var(--text-muted)] focus:border-[var(--border-strong)] focus:outline-none" />
+ <input value={form.subtitle} onChange={(e) => setForm({ ...form, subtitle: e.target.value })} placeholder="Short summary" className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-3 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] dark:placeholder:text-[var(--text-muted)] focus:border-[var(--border-strong)] focus:outline-none" />
+ <textarea value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} placeholder="Description" rows={3} className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-3 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] dark:placeholder:text-[var(--text-muted)] focus:border-[var(--border-strong)] focus:outline-none" />
  <div className="grid grid-cols-2 gap-2">
  <select value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value as ResourceCategory })} className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-2 py-2 text-sm dark:text-[var(--text)]">{CATEGORIES.map((category) => <option key={category} value={category}>{category}</option>)}</select>
  <select value={form.language} onChange={(e) => setForm({ ...form, language: e.target.value })} className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-2 py-2 text-sm dark:text-[var(--text)]">{LANGUAGE_OPTIONS.map((language) => <option key={language}>{language}</option>)}</select>
  <select value={form.level} onChange={(e) => setForm({ ...form, level: e.target.value as LevelFilter })} className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-2 py-2 text-sm dark:text-[var(--text)]">{LEVELS.map((level) => <option key={level}>{level}</option>)}</select>
  <input value={form.format} onChange={(e) => setForm({ ...form, format: e.target.value })} placeholder="Format (course, book...)" className="min-w-0 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-2 py-2 text-sm dark:text-[var(--text)]" />
  </div>
- <input type="url" value={form.url} onChange={(e) => setForm({ ...form, url: e.target.value })} placeholder="https://resource-url (optional with upload)" className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] dark:placeholder:text-[var(--text-muted)] focus:border-[var(--border-strong)] focus:outline-none" />
- <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-[var(--border)] bg-[var(--surface)] px-3 py-2.5 text-sm text-[var(--text-muted)] dark:border-[var(--border)] dark:bg-[var(--bg)] dark:text-[var(--text-secondary)]">
+ <input type="url" value={form.url} onChange={(e) => setForm({ ...form, url: e.target.value })} placeholder="https://resource-url (optional with upload)" className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-3 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] dark:placeholder:text-[var(--text-muted)] focus:border-[var(--border-strong)] focus:outline-none" />
+ <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-[var(--border)] bg-[var(--surface)] px-3 py-3 text-sm text-[var(--text-muted)] dark:border-[var(--border)] dark:bg-[var(--bg)] dark:text-[var(--text-secondary)]">
  <FileUp className="h-4 w-4" /><span className="min-w-0 flex-1 truncate">{file?.name ?? (existingPath ? 'Replace uploaded file (optional)' : 'Upload PDF or permitted file (max 20 MB)')}</span>
  <input type="file" accept=".pdf,.txt,.md,.png,.jpg,.jpeg,.webp,.zip" onChange={(e) => setFile(e.target.files?.[0] ?? null)} className="sr-only" />
  </label>
@@ -383,8 +383,8 @@ export function AdminPanel({ onClose, onChanged }: AdminPanelProps) {
  Remove the uploaded file and use the external URL
  </label>
  )}
- <input value={form.tags} onChange={(e) => setForm({ ...form, tags: e.target.value })} placeholder="Tags, comma separated" className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] dark:placeholder:text-[var(--text-muted)] focus:border-[var(--border-strong)] focus:outline-none" />
- <input value={form.highlights} onChange={(e) => setForm({ ...form, highlights: e.target.value })} placeholder="Highlights, comma separated" className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] dark:placeholder:text-[var(--text-muted)] focus:border-[var(--border-strong)] focus:outline-none" />
+ <input value={form.tags} onChange={(e) => setForm({ ...form, tags: e.target.value })} placeholder="Tags, comma separated" className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-3 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] dark:placeholder:text-[var(--text-muted)] focus:border-[var(--border-strong)] focus:outline-none" />
+ <input value={form.highlights} onChange={(e) => setForm({ ...form, highlights: e.target.value })} placeholder="Highlights, comma separated" className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-3 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] dark:placeholder:text-[var(--text-muted)] focus:border-[var(--border-strong)] focus:outline-none" />
  <div className="grid grid-cols-2 gap-2">
  <input value={form.badge} onChange={(e) => setForm({ ...form, badge: e.target.value })} placeholder="Badge" className="min-w-0 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-2 py-2 text-sm dark:text-[var(--text)]" />
  <input value={form.metric} onChange={(e) => setForm({ ...form, metric: e.target.value })} placeholder="Metric label" className="min-w-0 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-2 py-2 text-sm dark:text-[var(--text)]" />

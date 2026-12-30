@@ -54,11 +54,11 @@ function ProjectCard({
  return (
  <article className="flex flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-card transition hover:-translate-y-0.5 hover:border-[var(--border-strong)]">
  <div className="flex items-start justify-between gap-3">
- <div className="flex flex-wrap gap-1.5">
- <span className="rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-2 py-0.5 text-[11px] font-semibold text-[var(--text-secondary)]">
+ <div className="flex flex-wrap gap-2">
+ <span className="rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-2 py-1 text-xs font-semibold text-[var(--text-secondary)]">
  {project.category_name ?? project.category_slug}
  </span>
- <span className={`rounded-md border px-2 py-0.5 text-[11px] font-semibold capitalize ${difficultyClass(project.difficulty)}`}>
+ <span className={`rounded-md border px-2 py-1 text-xs font-semibold capitalize ${difficultyClass(project.difficulty)}`}>
  {project.difficulty.toLowerCase()}
  </span>
  </div>
@@ -86,26 +86,26 @@ function ProjectCard({
  </p>
 
  {project.technology_slugs.length > 0 && (
- <div className="mt-4 flex flex-wrap gap-1.5">
+ <div className="mt-4 flex flex-wrap gap-2">
  {project.technology_slugs.slice(0, 5).map((tech) => (
  <span
  key={tech}
- className="rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-secondary)]"
+ className="rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-2 py-1 text-xs font-medium text-[var(--text-secondary)]"
  >
  {tech}
  </span>
  ))}
  {project.technology_slugs.length > 5 && (
- <span className="px-1 py-0.5 text-[11px] font-medium text-[var(--text-muted)]">
+ <span className="px-1 py-1 text-xs font-medium text-[var(--text-muted)]">
  +{project.technology_slugs.length - 5}
  </span>
  )}
  </div>
  )}
 
- <div className="mt-5 flex items-center justify-between border-t border-[var(--border)] pt-3.5">
- <span className="inline-flex items-center gap-1.5 text-xs text-[var(--text-muted)]">
- <Layers className="h-3.5 w-3.5 text-[var(--accent)]" /> {project.implementation_steps.length} steps ·{' '}
+ <div className="mt-5 flex items-center justify-between border-t border-[var(--border)] pt-4">
+ <span className="inline-flex items-center gap-2 text-xs text-[var(--text-muted)]">
+ <Layers className="h-4 w-4 text-[var(--accent)]" /> {project.implementation_steps.length} steps ·{' '}
  {project.core_features.length} features
  </span>
  <Link
@@ -113,7 +113,7 @@ function ProjectCard({
  onClick={() => void recordRecentView('PROJECT', project.id)}
  className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--text)] transition hover:text-[var(--accent)]"
  >
- View blueprint <ArrowRight className="h-3.5 w-3.5" />
+ View blueprint <ArrowRight className="h-4 w-4" />
  </Link>
  </div>
  </article>
@@ -183,8 +183,8 @@ function ProjectsContent() {
  <div className="space-y-8">
  <section className="flex flex-col justify-between gap-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-card sm:p-8 lg:flex-row lg:items-center">
  <div>
- <p className="inline-flex items-center gap-2 text-[11px] font-semibold text-[var(--accent)]">
- <BookOpen className="h-3.5 w-3.5" /> Hands-on blueprints
+ <p className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--accent)]">
+ <BookOpen className="h-4 w-4" /> Hands-on blueprints
  </p>
  <h1 className="mt-2 font-display text-3xl font-bold tracking-[-0.03em] text-[var(--text)] sm:text-4xl">
  Project Hub
@@ -216,7 +216,7 @@ function ProjectsContent() {
  <section className="space-y-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-card sm:p-5">
  <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
  <div className="relative flex-1">
- <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
+ <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
  <input
  value={filters.query ?? ''}
  onChange={(event) => setFilters((current) => ({ ...current, query: event.target.value }))}
@@ -269,7 +269,7 @@ function ProjectsContent() {
  <span>{loading ? 'Loading projects…' : `${projects.length} ${projects.length === 1 ? 'project' : 'projects'} found`}</span>
  {hasFilters && (
  <button type="button" onClick={clearFilters} className="inline-flex items-center gap-1 font-semibold text-[var(--accent)] hover:underline">
- <FilterX className="h-3.5 w-3.5" /> Clear filters
+ <FilterX className="h-4 w-4" /> Clear filters
  </button>
  )}
  </div>

@@ -15,6 +15,7 @@ import {
  Sparkles,
  Sun,
  UserCircle2,
+ Vault,
  X,
 } from 'lucide-react';
 import { AuthModal } from '@/features/auth/AuthModal';
@@ -358,37 +359,37 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
  <div className={`flex min-h-screen flex-col bg-[var(--bg)] text-[var(--text)] ${active === 'dashboard' ? 'phase2-dashboard-shell' : 'phase2-product-shell'}`}>
  {active !== 'dashboard' && (
  <aside className="phase2-universal-sidebar" aria-label="DevVault workspace navigation">
- <Link href="/" className="phase2-universal-brand" aria-label="DevVault home"><span>✦</span><strong>DEVVAULT</strong></Link>
- <div className="phase2-universal-workspace"><Sparkles className="h-4 w-4" /><span><small>Workspace</small><b>Developer Hub</b></span><ChevronDown className="h-3.5 w-3.5" /></div>
+ <Link href="/" className="phase2-universal-brand" aria-label="DevVault home"><span><Vault className="h-4 w-4" strokeWidth={1.75} /></span><strong>DevVault</strong></Link>
+ <div className="phase2-universal-workspace"><Sparkles className="h-4 w-4" /><span><small>Workspace</small><b>Developer Hub</b></span><ChevronDown className="h-4 w-4" /></div>
  {NAV_GROUPS.map((group) => <div key={group.label} className="phase2-universal-group"><p>{group.label}</p>{group.items.map((item) => <Link key={item.href} href={item.href} className={isTabActive(active, item.tab) ? 'active' : ''} aria-current={isTabActive(active, item.tab) ? 'page' : undefined}><LayoutDashboard className="h-4 w-4" /><span>{item.label}</span></Link>)}</div>)}
  <div className="phase2-universal-spacer" />
- <Link href="/profile" className="phase2-universal-profile"><span>{session?.user.name.slice(0, 2).toUpperCase() ?? 'DV'}</span><b>{session?.user.name ?? 'Developer'}</b><ChevronDown className="h-3.5 w-3.5" /></Link>
+ <Link href="/profile" className="phase2-universal-profile"><span>{session?.user.name.slice(0, 2).toUpperCase() ?? 'DV'}</span><b>{session?.user.name ?? 'Developer'}</b><ChevronDown className="h-4 w-4" /></Link>
  </aside>
  )}
  <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur-xl">
  <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
  <div className="flex min-w-0 items-center gap-6">
- <Link href="/" className="group flex shrink-0 items-center gap-2.5 text-[var(--text)]" aria-label="DevVault home">
+ <Link href="/" className="group flex shrink-0 items-center gap-3 text-[var(--text)]" aria-label="DevVault home">
  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] shadow-sm transition group-hover:border-[var(--border-strong)]">
- <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4" stroke="currentColor" strokeWidth="1.9">
+ <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4" stroke="currentColor" strokeWidth="1.75">
  <path d="M12 3 4.5 7.2v9.6L12 21l7.5-4.2V7.2L12 3Z" />
  <path d="M12 21v-9" />
  <path d="m19.5 7.2-7.5 4.8-7.5-4.8" />
  </svg>
  </span>
- <span className="font-display text-sm font-bold tracking-[0.08em]">DEVVAULT</span>
+ <span className="font-display text-sm font-semibold">DevVault</span>
  </Link>
 
  <nav ref={navRef} className="hidden items-center gap-1 2xl:flex" aria-label="Primary">
  <Link
  href="/"
- className="whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[13px] font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-2)]/60 hover:text-[var(--text)]"
+ className="whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-2)]/60 hover:text-[var(--text)]"
  >
  Home
  </Link>
  <Link
  href="/#explorer"
- className="whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[13px] font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-2)]/60 hover:text-[var(--text)]"
+ className="whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-2)]/60 hover:text-[var(--text)]"
  >
  Explore
  </Link>
@@ -407,7 +408,7 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
  clearCloseTimer();
  setOpenGroup((v) => (v === group.label ? null : group.label));
  }}
- className={`inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[13px] transition-colors ${
+ className={`inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-3 py-2 text-sm transition-colors ${
  isActiveGroup
  ? 'bg-[var(--surface-2)] font-semibold text-[var(--text)]'
  : 'font-medium text-[var(--text-muted)] hover:bg-[var(--surface-2)]/60 hover:text-[var(--text)]'
@@ -417,19 +418,19 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
  >
  {group.label}
  <ChevronDown
- className={`h-3.5 w-3.5 transition-transform duration-150 ${
+ className={`h-4 w-4 transition-transform duration-150 ${
  openGroup === group.label ? 'rotate-180' : ''
  }`}
  />
  </button>
  {openGroup === group.label && (
  <div
- className="absolute left-0 top-full z-50 w-52 pt-1.5"
+ className="absolute left-0 top-full z-50 w-52 pt-2"
  onMouseEnter={() => openMenu(group.label)}
  onMouseLeave={scheduleCloseMenu}
  >
  <div
- className="modal-pop rounded-xl border border-[var(--border)] bg-[var(--surface)] p-1.5 shadow-float"
+ className="modal-pop rounded-xl border border-[var(--border)] bg-[var(--surface)] p-2 shadow-float"
  role="menu"
  aria-label={group.label}
  >
@@ -443,7 +444,7 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
  setOpenGroup(null);
  }}
  aria-current={isTabActive(active, item.tab) ? 'page' : undefined}
- className={`block rounded-lg px-3 py-2 text-[13px] transition ${
+ className={`block rounded-lg px-3 py-2 text-sm transition ${
  isTabActive(active, item.tab)
  ? 'bg-[var(--surface-2)] font-semibold text-[var(--text)]'
  : 'font-medium text-[var(--text-secondary)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]'
@@ -483,16 +484,16 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
  aria-label={`Theme: ${themeLabel}. Click to switch.`}
  title={`Theme: ${themeLabel}`}
  >
- <ThemeIcon className="h-3.5 w-3.5" />
+ <ThemeIcon className="h-4 w-4" />
  </button>
 
  {isAdmin && (
  <Link
  href="/admin/moderation"
- className="hidden h-8 shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 text-xs font-medium text-[var(--text-secondary)] transition hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)] hover:text-[var(--text)] xl:inline-flex"
+ className="hidden h-8 shrink-0 items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 text-xs font-medium text-[var(--text-secondary)] transition hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)] hover:text-[var(--text)] xl:inline-flex"
  aria-label="Admin moderation"
  >
- <ShieldCheck className="h-3.5 w-3.5 text-[var(--accent)]" />
+ <ShieldCheck className="h-4 w-4 text-[var(--accent)]" />
  <span>Admin</span>
  </Link>
  )}
@@ -502,48 +503,48 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
  <button
  type="button"
  onClick={() => setProfileOpen((v) => !v)}
- className="inline-flex h-8 items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] py-1 pl-1.5 pr-2.5 text-[13px] text-[var(--text)] transition hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)]"
+ className="inline-flex h-8 items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] py-1 pl-2 pr-3 text-sm text-[var(--text)] transition hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)]"
  aria-haspopup="menu"
  aria-expanded={profileOpen}
  >
  {session.user.avatarUrl ? (
  <img src={session.user.avatarUrl} alt="" referrerPolicy="no-referrer" className="h-5 w-5 rounded-full object-cover" />
  ) : (
- <span className={`flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-bold text-[var(--primary-fg)] ${session.user.avatarColor}`}>
+ <span className={`flex h-5 w-5 items-center justify-center rounded-full text-xs font-bold text-[var(--primary-fg)] ${session.user.avatarColor}`}>
  {session.user.name.split(' ').filter(Boolean).slice(0, 2).map((p) => p[0]?.toUpperCase() ?? '').join('')}
  </span>
  )}
  <span className="hidden max-w-[90px] truncate font-medium sm:inline">
  {session.user.name.split(' ')[0]}
  </span>
- <ChevronDown className="h-3.5 w-3.5 text-[var(--text-muted)]" />
+ <ChevronDown className="h-4 w-4 text-[var(--text-muted)]" />
  </button>
 
  {profileOpen && (
  <div
  role="menu"
- className="modal-pop absolute right-0 top-full z-50 mt-2 w-56 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-1.5 shadow-float"
+ className="modal-pop absolute right-0 top-full z-50 mt-2 w-56 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-2 shadow-float"
  >
  <div className="border-b border-[var(--border)] px-3 py-2">
  <p className="truncate text-xs font-semibold text-[var(--text)]">{session.user.name}</p>
- <p className="truncate text-[11px] text-[var(--text-muted)]">{session.user.email}</p>
+ <p className="truncate text-xs text-[var(--text-muted)]">{session.user.email}</p>
  </div>
  <div className="py-1">
- <Link href="/dashboard" onClick={() => setProfileOpen(false)} role="menuitem" className="flex items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium text-[var(--text-secondary)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]">
+ <Link href="/dashboard" onClick={() => setProfileOpen(false)} role="menuitem" className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]">
  <LayoutDashboard className="h-4 w-4" /> Dashboard
  </Link>
- <Link href="/collections" onClick={() => setProfileOpen(false)} role="menuitem" className="flex items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium text-[var(--text-secondary)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]">
+ <Link href="/collections" onClick={() => setProfileOpen(false)} role="menuitem" className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]">
  <FolderHeart className="h-4 w-4" /> Collections
  </Link>
- <Link href="/profile" onClick={() => setProfileOpen(false)} role="menuitem" className="flex items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium text-[var(--text-secondary)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]">
+ <Link href="/profile" onClick={() => setProfileOpen(false)} role="menuitem" className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]">
  <UserCircle2 className="h-4 w-4" /> Developer Profile
  </Link>
  {isAdmin && (
  <>
- <Link href="/admin/moderation" onClick={() => setProfileOpen(false)} role="menuitem" className="flex items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium text-[var(--text-secondary)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]">
+ <Link href="/admin/moderation" onClick={() => setProfileOpen(false)} role="menuitem" className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]">
  <ShieldCheck className="h-4 w-4 text-[var(--accent)]" /> Moderation
  </Link>
- <Link href="/admin/opportunities" onClick={() => setProfileOpen(false)} role="menuitem" className="flex items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium text-[var(--text-secondary)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]">
+ <Link href="/admin/opportunities" onClick={() => setProfileOpen(false)} role="menuitem" className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]">
  <ShieldCheck className="h-4 w-4 text-[var(--accent)]" /> Manage Opportunities
  </Link>
  </>
@@ -557,7 +558,7 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
  setProfileOpen(false);
  void handleSignOut();
  }}
- className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-[13px] font-medium text-[var(--text-secondary)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]"
+ className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]"
  >
  <LogOut className="h-4 w-4" /> Sign out
  </button>
@@ -566,18 +567,18 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
  )}
  </div>
  ) : (
- <div className="flex items-center gap-1.5">
+ <div className="flex items-center gap-2">
  <button
  type="button"
  onClick={() => openAuth('signin')}
- className="inline-flex h-8 shrink-0 items-center rounded-lg px-2.5 text-[13px] font-medium text-[var(--text-secondary)] transition hover:bg-[var(--surface-2)] hover:text-[var(--text)]"
+ className="inline-flex h-8 shrink-0 items-center rounded-lg px-3 text-sm font-medium text-[var(--text-secondary)] transition hover:bg-[var(--surface-2)] hover:text-[var(--text)]"
  >
  Log in
  </button>
  <button
  type="button"
  onClick={() => openAuth('signup')}
- className="tactile-btn inline-flex h-8 shrink-0 items-center rounded-lg bg-[var(--primary)] px-3.5 text-[13px] font-semibold text-[var(--primary-fg)] transition hover:opacity-90"
+ className="tactile-btn inline-flex h-8 shrink-0 items-center rounded-lg bg-[var(--primary)] px-4 text-sm font-semibold text-[var(--primary-fg)] transition hover:opacity-90"
  >
  Sign up
  </button>
@@ -586,13 +587,13 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
  </div>
  </div>
 
- <nav className="mask-scroll-x flex items-center gap-1.5 overflow-x-auto border-t border-[var(--border)] px-4 py-2 2xl:hidden" aria-label="Workspace navigation">
+ <nav className="mask-scroll-x flex items-center gap-2 overflow-x-auto border-t border-[var(--border)] px-4 py-2 2xl:hidden" aria-label="Workspace navigation">
  {NAV_ITEMS.map(({ href, label, tab }) => (
  <Link
  key={`${href}-${label}`}
  href={href}
  aria-current={isTabActive(active, tab) ? 'page' : undefined}
- className={`whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+ className={`whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold transition ${
  isTabActive(active, tab)
  ? 'bg-[var(--primary)] text-[var(--primary-fg)]'
  : 'text-[var(--text-muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]'
@@ -621,7 +622,7 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
  >
  <div className="absolute inset-0" onClick={() => setQuickJumpOpen(false)} />
  <div className="modal-pop relative z-10 w-full max-w-lg overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-float">
- <div className="flex items-center gap-2.5 border-b border-[var(--border)] px-4 py-3">
+ <div className="flex items-center gap-3 border-b border-[var(--border)] px-4 py-3">
  <Search className="h-4 w-4 text-[var(--text-muted)]" />
  <input
  type="text"
@@ -646,13 +647,13 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
  key={route.href}
  href={route.href}
  onClick={() => setQuickJumpOpen(false)}
- className="flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 transition hover:bg-[var(--surface-2)]"
+ className="flex items-center justify-between gap-3 rounded-xl px-3 py-3 transition hover:bg-[var(--surface-2)]"
  >
  <div className="min-w-0">
  <p className="text-sm font-semibold text-[var(--text)]">{route.title}</p>
  <p className="truncate text-xs text-[var(--text-muted)]">{route.desc}</p>
  </div>
- <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[var(--text-muted)]" />
+ <ArrowRight className="h-4 w-4 shrink-0 text-[var(--text-muted)]" />
  </Link>
  ))}
  {filteredRoutes.length === 0 && (

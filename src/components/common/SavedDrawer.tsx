@@ -74,7 +74,7 @@ export function SavedDrawer({
  <div className="absolute inset-0" onClick={onClose} />
  <aside className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-[var(--border)] bg-[var(--surface)] text-[var(--text)] shadow-float">
  <div className="flex items-center justify-between border-b border-[var(--border)] px-5 py-4">
- <div className="flex items-center gap-2.5">
+ <div className="flex items-center gap-3">
  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]">
  <Bookmark className="h-4 w-4 fill-current" />
  </span>
@@ -97,21 +97,21 @@ export function SavedDrawer({
  </div>
 
  {savedResources.length > 0 && (
- <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] bg-[var(--bg-secondary)] px-5 py-2.5">
+ <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] bg-[var(--bg-secondary)] px-5 py-3">
  <div className="flex items-center gap-2">
  <button
  type="button"
  onClick={handleCopyMarkdown}
- className="tactile-btn inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-xs font-medium text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text)]"
+ className="tactile-btn inline-flex items-center gap-2 whitespace-nowrap rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-xs font-medium text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text)]"
  >
  {copied ? (
  <>
- <Check className="h-3.5 w-3.5 text-emerald-500" />
+ <Check className="h-4 w-4 text-emerald-500" />
  <span>Copied MD</span>
  </>
  ) : (
  <>
- <Copy className="h-3.5 w-3.5" />
+ <Copy className="h-4 w-4" />
  <span>Copy Markdown</span>
  </>
  )}
@@ -119,9 +119,9 @@ export function SavedDrawer({
  <button
  type="button"
  onClick={handleDownloadJson}
- className="tactile-btn inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-xs font-medium text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text)]"
+ className="tactile-btn inline-flex items-center gap-2 whitespace-nowrap rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-xs font-medium text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text)]"
  >
- <Download className="h-3.5 w-3.5" />
+ <Download className="h-4 w-4" />
  <span>JSON</span>
  </button>
  </div>
@@ -143,12 +143,12 @@ export function SavedDrawer({
  <Bookmark className="h-6 w-6" />
  </span>
  <h3 className="mt-4 text-base font-bold text-[var(--text)]">Your vault is empty</h3>
- <p className="mt-1.5 max-w-xs text-sm text-[var(--text-muted)]">
+ <p className="mt-2 max-w-xs text-sm text-[var(--text-muted)]">
  Bookmark any roadmap, handbook, GitHub repo, or dev tool to save it here.
  </p>
  </div>
  ) : (
- <div className="space-y-2.5">
+ <div className="space-y-3">
  {savedResources.map((item) => {
  const isCollapsing = collapsingId === item.id;
  return (
@@ -182,7 +182,7 @@ export function SavedDrawer({
  </div>
  <p className="mt-1 line-clamp-2 text-xs text-[var(--text-muted)]">{item.subtitle}</p>
  <div className="mt-3 flex items-center justify-between">
- <span className="rounded-md border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-secondary)]">
+ <span className="rounded-md border border-[var(--border)] bg-[var(--surface)] px-2 py-1 text-xs font-medium text-[var(--text-secondary)]">
  {item.language}
  </span>
  <a
@@ -192,7 +192,7 @@ export function SavedDrawer({
  className="inline-flex items-center gap-1 whitespace-nowrap text-xs font-semibold text-[var(--accent)] hover:underline"
  >
  <span>Open link</span>
- <ArrowUpRight className="h-3.5 w-3.5" />
+ <ArrowUpRight className="h-4 w-4" />
  </a>
  </div>
  </div>
