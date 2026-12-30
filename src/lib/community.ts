@@ -15,6 +15,8 @@ export type DeveloperProfile = {
  show_skills: boolean;
  show_projects: boolean;
  show_activity: boolean;
+ age?: number | null;
+ role?: string;
 };
 
 export type ShowcaseProject = {
@@ -43,6 +45,7 @@ export const emptyProfile = (userId: string): DeveloperProfile => ({
  user_id: userId, display_name: '', headline: '', bio: '', avatar_url: null,
  skills: [], interests: [], career_goals: [], github_url: null, portfolio_url: null,
  is_public: false, show_skills: true, show_projects: true, show_activity: false,
+ age: null, role: '',
 });
 
 export async function getMyDeveloperProfile(userId: string): Promise<DeveloperProfile> {
@@ -54,7 +57,7 @@ export async function getMyDeveloperProfile(userId: string): Promise<DeveloperPr
 
 export async function upsertMyDeveloperProfile(profile: DeveloperProfile): Promise<void> {
  const client = requireSupabase();
- const { error } = await client.from('developer_profiles').upsert({
+ const basePayload = {
  ...profile,
  display_name: profile.display_name.trim().slice(0, 80),
  headline: profile.headline.trim().slice(0, 120),
@@ -62,8 +65,21 @@ export async function upsertMyDeveloperProfile(profile: DeveloperProfile): Promi
  skills: profile.skills.slice(0, 30),
  interests: profile.interests.slice(0, 20),
  career_goals: profile.career_goals.slice(0, 20),
- }, { onConflict: 'user_id' });
- if (error) throw new Error(phase2ErrorMessage(error));
+ age: typeof profile.age === 'number' && Number.isFinite(profile.age) ? Math.max(10, Math.min(120, Math.round(profile.age))) : null,
+ role: (profile.role ?? '').trim().slice(0, 60),
+ };
+ const { error } = await client.from('developer_profiles').upsert(basePayload, { onConflict: 'user_id' });
+ if (error) {
+  const message = phase2ErrorMessage(error);
+  const missingColumn = /age|role|column/i.test(message) && /schema cache|does not exist|could not find/i.test(message);
+  if (missingColumn) {
+   const { age: _age, role: _role, ...fallback } = basePayload;
+   const retry = await client.from('developer_profiles').upsert(fallback, { onConflict: 'user_id' });
+   if (retry.error) throw new Error(phase2ErrorMessage(retry.error));
+   return;
+  }
+  throw new Error(message);
+ }
 }
 
 export async function listPublishedShowcase(): Promise<ShowcaseProject[]> {

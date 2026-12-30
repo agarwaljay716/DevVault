@@ -35,7 +35,7 @@ function Content({ userId }: { userId: string }) {
  <div className="mx-auto max-w-4xl">
  {loading ? <div className="flex min-h-[220px] items-center justify-center"><Loader2 className="h-5 w-5 text-[var(--text-muted)]" /></div>
  : error ? <p className="rounded-xl border border-[var(--danger-border)] bg-[var(--danger-soft)] px-4 py-3 text-sm text-[var(--danger)]">{error}</p>
- : !profile ? <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-8 text-center"><h1 className="font-display text-2xl font-bold text-[var(--text)]">Profile not public</h1><p className="mt-2 text-sm text-[var(--text-muted)]">This profile doesn’t exist or is private.</p></div>
+ : !profile ? <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-8 text-center"><h1 className="font-display text-2xl font-bold text-[var(--text)]">Profile not public</h1><p className="mt-2 text-sm text-[var(--text-muted)]">This profile doesn't exist or is private.</p></div>
  : (
  <div className="space-y-6">
  <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6">
@@ -43,6 +43,11 @@ function Content({ userId }: { userId: string }) {
  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--primary)] text-[var(--primary-fg)]"><UserCircle2 className="h-7 w-7" /></div>
  <div>
  <h1 className="font-display text-3xl font-bold tracking-tight text-[var(--text)]">{profile.display_name || 'Developer'}</h1>
+ {(profile.role || profile.age) && (
+ <p className="mt-1 text-sm font-medium text-[var(--text-secondary)]">
+ {[profile.role, typeof profile.age === 'number' ? `${profile.age} years old` : null].filter(Boolean).join(' · ')}
+ </p>
+ )}
  {profile.headline && <p className="mt-1 text-sm text-[var(--text-muted)]">{profile.headline}</p>}
  <div className="mt-3 flex flex-wrap gap-3">
  {profile.github_url && <a href={profile.github_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-[var(--text)] underline-offset-4 hover:underline dark:text-[var(--text)]"><Github className="h-4 w-4" />GitHub</a>}

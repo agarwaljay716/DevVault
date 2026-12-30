@@ -35,8 +35,25 @@ function Content() {
  if (!profile || !session) return;
  setSaving(true); setError(null);
  try {
- await upsertMyDeveloperProfile(profile);
- notify('Profile saved', profile.is_public ? 'Your public profile is visible.' : 'Your profile remains private.', 'success');
+ const nextProfile = {
+  ...profile,
+  display_name: profile.display_name.trim(),
+  role: (profile.role ?? '').trim(),
+  headline: profile.headline.trim(),
+  bio: profile.bio.trim(),
+ };
+ await upsertMyDeveloperProfile(nextProfile);
+ setProfile(nextProfile);
+ // Best-effort: keep auth display name in sync so the name updates across the app.
+ try {
+  const { supabase } = await import('@/lib/supabase');
+  if (supabase && nextProfile.display_name) {
+   await supabase.auth.updateUser({ data: { full_name: nextProfile.display_name, name: nextProfile.display_name } });
+  }
+ } catch {
+  // Profile was saved; auth metadata sync is non-blocking.
+ }
+ notify('Profile saved', nextProfile.is_public ? 'Your public profile is visible.' : 'Your profile remains private.', 'success');
  } catch (err) { setError(err instanceof Error ? err.message : 'Could not save profile.'); }
  finally { setSaving(false); }
  };
@@ -57,8 +74,16 @@ function Content() {
  ) : (
  <form onSubmit={save} className="space-y-5 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6">
  <div className="grid gap-4 sm:grid-cols-2">
- <label className="block text-sm font-medium text-[var(--text)]">Display name
- <input value={profile.display_name} onChange={e => setProfile({ ...profile, display_name: e.target.value })} maxLength={80} className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-3 text-sm dark:bg-[var(--bg)] dark:text-[var(--text)]" />
+ <label className="block text-sm font-medium text-[var(--text)]">Name
+ <input value={profile.display_name} onChange={e => setProfile({ ...profile, display_name: e.target.value })} maxLength={80} placeholder="Your name" className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-3 text-sm dark:bg-[var(--bg)] dark:text-[var(--text)]" />
+ </label>
+ <label className="block text-sm font-medium text-[var(--text)]">Role / title
+ <input value={profile.role ?? ''} onChange={e => setProfile({ ...profile, role: e.target.value })} maxLength={60} placeholder="e.g. Student, Frontend Developer" className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-3 text-sm dark:bg-[var(--bg)] dark:text-[var(--text)]" />
+ </label>
+ </div>
+ <div className="grid gap-4 sm:grid-cols-2">
+ <label className="block text-sm font-medium text-[var(--text)]">Age
+ <input type="number" min={10} max={120} inputMode="numeric" value={profile.age ?? ''} onChange={e => { const v = e.target.value; setProfile({ ...profile, age: v === '' ? null : Number(v) }); }} placeholder="Your age" className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-3 text-sm dark:bg-[var(--bg)] dark:text-[var(--text)]" />
  </label>
  <label className="block text-sm font-medium text-[var(--text)]">Headline
  <input value={profile.headline} onChange={e => setProfile({ ...profile, headline: e.target.value })} maxLength={120} placeholder="e.g. Full-stack developer & CS student" className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-3 text-sm dark:bg-[var(--bg)] dark:text-[var(--text)]" />
