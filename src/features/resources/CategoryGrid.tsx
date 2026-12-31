@@ -29,8 +29,8 @@ export function CategoryGrid({ onSelect }: CategoryGridProps) {
       <div className="mx-auto max-w-7xl">
         <Reveal className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className="text-sm font-medium text-[var(--accent)]">Categories</p>
-            <h2 className="mt-2 font-display text-3xl font-semibold tracking-[-0.02em] text-[var(--text)] sm:text-4xl">
+            <p className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)]/70 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[var(--accent)] backdrop-blur-sm">Categories</p>
+            <h2 className="mt-3 font-display text-3xl font-semibold tracking-[-0.02em] text-[var(--text)] sm:text-4xl">
               Browse by topic
             </h2>
           </div>
@@ -46,7 +46,20 @@ export function CategoryGrid({ onSelect }: CategoryGridProps) {
                 title={title}
                 description={description}
                 badge={
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--bg-secondary)] text-[var(--accent)]">
+                  <span
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-2xl text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_10px_20px_-10px_rgba(99,102,241,0.7)]"
+                    style={{
+                      backgroundImage: [
+                        'linear-gradient(135deg,#6C7BFF,#A855F7)',
+                        'linear-gradient(135deg,#38BDF8,#6C7BFF)',
+                        'linear-gradient(135deg,#A855F7,#EC4899)',
+                        'linear-gradient(135deg,#F59E0B,#F97316)',
+                        'linear-gradient(135deg,#818CF8,#38BDF8)',
+                        'linear-gradient(135deg,#6C7BFF,#38BDF8)',
+                        'linear-gradient(135deg,#34D399,#0EA5E9)',
+                      ][index % 7],
+                    }}
+                  >
                     <Icon className="h-5 w-5" strokeWidth={1.75} />
                   </span>
                 }

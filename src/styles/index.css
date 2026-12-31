@@ -982,3 +982,434 @@
   .dv-project-card, .dv-project-card::before, .dv-shine::after { transition-duration: 0.01ms !important; }
   .dv-project-card:hover { transform: none; }
 }
+
+/* =====================================================================
+   3D DEPTH SYSTEM v2 — realistic materials, physical keys, spotlight
+   cards, film grain, blueprint grid, orbits & float choreography.
+   Everything here is additive: motion is gated behind hover-capable
+   pointers + prefers-reduced-motion at the bottom of this section.
+   ===================================================================== */
+
+:root {
+  --dv-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dv-shadow-contact: 0 1px 2px rgba(23, 26, 58, 0.08);
+  --dv-shadow-ambient: 0 18px 40px -18px rgba(49, 46, 129, 0.28);
+  --dv-shadow-key: 0 30px 60px -28px rgba(99, 102, 241, 0.38);
+}
+
+/* Glass, upgraded: saturated blur + diagonal sheen + specular top edge */
+.dv-glass {
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  backdrop-filter: blur(22px) saturate(165%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -1px 0 rgba(99, 102, 241, 0.07),
+    0 1px 2px rgba(23, 26, 58, 0.06),
+    0 24px 52px -26px rgba(49, 46, 129, 0.32),
+    0 48px 90px -48px rgba(99, 102, 241, 0.3);
+}
+.dark .dv-glass {
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  backdrop-filter: blur(24px) saturate(170%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.11),
+    inset 0 -1px 0 rgba(140, 160, 255, 0.06),
+    0 2px 6px rgba(2, 4, 12, 0.4),
+    0 30px 64px -30px rgba(0, 0, 0, 0.9),
+    0 0 44px -18px rgba(108, 123, 255, 0.35);
+}
+
+/* Primary buttons feel like physical keys: specular top, solid bottom edge */
+.dv-gradient-primary {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    inset 0 -2px 0 rgba(24, 27, 66, 0.22),
+    0 4px 0 rgba(32, 35, 84, 0.5),
+    0 16px 32px -14px rgba(99, 102, 241, 0.75);
+}
+.dv-gradient-primary:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -2px 0 rgba(24, 27, 66, 0.22),
+    0 5px 0 rgba(32, 35, 84, 0.5),
+    0 20px 40px -14px rgba(124, 108, 255, 0.85);
+}
+.dv-btn-3d {
+  transition: transform 160ms var(--dv-ease-out), box-shadow 200ms ease-out,
+    filter 180ms ease-out, background-color 150ms ease-out, border-color 150ms ease-out;
+  will-change: transform;
+}
+.dv-btn-3d:hover { transform: translateY(-1px); }
+.dv-btn-3d:active {
+  transform: translateY(3px) scale(0.985);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -1px 0 rgba(24, 27, 66, 0.18),
+    0 1px 0 rgba(32, 35, 84, 0.45),
+    0 8px 18px -10px rgba(99, 102, 241, 0.6);
+}
+
+/* Gradient hairline border (painted ring, no layout cost) */
+.dv-halo { position: relative; }
+.dv-halo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(140deg, rgba(147, 164, 255, 0.65), rgba(168, 85, 247, 0.35) 45%, rgba(56, 189, 248, 0.4));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Cursor-tracked spotlight wash. JS sets --mx/--my (see ResourceTile / TiltCard). */
+.dv-spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.dv-spotlight::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(124, 140, 255, 0.22), rgba(168, 85, 247, 0.1) 42%, transparent 68%);
+  opacity: 0;
+  transition: opacity 300ms ease-out;
+  pointer-events: none;
+}
+.dv-spotlight:hover::after { opacity: 1; }
+.dark .dv-spotlight::after {
+  background: radial-gradient(440px circle at var(--mx, 50%) var(--my, 0%), rgba(124, 140, 255, 0.3), rgba(168, 85, 247, 0.14) 42%, transparent 68%);
+}
+
+/* Cards lift like real objects leaving the surface */
+.dv-card-3d {
+  transition: transform 260ms var(--dv-ease-out), box-shadow 300ms ease-out,
+    border-color 200ms ease-out, background-color 200ms ease-out;
+  will-change: transform;
+}
+@media (hover: hover) and (pointer: fine) {
+  .dv-card-3d:hover {
+    transform: translateY(-5px);
+    border-color: rgba(99, 102, 241, 0.45);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.8),
+      0 2px 4px rgba(23, 26, 58, 0.06),
+      0 24px 48px -22px rgba(49, 46, 129, 0.38),
+      0 48px 84px -40px rgba(99, 102, 241, 0.34);
+  }
+  .dark .dv-card-3d:hover {
+    border-color: rgba(140, 160, 255, 0.5);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      0 4px 10px rgba(2, 4, 12, 0.45),
+      0 30px 60px -26px rgba(0, 0, 0, 0.9),
+      0 0 48px -20px rgba(108, 123, 255, 0.55);
+  }
+  .dv-card-3d:active { transform: translateY(-1px) scale(0.995); }
+}
+
+/* Icon/media pop toward the viewer on card hover */
+.dv-pop {
+  transition: transform 280ms var(--dv-ease-out);
+}
+.dv-card-3d:hover .dv-pop,
+.dv-spotlight:hover .dv-pop,
+.group:hover .dv-pop {
+  transform: translateY(-2px) scale(1.07);
+}
+
+/* Recessed inputs — pressed into the surface instead of floating on it */
+.input-shell,
+input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='hidden']),
+select,
+textarea {
+  box-shadow:
+    inset 0 1px 3px rgba(23, 26, 58, 0.07),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.55);
+}
+.dark .input-shell,
+.dark input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='hidden']),
+.dark select,
+.dark textarea {
+  box-shadow:
+    inset 0 1px 3px rgba(2, 4, 12, 0.5),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+}
+.input-shell:focus,
+input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='hidden']):focus,
+select:focus,
+textarea:focus {
+  box-shadow:
+    inset 0 1px 3px rgba(23, 26, 58, 0.05),
+    0 0 0 3px var(--accent-soft),
+    0 10px 24px -16px rgba(99, 102, 241, 0.55);
+}
+
+/* Shimmering skeleton (light travels across the placeholder) */
+.skeleton {
+  background-image: linear-gradient(100deg, rgba(113, 113, 122, 0.14) 40%, rgba(99, 102, 241, 0.16) 50%, rgba(113, 113, 122, 0.08) 60%);
+  background-size: 220% 100%;
+  animation: dvShimmer 1.9s linear infinite;
+}
+.dark .skeleton {
+  background-image: linear-gradient(100deg, rgba(161, 161, 170, 0.12) 40%, rgba(140, 160, 255, 0.18) 50%, rgba(161, 161, 170, 0.07) 60%);
+}
+@keyframes dvShimmer {
+  from { background-position: 120% 0; }
+  to { background-position: -120% 0; }
+}
+
+/* Film grain — kills the "flat vector" feel, adds photographic texture */
+.dv-grain {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  opacity: 0.032;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+.dark .dv-grain { opacity: 0.05; }
+
+/* Blueprint grid that fades out with distance */
+.dv-grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(99, 102, 241, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99, 102, 241, 0.055) 1px, transparent 1px);
+  background-size: 46px 46px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, black 30%, transparent 78%);
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, black 30%, transparent 78%);
+  pointer-events: none;
+}
+.dark .dv-grid-overlay {
+  background-image:
+    linear-gradient(rgba(140, 160, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(140, 160, 255, 0.07) 1px, transparent 1px);
+}
+
+/* Hero 3D stage backdrop: aurora wash over a dot field */
+.dv-stage-bg {
+  background-image:
+    radial-gradient(560px 360px at 50% 34%, rgba(108, 123, 255, 0.24), transparent 66%),
+    radial-gradient(380px 280px at 86% 12%, rgba(168, 85, 247, 0.18), transparent 62%),
+    radial-gradient(320px 240px at 10% 88%, rgba(56, 189, 248, 0.14), transparent 62%),
+    radial-gradient(rgba(99, 102, 241, 0.22) 1px, transparent 1.2px);
+  background-size: auto, auto, auto, 22px 22px;
+}
+.dark .dv-stage-bg {
+  background-image:
+    radial-gradient(560px 360px at 50% 34%, rgba(108, 123, 255, 0.34), transparent 66%),
+    radial-gradient(380px 280px at 86% 12%, rgba(168, 85, 247, 0.26), transparent 62%),
+    radial-gradient(320px 240px at 10% 88%, rgba(56, 189, 248, 0.18), transparent 62%),
+    radial-gradient(rgba(140, 160, 255, 0.26) 1px, transparent 1.2px);
+}
+
+/* Floating glass chip that hovers over the 3D stage */
+.dv-chip-glass {
+  background-color: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 14px 32px -16px rgba(49, 46, 129, 0.4);
+  -webkit-backdrop-filter: blur(14px) saturate(170%);
+  backdrop-filter: blur(14px) saturate(170%);
+}
+.dark .dv-chip-glass {
+  background-color: rgba(16, 23, 46, 0.66);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 18px 38px -18px rgba(0, 0, 0, 0.85),
+    0 0 28px -14px rgba(108, 123, 255, 0.6);
+}
+
+/* Gentle levitation for stage chips / ornaments */
+@keyframes dvFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+.dv-float { animation: dvFloat 6s ease-in-out infinite; }
+.dv-float-slow { animation: dvFloat 9s ease-in-out infinite; }
+
+/* Live-status pulse ring */
+.dv-live-dot { position: relative; }
+.dv-live-dot::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 1px solid currentColor;
+  opacity: 0.55;
+  animation: dvPing 1.9s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes dvPing {
+  0% { transform: scale(0.55); opacity: 0.7; }
+  75%, 100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* Topics marquee */
+.dv-marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent); mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent); }
+.dv-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: dvMarquee 34s linear infinite;
+}
+.dv-marquee:hover .dv-marquee-track { animation-play-state: paused; }
+@keyframes dvMarquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Scroll progress hairline */
+.dv-progress-bar {
+  background: linear-gradient(90deg, #6c7bff, #a855f7 55%, #38bdf8);
+  box-shadow: 0 0 14px -2px rgba(124, 108, 255, 0.8);
+  transform-origin: 0 50%;
+}
+
+/* --- HeroFallback CSS-only 3D (used when WebGL is unavailable) --- */
+.vault-stage-3d {
+  perspective: 1100px;
+  transform-style: preserve-3d;
+}
+.vault-orbit {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  border-radius: 9999px;
+  border: 1px solid rgba(124, 140, 255, 0.35);
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+.vault-orbit-one {
+  width: 340px; height: 340px;
+  margin: -170px 0 0 -170px;
+  border-top-color: rgba(168, 85, 247, 0.75);
+  animation: dvOrbitSpin 16s linear infinite;
+}
+.vault-orbit-two {
+  width: 260px; height: 260px;
+  margin: -130px 0 0 -130px;
+  border-top-color: rgba(56, 189, 248, 0.8);
+  animation: dvOrbitSpinRev 11s linear infinite;
+}
+.vault-orbit-three {
+  width: 420px; height: 420px;
+  margin: -210px 0 0 -210px;
+  border-color: rgba(99, 102, 241, 0.18);
+  border-bottom-color: rgba(99, 102, 241, 0.5);
+  animation: dvOrbitSpin 24s linear infinite;
+}
+@keyframes dvOrbitSpin {
+  from { transform: rotateX(72deg) rotateZ(0deg); }
+  to { transform: rotateX(72deg) rotateZ(360deg); }
+}
+@keyframes dvOrbitSpinRev {
+  from { transform: rotateX(66deg) rotateZ(360deg); }
+  to { transform: rotateX(66deg) rotateZ(0deg); }
+}
+.vault-fallback-core {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 104px;
+  height: 104px;
+  margin: -52px 0 0 -52px;
+  transform-style: preserve-3d;
+  animation: dvCoreFloat 7s ease-in-out infinite;
+  pointer-events: none;
+}
+.vault-fallback-core-inner {
+  position: absolute;
+  inset: 0;
+  transform: rotateX(58deg) rotateZ(45deg);
+  transform-style: preserve-3d;
+  border-radius: 22px;
+  background:
+    linear-gradient(140deg, rgba(255, 255, 255, 0.5), rgba(124, 140, 255, 0.18) 45%, rgba(168, 85, 247, 0.28)),
+    var(--surface-2);
+  border: 1px solid rgba(140, 160, 255, 0.5);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.25) inset,
+    0 30px 60px -18px rgba(99, 102, 241, 0.55),
+    0 0 64px -12px rgba(124, 108, 255, 0.65);
+}
+.vault-fallback-core-inner::after {
+  content: '';
+  position: absolute;
+  inset: 26px;
+  border-radius: 14px;
+  transform: translateZ(18px);
+  background: linear-gradient(150deg, #7c6bff, #a855f7 60%, #38bdf8);
+  opacity: 0.9;
+  box-shadow: 0 14px 30px -10px rgba(99, 102, 241, 0.8);
+}
+@keyframes dvCoreFloat {
+  0%, 100% { transform: translateY(0) rotateZ(0deg); }
+  50% { transform: translateY(-12px) rotateZ(2deg); }
+}
+
+/* Slim gradient scrollbar */
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  background-image: linear-gradient(180deg, rgba(108, 123, 255, 0.75), rgba(168, 85, 247, 0.75));
+}
+::-webkit-scrollbar-thumb:hover {
+  background-image: linear-gradient(180deg, rgba(108, 123, 255, 0.95), rgba(168, 85, 247, 0.95));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dv-float, .dv-float-slow, .dv-marquee-track, .skeleton,
+  .vault-orbit-one, .vault-orbit-two, .vault-orbit-three, .vault-fallback-core {
+    animation: none !important;
+  }
+  .dv-btn-3d:hover, .dv-card-3d:hover { transform: none; }
+  .dv-card-3d:hover .dv-pop, .dv-spotlight:hover .dv-pop, .group:hover .dv-pop { transform: none; }
+}
+
+/* Phase 2 shell: carry the same material depth into dashboard/product chrome */
+.phase2-universal-sidebar,
+.phase2-product-shell > header {
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  backdrop-filter: blur(22px) saturate(165%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -1px 0 rgba(99, 102, 241, 0.07),
+    0 1px 2px rgba(23, 26, 58, 0.06),
+    0 26px 56px -28px rgba(49, 46, 129, 0.34),
+    0 52px 96px -52px rgba(99, 102, 241, 0.32);
+}
+.dark .phase2-universal-sidebar,
+.dark .phase2-product-shell > header {
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  backdrop-filter: blur(24px) saturate(170%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.11),
+    inset 0 -1px 0 rgba(140, 160, 255, 0.06),
+    0 2px 6px rgba(2, 4, 12, 0.4),
+    0 32px 66px -32px rgba(0, 0, 0, 0.92),
+    0 0 46px -20px rgba(108, 123, 255, 0.4);
+}
+.phase2-universal-group a.active {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -2px 0 rgba(24, 27, 66, 0.2),
+    0 4px 0 rgba(32, 35, 84, 0.4),
+    0 14px 28px -14px rgba(99, 102, 241, 0.8);
+}
+.dv-side-active {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -2px 0 rgba(24, 27, 66, 0.16),
+    0 4px 0 rgba(32, 35, 84, 0.32),
+    0 16px 32px -16px rgba(108, 123, 255, 0.9);
+}
