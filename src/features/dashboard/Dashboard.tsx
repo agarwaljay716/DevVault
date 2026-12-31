@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { PointerEvent, useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -48,16 +48,26 @@ const navGroups: NavGroup[] = [
 
 function sum(nums: number[]) { return nums.reduce((a, b) => a + b, 0); }
 
-function StatCard({ icon: Icon, iconClass, value, label, delta }: { icon: typeof Users; iconClass: string; value: string; label: string; delta: string }) {
+function StatCard({ icon: Icon, iconClass, value, label, delta, glow }: { icon: typeof Users; iconClass: string; value: string; label: string; delta: string; glow: string }) {
+ const handlePointerMove = (event: PointerEvent<HTMLElement>) => {
+ if (event.pointerType !== 'mouse') return;
+ const el = event.currentTarget;
+ const rect = el.getBoundingClientRect();
+ el.style.setProperty('--mx', `${((event.clientX - rect.left) / rect.width) * 100}%`);
+ el.style.setProperty('--my', `${((event.clientY - rect.top) / rect.height) * 100}%`);
+ };
  return (
- <motion.article initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, ease: EASE_OUT }} className="spatial-surface group rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-card">
+ <motion.article initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, ease: EASE_OUT }} onPointerMove={handlePointerMove} className="dv-spotlight group relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-card">
+ <div aria-hidden="true" className="pointer-events-none absolute -bottom-14 left-1/2 h-28 w-4/5 -translate-x-1/2 rounded-full opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-60" style={{ background: `radial-gradient(closest-side, ${glow}, transparent)` }} />
+ <div className="dv-card-3d relative flex h-full flex-col">
  <div className="flex items-start justify-between gap-3">
- <span className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${iconClass}`}><Icon className="h-[18px] w-[18px]" /></span>
- <span className="rounded-full bg-[var(--surface-2)] px-2 py-1 text-xs font-medium text-[var(--text-muted)]">{delta}</span>
+ <span className={`dv-pop inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.5),0_8px_16px_-8px_rgba(8,32,24,0.5)] ${iconClass}`}><Icon className="h-[18px] w-[18px]" /></span>
+ <span className="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-2 py-1 text-xs font-medium tabular-nums text-[var(--text-muted)]">{delta}</span>
  </div>
  <div className="mt-4">
- <p className="text-3xl font-semibold leading-none tracking-[-0.03em] text-[var(--text)]">{value}</p>
+ <p className="font-display text-3xl font-semibold leading-none tracking-[-0.03em] tabular-nums text-[var(--text)]">{value}</p>
  <p className="mt-2 text-xs font-medium text-[var(--text-muted)]">{label}</p>
+ </div>
  </div>
  </motion.article>
  );
@@ -182,7 +192,7 @@ function DashboardSidebar({ name, avatarUrl, userId, email, mobileOpen, collapse
  return (
  <Link key={`${group.label}-${label}`} href={href} onClick={onClose} title={label} className={`group relative flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition-all duration-150 ${active ? 'text-white' : 'text-[var(--text-muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]'} ${collapsed ? 'justify-center px-0' : ''}`}>
  {active && <motion.span layoutId="dv-dashboard-active" className="dv-side-active absolute inset-0 rounded-xl" transition={{ type: 'spring', stiffness: 420, damping: 36 }} />}
- <Icon className={`relative z-10 h-[17px] w-[17px] shrink-0 ${active ? 'text-[#C7D2FE]' : 'text-[var(--text-muted)] group-hover:text-[var(--text)]'}`} />
+ <Icon className={`relative z-10 h-[17px] w-[17px] shrink-0 ${active ? 'text-[#A7F3D0]' : 'text-[var(--text-muted)] group-hover:text-[var(--text)]'}`} />
  {!collapsed && <span className="relative z-10 truncate">{label}</span>}
  </Link>
  );
@@ -357,10 +367,10 @@ function DashboardContent() {
  const name = userDisplayName(session.user);
 
  const statCards = [
- { icon: Bookmark, iconClass: 'bg-[var(--accent-soft)] text-[var(--accent)]', value: String(data.stats.bookmarks), label: 'Saved resources', delta: `${data.recentViews.length} recently viewed` },
- { icon: FolderKanban, iconClass: 'bg-[var(--accent-soft)] text-[var(--accent)]', value: String(data.stats.collections), label: 'Collections', delta: `${derived.totalCollectionItems} total items` },
- { icon: BarChart3, iconClass: 'bg-[var(--accent-soft)] text-[var(--accent)]', value: String(data.stats.completedTopics), label: 'Topics completed', delta: `${derived.overallRoadmapPct}% roadmap progress` },
- { icon: BriefcaseBusiness, iconClass: 'bg-[var(--accent-soft)] text-[var(--accent)]', value: String(data.stats.activeRoadmaps), label: 'Active roadmaps', delta: `${data.stats.savedProjects} saved projects` },
+ { icon: Bookmark, iconClass: 'bg-[var(--accent-soft)] text-[var(--accent)]', glow: 'rgba(16,185,129,0.55)', value: String(data.stats.bookmarks), label: 'Saved resources', delta: `${data.recentViews.length} recently viewed` },
+ { icon: FolderKanban, iconClass: 'bg-[var(--accent-soft)] text-[var(--accent)]', glow: 'rgba(45,212,191,0.5)', value: String(data.stats.collections), label: 'Collections', delta: `${derived.totalCollectionItems} total items` },
+ { icon: BarChart3, iconClass: 'bg-[var(--accent-soft)] text-[var(--accent)]', glow: 'rgba(52,211,153,0.5)', value: String(data.stats.completedTopics), label: 'Topics completed', delta: `${derived.overallRoadmapPct}% roadmap progress` },
+ { icon: BriefcaseBusiness, iconClass: 'bg-[var(--accent-soft)] text-[var(--accent)]', glow: 'rgba(148,163,184,0.45)', value: String(data.stats.activeRoadmaps), label: 'Active roadmaps', delta: `${data.stats.savedProjects} saved projects` },
  ] as const;
  const overviewLabels = ['Saved', 'Books', 'Roadmaps', 'Projects', 'Collections', 'Topics'];
  const overviewValues = [data.stats.bookmarks, data.stats.savedBooks, data.stats.activeRoadmaps, data.stats.savedProjects, data.stats.collections, data.stats.completedTopics];
@@ -432,19 +442,19 @@ function DashboardContent() {
  <h1 className="mt-2 font-display text-3xl font-semibold tracking-[-0.04em] text-[var(--text)] sm:text-3xl"><span className="dv-gradient-text">Platform overview</span></h1>
  <p className="mt-2 text-sm text-[var(--text-muted)]">Monitor your learning, resources, and developer progress.</p>
  </div>
- <Link href="/projects" className="dv-gradient-primary dv-shine tactile-btn inline-flex h-10 shrink-0 items-center gap-2 self-start rounded-xl px-4 text-sm font-semibold">
+ <Link href="/projects" className="dv-gradient-primary dv-btn-3d dv-shine tactile-btn inline-flex h-10 shrink-0 items-center gap-2 self-start rounded-xl px-4 text-sm font-semibold">
  <Sparkles className="h-4 w-4" /> Open project hub
  </Link>
  </div>
 
  <section className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Key metrics">
  {statCards.map((card) => (
- <StatCard key={card.label} icon={card.icon} iconClass={card.iconClass} value={card.value} label={card.label} delta={card.delta} />
+ <StatCard key={card.label} icon={card.icon} iconClass={card.iconClass} glow={card.glow} value={card.value} label={card.label} delta={card.delta} />
  ))}
  </section>
 
  <div className="mt-6 grid gap-4 xl:grid-cols-3">
- <section className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-card xl:col-span-2">
+ <section className="dv-halo rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-spatial xl:col-span-2">
  <div className="flex items-start justify-between gap-4">
  <div>
  <h2 className="text-xl font-semibold tracking-[-0.02em] text-[var(--text)]">Learning activity</h2>
@@ -459,7 +469,7 @@ function DashboardContent() {
  <p className="mt-3 text-xs text-[var(--text-muted)]">Source: {showRoadmapChart ? 'Roadmap completion % per roadmap (from your tracked roadmaps).' : 'Live counts from your DevVault dashboard data.'}</p>
  </section>
 
- <section className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-card">
+ <section className="dv-halo rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-spatial">
  <div className="flex items-start justify-between gap-4">
  <div>
  <h2 className="text-xl font-semibold tracking-[-0.02em] text-[var(--text)]">Vault breakdown</h2>

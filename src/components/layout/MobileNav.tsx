@@ -60,14 +60,14 @@ export function MobileNav({ active, savedCount, onHome, onExplore, onBooks, onRo
                 <motion.span
                   layoutId="mobile-nav-active"
                   transition={SPRING.tactile}
-                  className="absolute inset-0 rounded-[20px] border border-[rgba(99,102,241,0.28)] bg-[linear-gradient(135deg,rgba(108,123,255,0.22),rgba(168,85,247,0.14))] shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_8px_18px_-10px_rgba(99,102,241,0.7)]"
+                  className="absolute inset-0 rounded-[20px] border border-[rgba(16,185,129,0.28)] bg-[linear-gradient(135deg,rgba(52,211,153,0.22),rgba(45,212,191,0.14))] shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_8px_18px_-10px_rgba(16,185,129,0.7)]"
                   aria-hidden="true"
                 />
               )}
               <span className={`relative inline-flex h-6 items-center justify-center transition-transform duration-200 ${isActive ? 'scale-110 text-[var(--accent)]' : ''}`}>
                 <Icon className={`h-[18px] w-[18px] ${isSaved && savedCount > 0 ? 'fill-[var(--accent)] text-[var(--accent)]' : ''}`} strokeWidth={isActive ? 2.25 : 1.75} />
                 {isSaved && savedCount > 0 && (
-                  <span className="absolute -right-2.5 -top-1.5 inline-flex min-w-[16px] items-center justify-center rounded-full bg-[var(--primary)] px-1 text-[10px] font-bold leading-4 text-[var(--primary-fg)] shadow-[0_4px_10px_-4px_rgba(99,102,241,0.9)]">
+                  <span className="absolute -right-2.5 -top-1.5 inline-flex min-w-[16px] items-center justify-center rounded-full bg-[var(--primary)] px-1 text-[10px] font-bold leading-4 text-[var(--primary-fg)] shadow-[0_4px_10px_-4px_rgba(16,185,129,0.9)]">
                     {savedCount > 99 ? '99+' : savedCount}
                   </span>
                 )}

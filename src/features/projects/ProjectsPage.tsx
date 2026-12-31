@@ -43,11 +43,11 @@ const SORTS: { value: ProjectSort; label: string }[] = [
 ];
 
 const CARD_VISUALS = [
-  { from: '#7C6BFF', to: '#4F8BFF', glow: 'rgba(108,123,255,0.55)' },
-  { from: '#A855F7', to: '#EC4899', glow: 'rgba(168,85,247,0.5)' },
-  { from: '#0EA5E9', to: '#6366F1', glow: 'rgba(56,189,248,0.45)' },
+  { from: '#10B981', to: '#2DD4BF', glow: 'rgba(52,211,153,0.55)' },
+  { from: '#14B8A6', to: '#0F766E', glow: 'rgba(45,212,191,0.5)' },
+  { from: '#14B8A6', to: '#047857', glow: 'rgba(45,212,191,0.45)' },
   { from: '#F59E0B', to: '#EF4444', glow: 'rgba(245,158,11,0.42)' },
-  { from: '#10B981', to: '#0EA5E9', glow: 'rgba(16,185,129,0.42)' },
+  { from: '#10B981', to: '#14B8A6', glow: 'rgba(16,185,129,0.42)' },
 ];
 
 type CardIcon = typeof BookOpen;

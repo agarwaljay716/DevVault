@@ -201,7 +201,7 @@ export function Navbar({
  {/* Brand */}
  <div className="flex items-center justify-between px-4 pb-4 pt-5">
  <button type="button" onClick={() => go('home')} className="group flex items-center gap-3 text-left" aria-label="DevVault home">
- <span className="dv-gradient-mark relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_10px_22px_-10px_rgba(108,123,255,0.8)] transition-transform duration-300 ease-out group-hover:-rotate-6 group-hover:scale-110">
+ <span className="dv-gradient-mark relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_10px_22px_-10px_rgba(52,211,153,0.8)] transition-transform duration-300 ease-out group-hover:-rotate-6 group-hover:scale-110">
  <svg viewBox="0 0 24 24" fill="none" className="h-[18px] w-[18px]" stroke="currentColor" strokeWidth="1.75">
  <path d="M12 3 4.5 7.2v9.6L12 21l7.5-4.2V7.2L12 3Z" />
  <path d="M12 21v-9" />
@@ -387,12 +387,12 @@ export function Navbar({
  <>
  {/* Desktop sidebar */}
  <aside className="dv-glass dv-halo fixed inset-y-4 left-4 z-40 hidden w-[264px] overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-stage lg:flex lg:flex-col">
- <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-[radial-gradient(ellipse_at_top_left,rgba(124,140,255,0.16),transparent_70%)]" />
+ <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-[radial-gradient(ellipse_at_top_left,rgba(52,211,153,0.16),transparent_70%)]" />
  <SidebarContent />
  </aside>
 
  {/* Mobile top bar */}
- <div className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--surface)]/80 shadow-[0_12px_32px_-20px_rgba(49,46,129,0.45)] backdrop-blur-xl lg:hidden">
+ <div className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--surface)]/80 shadow-[0_12px_32px_-20px_rgba(8,32,24,0.45)] backdrop-blur-xl lg:hidden">
  <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
  <button type="button" onClick={() => go('home')} className="flex items-center gap-3" aria-label="DevVault home">
  <span className="dv-gradient-mark flex h-8 w-8 items-center justify-center rounded-lg">
