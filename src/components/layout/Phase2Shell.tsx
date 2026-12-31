@@ -430,7 +430,7 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
  <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
  <div className="flex min-w-0 items-center gap-6">
  <Link href="/" className="group flex shrink-0 items-center gap-3 text-[var(--text)]" aria-label="DevVault home">
- <span className="dv-gradient-mark flex h-8 w-8 shrink-0 items-center justify-center rounded-lg shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_8px_18px_-8px_rgba(108,123,255,0.8)] transition duration-300 group-hover:-rotate-6 group-hover:scale-110">
+ <span className="dv-gradient-mark flex h-8 w-8 shrink-0 items-center justify-center rounded-lg shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_8px_18px_-8px_rgba(52,211,153,0.8)] transition duration-300 group-hover:-rotate-6 group-hover:scale-110">
  <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4" stroke="currentColor" strokeWidth="1.75">
  <path d="M12 3 4.5 7.2v9.6L12 21l7.5-4.2V7.2L12 3Z" />
  <path d="M12 21v-9" />

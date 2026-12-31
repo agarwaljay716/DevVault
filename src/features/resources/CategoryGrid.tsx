@@ -47,16 +47,16 @@ export function CategoryGrid({ onSelect }: CategoryGridProps) {
                 description={description}
                 badge={
                   <span
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-2xl text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_10px_20px_-10px_rgba(99,102,241,0.7)]"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-2xl text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_10px_20px_-10px_rgba(16,185,129,0.7)]"
                     style={{
                       backgroundImage: [
-                        'linear-gradient(135deg,#6C7BFF,#A855F7)',
-                        'linear-gradient(135deg,#38BDF8,#6C7BFF)',
-                        'linear-gradient(135deg,#A855F7,#EC4899)',
-                        'linear-gradient(135deg,#F59E0B,#F97316)',
-                        'linear-gradient(135deg,#818CF8,#38BDF8)',
-                        'linear-gradient(135deg,#6C7BFF,#38BDF8)',
-                        'linear-gradient(135deg,#34D399,#0EA5E9)',
+                        'linear-gradient(135deg,#10B981,#0D9488)',
+                        'linear-gradient(135deg,#2DD4BF,#0F766E)',
+                        'linear-gradient(135deg,#34D399,#14B8A6)',
+                        'linear-gradient(135deg,#94A3B8,#475569)',
+                        'linear-gradient(135deg,#0F766E,#10B981)',
+                        'linear-gradient(135deg,#6EE7B7,#0D9488)',
+                        'linear-gradient(135deg,#1C2320,#3F4A45)',
                       ][index % 7],
                     }}
                   >

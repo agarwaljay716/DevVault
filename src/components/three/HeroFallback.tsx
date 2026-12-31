@@ -37,19 +37,16 @@ export function HeroFallback({ onSelectCategory }: HeroFallbackProps) {
   return (
     <div className="vault-stage-3d relative flex h-full min-h-[320px] w-full flex-col overflow-hidden">
       <img
-        src="/spatial-vault-3d.jpg"
+        src="/spatial-vault-emerald.jpg"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-30 dark:opacity-45"
+        className="pointer-events-none absolute inset-0 h-full w-full object-[50%_36%] object-cover opacity-70 dark:opacity-90"
       />
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_30%,var(--surface)_96%)] opacity-80" />
       <div aria-hidden="true" className="dv-stage-bg pointer-events-none absolute inset-0" />
       <div aria-hidden="true" className="vault-orbit vault-orbit-one" />
       <div aria-hidden="true" className="vault-orbit vault-orbit-two" />
       <div aria-hidden="true" className="vault-orbit vault-orbit-three" />
-      <div aria-hidden="true" className="vault-fallback-core">
-        <div className="vault-fallback-core-inner" />
-      </div>
 
       <div className="relative z-10 flex h-full flex-col justify-end p-4 pt-16 sm:p-6">
         <div className="dv-chip-glass dv-float-slow mb-auto max-w-[260px] self-start rounded-2xl px-4 py-3">

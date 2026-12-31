@@ -21,7 +21,7 @@ export function AmbientBackdrop() {
   const my = useMotionValue(-400);
   const glowX = useSpring(mx, { stiffness: 60, damping: 20, mass: 0.6 });
   const glowY = useSpring(my, { stiffness: 60, damping: 20, mass: 0.6 });
-  const glow = useMotionTemplate`radial-gradient(560px circle at ${glowX}px ${glowY}px, rgba(124, 140, 255, 0.12), rgba(168, 85, 247, 0.05) 45%, transparent 70%)`;
+  const glow = useMotionTemplate`radial-gradient(560px circle at ${glowX}px ${glowY}px, rgba(52, 211, 153, 0.12), rgba(45, 212, 191, 0.05) 45%, transparent 70%)`;
 
   useEffect(() => {
     if (prefersReducedMotion) return;

@@ -10,11 +10,11 @@ type AvatarUser = {
 };
 
 const PALETTES = [
-  { bg: 'linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%)', fg: '#FFFFFF' },
-  { bg: 'linear-gradient(135deg, #0EA5E9 0%, #6366F1 100%)', fg: '#FFFFFF' },
-  { bg: 'linear-gradient(135deg, #14B8A6 0%, #0EA5E9 100%)', fg: '#FFFFFF' },
+  { bg: 'linear-gradient(135deg, #047857 0%, #0D9488 100%)', fg: '#FFFFFF' },
+  { bg: 'linear-gradient(135deg, #14B8A6 0%, #047857 100%)', fg: '#FFFFFF' },
+  { bg: 'linear-gradient(135deg, #14B8A6 0%, #14B8A6 100%)', fg: '#FFFFFF' },
   { bg: 'linear-gradient(135deg, #F59E0B 0%, #EF4444 100%)', fg: '#FFFFFF' },
-  { bg: 'linear-gradient(135deg, #EC4899 0%, #8B5CF6 100%)', fg: '#FFFFFF' },
+  { bg: 'linear-gradient(135deg, #0F766E 0%, #0D9488 100%)', fg: '#FFFFFF' },
   { bg: 'linear-gradient(135deg, #10B981 0%, #14B8A6 100%)', fg: '#FFFFFF' },
   { bg: 'linear-gradient(135deg, #64748B 0%, #334155 100%)', fg: '#FFFFFF' },
   { bg: 'linear-gradient(135deg, #3B82F6 0%, #1D4ED8 100%)', fg: '#FFFFFF' },

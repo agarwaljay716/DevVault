@@ -129,11 +129,11 @@ export function HeroSection({
       <motion.div
         aria-hidden="true"
         style={prefersReducedMotion ? undefined : { opacity: glowOpacity }}
-        className="pointer-events-none absolute -left-40 top-0 h-[420px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(108,123,255,0.32),transparent_65%)] blur-3xl"
+        className="pointer-events-none absolute -left-40 top-0 h-[420px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(52,211,153,0.32),transparent_65%)] blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-32 top-24 h-[380px] w-[460px] rounded-full bg-[radial-gradient(circle,rgba(168,85,247,0.26),transparent_65%)] blur-3xl"
+        className="pointer-events-none absolute -right-32 top-24 h-[380px] w-[460px] rounded-full bg-[radial-gradient(circle,rgba(45,212,191,0.26),transparent_65%)] blur-3xl"
       />
 
       <div className="relative mx-auto max-w-7xl">
@@ -231,7 +231,7 @@ export function HeroSection({
           >
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -inset-6 -z-10 rounded-[40px] bg-[conic-gradient(from_140deg,rgba(108,123,255,0.35),rgba(168,85,247,0.28),rgba(56,189,248,0.22),rgba(108,123,255,0.35))] opacity-45 blur-2xl"
+              className="pointer-events-none absolute -inset-6 -z-10 rounded-[40px] bg-[conic-gradient(from_140deg,rgba(52,211,153,0.35),rgba(45,212,191,0.28),rgba(45,212,191,0.22),rgba(52,211,153,0.35))] opacity-45 blur-2xl"
             />
             <div
               onPointerMove={trackSpotlight}
@@ -277,7 +277,7 @@ export function HeroSection({
                   style={{ animationDelay: '-3s' }}
                   className="dv-chip-glass dv-float-slow pointer-events-none absolute bottom-4 right-4 hidden items-center gap-2.5 rounded-2xl px-3.5 py-2.5 sm:flex"
                 >
-                  <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[linear-gradient(135deg,#38BDF8,#6C7BFF)] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.4)]">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[linear-gradient(135deg,#2DD4BF,#10B981)] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.4)]">
                     <Star className="h-4 w-4" strokeWidth={1.75} />
                   </span>
                   <span>
@@ -298,7 +298,7 @@ export function HeroSection({
               </div>
 
               <div
-                className="mt-6 flex h-3 w-full overflow-hidden rounded-full bg-[var(--surface-2)] shadow-[inset_0_1px_3px_rgba(23,26,58,0.12)]"
+                className="mt-6 flex h-3 w-full overflow-hidden rounded-full bg-[var(--surface-2)] shadow-[inset_0_1px_3px_rgba(10,18,15,0.12)]"
                 role="img"
                 aria-label="Share of resources by category"
               >
@@ -313,10 +313,10 @@ export function HeroSection({
                     style={{
                       backgroundImage:
                         index % 3 === 0
-                          ? 'linear-gradient(90deg, #6C7BFF, #A855F7)'
+                          ? 'linear-gradient(90deg, #10B981, #14B8A6)'
                           : index % 3 === 1
-                            ? 'linear-gradient(90deg, #38BDF8, #6C7BFF)'
-                            : 'linear-gradient(90deg, #A855F7, #F59E0B)',
+                            ? 'linear-gradient(90deg, #2DD4BF, #10B981)'
+                            : 'linear-gradient(90deg, #14B8A6, #F59E0B)',
                     }}
                   />
                 ))}
