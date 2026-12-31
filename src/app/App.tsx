@@ -7,6 +7,7 @@ import { MobileNav, type MobileSection } from '@/components/layout/MobileNav';
 import { AmbientBackdrop } from '@/components/layout/AmbientBackdrop';
 import { Navbar } from '@/components/layout/Navbar';
 import { ToastStack } from '@/components/common/ToastStack';
+import { ScrollProgress } from '@/components/common/ScrollProgress';
 
 const CategoryGrid = lazy(() => import('@/features/resources/CategoryGrid').then((m) => ({ default: m.CategoryGrid })));
 const ResourceExplorer = lazy(() => import('@/features/resources/ResourceExplorer').then((m) => ({ default: m.ResourceExplorer })));
@@ -883,6 +884,7 @@ export function App() {
  return (
  <div className="dv-home-shell relative isolate min-h-[100svh] bg-[var(--bg)] text-[var(--text)] transition-colors lg:pl-[296px]">
       <AmbientBackdrop />
+      <ScrollProgress />
       <div className="relative z-[1]">
  <Navbar
  user={currentUser}

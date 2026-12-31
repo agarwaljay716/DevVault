@@ -31,6 +31,7 @@ import { AuthModal } from '@/features/auth/AuthModal';
 import { useModalA11y } from '@/hooks/useModalA11y';
 import { ToastStack } from '@/components/common/ToastStack';
 import { AmbientBackdrop } from '@/components/layout/AmbientBackdrop';
+import { ScrollProgress } from '@/components/common/ScrollProgress';
 import { EASE_OUT } from '@/lib/motion';
 import { UserAvatar } from '@/components/common/UserAvatar';
 import { checkAdminAccess } from '@/lib/backend';
@@ -362,6 +363,7 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
  <Phase2Context.Provider value={contextValue}>
  <div className={`relative isolate flex min-h-screen flex-col bg-[var(--bg)] text-[var(--text)] ${active === 'dashboard' ? 'phase2-dashboard-shell' : 'phase2-product-shell'}`}>
  <AmbientBackdrop />
+ <ScrollProgress />
  {active !== 'dashboard' && (
  <aside className="phase2-universal-sidebar" aria-label="DevVault workspace navigation">
  <Link href="/" className="phase2-universal-brand" aria-label="DevVault home">
@@ -428,7 +430,7 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
  <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
  <div className="flex min-w-0 items-center gap-6">
  <Link href="/" className="group flex shrink-0 items-center gap-3 text-[var(--text)]" aria-label="DevVault home">
- <span className="dv-gradient-mark flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition group-hover:scale-105">
+ <span className="dv-gradient-mark flex h-8 w-8 shrink-0 items-center justify-center rounded-lg shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_8px_18px_-8px_rgba(108,123,255,0.8)] transition duration-300 group-hover:-rotate-6 group-hover:scale-110">
  <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4" stroke="currentColor" strokeWidth="1.75">
  <path d="M12 3 4.5 7.2v9.6L12 21l7.5-4.2V7.2L12 3Z" />
  <path d="M12 21v-9" />
@@ -632,7 +634,7 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
  <button
  type="button"
  onClick={() => openAuth('signup')}
- className="dv-gradient-primary dv-shine tactile-btn inline-flex h-9 shrink-0 items-center rounded-xl px-4 text-sm font-semibold"
+ className="dv-gradient-primary dv-btn-3d dv-shine tactile-btn inline-flex h-9 shrink-0 items-center rounded-xl px-4 text-sm font-semibold"
  >
  Sign up
  </button>

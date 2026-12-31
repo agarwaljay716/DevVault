@@ -174,7 +174,7 @@ export function Navbar({
  const content = (
  <>
  {item.active && <motion.span layoutId="home-sidebar-active" className="dv-side-active absolute inset-0 rounded-xl" transition={{ type: 'spring', stiffness: 420, damping: 36 }} />}
- <span className={`relative z-10 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition-all duration-200 ${item.active ? 'dv-gradient-mark text-white' : 'bg-[var(--surface-2)]/70 text-[var(--text-muted)] group-hover:bg-[var(--surface-2)] group-hover:text-[var(--text)]'}`}>
+ <span className={`dv-pop relative z-10 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition-all duration-200 ${item.active ? 'dv-gradient-mark text-white' : 'bg-[var(--surface-2)]/70 text-[var(--text-muted)] shadow-[inset_0_1px_0_rgba(255,255,255,0.5)] group-hover:bg-[var(--surface-2)] group-hover:text-[var(--text)]'}`}>
  <Icon className="h-[15px] w-[15px]" strokeWidth={1.75} />
  </span>
  <span className="relative z-10 min-w-0 flex-1 truncate">{item.label}</span>
@@ -201,7 +201,7 @@ export function Navbar({
  {/* Brand */}
  <div className="flex items-center justify-between px-4 pb-4 pt-5">
  <button type="button" onClick={() => go('home')} className="group flex items-center gap-3 text-left" aria-label="DevVault home">
- <span className="dv-gradient-mark relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-transform duration-200 group-hover:scale-105">
+ <span className="dv-gradient-mark relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_10px_22px_-10px_rgba(108,123,255,0.8)] transition-transform duration-300 ease-out group-hover:-rotate-6 group-hover:scale-110">
  <svg viewBox="0 0 24 24" fill="none" className="h-[18px] w-[18px]" stroke="currentColor" strokeWidth="1.75">
  <path d="M12 3 4.5 7.2v9.6L12 21l7.5-4.2V7.2L12 3Z" />
  <path d="M12 21v-9" />
@@ -225,7 +225,7 @@ export function Navbar({
  <button
  type="button"
  onClick={() => { setMobileOpen(false); onOpenSearch(); }}
- className="group flex w-full items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)]/70 px-3 py-3 text-left text-sm text-[var(--text-muted)] shadow-sm transition-all duration-200 hover:border-[var(--border-strong)] hover:bg-[var(--surface)] hover:text-[var(--text)]"
+ className="dv-btn-3d group flex w-full items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)]/70 px-3 py-3 text-left text-sm text-[var(--text-muted)] shadow-pill transition-all duration-200 hover:border-[var(--border-strong)] hover:bg-[var(--surface)] hover:text-[var(--text)]"
  aria-label="Search resources"
  >
  <Search className="h-4 w-4 shrink-0" strokeWidth={1.75} />
@@ -371,7 +371,7 @@ export function Navbar({
  </div>
  ) : (
  <div className="grid gap-2">
- <button type="button" onClick={() => { setMobileOpen(false); onOpenAuth('signup'); }} className="dv-gradient-primary dv-shine tactile-btn inline-flex h-10 items-center justify-center rounded-xl px-4 text-sm font-semibold">
+ <button type="button" onClick={() => { setMobileOpen(false); onOpenAuth('signup'); }} className="dv-gradient-primary dv-btn-3d dv-shine tactile-btn inline-flex h-10 items-center justify-center rounded-xl px-4 text-sm font-semibold">
  Sign up
  </button>
  <button type="button" onClick={() => { setMobileOpen(false); onOpenAuth('signin'); }} className="inline-flex h-10 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 text-sm font-medium text-[var(--text-secondary)] transition-all duration-200 hover:bg-[var(--surface-2)] hover:text-[var(--text)]">
@@ -386,13 +386,13 @@ export function Navbar({
  return (
  <>
  {/* Desktop sidebar */}
- <aside className="dv-glass fixed inset-y-4 left-4 z-40 hidden w-[264px] overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] lg:flex lg:flex-col">
+ <aside className="dv-glass dv-halo fixed inset-y-4 left-4 z-40 hidden w-[264px] overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-stage lg:flex lg:flex-col">
  <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-[radial-gradient(ellipse_at_top_left,rgba(124,140,255,0.16),transparent_70%)]" />
  <SidebarContent />
  </aside>
 
  {/* Mobile top bar */}
- <div className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--surface)]/80 backdrop-blur-xl lg:hidden">
+ <div className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--surface)]/80 shadow-[0_12px_32px_-20px_rgba(49,46,129,0.45)] backdrop-blur-xl lg:hidden">
  <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
  <button type="button" onClick={() => go('home')} className="flex items-center gap-3" aria-label="DevVault home">
  <span className="dv-gradient-mark flex h-8 w-8 items-center justify-center rounded-lg">

@@ -170,8 +170,8 @@ export function RoadmapSection({
  </div>
  <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[var(--border)]">
  <div
- className="h-full rounded-full bg-[var(--accent)] transition-all duration-500"
- style={{ width: `${progressPercent}%` }}
+ className="h-full rounded-full shadow-[0_2px_10px_-2px_rgba(124,108,255,0.8)] transition-[width] duration-700 ease-out"
+ style={{ width: `${progressPercent}%`, backgroundImage: 'linear-gradient(90deg,#6C7BFF,#A855F7,#38BDF8)' }}
  />
  </div>
  <p className="mt-2 flex items-center gap-2 text-xs tabular-nums text-[var(--text-muted)]">

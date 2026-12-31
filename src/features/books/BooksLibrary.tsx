@@ -160,7 +160,7 @@ export function BooksLibrary({ books, onVisit, savedIds = [], onToggleBookmark, 
  </div>
  )}
  <Reveal className="h-full" delay={staggerDelay(index % 6)}>
- <article className="group flex h-full min-h-[340px] flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] transition duration-200 ease-out hover:-translate-y-0.5 hover:border-[var(--border-strong)] hover:shadow-card">
+ <article className="dv-card-3d group flex h-full min-h-[340px] flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-card">
  <button type="button" onClick={() => setSelected(book)} className="flex flex-1 flex-col text-left">
  <div className="relative flex h-44 w-full items-end overflow-hidden bg-[var(--bg-secondary)] p-4">
  {book.coverImageUrl ? (

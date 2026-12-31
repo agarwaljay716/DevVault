@@ -129,8 +129,8 @@ export function ResourceExplorer({
  <section id="explorer" className="bg-[var(--bg)] px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
  <div className="mx-auto max-w-7xl">
  <Reveal className="max-w-2xl">
- <p className="text-sm font-medium text-[var(--accent)]">Library</p>
- <h2 className="mt-2 text-balance font-display text-3xl font-semibold tracking-[-0.02em] text-[var(--text)] sm:text-4xl">
+ <p className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)]/70 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[var(--accent)] backdrop-blur-sm">Library</p>
+ <h2 className="mt-3 text-balance font-display text-3xl font-semibold tracking-[-0.02em] text-[var(--text)] sm:text-4xl">
  Browse resources
  </h2>
  <p className="mt-3 text-sm leading-6 text-[var(--text-muted)] sm:text-base">
@@ -326,12 +326,12 @@ export function ResourceExplorer({
  </div>
  )}
  <Reveal className="h-full" delay={staggerDelay(index % 6)}>
- <article className="group flex h-full flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 transition duration-200 ease-out hover:-translate-y-0.5 hover:border-[var(--border-strong)] hover:shadow-card">
+ <article className="dv-card-3d group flex h-full flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-card">
  <div>
  <div className="flex items-start justify-between gap-3">
  <div className="flex flex-wrap items-center gap-2">
  <span className="inline-flex items-center gap-2 rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-2 py-1 text-xs font-medium text-[var(--text-secondary)]">
- <CategoryIcon className="h-4 w-4 text-[var(--accent)]" strokeWidth={1.75} />
+ <span className="dv-pop inline-flex"><CategoryIcon className="h-4 w-4 text-[var(--accent)]" strokeWidth={1.75} /></span>
  {meta.label}
  </span>
  <span className="rounded-md border border-[var(--border)] bg-[var(--surface)] px-2 py-1 text-xs text-[var(--text-muted)]">{item.badge}</span>
@@ -373,7 +373,7 @@ export function ResourceExplorer({
  <button type="button" onClick={() => onSelectResource(item)} className="rounded-lg px-3 py-2 text-sm font-medium text-[var(--text-secondary)] transition-colors duration-150 hover:bg-[var(--surface-2)] hover:text-[var(--text)]">
  Details
  </button>
- <a href={item.url} target="_blank" rel="noopener noreferrer" onClick={() => onVisitResource(item)} className="inline-flex items-center gap-2 rounded-lg bg-[var(--primary)] px-3 py-2 text-sm font-medium text-[var(--primary-fg)] transition-colors duration-150 hover:opacity-90">
+ <a href={item.url} target="_blank" rel="noopener noreferrer" onClick={() => onVisitResource(item)} className="dv-gradient-primary dv-btn-3d inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold">
  <span>Visit</span>
  <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
  </a>
