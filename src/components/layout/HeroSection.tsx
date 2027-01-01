@@ -235,6 +235,10 @@ export function HeroSection({
             />
             <div
               aria-hidden="true"
+              className="pointer-events-none absolute -inset-10 -z-20 rounded-[48px] bg-[radial-gradient(ellipse_at_50%_45%,rgba(16,185,129,0.22),transparent_62%)] opacity-90 blur-2xl"
+            />
+            <div
+              aria-hidden="true"
               className="pointer-events-none absolute -left-2 -top-2 -z-10 h-24 w-24 rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] opacity-80 shadow-[var(--dv-shadow-rest)] [transform:rotate(-7deg)]"
             />
             <div
