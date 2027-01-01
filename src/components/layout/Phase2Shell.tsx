@@ -31,6 +31,7 @@ import { AuthModal } from '@/features/auth/AuthModal';
 import { useModalA11y } from '@/hooks/useModalA11y';
 import { ToastStack } from '@/components/common/ToastStack';
 import { AmbientBackdrop } from '@/components/layout/AmbientBackdrop';
+import type { VaultAtmosphere } from '@/components/layout/VaultUniverse';
 import { ScrollProgress } from '@/components/common/ScrollProgress';
 import { EASE_OUT } from '@/lib/motion';
 import { UserAvatar } from '@/components/common/UserAvatar';
@@ -43,6 +44,22 @@ import { isValidNewPassword, MIN_PASSWORD_LENGTH } from '@/utils/password';
 import { getOAuthErrorMessage, setOAuthIntent } from '@/utils/googleAuth';
 import { PublicUser, ResolvedTheme, ThemeMode, ToastItem } from '@/types/devvault';
 import { Phase2Session } from '@/types/phase2';
+
+/** Section-specific atmosphere for the animated backdrop. */
+const TAB_ATMOSPHERE: Record<Phase2Tab, VaultAtmosphere> = {
+  dashboard: 'dashboard',
+  collections: 'courses',
+  projects: 'projects',
+  career: 'explore',
+  'career-dsa': 'dsa',
+  'career-interview': 'courses',
+  'career-resume': 'explore',
+  'career-opportunities': 'explore',
+  showcase: 'projects',
+  community: 'explore',
+  profile: 'explore',
+  none: 'home',
+};
 
 type Phase2Tab =
  | 'dashboard'
@@ -362,7 +379,7 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
  return (
  <Phase2Context.Provider value={contextValue}>
  <div className={`relative isolate flex min-h-screen flex-col bg-[var(--bg)] text-[var(--text)] ${active === 'dashboard' ? 'phase2-dashboard-shell' : 'phase2-product-shell'}`}>
- <AmbientBackdrop />
+ <AmbientBackdrop variant={TAB_ATMOSPHERE[active]} />
  <ScrollProgress />
  {active !== 'dashboard' && (
  <aside className="phase2-universal-sidebar" aria-label="DevVault workspace navigation">

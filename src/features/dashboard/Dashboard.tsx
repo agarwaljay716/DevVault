@@ -422,7 +422,7 @@ function DashboardContent() {
  const booksFinishedPct = data.savedBooks.length > 0 ? Math.round((derived.booksCompleted / data.savedBooks.length) * 100) : 0;
  return (
  <div className="dv-dashboard-root relative isolate min-h-[100svh] bg-[var(--bg)] text-[var(--text)]">
- <AmbientBackdrop />
+ <AmbientBackdrop variant="dashboard" />
  <div className="relative z-[1] flex min-h-[100svh] gap-3 p-3 sm:gap-4 sm:p-4">
  <DashboardSidebar name={name} avatarUrl={session.user.avatarUrl} userId={session.user.id} email={session.user.email} mobileOpen={mobileOpen} collapsed={sidebarCollapsed} onClose={() => setMobileOpen(false)} onToggleCollapse={() => setSidebarCollapsed((v) => !v)} />
  {mobileOpen && <button type="button" aria-label="Close navigation overlay" className="fixed inset-0 z-40 bg-black/30 backdrop-blur-[1px] lg:hidden" onClick={() => setMobileOpen(false)} />}
