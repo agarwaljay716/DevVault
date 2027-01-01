@@ -1754,3 +1754,32 @@ textarea:focus {
   .hover\:bg-\[var\(--surface-2\)\]\/60:hover { background-color: color-mix(in srgb, var(--surface-2) 60%, transparent); }
   .hover\:bg-\[var\(--surface-2\)\]\/80:hover { background-color: color-mix(in srgb, var(--surface-2) 80%, transparent); }
 }
+
+/* ---------- Self-animating vault universe (VaultUniverse canvas) ---------- */
+.dv-vault-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+/* Calm veil behind reading areas so copy stays readable over the scene. */
+.dv-vault-veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 62% 56% at 40% 42%, rgba(8, 11, 10, 0.5), transparent 78%);
+}
+html:not(.dark) .dv-vault-veil {
+  background: radial-gradient(ellipse 62% 56% at 40% 42%, rgba(242, 244, 243, 0.5), transparent 78%);
+}
+/* Once the canvas is live, the CSS orbs are redundant. */
+.dv-ambient--live .dv-orb { display: none; }
+
+/* Page sections: translucent so the animated vault universe reads through them. */
+.dv-section-tint {
+  background-color: color-mix(in srgb, var(--bg-secondary) 58%, transparent);
+}
+.dv-section-clear {
+  background-color: transparent;
+}

@@ -41,7 +41,7 @@ export function RoadmapSection({
  );
 
  return (
- <section id="roadmaps" className="bg-[var(--bg)] px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+ <section id="roadmaps" className="dv-section-clear px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
  <div className="mx-auto max-w-7xl">
  <Reveal className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
  <div>

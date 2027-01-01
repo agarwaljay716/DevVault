@@ -26,7 +26,7 @@ const categories: Array<{
 
 export function CategoryGrid({ onSelect }: CategoryGridProps) {
   return (
-    <section id="categories" className="border-b border-[var(--border)] bg-[var(--bg-secondary)] px-4 py-16 sm:px-6 lg:px-8">
+    <section id="categories" className="border-b border-[var(--border)] dv-section-tint px-4 py-16 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <Reveal className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>

@@ -123,7 +123,7 @@ export function ResourceExplorer({
  const hasActiveFilters = activeCategory !== 'all' || searchQuery.trim() !== '' || languageFilter !== 'All' || levelFilter !== 'All Levels' || savedOnly;
 
  return (
- <section id="explorer" className="bg-[var(--bg)] px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+ <section id="explorer" className="dv-section-clear px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
  <div className="mx-auto max-w-7xl">
  <Reveal className="max-w-2xl">
  <p className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)]/70 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[var(--accent)] backdrop-blur-sm">Library</p>

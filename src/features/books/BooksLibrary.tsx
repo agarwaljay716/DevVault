@@ -91,7 +91,7 @@ export function BooksLibrary({ books, onVisit, savedIds = [], onToggleBookmark, 
  });
 
  return (
- <section id="books" className="border-y border-[var(--border)] bg-[var(--bg-secondary)] px-4 py-16 sm:px-6 lg:px-8">
+ <section id="books" className="border-y border-[var(--border)] dv-section-tint px-4 py-16 sm:px-6 lg:px-8">
  <div className="mx-auto max-w-7xl">
  <Reveal className="max-w-3xl">
  <p className="text-sm font-medium text-[var(--accent)]">Books and notes</p>

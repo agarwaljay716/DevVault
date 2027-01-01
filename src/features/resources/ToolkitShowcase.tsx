@@ -40,7 +40,7 @@ export function ToolkitShowcase({ onJumpToCategory, onJumpToRoadmaps }: ToolkitS
   };
 
   return (
-    <section id="showcase" className="border-t border-[var(--border)] bg-[var(--bg-secondary)] px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+    <section id="showcase" className="border-t border-[var(--border)] dv-section-tint px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <Reveal className="max-w-2xl">
           <p className="text-sm font-medium text-[var(--accent)]">How the library is organized</p>
