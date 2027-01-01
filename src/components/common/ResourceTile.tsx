@@ -79,12 +79,12 @@ export function ResourceTile({
             <span className="block text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">{eyebrow}</span>
           ) : null}
           <span
-            className={`block font-display text-base font-semibold leading-6 text-[var(--text)] transition-colors duration-200 group-hover:text-[var(--accent)] ${showEyebrowMeta ? 'mt-2' : ''} ${titleClassName}`}
+            className={`block font-display text-[1.0625rem] font-semibold leading-snug tracking-[-0.01em] text-[var(--text)] transition-colors duration-200 group-hover:text-[var(--accent)] ${showEyebrowMeta ? 'mt-2' : ''} ${titleClassName}`}
           >
             {safeTitle}
           </span>
           {description ? (
-            <span className={`mt-2 block text-sm leading-6 text-[var(--text-muted)] ${descriptionClassName}`}>
+            <span className={`mt-2 block text-[0.9375rem] leading-relaxed text-[var(--text-muted)] ${descriptionClassName}`}>
               {description}
             </span>
           ) : null}
