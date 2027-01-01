@@ -136,6 +136,51 @@ function CubeCluster({ lightTheme }: { lightTheme: boolean }) {
   const coreMatRef = useRef<THREE.MeshStandardMaterial>(null);
   const topCubeRef = useRef<THREE.Group>(null);
 
+  // One shared geometry for every cube and halo, and one material per tone.
+  // Reusing resources cuts GPU uploads and keeps the look identical.
+  const cubeGeometry = useMemo(() => new THREE.BoxGeometry(0.8, 0.8, 0.8), []);
+  const coreGeometry = useMemo(() => new THREE.BoxGeometry(0.56, 0.56, 0.56), []);
+  const toneMaterials = useMemo(
+    () =>
+      new Map<string, THREE.MeshPhysicalMaterial>(
+        (lightTheme ? LIGHT_METAL_TONES : METAL_TONES).map((tone) => [
+          tone,
+          new THREE.MeshPhysicalMaterial({ color: tone, metalness: 0.88, roughness: 0.36, clearcoat: 0.55, clearcoatRoughness: 0.42 }),
+        ]),
+      ),
+    [lightTheme],
+  );
+  const centreMaterial = useMemo(
+    () =>
+      new THREE.MeshPhysicalMaterial({
+        color: lightTheme ? '#CFD9D3' : '#39413D',
+        metalness: 0.9,
+        roughness: 0.3,
+        clearcoat: 0.7,
+        clearcoatRoughness: 0.35,
+      }),
+    [lightTheme],
+  );
+  const edgeMaterial = useMemo(
+    () => new THREE.MeshBasicMaterial({ color: ACCENT.mint, wireframe: true, transparent: true, opacity: 0.1, toneMapped: false }),
+    [],
+  );
+  useEffect(
+    () => () => {
+      toneMaterials.forEach((m) => m.dispose());
+      centreMaterial.dispose();
+    },
+    [toneMaterials, centreMaterial],
+  );
+  useEffect(
+    () => () => {
+      cubeGeometry.dispose();
+      coreGeometry.dispose();
+      edgeMaterial.dispose();
+    },
+    [cubeGeometry, coreGeometry, edgeMaterial],
+  );
+
   const cornerCubes = useMemo(() => {
     const cubes: { pos: [number, number, number]; tone: string }[] = [];
     let i = 0;
@@ -174,28 +219,13 @@ function CubeCluster({ lightTheme }: { lightTheme: boolean }) {
       {/* The vault: eight machined cubes around a living core */}
       <group ref={clusterRef}>
         {cornerCubes.map((cube) => (
-          <mesh key={cube.pos.join(',')} position={cube.pos}>
-            <boxGeometry args={[0.8, 0.8, 0.8]} />
-            <meshPhysicalMaterial
-              color={cube.tone}
-              metalness={0.88}
-              roughness={0.36}
-              clearcoat={0.55}
-              clearcoatRoughness={0.42}
-            />
-          </mesh>
+          <mesh key={cube.pos.join(',')} position={cube.pos} geometry={cubeGeometry} material={toneMaterials.get(cube.tone)} />
         ))}
         {/* Protruding centre cube on the front face */}
-        <mesh position={[0, 0, 0.8]}>
-          <boxGeometry args={[0.56, 0.56, 0.56]} />
-          <meshPhysicalMaterial color={lightTheme ? "#CFD9D3" : "#39413D"} metalness={0.9} roughness={0.3} clearcoat={0.7} clearcoatRoughness={0.35} />
-        </mesh>
+        <mesh position={[0, 0, 0.8]} geometry={coreGeometry} material={centreMaterial} />
         {/* Emerald seams: faint wireframe halos on the corner cubes */}
         {cornerCubes.map((cube) => (
-          <mesh key={`edge-${cube.pos.join(',')}`} position={cube.pos} scale={1.012}>
-            <boxGeometry args={[0.8, 0.8, 0.8]} />
-            <meshBasicMaterial color={ACCENT.mint} wireframe transparent opacity={0.1} toneMapped={false} />
-          </mesh>
+          <mesh key={`edge-${cube.pos.join(',')}`} position={cube.pos} scale={1.012} geometry={cubeGeometry} material={edgeMaterial} />
         ))}
       </group>
 
@@ -377,10 +407,58 @@ function Lights({ lightTheme }: { lightTheme: boolean }) {
   );
 }
 
+const DPR_MIN = 1;
+const DPR_MAX = 1.75;
+const DPR_STEP = 0.25;
+
+/**
+ * Adaptive resolution governor (after drei's PerformanceMonitor). It averages
+ * frame rate over short windows, steps DPR down when the scene runs slow and
+ * back up when there is headroom, and gives up after repeated flip-flops.
+ * Changes are reported through a callback, so no per-frame React work happens.
+ */
+function AdaptiveQuality({ dpr, onDpr }: { dpr: number; onDpr: (next: number) => void }) {
+  const s = useRef({ window: 0, frames: 0, flips: 0, lastDir: 0, fallback: false });
+  useFrame((_, delta) => {
+    const g = s.current;
+    if (g.fallback) return;
+    g.window += delta;
+    g.frames += 1;
+    if (g.window < 2) return;
+    const fps = g.frames / g.window;
+    g.window = 0;
+    g.frames = 0;
+    const dir = fps < 42 ? -1 : fps > 58 ? 1 : 0;
+    if (dir === 0) return;
+    const next = Math.min(DPR_MAX, Math.max(DPR_MIN, dpr + dir * DPR_STEP));
+    if (next === dpr) return;
+    if (g.lastDir !== 0 && dir !== g.lastDir) {
+      g.flips += 1;
+      if (g.flips >= 3) {
+        g.fallback = true;
+        onDpr(DPR_MIN);
+        return;
+      }
+    }
+    g.lastDir = dir;
+    onDpr(next);
+  });
+  return null;
+}
+
 export default function VaultScene() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(true);
+  const [pageVisible, setPageVisible] = useState(true);
+  const [dpr, setDpr] = useState(DPR_MAX);
   const lightTheme = useVaultTheme() === 'light';
+
+  useEffect(() => {
+    const sync = () => setPageVisible(document.visibilityState !== 'hidden');
+    sync();
+    document.addEventListener('visibilitychange', sync);
+    return () => document.removeEventListener('visibilitychange', sync);
+  }, []);
 
   useEffect(() => {
     const el = containerRef.current;
@@ -394,11 +472,12 @@ export default function VaultScene() {
     <div ref={containerRef} className="h-full w-full" aria-hidden="true">
       <Canvas
         camera={{ position: [0, 0.25, 6.15], fov: 44 }}
-        dpr={[1, 1.75]}
-        frameloop={inView ? 'always' : 'never'}
+        dpr={dpr}
+        frameloop={inView && pageVisible ? 'always' : 'never'}
         gl={{ alpha: true, antialias: true, powerPreference: 'high-performance' }}
         onCreated={({ gl }) => gl.setClearColor(0x000000, 0)}
       >
+        <AdaptiveQuality dpr={dpr} onDpr={setDpr} />
         <StudioEnvironment />
         <CameraRig />
         <Lights lightTheme={lightTheme} />
