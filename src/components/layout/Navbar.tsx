@@ -167,14 +167,14 @@ export function Navbar({
  const NavItem = ({ item }: { item: NavLeaf }) => {
  const Icon = item.icon;
  const base =
- 'group relative flex w-full items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-all duration-200 ease-out';
+ 'group relative flex w-full items-center gap-2.5 rounded-xl px-3 py-1 text-left text-sm font-medium transition-all duration-200 ease-out';
  const active = item.active
  ? 'text-white'
  : 'text-[var(--text-muted)] hover:translate-x-0.5 hover:bg-[var(--surface-2)]/80 hover:text-[var(--text)]';
  const content = (
  <>
- {item.active && <motion.span layoutId="home-sidebar-active" className="dv-side-active absolute inset-0 rounded-xl" transition={{ type: 'spring', stiffness: 420, damping: 36 }} />}
- <span className={`dv-pop relative z-10 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition-all duration-200 ${item.active ? 'dv-gradient-mark text-white' : 'bg-[var(--surface-2)]/70 text-[var(--text-muted)] shadow-[inset_0_1px_0_rgba(255,255,255,0.5)] group-hover:bg-[var(--surface-2)] group-hover:text-[var(--text)]'}`}>
+ {item.active && <motion.span layoutId="home-sidebar-active" className="dv-side-active dv-nav-rail absolute inset-0 rounded-xl" transition={{ type: 'spring', stiffness: 420, damping: 36 }} />}
+ <span className={`dv-pop relative z-10 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg transition-all duration-200 ${item.active ? 'dv-gradient-mark text-white' : 'bg-[var(--surface-2)]/70 text-[var(--text-muted)] shadow-[inset_0_1px_0_rgba(255,255,255,0.5)] group-hover:bg-[var(--surface-2)] group-hover:text-[var(--text)]'}`}>
  <Icon className="h-[15px] w-[15px]" strokeWidth={1.75} />
  </span>
  <span className="relative z-10 min-w-0 flex-1 truncate">{item.label}</span>
@@ -199,7 +199,7 @@ export function Navbar({
  const SidebarContent = ({ mobile = false }: { mobile?: boolean }) => (
  <div className="flex h-full flex-col">
  {/* Brand */}
- <div className="flex items-center justify-between px-4 pb-4 pt-5">
+ <div className="flex items-center justify-between px-4 pb-3 pt-4">
  <button type="button" onClick={() => go('home')} className="group flex items-center gap-3 text-left" aria-label="DevVault home">
  <span className="dv-gradient-mark relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_10px_22px_-10px_rgba(52,211,153,0.8)] transition-transform duration-300 ease-out group-hover:-rotate-6 group-hover:scale-110">
  <svg viewBox="0 0 24 24" fill="none" className="h-[18px] w-[18px]" stroke="currentColor" strokeWidth="1.75">
@@ -221,11 +221,11 @@ export function Navbar({
  </div>
 
  {/* Search */}
- <div className="px-3 pb-3">
+ <div className="px-3 pb-2">
  <button
  type="button"
  onClick={() => { setMobileOpen(false); onOpenSearch(); }}
- className="dv-btn-3d group flex w-full items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)]/70 px-3 py-3 text-left text-sm text-[var(--text-muted)] shadow-pill transition-all duration-200 hover:border-[var(--border-strong)] hover:bg-[var(--surface)] hover:text-[var(--text)]"
+ className="dv-btn-3d group flex w-full items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)]/70 px-3 py-2.5 text-left text-sm text-[var(--text-muted)] shadow-pill transition-all duration-200 hover:border-[var(--border-strong)] hover:bg-[var(--surface)] hover:text-[var(--text)]"
  aria-label="Search resources"
  >
  <Search className="h-4 w-4 shrink-0" strokeWidth={1.75} />
@@ -237,14 +237,14 @@ export function Navbar({
  <div className="mx-4 h-px bg-[var(--border)]/80" />
 
  {/* Nav groups */}
- <div className="flex-1 overflow-y-auto px-3 py-3">
+ <div className="scrollbar-none flex-1 overflow-y-auto px-3 py-2">
  {user && (
  <div className="mb-3">
  <NavItem item={{ label: 'Dashboard', icon: LayoutDashboard, href: '/dashboard' }} />
  </div>
  )}
 
- <div className="space-y-4">
+ <div className="space-y-2">
  {groups.map((group) => {
  const isCollapsed = !!collapsed[group.id];
  return (
@@ -252,7 +252,7 @@ export function Navbar({
  <button
  type="button"
  onClick={() => toggleGroup(group.id)}
- className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-xs font-semibold text-[var(--text-muted)] transition-colors hover:text-[var(--text-secondary)]"
+ className="flex w-full items-center justify-between rounded-lg px-3 py-1 text-xs font-semibold text-[var(--text-muted)] transition-colors hover:text-[var(--text-secondary)]"
  aria-expanded={!isCollapsed}
  aria-controls={`sidebar-group-${group.id}`}
  >
@@ -269,7 +269,7 @@ export function Navbar({
  transition={{ duration: 0.2, ease: EASE_OUT }}
  className="overflow-hidden"
  >
- <div className="mt-1 space-y-1">
+ <div className="space-y-0.5">
  {group.items.map((item) => (
  <NavItem key={item.label} item={item} />
  ))}
@@ -286,13 +286,13 @@ export function Navbar({
  <div className="mx-4 h-px bg-[var(--border)]/80" />
 
  {/* Bottom actions */}
- <div className="space-y-1 px-3 py-3">
+ <div className="space-y-0.5 px-3 py-2">
  <button
  type="button"
  onClick={() => { setMobileOpen(false); if (!user && savedCount === 0) { onOpenAuth('signin'); return; } onOpenSaved(); }}
- className="group flex w-full items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-[var(--text-muted)] transition-all duration-200 hover:bg-[var(--surface-2)]/80 hover:text-[var(--text)]"
+ className="group flex w-full items-center gap-2.5 rounded-xl px-3 py-1 text-sm font-medium text-[var(--text-muted)] transition-all duration-200 hover:bg-[var(--surface-2)]/80 hover:text-[var(--text)]"
  >
- <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--surface-2)]/70 text-[var(--text-muted)] transition-colors group-hover:text-[var(--text)]">
+ <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[var(--surface-2)]/70 text-[var(--text-muted)] transition-colors group-hover:text-[var(--text)]">
  <Bookmark className={`h-[15px] w-[15px] ${savedCount > 0 ? 'fill-[var(--accent)] text-[var(--accent)]' : ''}`} strokeWidth={1.75} />
  </span>
  <span className="flex-1 truncate text-left">Saved</span>
@@ -302,10 +302,10 @@ export function Navbar({
  <button
  type="button"
  onClick={onToggleTheme}
- className="group flex w-full items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-[var(--text-muted)] transition-all duration-200 hover:bg-[var(--surface-2)]/80 hover:text-[var(--text)]"
+ className="group flex w-full items-center gap-2.5 rounded-xl px-3 py-1 text-sm font-medium text-[var(--text-muted)] transition-all duration-200 hover:bg-[var(--surface-2)]/80 hover:text-[var(--text)]"
  aria-label={`Theme: ${themeLabel}. Click to switch.`}
  >
- <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--surface-2)]/70 text-[var(--text-muted)] transition-colors group-hover:text-[var(--text)]">
+ <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[var(--surface-2)]/70 text-[var(--text-muted)] transition-colors group-hover:text-[var(--text)]">
  <ThemeIcon className="h-[15px] w-[15px]" strokeWidth={1.75} />
  </span>
  <span className="flex-1 truncate text-left">Theme</span>
@@ -316,9 +316,9 @@ export function Navbar({
  <button
  type="button"
  onClick={() => { setMobileOpen(false); onOpenAdmin(); }}
- className="group flex w-full items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-[var(--text-muted)] transition-all duration-200 hover:bg-[var(--surface-2)]/80 hover:text-[var(--text)]"
+ className="group flex w-full items-center gap-2.5 rounded-xl px-3 py-1 text-sm font-medium text-[var(--text-muted)] transition-all duration-200 hover:bg-[var(--surface-2)]/80 hover:text-[var(--text)]"
  >
- <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--surface-2)]/70 text-[var(--accent)]">
+ <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[var(--surface-2)]/70 text-[var(--accent)]">
  <ShieldCheck className="h-[15px] w-[15px]" strokeWidth={1.75} />
  </span>
  <span className="flex-1 truncate text-left">Admin</span>
@@ -327,7 +327,7 @@ export function Navbar({
  </div>
 
  {/* User / auth */}
- <div className="border-t border-[var(--border)]/80 p-3">
+ <div className="border-t border-[var(--border)]/80 p-2.5">
  {user ? (
  <div className="relative" ref={profileRef}>
  <button
@@ -371,10 +371,10 @@ export function Navbar({
  </div>
  ) : (
  <div className="grid gap-2">
- <button type="button" onClick={() => { setMobileOpen(false); onOpenAuth('signup'); }} className="dv-gradient-primary dv-btn-3d dv-shine tactile-btn inline-flex h-10 items-center justify-center rounded-xl px-4 text-sm font-semibold">
+ <button type="button" onClick={() => { setMobileOpen(false); onOpenAuth('signup'); }} className="dv-gradient-primary dv-btn-3d dv-shine tactile-btn inline-flex h-9 items-center justify-center rounded-xl px-4 text-sm font-semibold">
  Sign up
  </button>
- <button type="button" onClick={() => { setMobileOpen(false); onOpenAuth('signin'); }} className="inline-flex h-10 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 text-sm font-medium text-[var(--text-secondary)] transition-all duration-200 hover:bg-[var(--surface-2)] hover:text-[var(--text)]">
+ <button type="button" onClick={() => { setMobileOpen(false); onOpenAuth('signin'); }} className="inline-flex h-9 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 text-sm font-medium text-[var(--text-secondary)] transition-all duration-200 hover:bg-[var(--surface-2)] hover:text-[var(--text)]">
  Log in
  </button>
  </div>
@@ -386,8 +386,8 @@ export function Navbar({
  return (
  <>
  {/* Desktop sidebar */}
- <aside className="dv-glass dv-halo fixed inset-y-4 left-4 z-40 hidden w-[264px] overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-stage lg:flex lg:flex-col">
- <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-[radial-gradient(ellipse_at_top_left,rgba(52,211,153,0.16),transparent_70%)]" />
+<aside className="dv-metal dv-halo dv-border-beam fixed inset-y-4 left-4 z-40 hidden w-[264px] overflow-hidden rounded-3xl lg:flex lg:flex-col">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-[radial-gradient(ellipse_at_top_left,rgba(16,185,129,0.09),transparent_70%)]" />
  <SidebarContent />
  </aside>
 

@@ -123,21 +123,21 @@ export function HeroSection({
     <section
       id="top"
       ref={sectionRef}
-      className="relative overflow-x-clip border-b border-[var(--border)] bg-transparent px-4 pb-16 pt-14 sm:px-6 lg:px-8 lg:pb-20 lg:pt-20"
+      className="relative overflow-x-clip border-b border-[var(--border)] bg-transparent px-4 pb-12 pt-8 sm:px-6 lg:px-8 lg:pb-14 lg:pt-10"
     >
-      {/* Aurora washes behind the hero */}
+      {/* Atmospheric depth washes — restrained, cinematic */}
       <motion.div
         aria-hidden="true"
         style={prefersReducedMotion ? undefined : { opacity: glowOpacity }}
-        className="pointer-events-none absolute -left-40 top-0 h-[420px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(52,211,153,0.32),transparent_65%)] blur-3xl"
+        className="pointer-events-none absolute -left-48 top-0 h-[440px] w-[560px] rounded-full bg-[radial-gradient(circle,rgba(16,185,129,0.16),transparent_66%)] blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-32 top-24 h-[380px] w-[460px] rounded-full bg-[radial-gradient(circle,rgba(45,212,191,0.26),transparent_65%)] blur-3xl"
+        className="pointer-events-none absolute -right-40 top-20 h-[400px] w-[480px] rounded-full bg-[radial-gradient(circle,rgba(148,163,184,0.14),transparent_66%)] blur-3xl"
       />
 
       <div className="relative mx-auto max-w-7xl">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-center">
+        <div className="grid gap-8 xl:grid-cols-[minmax(0,1.04fr)_minmax(0,0.96fr)] xl:items-center xl:gap-10">
           {/* ------- Copy ------- */}
           <motion.div {...fadeUp} transition={{ duration: DURATION.reveal, ease: EASE_OUT }}>
             <p className="dv-glass inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold text-[var(--accent)]">
@@ -147,7 +147,7 @@ export function HeroSection({
             </p>
 
             {prefersReducedMotion ? (
-              <h1 className="mt-6 max-w-xl text-balance font-display text-[2.65rem] font-semibold leading-[1.06] tracking-[-0.03em] text-[var(--text)] sm:text-6xl lg:text-[4.15rem]">
+              <h1 className="mt-5 max-w-xl text-balance font-display text-[clamp(2.35rem,5.2vw,3.1rem)] font-semibold leading-[1.06] xl:text-[clamp(2.8rem,3.7vw,3.6rem)] tracking-[-0.03em] text-[var(--text)]">
                 The resources you keep looking up,{' '}
                 <span className="dv-gradient-text">kept in one place.</span>
               </h1>
@@ -156,7 +156,7 @@ export function HeroSection({
                 variants={wordRevealContainer}
                 initial="hidden"
                 animate="show"
-                className="mt-6 max-w-xl text-balance font-display text-[2.65rem] font-semibold leading-[1.08] tracking-[-0.03em] text-[var(--text)] sm:text-6xl lg:text-[4.15rem]"
+                className="mt-5 max-w-xl text-balance font-display text-[clamp(2.35rem,5.2vw,3.1rem)] font-semibold leading-[1.08] xl:text-[clamp(2.8rem,3.7vw,3.6rem)] tracking-[-0.03em] text-[var(--text)]"
                 aria-label="The resources you keep looking up, kept in one place."
               >
                 {HEADLINE.map(({ word, gradient }) => (
@@ -172,12 +172,12 @@ export function HeroSection({
               </motion.h1>
             )}
 
-            <p className="mt-6 max-w-lg text-base leading-7 text-[var(--text-secondary)] sm:text-lg sm:leading-8">
+            <p className="mt-5 max-w-lg text-[15px] leading-7 text-[var(--text-secondary)] sm:text-base">
               DevVault collects tools, repositories, courses, books, and roadmaps into one
               searchable library — with a personal vault for the things you want to revisit.
             </p>
 
-            <div className="mt-9 flex flex-wrap items-center gap-3">
+            <div className="mt-7 flex flex-wrap items-center gap-3">
               <Magnetic>
                 <button
                   type="button"
@@ -200,7 +200,7 @@ export function HeroSection({
               </Magnetic>
             </div>
 
-            <dl className="mt-12 grid max-w-md grid-cols-3 gap-5 border-t border-[var(--border)] pt-7">
+            <dl className="mt-8 grid max-w-md grid-cols-3 gap-5 border-t border-[var(--border)] pt-6">
               <div>
                 <dt className="text-sm text-[var(--text-muted)]">Resources</dt>
                 <dd className="mt-1.5 font-display text-3xl font-semibold tabular-nums text-[var(--text)]">
@@ -231,11 +231,19 @@ export function HeroSection({
           >
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -inset-6 -z-10 rounded-[40px] bg-[conic-gradient(from_140deg,rgba(52,211,153,0.35),rgba(45,212,191,0.28),rgba(45,212,191,0.22),rgba(52,211,153,0.35))] opacity-45 blur-2xl"
+              className="pointer-events-none absolute -inset-6 -z-10 rounded-[40px] bg-[conic-gradient(from_140deg,rgba(52,211,153,0.18),rgba(148,163,184,0.14),rgba(20,184,166,0.12),rgba(52,211,153,0.18))] opacity-40 blur-3xl"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -left-2 -top-2 -z-10 h-24 w-24 rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] opacity-80 shadow-[var(--dv-shadow-rest)] [transform:rotate(-7deg)]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-3 -right-2 -z-10 h-20 w-28 rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] opacity-70 shadow-[var(--dv-shadow-rest)] [transform:rotate(6deg)]"
             />
             <div
               onPointerMove={trackSpotlight}
-              className="dv-glass dv-halo dv-spotlight relative rounded-[28px] p-5 shadow-stage sm:p-6"
+              className="dv-metal dv-halo dv-spotlight dv-border-beam relative rounded-[26px] p-4 sm:p-5"
             >
               <div className="flex flex-wrap items-end justify-between gap-3">
                 <div>
@@ -250,14 +258,15 @@ export function HeroSection({
                 </span>
               </div>
 
-              <div className="dv-stage-bg relative mt-5 h-[330px] overflow-hidden rounded-[22px] border border-[var(--border)] shadow-[inset_0_1px_0_rgba(255,255,255,0.5)] sm:h-[360px]">
+              <div className="dv-stage-bg relative mt-4 h-[340px] overflow-hidden rounded-[20px] border border-[var(--border-strong)] shadow-[inset_0_1px_0_var(--dv-metal-edge),inset_0_-18px_40px_-24px_var(--dv-metal-rim),var(--dv-shadow-rest)] sm:h-[390px] xl:h-[420px]">
                 {canRender3D ? (
                   <VaultScene />
                 ) : (
                   <HeroFallback onSelectCategory={onSelectCategory} />
                 )}
 
-                {/* Levitation chips over the scene */}
+                {/* Levitation chips over the WebGL scene (fallback has its own interactive controls) */}
+                {canRender3D && (<>
                 <div
                   aria-hidden="true"
                   className="dv-chip-glass dv-float pointer-events-none absolute left-4 top-4 flex items-center gap-2.5 rounded-2xl px-3.5 py-2.5"
@@ -295,10 +304,11 @@ export function HeroSection({
                   <BookOpen className="h-3.5 w-3.5 text-[var(--accent)]" strokeWidth={1.75} />
                   <span className="text-[11px] font-semibold text-[var(--text)]">Books &amp; PDFs included</span>
                 </div>
+                </>)}
               </div>
 
               <div
-                className="mt-6 flex h-3 w-full overflow-hidden rounded-full bg-[var(--surface-2)] shadow-[inset_0_1px_3px_rgba(10,18,15,0.12)]"
+                className="mt-4 flex h-3 w-full overflow-hidden rounded-full bg-[var(--surface-2)] shadow-[inset_0_1px_3px_rgba(10,18,15,0.12)]"
                 role="img"
                 aria-label="Share of resources by category"
               >
@@ -316,13 +326,13 @@ export function HeroSection({
                           ? 'linear-gradient(90deg, #10B981, #14B8A6)'
                           : index % 3 === 1
                             ? 'linear-gradient(90deg, #2DD4BF, #10B981)'
-                            : 'linear-gradient(90deg, #14B8A6, #F59E0B)',
+                            : 'linear-gradient(90deg, #14B8A6, #94A3B8)',
                     }}
                   />
                 ))}
               </div>
 
-              <div className="mt-5 grid gap-1.5 sm:grid-cols-2">
+              <div className="mt-4 grid gap-1 sm:grid-cols-2">
                 {activeCategories.map((item) => (
                   <button
                     key={item.category}
@@ -332,9 +342,9 @@ export function HeroSection({
                   >
                     <span className="flex min-w-0 items-center gap-2.5">
                       <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)] opacity-60 transition-all duration-200 group-hover:scale-150 group-hover:opacity-100" aria-hidden="true" />
-                      <span className="min-w-0 truncate text-sm text-[var(--text-secondary)]">{item.label}</span>
+                      <span className="min-w-0 truncate text-[13px] text-[var(--text-secondary)]">{item.label}</span>
                     </span>
-                    <span className="flex shrink-0 items-center gap-1.5 text-sm font-medium tabular-nums text-[var(--text)]">
+                    <span className="flex shrink-0 items-center gap-1.5 text-[13px] font-medium tabular-nums text-[var(--text)]">
                       {item.count}
                       <ArrowUpRight className="h-3.5 w-3.5 text-[var(--accent)] opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:opacity-100" strokeWidth={1.75} aria-hidden="true" />
                     </span>
@@ -346,7 +356,7 @@ export function HeroSection({
         </div>
 
         {/* Topics ticker */}
-        <div className="dv-marquee mt-16 border-y border-[var(--border)]/70 py-3.5" aria-hidden="true">
+        <div className="dv-marquee mt-10 border-y border-[var(--border)] py-3" aria-hidden="true">
           <div className="dv-marquee-track">
             {[0, 1].map((copy) => (
               <div key={copy} className="flex shrink-0 items-center">
@@ -362,7 +372,7 @@ export function HeroSection({
         </div>
 
         {featured.length > 0 && (
-          <div className="mt-14">
+          <div className="mt-10">
             <div className="flex items-end justify-between gap-4">
               <div>
                 <p className="text-sm font-medium text-[var(--accent)]">Hand-picked</p>

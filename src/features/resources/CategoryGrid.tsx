@@ -1,6 +1,7 @@
 import { ArrowUpRight, BookOpen, Boxes, BrainCircuit, Cpu, FolderGit2, Wrench } from 'lucide-react';
 import { ResourceTile } from '@/components/common/ResourceTile';
 import { Reveal } from '@/components/motion/Reveal';
+import { TiltCard } from '@/components/motion/TiltCard';
 import { staggerDelay } from '@/lib/motion';
 import { ResourceCategory } from '@/types/devvault';
 
@@ -42,6 +43,7 @@ export function CategoryGrid({ onSelect }: CategoryGridProps) {
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {categories.map(({ title, description, category, icon: Icon }, index) => (
             <Reveal key={title} className="h-full" delay={staggerDelay(index)}>
+              <TiltCard intensity={3.5} className="h-full rounded-2xl">
               <ResourceTile
                 title={title}
                 description={description}
@@ -67,6 +69,7 @@ export function CategoryGrid({ onSelect }: CategoryGridProps) {
                 onClick={() => onSelect(category)}
                 className="min-h-[144px]"
               />
+              </TiltCard>
             </Reveal>
           ))}
         </div>

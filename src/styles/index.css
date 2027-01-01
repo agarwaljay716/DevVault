@@ -100,10 +100,10 @@
     background-color: var(--bg);
     overflow-wrap: break-word;
     background-image:
-      radial-gradient(760px 520px at 8% 4%, rgba(52, 211, 153, 0.2), transparent 62%),
-      radial-gradient(700px 500px at 88% 0%, rgba(94, 234, 212, 0.26), transparent 64%),
-      radial-gradient(640px 460px at 6% 96%, rgba(148, 163, 184, 0.16), transparent 62%),
-      radial-gradient(760px 520px at 96% 92%, rgba(94, 234, 212, 0.18), transparent 62%);
+      radial-gradient(900px 620px at 8% 0%, rgba(16, 185, 129, 0.1), transparent 62%),
+      radial-gradient(760px 560px at 92% 4%, rgba(148, 163, 184, 0.16), transparent 64%),
+      radial-gradient(640px 460px at 6% 96%, rgba(148, 163, 184, 0.1), transparent 62%),
+      radial-gradient(760px 520px at 96% 92%, rgba(20, 184, 166, 0.08), transparent 62%);
     background-attachment: fixed;
     color: var(--text);
     overflow-x: clip;
@@ -124,10 +124,10 @@
   .dark body {
     background-color: var(--bg);
     background-image:
-      radial-gradient(900px 620px at 6% 8%, rgba(16, 185, 129, 0.3), transparent 62%),
-      radial-gradient(820px 600px at 82% 4%, rgba(20, 184, 166, 0.24), transparent 64%),
-      radial-gradient(720px 520px at 12% 98%, rgba(255, 120, 72, 0.15), transparent 62%),
-      radial-gradient(900px 620px at 96% 90%, rgba(45, 212, 191, 0.12), transparent 62%);
+      radial-gradient(1000px 700px at 6% 4%, rgba(16, 185, 129, 0.14), transparent 62%),
+      radial-gradient(880px 640px at 88% 2%, rgba(148, 163, 184, 0.08), transparent 64%),
+      radial-gradient(720px 520px at 12% 98%, rgba(16, 185, 129, 0.06), transparent 62%),
+      radial-gradient(900px 620px at 96% 90%, rgba(20, 184, 166, 0.07), transparent 62%);
     background-attachment: fixed;
   }
 
@@ -549,10 +549,10 @@
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
-  opacity: 0.38;
+  opacity: 0.22;
   transition: opacity 400ms ease;
 }
-.dark .dv-ambient { opacity: 1; }
+.dark .dv-ambient { opacity: 0.62; }
 .dv-orb {
   position: absolute;
   border-radius: 9999px;
@@ -1049,8 +1049,15 @@
     0 8px 18px -10px rgba(16, 185, 129, 0.6);
 }
 
-/* Gradient hairline border (painted ring, no layout cost) */
-.dv-halo { position: relative; }
+/* Gradient hairline border (painted ring, no layout cost).
+   Layered so Tailwind `fixed`/`sticky`/`absolute` utilities always win
+   over the default `relative` positioning needed by ::before/::after. */
+@layer components {
+  .dv-halo,
+  .dv-spotlight,
+  .dv-panel-3d,
+  .dv-border-beam { position: relative; }
+}
 .dv-halo::before {
   content: '';
   position: absolute;
@@ -1412,4 +1419,338 @@ textarea:focus {
     inset 0 -2px 0 rgba(5, 26, 20, 0.16),
     0 4px 0 rgba(4, 32, 24, 0.32),
     0 16px 32px -16px rgba(52, 211, 153, 0.9);
+}
+
+/* =====================================================================
+   3D DEPTH SYSTEM v3 — titanium / graphite / restrained emerald
+   Layered materials, depth-aware shadows, perspective rails and
+   physically grounded micro-interactions. Additive to v2.
+   ===================================================================== */
+
+:root {
+  --dv-metal-sheen: linear-gradient(150deg, rgba(255, 255, 255, 0.98) 0%, rgba(243, 246, 245, 0.72) 42%, rgba(231, 238, 234, 0.88) 100%);
+  --dv-metal-edge: rgba(255, 255, 255, 0.96);
+  --dv-metal-rim: rgba(10, 18, 15, 0.07);
+  --dv-shadow-rest: 0 1px 2px rgba(10, 18, 15, 0.05), 0 14px 32px -20px rgba(8, 32, 24, 0.24);
+  --dv-shadow-lift: 0 2px 4px rgba(10, 18, 15, 0.06), 0 22px 44px -20px rgba(8, 32, 24, 0.3), 0 44px 80px -40px rgba(8, 32, 24, 0.2);
+  --dv-accent-edge: rgba(16, 185, 129, 0.36);
+  --dv-accent-glow: rgba(16, 185, 129, 0.24);
+  --dv-silver: #CBD5D0;
+}
+.dark {
+  --dv-metal-sheen: linear-gradient(150deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.018) 44%, rgba(255, 255, 255, 0.045) 100%);
+  --dv-metal-edge: rgba(255, 255, 255, 0.13);
+  --dv-metal-rim: rgba(0, 0, 0, 0.52);
+  --dv-shadow-rest: 0 1px 2px rgba(0, 0, 0, 0.35), 0 18px 40px -24px rgba(0, 0, 0, 0.82);
+  --dv-shadow-lift: 0 3px 8px rgba(0, 0, 0, 0.45), 0 26px 54px -22px rgba(0, 0, 0, 0.9), 0 48px 92px -44px rgba(0, 0, 0, 0.72);
+  --dv-accent-edge: rgba(110, 231, 183, 0.44);
+  --dv-accent-glow: rgba(52, 211, 153, 0.3);
+  --dv-silver: #9BA9A3;
+}
+
+/* Calmer atmospheric lighting: depth without neon wash */
+.dv-orb-a { opacity: 0.62; }
+.dv-orb-b { opacity: 0.55; }
+.dv-orb-c { opacity: 0.5; }
+.dv-orb-d { opacity: 0.48; }
+.dv-stage-bg {
+  background-image:
+    radial-gradient(620px 380px at 50% 30%, rgba(52, 211, 153, 0.17), transparent 68%),
+    radial-gradient(360px 260px at 88% 10%, rgba(148, 163, 184, 0.16), transparent 62%),
+    radial-gradient(rgba(16, 185, 129, 0.2) 1px, transparent 1.2px);
+  background-size: auto, auto, 24px 24px;
+}
+.dark .dv-stage-bg {
+  background-image:
+    radial-gradient(620px 380px at 50% 30%, rgba(52, 211, 153, 0.19), transparent 68%),
+    radial-gradient(360px 260px at 88% 10%, rgba(148, 163, 184, 0.09), transparent 62%),
+    radial-gradient(rgba(110, 231, 183, 0.22) 1px, transparent 1.2px);
+}
+
+/* Brushed-metallic surface with a specular top edge and real contact shadow */
+.dv-metal {
+  background-color: var(--surface);
+  background-image: var(--dv-metal-sheen);
+  border: 1px solid var(--border);
+  box-shadow:
+    inset 0 1px 0 var(--dv-metal-edge),
+    inset 0 -1px 0 var(--dv-metal-rim),
+    var(--dv-shadow-rest);
+}
+
+/* Command-centre panel: subtle perspective plane, elevated on hover */
+.dv-panel-3d {
+  isolation: isolate;
+  background-color: var(--surface);
+  background-image: var(--dv-metal-sheen);
+  border: 1px solid var(--border);
+  box-shadow:
+    inset 0 1px 0 var(--dv-metal-edge),
+    inset 0 -1px 0 var(--dv-metal-rim),
+    var(--dv-shadow-rest);
+  transition: transform 280ms var(--dv-ease-out), box-shadow 320ms ease-out,
+    border-color 220ms ease-out;
+  transform-style: preserve-3d;
+}
+@media (hover: hover) and (pointer: fine) {
+  .dv-panel-3d:hover {
+    transform: translateY(-3px);
+    border-color: var(--border-strong);
+    box-shadow:
+      inset 0 1px 0 var(--dv-metal-edge),
+      inset 0 -1px 0 var(--dv-metal-rim),
+      var(--dv-shadow-lift);
+  }
+}
+
+/* Depth-aware card: cursor-tracked shadow + rim light on fine pointers */
+.dv-card-3d {
+  box-shadow:
+    inset 0 1px 0 var(--dv-metal-edge),
+    inset 0 -1px 0 var(--dv-metal-rim),
+    var(--dv-shadow-rest);
+}
+@media (hover: hover) and (pointer: fine) {
+  .dv-card-3d:hover {
+    border-color: var(--dv-accent-edge);
+    box-shadow:
+      inset 0 1px 0 var(--dv-metal-edge),
+      inset 0 -1px 0 var(--dv-metal-rim),
+      0 2px 6px var(--dv-metal-rim),
+      0 26px 52px -22px rgba(8, 32, 24, 0.42),
+      0 0 0 1px var(--dv-accent-glow);
+  }
+  .dark .dv-card-3d:hover {
+    box-shadow:
+      inset 0 1px 0 var(--dv-metal-edge),
+      inset 0 -1px 0 var(--dv-metal-rim),
+      0 4px 10px rgba(0, 0, 0, 0.45),
+      0 30px 62px -24px rgba(0, 0, 0, 0.92),
+      0 0 0 1px var(--dv-accent-glow);
+  }
+}
+
+/* Animated hairline highlight on featured command surfaces */
+.dv-border-beam {
+  isolation: isolate;
+}
+.dv-border-beam::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--dv-beam-angle, 140deg),
+    transparent 0deg,
+    var(--dv-accent-edge) 55deg,
+    rgba(203, 213, 208, 0.45) 105deg,
+    transparent 160deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 320ms ease-out;
+  pointer-events: none;
+}
+.dv-border-beam:hover::after { opacity: 1; }
+@property --dv-beam-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 140deg;
+}
+@media (hover: hover) and (pointer: fine) {
+  .dv-border-beam:hover { animation: dvBeamSpin 4.5s linear infinite; }
+}
+@keyframes dvBeamSpin {
+  to { --dv-beam-angle: 500deg; }
+}
+
+/* Perspective helper for layered stage ornaments */
+.dv-perspective { perspective: 1200px; transform-style: preserve-3d; }
+.dv-layer-1 { transform: translateZ(18px); }
+.dv-layer-2 { transform: translateZ(38px); }
+.dv-layer-3 { transform: translateZ(62px); }
+
+/* Sidebar active rail — a machined vertical indicator */
+.dv-nav-rail::before {
+  content: '';
+  position: absolute;
+  left: -3px;
+  top: 22%;
+  bottom: 22%;
+  width: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, transparent, #34D399 30%, #14B8A6 70%, transparent);
+  box-shadow: 0 0 12px -1px rgba(52, 211, 153, 0.7);
+}
+
+/* Difficulty / tier badges — legible, restrained, semantic */
+.dv-level-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  padding: 3px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.dv-level-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--dv-silver);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--dv-silver) 22%, transparent);
+}
+.dv-level-badge[data-level='Beginner']::before {
+  background: #10B981;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+}
+.dv-level-badge[data-level='Intermediate']::before {
+  background: #14B8A6;
+  box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.2);
+}
+.dv-level-badge[data-level='Advanced']::before {
+  background: #94A3B8;
+  box-shadow: 0 0 0 2px rgba(148, 163, 184, 0.22);
+}
+
+/* Interactive chart bars with a machined top cap */
+.dv-chart-bar {
+  position: relative;
+  background-image: linear-gradient(180deg, var(--primary) 0%, color-mix(in srgb, var(--primary) 45%, transparent) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 8px 22px -12px var(--dv-accent-glow);
+  transition: filter 180ms ease-out, box-shadow 220ms ease-out;
+}
+.dv-chart-bar::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  border-radius: inherit;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.65), rgba(167, 243, 208, 0.25));
+}
+.dv-chart-bar[data-active='true'] {
+  filter: brightness(1.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 12px 28px -10px var(--dv-accent-glow);
+}
+
+/* Elegant tooltip surface */
+.dv-tooltip {
+  background-color: var(--surface-elevated);
+  background-image: var(--dv-metal-sheen);
+  border: 1px solid var(--border-strong);
+  box-shadow:
+    inset 0 1px 0 var(--dv-metal-edge),
+    0 16px 36px -14px var(--dv-metal-rim);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dv-border-beam:hover { animation: none !important; }
+  .dv-panel-3d:hover { transform: none; }
+}
+
+/* v3 material unification — replace heavy glass/glow with machined surfaces */
+.dv-glass {
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  backdrop-filter: blur(14px) saturate(130%);
+  box-shadow:
+    inset 0 1px 0 var(--dv-metal-edge),
+    inset 0 -1px 0 var(--dv-metal-rim),
+    var(--dv-shadow-rest);
+}
+.dark .dv-glass {
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  backdrop-filter: blur(16px) saturate(135%);
+  box-shadow:
+    inset 0 1px 0 var(--dv-metal-edge),
+    inset 0 -1px 0 var(--dv-metal-rim),
+    var(--dv-shadow-rest);
+}
+.dv-gradient-primary {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -2px 0 rgba(4, 32, 24, 0.38),
+    0 2px 4px rgba(4, 32, 24, 0.18),
+    0 12px 26px -12px rgba(16, 185, 129, 0.52);
+}
+.dv-gradient-primary:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -2px 0 rgba(4, 32, 24, 0.4),
+    0 4px 8px rgba(4, 32, 24, 0.2),
+    0 18px 34px -12px rgba(16, 185, 129, 0.62);
+}
+.phase2-universal-sidebar,
+.phase2-product-shell > header {
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  backdrop-filter: blur(14px) saturate(130%);
+  box-shadow:
+    inset 0 1px 0 var(--dv-metal-edge),
+    inset 0 -1px 0 var(--dv-metal-rim),
+    var(--dv-shadow-rest);
+}
+.dark .phase2-universal-sidebar,
+.dark .phase2-product-shell > header {
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  backdrop-filter: blur(16px) saturate(135%);
+  box-shadow:
+    inset 0 1px 0 var(--dv-metal-edge),
+    inset 0 -1px 0 var(--dv-metal-rim),
+    0 6px 24px -18px rgba(0, 0, 0, 0.9);
+}
+.dv-side-active,
+.phase2-universal-group a.active {
+  box-shadow:
+    inset 0 1px 0 var(--dv-metal-edge),
+    inset 0 -1px 0 rgba(4, 32, 24, 0.22),
+    0 8px 20px -12px var(--dv-accent-glow);
+}
+.dv-tooltip,
+.modal-pop {
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.dv-halo::before {
+  background: linear-gradient(140deg, var(--dv-accent-edge) 0%, rgba(203, 213, 208, 0.32) 45%, var(--dv-accent-edge) 100%);
+  opacity: 0.75;
+}
+
+/* =====================================================================
+   Tailwind v3 does not generate opacity modifiers on arbitrary var()
+   colors (e.g. bg-[var(--surface-2)]/70). Define them here so translucent
+   surfaces, borders, and hover/focus states render consistently.
+   ===================================================================== */
+@layer utilities {
+  .bg-\[var\(--bg\)\]\/80 { background-color: color-mix(in srgb, var(--bg) 80%, transparent); }
+  .bg-\[var\(--bg\)\]\/88 { background-color: color-mix(in srgb, var(--bg) 88%, transparent); }
+  .bg-\[var\(--border\)\]\/80 { background-color: color-mix(in srgb, var(--border) 80%, transparent); }
+  .bg-\[var\(--surface\)\]\/70 { background-color: color-mix(in srgb, var(--surface) 70%, transparent); }
+  .bg-\[var\(--surface\)\]\/80 { background-color: color-mix(in srgb, var(--surface) 80%, transparent); }
+  .bg-\[var\(--surface-2\)\]\/40 { background-color: color-mix(in srgb, var(--surface-2) 40%, transparent); }
+  .bg-\[var\(--surface-2\)\]\/50 { background-color: color-mix(in srgb, var(--surface-2) 50%, transparent); }
+  .bg-\[var\(--surface-2\)\]\/60 { background-color: color-mix(in srgb, var(--surface-2) 60%, transparent); }
+  .bg-\[var\(--surface-2\)\]\/70 { background-color: color-mix(in srgb, var(--surface-2) 70%, transparent); }
+  .bg-\[var\(--text-muted\)\]\/50 { background-color: color-mix(in srgb, var(--text-muted) 50%, transparent); }
+  .border-\[var\(--accent\)\]\/50 { border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
+  .border-\[var\(--border\)\]\/70 { border-color: color-mix(in srgb, var(--border) 70%, transparent); }
+  .border-\[var\(--border\)\]\/80 { border-color: color-mix(in srgb, var(--border) 80%, transparent); }
+  .text-\[var\(--text-muted\)\]\/60 { color: color-mix(in srgb, var(--text-muted) 60%, transparent); }
+  :is(.dark *) .dark\:bg-\[var\(--surface-2\)\]\/40 { background-color: color-mix(in srgb, var(--surface-2) 40%, transparent); }
+  .hover\:bg-\[var\(--surface-2\)\]\/50:hover { background-color: color-mix(in srgb, var(--surface-2) 50%, transparent); }
+  .hover\:bg-\[var\(--surface-2\)\]\/60:hover { background-color: color-mix(in srgb, var(--surface-2) 60%, transparent); }
+  .hover\:bg-\[var\(--surface-2\)\]\/80:hover { background-color: color-mix(in srgb, var(--surface-2) 80%, transparent); }
 }

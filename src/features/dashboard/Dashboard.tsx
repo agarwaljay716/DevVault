@@ -30,6 +30,8 @@ import {
  X,
 } from "lucide-react";
 import { EmptyState } from "@/components/common/EmptyState";
+import { OdometerNumber } from "@/components/common/OdometerNumber";
+import { TiltCard } from "@/components/motion/TiltCard";
 import { AmbientBackdrop } from "@/components/layout/AmbientBackdrop";
 import { UserAvatar } from "@/components/common/UserAvatar";
 import { Phase2Shell, usePhase2, userDisplayName } from "@/components/layout/Phase2Shell";
@@ -48,7 +50,7 @@ const navGroups: NavGroup[] = [
 
 function sum(nums: number[]) { return nums.reduce((a, b) => a + b, 0); }
 
-function StatCard({ icon: Icon, iconClass, value, label, delta, glow }: { icon: typeof Users; iconClass: string; value: string; label: string; delta: string; glow: string }) {
+function StatCard({ icon: Icon, iconClass, value, label, delta }: { icon: typeof Users; iconClass: string; value: string; label: string; delta: string }) {
  const handlePointerMove = (event: PointerEvent<HTMLElement>) => {
  if (event.pointerType !== 'mouse') return;
  const el = event.currentTarget;
@@ -56,16 +58,26 @@ function StatCard({ icon: Icon, iconClass, value, label, delta, glow }: { icon: 
  el.style.setProperty('--mx', `${((event.clientX - rect.left) / rect.width) * 100}%`);
  el.style.setProperty('--my', `${((event.clientY - rect.top) / rect.height) * 100}%`);
  };
+ const numeric = Number(value);
  return (
- <motion.article initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, ease: EASE_OUT }} onPointerMove={handlePointerMove} className="dv-spotlight group relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-card">
- <div aria-hidden="true" className="pointer-events-none absolute -bottom-14 left-1/2 h-28 w-4/5 -translate-x-1/2 rounded-full opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-60" style={{ background: `radial-gradient(closest-side, ${glow}, transparent)` }} />
- <div className="dv-card-3d relative flex h-full flex-col">
+ <motion.article
+ initial={{ opacity: 0, y: 18, rotateX: 4 }}
+ animate={{ opacity: 1, y: 0, rotateX: 0 }}
+ whileHover={{ y: -4 }}
+ transition={{ duration: 0.42, ease: EASE_OUT }}
+ onPointerMove={handlePointerMove}
+ className="dv-metal dv-card-3d dv-border-beam dv-spotlight group relative overflow-hidden rounded-2xl p-4"
+ >
+ <div aria-hidden="true" className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-[var(--dv-accent-edge)] to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+ <div className="relative flex h-full flex-col">
  <div className="flex items-start justify-between gap-3">
  <span className={`dv-pop inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.5),0_8px_16px_-8px_rgba(8,32,24,0.5)] ${iconClass}`}><Icon className="h-[18px] w-[18px]" /></span>
- <span className="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-2 py-1 text-xs font-medium tabular-nums text-[var(--text-muted)]">{delta}</span>
+ <span className="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-2 py-1 text-[11px] font-medium tabular-nums text-[var(--text-muted)]">{delta}</span>
  </div>
  <div className="mt-4">
- <p className="font-display text-3xl font-semibold leading-none tracking-[-0.03em] tabular-nums text-[var(--text)]">{value}</p>
+ <p className="font-display text-3xl font-semibold leading-none tracking-[-0.03em] tabular-nums text-[var(--text)]">
+ {Number.isFinite(numeric) ? <OdometerNumber value={numeric} /> : value}
+ </p>
  <p className="mt-2 text-xs font-medium text-[var(--text-muted)]">{label}</p>
  </div>
  </div>
@@ -91,12 +103,12 @@ function StatCard({ icon: Icon, iconClass, value, label, delta, glow }: { icon: 
  <div key={`${labels[index]}-${index}`} className="relative z-[1] flex h-full flex-1 flex-col items-center justify-end gap-2" onMouseEnter={() => setHover(index)} onMouseLeave={() => setHover(null)}>
  <AnimatePresence>
  {isActive && (
- <motion.div initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 4 }} className="absolute -top-1 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs font-medium text-[var(--text)] shadow-lg">
+ <motion.div initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 4 }} className="dv-tooltip absolute -top-1 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-lg px-3 py-2 text-xs font-medium tabular-nums text-[var(--text)]">
  {value}{valueSuffix}
  </motion.div>
  )}
  </AnimatePresence>
- <motion.div initial={{ height: 0 }} animate={{ height: `${pct}%` }} transition={{ duration: 0.4, delay: index * 0.05, ease: EASE_OUT }} className={`w-full max-w-[42px] rounded-t-lg rounded-b-[4px] transition-colors duration-200 ${isActive ? 'bg-[var(--primary)] shadow-[0_6px_14px_rgba(0,0,0,0.08)]' : 'bg-[var(--primary)]/20 hover:bg-[var(--primary)]/40'}`} />
+ <motion.div initial={{ height: 0 }} animate={{ height: `${pct}%` }} transition={{ duration: 0.48, delay: index * 0.05, ease: EASE_OUT }} data-active={isActive} className={`dv-chart-bar w-full max-w-[42px] rounded-t-lg rounded-b-[4px] opacity-40 transition-opacity duration-200 ${isActive ? 'opacity-100' : 'hover:opacity-75'}`} />
  <span className={`h-5 text-xs ${isActive ? 'font-medium text-[var(--text)]' : 'text-[var(--text-muted)]'}`}>{labels[index]}</span>
  </div>
  );
@@ -113,14 +125,15 @@ function DonutChart({ segments }: { segments: { label: string; value: number; co
  return (
  <div className="flex flex-col items-center">
  <div className="relative mt-2 grid place-items-center">
- <svg width="160" height="160" viewBox="0 0 160 160" className="-rotate-90">
- <circle cx="80" cy="80" r={radius} fill="none" stroke="var(--surface-2)" strokeWidth="1.75" />
+ <svg width="160" height="160" viewBox="0 0 160 160" className="-rotate-90 drop-shadow-[0_10px_18px_rgba(8,32,24,0.28)]">
+ <circle cx="80" cy="80" r={radius} fill="none" stroke="var(--surface-2)" strokeWidth="12" />
+ <circle cx="80" cy="80" r={radius - 11} fill="none" stroke="var(--border)" strokeWidth="1" strokeDasharray="2 5" />
  {segments.map((seg) => {
  const frac = seg.value / total;
- const dash = frac * circumference;
+ const dash = Math.max(0, frac * circumference - 3);
  const gap = circumference - dash;
- const node = <circle key={seg.label} cx="80" cy="80" r={radius} fill="none" stroke={seg.color} strokeWidth="1.75" strokeDasharray={`${dash} ${gap}`} strokeDashoffset={-offset} strokeLinecap="butt" />;
- offset += dash;
+ const node = <circle key={seg.label} cx="80" cy="80" r={radius} fill="none" stroke={seg.color} strokeWidth="11" strokeDasharray={`${dash} ${gap}`} strokeDashoffset={-offset} strokeLinecap="round" />;
+ offset += frac * circumference;
  return node;
  })}
  </svg>
@@ -149,7 +162,7 @@ function DashboardSidebar({ name, avatarUrl, userId, email, mobileOpen, collapse
  const { signOut } = usePhase2();
  const [profileOpen, setProfileOpen] = useState(false);
  return (
- <motion.aside initial={false} animate={{ width: collapsed ? 84 : 260 }} transition={{ duration: 0.22, ease: EASE_OUT }} className={`dv-glass relative z-30 flex shrink-0 flex-col overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] lg:sticky lg:top-4 lg:h-[calc(100svh-32px)] ${mobileOpen ? 'fixed inset-y-4 left-4 z-50 flex w-[280px] shadow-2xl' : 'hidden lg:flex'} ${collapsed ? 'overflow-x-hidden' : ''}`}>
+ <motion.aside initial={false} animate={{ width: collapsed ? 84 : 260 }} transition={{ duration: 0.22, ease: EASE_OUT }} className={`dv-metal relative z-30 flex shrink-0 flex-col overflow-hidden rounded-3xl lg:sticky lg:top-4 lg:h-[calc(100svh-32px)] ${mobileOpen ? 'fixed inset-y-4 left-4 z-50 flex w-[280px] shadow-2xl' : 'hidden lg:flex'} ${collapsed ? 'overflow-x-hidden' : ''}`}>
  <div className={`flex items-center ${collapsed ? 'justify-center px-3' : 'justify-between px-5'} pb-5 pt-6`}>
  <Link href="/" className="flex min-w-0 items-center gap-3" aria-label="DevVault home">
  <span className="dv-gradient-mark flex h-9 w-9 shrink-0 items-center justify-center rounded-xl">
@@ -191,7 +204,7 @@ function DashboardSidebar({ name, avatarUrl, userId, email, mobileOpen, collapse
  const active = label === 'Dashboard';
  return (
  <Link key={`${group.label}-${label}`} href={href} onClick={onClose} title={label} className={`group relative flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition-all duration-150 ${active ? 'text-white' : 'text-[var(--text-muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]'} ${collapsed ? 'justify-center px-0' : ''}`}>
- {active && <motion.span layoutId="dv-dashboard-active" className="dv-side-active absolute inset-0 rounded-xl" transition={{ type: 'spring', stiffness: 420, damping: 36 }} />}
+ {active && <motion.span layoutId="dv-dashboard-active" className="dv-side-active dv-nav-rail absolute inset-0 rounded-xl" transition={{ type: 'spring', stiffness: 420, damping: 36 }} />}
  <Icon className={`relative z-10 h-[17px] w-[17px] shrink-0 ${active ? 'text-[#A7F3D0]' : 'text-[var(--text-muted)] group-hover:text-[var(--text)]'}`} />
  {!collapsed && <span className="relative z-10 truncate">{label}</span>}
  </Link>
@@ -367,10 +380,10 @@ function DashboardContent() {
  const name = userDisplayName(session.user);
 
  const statCards = [
- { icon: Bookmark, iconClass: 'bg-[var(--accent-soft)] text-[var(--accent)]', glow: 'rgba(16,185,129,0.55)', value: String(data.stats.bookmarks), label: 'Saved resources', delta: `${data.recentViews.length} recently viewed` },
- { icon: FolderKanban, iconClass: 'bg-[var(--accent-soft)] text-[var(--accent)]', glow: 'rgba(45,212,191,0.5)', value: String(data.stats.collections), label: 'Collections', delta: `${derived.totalCollectionItems} total items` },
- { icon: BarChart3, iconClass: 'bg-[var(--accent-soft)] text-[var(--accent)]', glow: 'rgba(52,211,153,0.5)', value: String(data.stats.completedTopics), label: 'Topics completed', delta: `${derived.overallRoadmapPct}% roadmap progress` },
- { icon: BriefcaseBusiness, iconClass: 'bg-[var(--accent-soft)] text-[var(--accent)]', glow: 'rgba(148,163,184,0.45)', value: String(data.stats.activeRoadmaps), label: 'Active roadmaps', delta: `${data.stats.savedProjects} saved projects` },
+ { icon: Bookmark, iconClass: 'bg-[var(--accent-soft)] text-[var(--accent)]', value: String(data.stats.bookmarks), label: 'Saved resources', delta: `${data.recentViews.length} recently viewed` },
+ { icon: FolderKanban, iconClass: 'bg-[var(--accent-soft)] text-[var(--accent)]', value: String(data.stats.collections), label: 'Collections', delta: `${derived.totalCollectionItems} total items` },
+ { icon: BarChart3, iconClass: 'bg-[var(--accent-soft)] text-[var(--accent)]', value: String(data.stats.completedTopics), label: 'Topics completed', delta: `${derived.overallRoadmapPct}% roadmap progress` },
+ { icon: BriefcaseBusiness, iconClass: 'bg-[var(--accent-soft)] text-[var(--accent)]', value: String(data.stats.activeRoadmaps), label: 'Active roadmaps', delta: `${data.stats.savedProjects} saved projects` },
  ] as const;
  const overviewLabels = ['Saved', 'Books', 'Roadmaps', 'Projects', 'Collections', 'Topics'];
  const overviewValues = [data.stats.bookmarks, data.stats.savedBooks, data.stats.activeRoadmaps, data.stats.savedProjects, data.stats.collections, data.stats.completedTopics];
@@ -415,7 +428,7 @@ function DashboardContent() {
  {mobileOpen && <button type="button" aria-label="Close navigation overlay" className="fixed inset-0 z-40 bg-black/30 backdrop-blur-[1px] lg:hidden" onClick={() => setMobileOpen(false)} />}
 
  <div className="min-w-0 flex-1">
- <header className="dv-glass sticky top-3 z-20 flex h-[68px] sm:top-4 items-center justify-between gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)]/75 px-4 backdrop-blur-xl sm:px-6 lg:px-8">
+ <header className="dv-metal sticky top-3 z-20 flex h-[68px] sm:top-4 items-center justify-between gap-4 rounded-2xl px-4 sm:px-6 lg:px-8">
  <div className="flex min-w-0 items-center gap-3">
  <button type="button" className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] lg:hidden" onClick={() => setMobileOpen(true)} aria-label="Open navigation"><Menu className="h-4 w-4" /></button>
  <div className="min-w-0 truncate text-sm">
@@ -449,12 +462,12 @@ function DashboardContent() {
 
  <section className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Key metrics">
  {statCards.map((card) => (
- <StatCard key={card.label} icon={card.icon} iconClass={card.iconClass} glow={card.glow} value={card.value} label={card.label} delta={card.delta} />
+ <StatCard key={card.label} icon={card.icon} iconClass={card.iconClass} value={card.value} label={card.label} delta={card.delta} />
  ))}
  </section>
 
  <div className="mt-6 grid gap-4 xl:grid-cols-3">
- <section className="dv-halo rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-spatial xl:col-span-2">
+ <section className="dv-panel-3d dv-border-beam rounded-3xl p-5 xl:col-span-2">
  <div className="flex items-start justify-between gap-4">
  <div>
  <h2 className="text-xl font-semibold tracking-[-0.02em] text-[var(--text)]">Learning activity</h2>
@@ -469,7 +482,7 @@ function DashboardContent() {
  <p className="mt-3 text-xs text-[var(--text-muted)]">Source: {showRoadmapChart ? 'Roadmap completion % per roadmap (from your tracked roadmaps).' : 'Live counts from your DevVault dashboard data.'}</p>
  </section>
 
- <section className="dv-halo rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-spatial">
+ <section className="dv-panel-3d dv-border-beam rounded-3xl p-5">
  <div className="flex items-start justify-between gap-4">
  <div>
  <h2 className="text-xl font-semibold tracking-[-0.02em] text-[var(--text)]">Vault breakdown</h2>
@@ -488,7 +501,7 @@ function DashboardContent() {
  </div>
 
  <div className="mt-6 grid gap-4 xl:grid-cols-2">
- <section className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-card">
+ <section className="dv-panel-3d rounded-3xl p-5">
  <div className="flex items-start justify-between gap-4">
  <div>
  <h2 className="text-xl font-semibold tracking-[-0.02em] text-[var(--text)]">Resource utilization</h2>
@@ -511,7 +524,7 @@ function DashboardContent() {
  <span className="font-medium text-[var(--text-secondary)]">Roadmap completion</span>
  <span className="rounded-md bg-[var(--surface-2)] px-2 py-1 text-xs font-semibold tabular-nums text-[var(--text)]">{derived.overallRoadmapPct}%</span>
  </div>
- <div className="h-2 overflow-hidden rounded-full bg-[var(--surface-2)]"><motion.div initial={{ width: 0 }} animate={{ width: `${Math.max(0, Math.min(100, derived.overallRoadmapPct))}%` }} transition={{ duration: 0.4, ease: EASE_OUT }} className="dv-gradient-primary h-full rounded-full" /></div>
+ <div className="h-2 overflow-hidden rounded-full bg-[var(--surface-2)] shadow-[inset_0_1px_2px_var(--dv-metal-rim)]"><motion.div initial={{ width: 0 }} whileInView={{ width: `${Math.max(0, Math.min(100, derived.overallRoadmapPct))}%` }} viewport={{ once: true, amount: 0.5 }} transition={{ duration: 0.7, ease: EASE_OUT }} className="dv-gradient-primary h-full rounded-full" /></div>
  <p className="mt-2 text-xs text-[var(--text-muted)]">{derived.completedTopics} completed / {derived.totalTopics} total topics</p>
  </div>
  <div>
@@ -519,13 +532,13 @@ function DashboardContent() {
  <span className="font-medium text-[var(--text-secondary)]">Books finished</span>
  <span className="rounded-md bg-[var(--surface-2)] px-2 py-1 text-xs font-semibold tabular-nums text-[var(--text)]">{booksFinishedPct}%</span>
  </div>
- <div className="h-2 overflow-hidden rounded-full bg-[var(--surface-2)]"><motion.div initial={{ width: 0 }} animate={{ width: `${Math.max(0, Math.min(100, booksFinishedPct))}%` }} transition={{ duration: 0.4, delay: 0.05, ease: EASE_OUT }} className="h-full rounded-full bg-[var(--accent)]" /></div>
+ <div className="h-2 overflow-hidden rounded-full bg-[var(--surface-2)] shadow-[inset_0_1px_2px_var(--dv-metal-rim)]"><motion.div initial={{ width: 0 }} whileInView={{ width: `${Math.max(0, Math.min(100, booksFinishedPct))}%` }} viewport={{ once: true, amount: 0.5 }} transition={{ duration: 0.7, delay: 0.08, ease: EASE_OUT }} className="h-full rounded-full bg-[var(--accent)]" /></div>
  <p className="mt-2 text-xs text-[var(--text-muted)]">{derived.booksCompleted} completed / {data.savedBooks.length} saved books</p>
  </div>
  </div>
  </section>
 
- <section className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-card">
+ <section className="dv-panel-3d rounded-3xl p-5">
  <div className="flex items-start justify-between gap-4">
  <div>
  <h2 className="text-xl font-semibold tracking-[-0.02em] text-[var(--text)]">Recommended next</h2>
@@ -564,7 +577,7 @@ function DashboardContent() {
  </div>
 
  {recommended.length > 0 && (
- <section className="mt-6 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-card">
+ <section className="dv-panel-3d mt-6 rounded-3xl p-5">
  <div className="flex items-start justify-between gap-4">
  <div>
  <h2 className="text-xl font-semibold tracking-[-0.02em] text-[var(--text)]">Continue learning</h2>
@@ -574,15 +587,17 @@ function DashboardContent() {
  </div>
  <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
  {recommended.map((roadmap) => (
- <Link key={roadmap.id} href={`/roadmaps/${encodeURIComponent(roadmap.id)}`} className="group rounded-xl border border-[var(--border)] bg-[var(--bg)]/40 p-4 transition hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)]/40">
+ <TiltCard key={roadmap.id} intensity={3.5} className="h-full rounded-2xl">
+ <Link href={`/roadmaps/${encodeURIComponent(roadmap.id)}`} className="dv-metal dv-card-3d group block h-full rounded-2xl p-4">
  <div className="flex items-start justify-between gap-3">
- <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--surface-2)] text-[var(--text-muted)]"><BarChart3 className="h-4 w-4" /></span>
+ <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--surface-2)] text-[var(--accent)]"><BarChart3 className="h-4 w-4" /></span>
  <span className="text-xs font-semibold tabular-nums text-[var(--text)]">{roadmap.completionPercent}%</span>
  </div>
  <p className="mt-3 truncate text-sm font-semibold text-[var(--text)]">{roadmap.name}</p>
  <p className="mt-1 text-xs text-[var(--text-muted)]">{roadmap.completedTopics} of {roadmap.totalTopics} topics complete</p>
- <div className="mt-3 h-2 overflow-hidden rounded-full bg-[var(--surface-2)]"><div className="dv-gradient-primary h-full rounded-full" style={{ width: `${Math.max(0, Math.min(100, roadmap.completionPercent))}%` }} /></div>
+ <div className="mt-3 h-2 overflow-hidden rounded-full bg-[var(--surface-2)] shadow-[inset_0_1px_2px_var(--dv-metal-rim)]"><motion.div initial={{ width: 0 }} whileInView={{ width: `${Math.max(0, Math.min(100, roadmap.completionPercent))}%` }} viewport={{ once: true, amount: 0.4 }} transition={{ duration: 0.65, ease: EASE_OUT }} className="dv-gradient-primary h-full rounded-full" /></div>
  </Link>
+ </TiltCard>
  ))}
  </div>
  </section>

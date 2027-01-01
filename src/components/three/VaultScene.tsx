@@ -61,7 +61,7 @@ function CameraRig() {
     state.camera.position.y = THREE.MathUtils.damp(state.camera.position.y, 0.25 + targetY, 2.4, delta);
     state.camera.position.z = THREE.MathUtils.damp(
       state.camera.position.z,
-      7 + Math.sin(time * 0.14) * 0.25,
+      6.15 + Math.sin(time * 0.14) * 0.2,
       1.2,
       delta,
     );
@@ -113,9 +113,24 @@ function OrbitRing({
 }
 
 const METAL_TONES = ['#262B29', '#1E2321', '#2C322F', '#232826'] as const;
+const LIGHT_METAL_TONES = ['#B6C2BC', '#A3B0A9', '#C5D0CA', '#9EACA5'] as const;
+
+/** Tracks the active theme so the 3D vault adapts to graphite or off-white stages. */
+function useVaultTheme(): 'dark' | 'light' {
+  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+  useEffect(() => {
+    const root = document.documentElement;
+    const sync = () => setTheme(root.classList.contains('dark') ? 'dark' : 'light');
+    sync();
+    const observer = new MutationObserver(sync);
+    observer.observe(root, { attributes: true, attributeFilter: ['class', 'data-theme'] });
+    return () => observer.disconnect();
+  }, []);
+  return theme;
+}
 
 /** 2×2×2 gunmetal cube cluster with a glowing emerald core in the seams. */
-function CubeCluster() {
+function CubeCluster({ lightTheme }: { lightTheme: boolean }) {
   const clusterRef = useRef<THREE.Group>(null);
   const coreRef = useRef<THREE.Group>(null);
   const coreMatRef = useRef<THREE.MeshStandardMaterial>(null);
@@ -127,13 +142,13 @@ function CubeCluster() {
     for (const x of [-0.58, 0.58]) {
       for (const y of [-0.58, 0.58]) {
         for (const z of [-0.58, 0.58]) {
-          cubes.push({ pos: [x, y, z], tone: METAL_TONES[i % METAL_TONES.length] });
+          cubes.push({ pos: [x, y, z], tone: (lightTheme ? LIGHT_METAL_TONES : METAL_TONES)[i % 4] });
           i += 1;
         }
       }
     }
     return cubes;
-  }, []);
+  }, [lightTheme]);
 
   useFrame((state, delta) => {
     const t = state.clock.elapsedTime;
@@ -146,7 +161,7 @@ function CubeCluster() {
       coreRef.current.rotation.x += delta * 0.12;
     }
     if (coreMatRef.current) {
-      coreMatRef.current.emissiveIntensity = 2.1 + Math.sin(t * 1.3) * 0.5;
+      coreMatRef.current.emissiveIntensity = (lightTheme ? 1.15 : 1.55) + Math.sin(t * 1.3) * 0.35;
     }
     if (topCubeRef.current) {
       topCubeRef.current.rotation.y += delta * 0.22;
@@ -173,7 +188,7 @@ function CubeCluster() {
         {/* Protruding centre cube on the front face */}
         <mesh position={[0, 0, 0.8]}>
           <boxGeometry args={[0.56, 0.56, 0.56]} />
-          <meshPhysicalMaterial color="#39413D" metalness={0.9} roughness={0.3} clearcoat={0.7} clearcoatRoughness={0.35} />
+          <meshPhysicalMaterial color={lightTheme ? "#CFD9D3" : "#39413D"} metalness={0.9} roughness={0.3} clearcoat={0.7} clearcoatRoughness={0.35} />
         </mesh>
         {/* Emerald seams: faint wireframe halos on the corner cubes */}
         {cornerCubes.map((cube) => (
@@ -194,7 +209,7 @@ function CubeCluster() {
             metalness={0.2}
             roughness={0.4}
             emissive={ACCENT.emerald}
-            emissiveIntensity={2.2}
+            emissiveIntensity={lightTheme ? 1.2 : 1.6}
           />
         </mesh>
         <mesh scale={0.85} rotation={[0.4, 0.4, 0]}>
@@ -202,13 +217,13 @@ function CubeCluster() {
           <meshBasicMaterial color={ACCENT.teal} wireframe transparent opacity={0.35} toneMapped={false} />
         </mesh>
       </group>
-      <pointLight position={[0, 0, 0]} intensity={5} color={ACCENT.mint} distance={3.6} decay={2} />
+      <pointLight position={[0, 0, 0]} intensity={lightTheme ? 2.5 : 3.5} color={ACCENT.mint} distance={3.6} decay={2} />
 
       {/* Detached cube hovering above, lit from below by the core */}
       <group ref={topCubeRef} position={[0, 1.82, 0]} rotation={[0.22, 0.5, 0.08]}>
         <mesh>
           <boxGeometry args={[0.62, 0.62, 0.62]} />
-          <meshPhysicalMaterial color="#2A302D" metalness={0.88} roughness={0.34} clearcoat={0.6} clearcoatRoughness={0.4} />
+          <meshPhysicalMaterial color={lightTheme ? "#BCC8C1" : "#2A302D"} metalness={0.88} roughness={0.34} clearcoat={0.6} clearcoatRoughness={0.4} />
         </mesh>
         <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, -0.32, 0]}>
           <planeGeometry args={[0.5, 0.5]} />
@@ -220,13 +235,13 @@ function CubeCluster() {
 }
 
 const FLOATING_CUBES = [
-  { pos: [2.6, 0.7, 0.3], rot: [0.4, 0.6, 0.2], scale: 0.3, tone: '#262B29' },
-  { pos: [-2.5, -0.4, 0.7], rot: [0.8, -0.4, 0.5], scale: 0.25, tone: '#1E2321' },
-  { pos: [1.1, -1.8, -1], rot: [0.2, 0.9, 0.1], scale: 0.21, tone: '#2C322F' },
-  { pos: [-1.3, 1.7, -0.8], rot: [0.5, 0.2, 0.8], scale: 0.23, tone: ACCENT.emerald },
+  { pos: [2.6, 0.7, 0.3], rot: [0.4, 0.6, 0.2], scale: 0.3, tone: '#262B29', lightTone: '#B6C2BC' },
+  { pos: [-2.5, -0.4, 0.7], rot: [0.8, -0.4, 0.5], scale: 0.25, tone: '#1E2321', lightTone: '#A3B0A9' },
+  { pos: [1.1, -1.8, -1], rot: [0.2, 0.9, 0.1], scale: 0.21, tone: '#2C322F', lightTone: '#C5D0CA' },
+  { pos: [-1.3, 1.7, -0.8], rot: [0.5, 0.2, 0.8], scale: 0.23, tone: ACCENT.emerald, lightTone: ACCENT.emerald },
 ] as const;
 
-function VaultCore() {
+function VaultCore({ lightTheme }: { lightTheme: boolean }) {
   const outerRef = useRef<THREE.Group>(null);
 
   useFrame((_, delta) => {
@@ -237,9 +252,9 @@ function VaultCore() {
   });
 
   return (
-    <group>
+    <group scale={1.08}>
       <FloatGroup speed={0.8} floatIntensity={0.85} rotationIntensity={0.45}>
-        <CubeCluster />
+        <CubeCluster lightTheme={lightTheme} />
         <OrbitRing radius={2.35} tilt={[Math.PI / 2.3, 0.2, 0.25]} color={ACCENT.mint} speed={0.5} phase={0.7} />
         <OrbitRing radius={2.7} tilt={[Math.PI / 1.95, -0.45, -0.2]} color={ACCENT.silver} speed={-0.3} phase={2.6} satelliteScale={0.05} opacity={0.45} />
       </FloatGroup>
@@ -265,12 +280,12 @@ function VaultCore() {
               <mesh scale={item.scale}>
                 <boxGeometry args={[1, 1, 1]} />
                 <meshPhysicalMaterial
-                  color={item.tone}
+                  color={lightTheme ? item.lightTone : item.tone}
                   metalness={0.85}
                   roughness={0.35}
                   clearcoat={0.5}
                   emissive={item.tone === ACCENT.emerald ? ACCENT.emerald : '#000000'}
-                  emissiveIntensity={item.tone === ACCENT.emerald ? 0.5 : 0}
+                  emissiveIntensity={item.tone === ACCENT.emerald ? (lightTheme ? 0.3 : 0.45) : 0}
                 />
               </mesh>
               <mesh scale={item.scale * 1.015}>
@@ -298,7 +313,7 @@ function VaultCore() {
 function ParticleField() {
   const ref = useRef<THREE.Points>(null);
   const { positions, colors } = useMemo(() => {
-    const count = 240;
+    const count = 150;
     const positions = new Float32Array(count * 3);
     const colors = new Float32Array(count * 3);
     const palette = [
@@ -337,7 +352,7 @@ function ParticleField() {
   );
 }
 
-function Lights() {
+function Lights({ lightTheme }: { lightTheme: boolean }) {
   const key = useRef<THREE.PointLight>(null);
   const fill = useRef<THREE.PointLight>(null);
   useFrame((state) => {
@@ -355,9 +370,9 @@ function Lights() {
     <>
       <ambientLight intensity={0.45} color="#A8BDB2" />
       {/* Overhead key light — the shaft in the reference artwork */}
-      <directionalLight position={[0.5, 6, 2.5]} intensity={2.4} color="#F2FFF8" />
-      <pointLight ref={key} position={[3, 2.4, 3]} intensity={22} color={ACCENT.emerald} distance={16} decay={2} />
-      <pointLight ref={fill} position={[-3.4, -1.2, 2.5]} intensity={12} color={ACCENT.teal} distance={16} decay={2} />
+      <directionalLight position={[0.5, 6, 2.5]} intensity={lightTheme ? 2 : 2.4} color="#F2FFF8" />
+      <pointLight ref={key} position={[3, 2.4, 3]} intensity={lightTheme ? 12 : 15} color={ACCENT.emerald} distance={16} decay={2} />
+      <pointLight ref={fill} position={[-3.4, -1.2, 2.5]} intensity={lightTheme ? 7 : 8} color={ACCENT.silver} distance={16} decay={2} />
     </>
   );
 }
@@ -365,6 +380,7 @@ function Lights() {
 export default function VaultScene() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(true);
+  const lightTheme = useVaultTheme() === 'light';
 
   useEffect(() => {
     const el = containerRef.current;
@@ -377,7 +393,7 @@ export default function VaultScene() {
   return (
     <div ref={containerRef} className="h-full w-full" aria-hidden="true">
       <Canvas
-        camera={{ position: [0, 0.25, 7], fov: 42 }}
+        camera={{ position: [0, 0.25, 6.15], fov: 44 }}
         dpr={[1, 1.75]}
         frameloop={inView ? 'always' : 'never'}
         gl={{ alpha: true, antialias: true, powerPreference: 'high-performance' }}
@@ -385,8 +401,8 @@ export default function VaultScene() {
       >
         <StudioEnvironment />
         <CameraRig />
-        <Lights />
-        <VaultCore />
+        <Lights lightTheme={lightTheme} />
+        <VaultCore lightTheme={lightTheme} />
         <ParticleField />
       </Canvas>
     </div>

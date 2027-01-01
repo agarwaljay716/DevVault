@@ -426,7 +426,7 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
  </Link>
  </aside>
  )}
- <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur-xl">
+ <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--bg)]/88 backdrop-blur-xl shadow-[inset_0_1px_0_var(--dv-metal-edge),0_8px_30px_-24px_var(--dv-metal-rim)]">
  <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
  <div className="flex min-w-0 items-center gap-6">
  <Link href="/" className="group flex shrink-0 items-center gap-3 text-[var(--text)]" aria-label="DevVault home">
@@ -490,7 +490,7 @@ export function Phase2Shell({ active, children }: { active: Phase2Tab; children:
  onMouseLeave={scheduleCloseMenu}
  >
  <div
- className="modal-pop rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-2 shadow-float"
+ className="dv-tooltip modal-pop rounded-2xl p-2"
  role="menu"
  aria-label={group.label}
  >

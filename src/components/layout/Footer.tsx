@@ -19,9 +19,9 @@ export function Footer({ savedCount, onJumpCategory, onOpenSaved }: FooterProps)
  return (
  <footer className="border-t border-[var(--border)] bg-[var(--bg)] px-4 pb-28 pt-16 sm:px-6 sm:pb-16 lg:px-8">
  <div className="mx-auto max-w-7xl">
- <div className="dv-glass dv-halo dv-spotlight relative mb-12 flex flex-col items-start justify-between gap-6 overflow-hidden rounded-[28px] border border-[var(--border)] bg-[var(--surface)] p-6 shadow-stage sm:flex-row sm:items-center sm:p-9">
- <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-32 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(52,211,153,0.35),transparent_65%)] blur-2xl" />
- <div aria-hidden="true" className="pointer-events-none absolute -bottom-36 -left-16 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(45,212,191,0.28),transparent_65%)] blur-2xl" />
+ <div className="dv-metal dv-halo dv-spotlight dv-border-beam relative mb-12 flex flex-col items-start justify-between gap-6 overflow-hidden rounded-[28px] p-6 sm:flex-row sm:items-center sm:p-9">
+ <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-32 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(16,185,129,0.16),transparent_65%)] blur-3xl" />
+ <div aria-hidden="true" className="pointer-events-none absolute -bottom-36 -left-16 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(148,163,184,0.12),transparent_65%)] blur-3xl" />
  <div className="relative">
  <p className="text-sm font-semibold text-[var(--accent)]">Free and open access</p>
  <h2 className="mt-3 max-w-xl text-balance font-display text-2xl font-semibold tracking-[-0.02em] text-[var(--text)] sm:text-3xl">

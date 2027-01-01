@@ -26,6 +26,7 @@ import {
 } from '@/types/devvault';
 import { EmptyState } from '@/components/common/EmptyState';
 import { Reveal } from '@/components/motion/Reveal';
+import { TiltCard } from '@/components/motion/TiltCard';
 import { staggerDelay } from '@/lib/motion';
 
 interface ResourceExplorerProps {
@@ -83,10 +84,6 @@ const CATEGORY_META: Record<ResourceCategory, { label: string; icon: typeof Comp
 };
 
 const SKELETON_CARDS = Array.from({ length: 6 });
-
-function levelClass(_level: LevelFilter): string {
- return 'border-[var(--border)] bg-[var(--surface-2)] text-[var(--text-secondary)]';
-}
 
 export function ResourceExplorer({
  isLoading = false,
@@ -262,7 +259,7 @@ export function ResourceExplorer({
  {isLoading ? (
  <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3" aria-label="Loading resources" aria-busy="true">
  {SKELETON_CARDS.map((_, index) => (
- <div key={index} aria-hidden="true" className="flex h-full flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
+ <div key={index} aria-hidden="true" className="dv-metal flex h-full flex-col justify-between rounded-2xl p-5">
  <div>
  <div className="flex items-start justify-between gap-3">
  <div className="flex flex-wrap gap-2">
@@ -326,7 +323,16 @@ export function ResourceExplorer({
  </div>
  )}
  <Reveal className="h-full" delay={staggerDelay(index % 6)}>
- <article className="dv-card-3d group flex h-full flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-card">
+ <TiltCard intensity={3.5} className="h-full rounded-2xl">
+ <article
+ onPointerMove={(e) => {
+ if (e.pointerType !== 'mouse') return;
+ const rect = e.currentTarget.getBoundingClientRect();
+ e.currentTarget.style.setProperty('--mx', `${((e.clientX - rect.left) / rect.width) * 100}%`);
+ e.currentTarget.style.setProperty('--my', `${((e.clientY - rect.top) / rect.height) * 100}%`);
+ }}
+ className="dv-metal dv-card-3d dv-spotlight group flex h-full flex-col justify-between rounded-2xl p-5"
+ >
  <div>
  <div className="flex items-start justify-between gap-3">
  <div className="flex flex-wrap items-center gap-2">
@@ -354,7 +360,7 @@ export function ResourceExplorer({
  <p className="mt-2 line-clamp-2 text-sm leading-6 text-[var(--text-muted)]">{item.subtitle}</p>
 
  <div className="mt-4 flex flex-wrap gap-2">
- <span className={`rounded-md border px-2 py-1 text-xs font-medium ${levelClass(item.level)}`}>{item.level}</span>
+ <span className="dv-level-badge" data-level={item.level}>{item.level}</span>
  {item.tags.slice(0, 3).map((tag) => (
  <span key={tag} className="rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-2 py-1 text-xs text-[var(--text-secondary)]">
  {tag}
@@ -380,6 +386,7 @@ export function ResourceExplorer({
  </div>
  </div>
  </article>
+ </TiltCard>
  </Reveal>
  </Fragment>
  );
