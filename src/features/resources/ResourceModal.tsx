@@ -54,7 +54,7 @@ export function ResourceModal({
  initial={{ opacity: 0, scale: 0.97, y: 8 }}
  animate={{ opacity: 1, scale: 1, y: 0 }}
  transition={{ duration: DURATION.modal, ease: EASE_OUT }}
- className="relative z-10 max-h-[92svh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-float outline-none"
+ className="dv-metal relative z-10 max-h-[92svh] w-full max-w-4xl overflow-y-auto rounded-2xl outline-none"
  >
  <div className="border-b border-[var(--border)] bg-[var(--bg-secondary)] px-6 py-5">
  <div className="flex items-start justify-between gap-4">

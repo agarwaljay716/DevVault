@@ -1,6 +1,7 @@
 import { ArrowUpRight, BookOpen, Boxes, FolderLock, FolderGit2, LibraryBig, Wrench } from 'lucide-react';
 import { ResourceTile } from '@/components/common/ResourceTile';
 import { Reveal } from '@/components/motion/Reveal';
+import { TiltCard } from '@/components/motion/TiltCard';
 import { staggerDelay } from '@/lib/motion';
 import { ResourceCategory } from '@/types/devvault';
 
@@ -56,6 +57,7 @@ export function ToolkitShowcase({ onJumpToCategory, onJumpToRoadmaps }: ToolkitS
             const Icon = card.icon;
             return (
               <Reveal key={card.title} className={`h-full ${card.size}`} delay={staggerDelay(index)}>
+                <TiltCard intensity={3.5} className="h-full rounded-2xl">
                 <ResourceTile
                   title={card.title}
                   description={card.description}
@@ -75,6 +77,7 @@ export function ToolkitShowcase({ onJumpToCategory, onJumpToRoadmaps }: ToolkitS
                   className="min-h-[200px] p-6"
                   titleClassName="text-xl"
                 />
+                </TiltCard>
               </Reveal>
             );
           })}

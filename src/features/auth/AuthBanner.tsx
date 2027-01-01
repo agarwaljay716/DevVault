@@ -36,7 +36,7 @@ export function AuthBanner({
  <section aria-label="Account and progress sync" className="px-4 py-6 sm:px-6 lg:px-8">
  <div className="mx-auto max-w-7xl">
  {!user ? (
- <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-card sm:p-7">
+ <div className="dv-metal dv-panel-3d rounded-2xl p-5 sm:p-7">
  <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
  <div className="flex items-start gap-4">
  <span className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--accent-soft)] text-[var(--accent)] sm:flex">
@@ -79,7 +79,7 @@ export function AuthBanner({
  </div>
  </div>
  ) : (
- <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-card sm:flex-row sm:items-center sm:px-6">
+ <div className="dv-metal dv-panel-3d flex flex-col justify-between gap-4 rounded-2xl p-5 sm:flex-row sm:items-center sm:px-6">
  <div className="flex items-center gap-4">
  {user.avatarUrl ? (
  <img

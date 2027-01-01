@@ -84,7 +84,7 @@ export function HeroFallback({ onSelectCategory }: HeroFallbackProps) {
                 <span className={`dv-pop h-2 w-2 shrink-0 rounded-full ${isActive ? 'bg-[var(--accent)]' : 'bg-[var(--text-muted)]/50'}`} aria-hidden="true" />
                 <span className="min-w-0">
                   <span className="block truncate text-xs font-semibold leading-tight text-[var(--text)]">{node.label}</span>
-                  <span className="mt-1 block text-xs leading-tight text-[var(--text-muted)] tabular-nums">{count} items</span>
+                  <span className="mt-1 block whitespace-nowrap text-xs leading-tight text-[var(--text-muted)] tabular-nums">{count} items</span>
                 </span>
               </button>
             );

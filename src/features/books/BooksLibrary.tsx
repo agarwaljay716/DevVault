@@ -107,7 +107,7 @@ export function BooksLibrary({ books, onVisit, savedIds = [], onToggleBookmark, 
  </div>
  </Reveal>
 
- <div className="mt-8 grid gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:grid-cols-2 lg:grid-cols-[minmax(220px,1.5fr)_repeat(4,minmax(0,1fr))]">
+ <div className="dv-metal mt-8 grid gap-3 rounded-xl p-4 sm:grid-cols-2 lg:grid-cols-[minmax(220px,1.5fr)_repeat(4,minmax(0,1fr))]">
  <label className="flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--input-bg)] px-3">
  <Search className="h-4 w-4 shrink-0 text-[var(--text-muted)]" strokeWidth={1.75} />
  <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search by title, author, or topic" aria-label="Search books" className="min-w-0 flex-1 bg-transparent py-2 text-sm text-[var(--input-text)] outline-none placeholder:text-[var(--placeholder)]" />
@@ -160,7 +160,7 @@ export function BooksLibrary({ books, onVisit, savedIds = [], onToggleBookmark, 
  </div>
  )}
  <Reveal className="h-full" delay={staggerDelay(index % 6)}>
- <article className="dv-card-3d group flex h-full min-h-[340px] flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-card">
+ <article className="dv-metal dv-card-3d dv-border-beam group flex h-full min-h-[340px] flex-col overflow-hidden rounded-2xl">
  <button type="button" onClick={() => setSelected(book)} className="flex flex-1 flex-col text-left">
  <div className="relative flex h-44 w-full items-end overflow-hidden bg-[var(--bg-secondary)] p-4">
  {book.coverImageUrl ? (

@@ -79,9 +79,9 @@ export function RoadmapSection({
  </div>
  </Reveal>
 
- <div className="mt-8 rounded-3xl border border-[var(--border)] bg-[var(--bg-secondary)] p-5 shadow-card sm:p-7">
+ <div className="dv-panel-3d mt-8 rounded-3xl p-5 sm:p-7">
  <div className="grid items-stretch gap-5 lg:grid-cols-12">
- <div className="relative min-h-[168px] overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 lg:col-span-4">
+ <div className="dv-metal relative min-h-[168px] overflow-hidden rounded-2xl p-5 lg:col-span-4">
  <div
  aria-hidden="true"
  className="absolute inset-0 opacity-70"
@@ -138,7 +138,7 @@ export function RoadmapSection({
  <p className="relative mt-2 text-xs font-medium text-[var(--text-secondary)]">{activeRoadmap.name}</p>
  </div>
 
- <div className="flex flex-col justify-between gap-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:flex-row sm:items-center sm:p-6 lg:col-span-8">
+ <div className="dv-metal flex flex-col justify-between gap-5 rounded-2xl p-5 sm:flex-row sm:items-center sm:p-6 lg:col-span-8">
  <div>
  <div className="flex flex-wrap items-center gap-3">
  <span className="inline-block h-3 w-3 rounded-full bg-[var(--accent)]" />
@@ -189,7 +189,7 @@ export function RoadmapSection({
  <Reveal key={stage.id} className="h-full" delay={staggerDelay(index % 4)}>
  <TiltCard
  intensity={2}
- className={`flex h-full flex-col rounded-2xl border bg-[var(--surface)] p-5 shadow-card ${
+ className={`dv-metal dv-card-3d flex h-full flex-col rounded-2xl p-5 ${
  isDone ? 'border-[var(--accent)]/50' : 'border-[var(--border)]'
  }`}
  >

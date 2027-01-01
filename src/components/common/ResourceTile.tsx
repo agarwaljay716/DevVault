@@ -45,8 +45,9 @@ export function ResourceTile({
       type="button"
       onClick={onClick}
       onPointerMove={handlePointerMove}
-      className={`dv-card-3d dv-spotlight group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] text-left shadow-card ${className}`}
+      className={`dv-metal dv-card-3d dv-spotlight group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-[var(--border)] text-left ${className}`}
     >
+      <span aria-hidden="true" className="pointer-events-none absolute inset-x-5 top-0 h-px bg-gradient-to-r from-transparent via-[var(--dv-accent-edge)] to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
       {coverImageUrl ? (
         <span className="relative block h-40 w-full overflow-hidden bg-[var(--surface-2)]">
           <img src={coverImageUrl} alt={`Cover of ${String(title ?? '').trim() || 'resource'}`} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06]" />
@@ -60,7 +61,10 @@ export function ResourceTile({
             <span className="flex min-w-0 items-center gap-2">
               {badge ? <span className="dv-pop inline-flex shrink-0">{badge}</span> : null}
               {showEyebrowTop ? (
-                <span className="text-xs font-semibold uppercase tracking-wide text-[var(--accent)]">{eyebrow}</span>
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[var(--accent)]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)] shadow-[0_0_8px_var(--dv-accent-glow)] transition-transform duration-300 group-hover:scale-150" aria-hidden="true" />
+                  {eyebrow}
+                </span>
               ) : null}
             </span>
             {icon ? (
